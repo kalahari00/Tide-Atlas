@@ -1,0 +1,18 @@
+Plate data and attribution
+
+Contains information from PB2002, available under the Open Data Commons Attribution License 1.0. The same license applies to the derived plate data in plates.png, poles.json and boundaries.json.
+https://github.com/fraxen/tectonicplates
+https://opendatacommons.org/licenses/by/1-0/
+
+Peter Bird (2003), An updated digital model of plate boundaries. Geochemistry, Geophysics, Geosystems, 4(3), 1027. https://doi.org/10.1029/2001GC000252
+GIS conversion by Hugo Ahlenius, Nordpil. GeoJSON conversion by csterling.
+Revision 339b0c56563c118307b1f4542703047f5f698fae of fraxen/tectonicplates.
+Source files include GeoJSON/PB2002_plates.json, GeoJSON/PB2002_boundaries.json and original/PB2002_poles.dat.txt.
+
+Methods
+
+The 52 plate polygons are sampled on a 0.1° grid. Each grayscale value is the zero-based position of the plate in poles.json. The boundaries are modern reference lines, simplified to 0.04°. Euler vectors (wx, wy, wz) give forward angular velocity in radians per million years. Cartesian axes point to 0°E at the equator, 90°E at the equator and the North Pole.
+
+The original PB2002 rotation rates use the Pacific as the fixed plate. A common angular velocity of (−0.088824277, +0.278494098, −0.579552437) degrees per million years was added to each vector to obtain a no-net-rotation frame. This preserves relative velocities. The common offset makes the area average of r × (ω × r) zero, where r is the radial unit vector. The calculation uses a spherical quadrature at 1/30° intervals over all plates.
+
+Past positions use constant angular velocities. The present-day plate assignment is approximate near moving or deforming margins. These rotations describe horizontal motion only. Local uplift, subsidence, fault offsets, sediment redistribution and the response to ice loading can change local relative sea level.

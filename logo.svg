@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44">
+<defs><clipPath id="round"><circle cx="22" cy="22" r="19.5"/></clipPath></defs>
+<g fill="none" stroke="#ffcf7d" stroke-width="2.1" stroke-linecap="round" clip-path="url(#round)">
+<circle cx="22" cy="22" r="18.4"/><path d="M-2 19q10-6 23 0t25-1M-2 25q10-6 23 0t25-1M-2 31q10-6 23 0t25-1M-2 37q10-6 23 0t25-1"/>
+</g><circle cx="24.5" cy="12.8" r="4.4" fill="#ffcf7d"/></svg>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a1a26">
+<title>Tide Atlas • Ice Age coastline explorer</title>
+<meta name="description" content="Travel through 330,000 years of changing seas. Explore former shorelines, compare them with today's coast and replay the flooding of the Persian Gulf.">
+<link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css">
+<link rel="preload" href="maps/earth.webp" as="image"><link rel="preload" href="maps/earthd.webp" as="image">
+</head>
+<body>
+<header>
+<a class="brand" href="intro.html" title="Introducing Tide Atlas"><img src="logo.svg" alt="">Tide Atlas</a>
+<i class="rule"></i>
+<button class="location shade" id="region" data-menu="regions" aria-label="Choose region"><i data-icon="globe"></i><span id="place">World view</span><i data-icon="down"></i></button>
+<div class="spacer"></div>
+<a class="intro" href="intro.html">Introduction</a>
+<button id="events" data-menu="eventsList" title="Explore flood events" aria-label="Flood events"><i data-icon="waves"></i><span>Flood events</span></button>
+<button id="layers" data-menu="layerList" aria-label="Map layers"><i data-icon="layers"></i><span>Layers</span></button>
+<button id="about" title="How it works and data sources" aria-label="How it works and data sources"><i data-icon="info"></i></button>
+<button id="export" class="gold" aria-label="Export map"><i data-icon="download"></i><span>Export map</span></button>
+</header>
+<main>
+<section id="viewport" aria-label="Coastline map">
+<canvas id="map" tabindex="0" aria-label="Relief map. Drag to pan, use plus or minus to zoom. Tap the map to inspect a point."></canvas>
+<div class="shadows"></div>
+<div id="loading" role="status"><img src="logo.svg" alt="">Loading the atlas…</div>
+<div class="mapControls">
+<svg class="compass" viewBox="0 0 52 67" aria-label="North is up" role="img"><g fill="none" stroke="#fff8e4" stroke-width=".85"><circle cx="26" cy="40" r="18"/><path d="M3 40h46M26 17v46M14 28l24 24M14 52l24-24" opacity=".7"/></g><path fill="#fff3d9" d="M26 15L20 41l6-3 6 3z"/><path fill="#e8a451" d="M26 63L20 41l6-3 6 3z"/><path fill="#523e28" opacity=".55" d="M26 15v48l6-22z"/><text fill="white" x="26" y="12" text-anchor="middle" font-size="13" font-family="Georgia,serif">N</text></svg>
+<div class="glass pair"><button id="in" title="Zoom in" aria-label="Zoom in"><i data-icon="plus"></i></button><button id="out" title="Zoom out" aria-label="Zoom out"><i data-icon="minus"></i></button></div>
+<button class="glass" id="fit" title="Reset world view" aria-label="Reset world view"><i data-icon="fit"></i></button>
+<button class="glass" id="expand" title="Expand map" aria-label="Expand map"><i data-icon="expand"></i></button>
+</div>
+<div id="legend" class="glass"><span id="shelfKey"><b></b><span>Exposed land</span></span><span id="coastKey"><u></u>Modern coastline</span><span id="riverKey" hidden></span><span id="plateKey" hidden><u></u>Plate boundaries</span></div>
+<div class="measure"><span id="coords"></span><div id="scale"></div></div>
+<div id="beacon" hidden></div>
+<aside class="glass detail" id="eventCard" hidden></aside>
+<aside class="glass detail" id="inspect" hidden></aside>
+<button id="restore" hidden class="glass"><i data-icon="chart"></i> Show timeline</button>
+</section>
+<section id="deck" aria-label="Time and sea level">
+<div class="deckTop">
+<div class="playbox"><button id="play" title="Play toward the present" aria-label="Play" class="gold"><i data-icon="play"></i></button>
+<button id="speed" data-menu="speeds" title="Playback speed"><span>1×</span><i data-icon="down"></i></button></div>
+<i class="rule"></i>
+<button id="age" title="Choose a date or jump to a glacial low" data-menu="ages"><span id="year">21,000</span><span id="ago">years ago</span><i data-icon="down"></i></button>
+<span id="era">Last Glacial Maximum</span>
+<div class="spacer"></div>
+<div id="seaBox">
+<button id="seaReadout" data-menu="levels" title="Set a sea level or see matching dates"><i data-icon="waves"></i><span class="seaTitle">Sea level</span><strong id="meters">−134 m</strong><span id="feet">−440 ft</span><i data-icon="down"></i></button>
+<input id="level" type="range" min="-170" max="30" step=".1" value="-134" aria-label="Sea level in metres">
+</div>
+<i class="rule"></i>
+<button class="shade" id="timeRange" data-menu="ranges" title="Change the time span" aria-label="Change time span"><i data-icon="time"></i><span>330k years</span><i data-icon="down"></i></button>
+</div>
+<div class="plot"><canvas id="chart" aria-label="Reconstructed global sea level over time. Time runs linearly from older dates on the left to younger dates on the right." role="img"></canvas>
+<input type="range" aria-label="Time from past to present" id="time" min="0" max="330000" step="1" value="309000">
+<div id="tip" hidden></div></div>
+</section>
+</main>
+<div id="pop" class="glass" hidden></div>
+<dialog id="modal"><div id="dialogBody"></div></dialog>
+<div id="toast" hidden role="status"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
