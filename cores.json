@@ -1,0 +1,380 @@
+[
+ {
+  "id": "LV53-19-1",
+  "lat": 40.08,
+  "lon": 133.97,
+  "depthM": 1174,
+  "variable": "G. bulloides shell δ¹⁸O",
+  "unit": "‰ PDB",
+  "points": [
+   [
+    0,
+    3.45
+   ],
+   [
+    200,
+    3.149
+   ],
+   [
+    300,
+    3.243
+   ],
+   [
+    600,
+    3.473
+   ],
+   [
+    1000,
+    3.322
+   ],
+   [
+    1400,
+    3.212
+   ],
+   [
+    2100,
+    3.16
+   ],
+   [
+    2900,
+    3.374
+   ],
+   [
+    3600,
+    3.262
+   ],
+   [
+    4300,
+    2.941
+   ],
+   [
+    5000,
+    3.172
+   ],
+   [
+    5700,
+    3.271
+   ],
+   [
+    6500,
+    3.572
+   ],
+   [
+    8700,
+    3.272
+   ],
+   [
+    11900,
+    3.477
+   ],
+   [
+    13700,
+    3.651
+   ],
+   [
+    14200,
+    3.101
+   ],
+   [
+    14800,
+    2.968
+   ],
+   [
+    15300,
+    3.689
+   ],
+   [
+    15900,
+    3.276
+   ],
+   [
+    16300,
+    2.211
+   ],
+   [
+    17100,
+    1.806
+   ],
+   [
+    17900,
+    0.599
+   ],
+   [
+    18700,
+    0.708
+   ],
+   [
+    19300,
+    1.6703
+   ],
+   [
+    20200,
+    0.717
+   ],
+   [
+    20900,
+    0.961
+   ]
+  ],
+  "citation": "Wu, Yonghua; Shi, Xuefa; Gong, Xun; Jian, Zhimin; Zou, Jianjun; Liu, Yanguang; Lohmann, Gerrit; Gorbarenko, Sergey A; Tiedemann, Ralf; Lembke-Jene, Lester (2020): Stable oxygen isotope ratios of Globigerina bulloides of sediment core LV53-19-1 [dataset]. PANGAEA.",
+  "dataDOI": "10.1594/PANGAEA.920824",
+  "studyDOI": "10.1029/2020GL088255",
+  "license": "CC BY 4.0",
+  "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+  "notes": "Wu et al. measured oxygen isotope ratios in planktonic shells. Both water composition and temperature influence the values. The published core ages include estimates between radiocarbon dates.",
+  "ageDOI": "10.1594/PANGAEA.920795",
+  "ageCitation": "Wu, Yonghua; Shi, Xuefa; Gong, Xun; Jian, Zhimin; Zou, Jianjun; Liu, Yanguang; Lohmann, Gerrit; Gorbarenko, Sergey A; Tiedemann, Ralf; Lembke-Jene, Lester (2020): Age determination of sediment core LV53-19-1 [dataset]. PANGAEA."
+ },
+ {
+  "id": "KT94-15_PC-9",
+  "lat": 39.5727,
+  "lon": 139.4068,
+  "depthM": 807,
+  "variable": "Estimated sea surface temperature",
+  "unit": "°C",
+  "points": [
+   [
+    260,
+    16.2
+   ],
+   [
+    790,
+    17.0
+   ],
+   [
+    1320,
+    15.8
+   ],
+   [
+    1850,
+    17.1
+   ],
+   [
+    2370,
+    15.5
+   ],
+   [
+    2900,
+    17.1
+   ],
+   [
+    3430,
+    16.1
+   ],
+   [
+    3960,
+    16.5
+   ],
+   [
+    4480,
+    16.1
+   ],
+   [
+    5010,
+    15.4
+   ],
+   [
+    5540,
+    16.4
+   ],
+   [
+    6070,
+    17.1
+   ],
+   [
+    6600,
+    18.3
+   ],
+   [
+    7120,
+    17.6
+   ],
+   [
+    7650,
+    18.0
+   ],
+   [
+    8180,
+    18.2
+   ],
+   [
+    9060,
+    17.3
+   ],
+   [
+    9590,
+    17.0
+   ],
+   [
+    10100,
+    15.8
+   ],
+   [
+    11000,
+    14.0
+   ],
+   [
+    11500,
+    13.3
+   ],
+   [
+    11700,
+    14.0
+   ],
+   [
+    12100,
+    11.8
+   ],
+   [
+    12900,
+    12.9
+   ],
+   [
+    13800,
+    12.2
+   ],
+   [
+    14700,
+    13.3
+   ],
+   [
+    15600,
+    13.2
+   ],
+   [
+    16400,
+    15.8
+   ],
+   [
+    17200,
+    18.9
+   ],
+   [
+    17500,
+    19.1
+   ],
+   [
+    18000,
+    17.6
+   ],
+   [
+    18800,
+    19.0
+   ],
+   [
+    19300,
+    19.0
+   ],
+   [
+    20200,
+    17.0
+   ],
+   [
+    20600,
+    18.0
+   ]
+  ],
+  "citation": "Seki, Osamu; Kawamura, Kimitaka; Ikehara, Minoru; Nakatsuka, Takeshi; Oba, Tadamichi (2004): Age and sea surface temperature from sediment core KT94-15_PC-9 [dataset]. PANGAEA.",
+  "dataDOI": "10.1594/PANGAEA.802148",
+  "studyDOI": "10.1016/S0146-6380(00)00151-0",
+  "license": "CC BY 3.0",
+  "licenseURL": "https://creativecommons.org/licenses/by/3.0/",
+  "notes": "Seki et al. archived temperature estimates based on algal compounds called alkenones. These reflect conditions in surface waters when the algae grew.",
+  "ageDOI": null,
+  "ageCitation": null
+ },
+ {
+  "id": "Ulleung C21",
+  "lat": 36.5,
+  "lon": 131,
+  "depthM": 2014,
+  "variable": "G. bulloides shell δ¹⁸O",
+  "unit": "‰ PDB",
+  "points": [
+   [
+    14310,
+    2.01
+   ],
+   [
+    17140,
+    0.4
+   ],
+   [
+    18320,
+    0.14
+   ],
+   [
+    20830,
+    0.49
+   ]
+  ],
+  "citation": "Kim, Jung-Moo; Kennett, James P; Park, Byong-Kwon; Kim, Dae-Choul; Kim, Gil Young; Roark, E Brendan (2000): (Table 4a) Oxygen and carbon isotopic values of planktonic foraminifera of sediment cores from the Ulleung Basin [dataset]. PANGAEA.",
+  "dataDOI": "10.1594/PANGAEA.855337",
+  "studyDOI": "10.1029/1999PA000393",
+  "license": "CC BY 3.0",
+  "licenseURL": "https://creativecommons.org/licenses/by/3.0/",
+  "notes": "Kim et al. measured oxygen isotopes in planktonic shells. Only samples with matching core depths in the published calibrated radiocarbon table appear here. Temperature and water composition both influence these values.",
+  "ageDOI": "10.1594/PANGAEA.855335",
+  "ageCitation": "Kim, Jung-Moo; Kennett, James P; Park, Byong-Kwon; Kim, Dae-Choul; Kim, Gil Young; Roark, E Brendan (2000): (Table 2) Age determination of sediment cores from the Ulleung Basin [dataset]. PANGAEA."
+ },
+ {
+  "id": "Ulleung C26",
+  "lat": 35.99694,
+  "lon": 131.5,
+  "depthM": 1130,
+  "variable": "G. bulloides shell δ¹⁸O",
+  "unit": "‰ PDB",
+  "points": [
+   [
+    2060,
+    2.64
+   ],
+   [
+    5270,
+    2.41
+   ],
+   [
+    12810,
+    3.32
+   ],
+   [
+    13750,
+    2.92
+   ],
+   [
+    14050,
+    2.51
+   ]
+  ],
+  "citation": "Kim, Jung-Moo; Kennett, James P; Park, Byong-Kwon; Kim, Dae-Choul; Kim, Gil Young; Roark, E Brendan (2000): (Table 4b) Oxygen and carbon isotopic values of planktonic and benthic foraminifera of sediment core Ulleung_C26 [dataset]. PANGAEA.",
+  "dataDOI": "10.1594/PANGAEA.855338",
+  "studyDOI": "10.1029/1999PA000393",
+  "license": "CC BY 3.0",
+  "licenseURL": "https://creativecommons.org/licenses/by/3.0/",
+  "notes": "Kim et al. measured oxygen isotopes in planktonic shells. Only samples with matching core depths in the published calibrated radiocarbon table appear here. Temperature and water composition both influence these values.",
+  "ageDOI": "10.1594/PANGAEA.855335",
+  "ageCitation": "Kim, Jung-Moo; Kennett, James P; Park, Byong-Kwon; Kim, Dae-Choul; Kim, Gil Young; Roark, E Brendan (2000): (Table 2) Age determination of sediment cores from the Ulleung Basin [dataset]. PANGAEA."
+ },
+ {
+  "id": "Ulleung C11",
+  "lat": 36.74889,
+  "lon": 130.99833,
+  "depthM": 2140,
+  "variable": "G. bulloides shell δ¹⁸O",
+  "unit": "‰ PDB",
+  "points": [
+   [
+    13130,
+    3.31
+   ]
+  ],
+  "citation": "Kim, Jung-Moo; Kennett, James P; Park, Byong-Kwon; Kim, Dae-Choul; Kim, Gil Young; Roark, E Brendan (2000): (Table 4a) Oxygen and carbon isotopic values of planktonic foraminifera of sediment cores from the Ulleung Basin [dataset]. PANGAEA.",
+  "dataDOI": "10.1594/PANGAEA.855337",
+  "studyDOI": "10.1029/1999PA000393",
+  "license": "CC BY 3.0",
+  "licenseURL": "https://creativecommons.org/licenses/by/3.0/",
+  "notes": "Kim et al. measured oxygen isotopes in planktonic shells. Only samples with matching core depths in the published calibrated radiocarbon table appear here. Temperature and water composition both influence these values.",
+  "ageDOI": "10.1594/PANGAEA.855335",
+  "ageCitation": "Kim, Jung-Moo; Kennett, James P; Park, Byong-Kwon; Kim, Dae-Choul; Kim, Gil Young; Roark, E Brendan (2000): (Table 2) Age determination of sediment cores from the Ulleung Basin [dataset]. PANGAEA."
+ }
+]

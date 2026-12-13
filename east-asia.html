@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#091b29">
+<title>Was the Sea of Japan a lake? · Tide Atlas</title>
+<meta name="description" content="Explore the exposed shelves of China and Korea, test the four straits around Japan and simulate a closed basin fed by rivers and rain.">
+<link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="east-asia.css">
+<link rel="preload" as="image" href="maps/earth.webp"><link rel="preload" as="image" href="maps/earthd.webp">
+</head>
+<body class="asia">
+<header>
+<a class="brand" href="intro.html"><img src="logo.svg" alt="">Tide Atlas</a><i class="rule"></i><span class="regionName">East Asia</span>
+<div class="spacer"></div>
+<button id="papers" class="shade" aria-label="Paper settings" disabled><i class="studyDot"></i>Paper settings</button>
+<a class="navItem" href="index.html" aria-label="World map"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2q-9 10 0 20 9-10 0-20"/></svg><span>World map</span></a>
+<a class="navItem" href="#evidence" aria-label="Read the evidence"><svg viewBox="0 0 24 24"><path d="M2 4q5-2 10 1 5-3 10-1v15q-5-2-10 1-5-3-10-1zM12 5v15"/></svg><span>Evidence</span></a>
+<button id="save" class="gold" disabled aria-label="Export map"><svg viewBox="0 0 24 24"><path d="M12 2v13M7 10l5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></svg><span>Export map</span></button>
+</header>
+<main class="work">
+<section id="viewport" aria-label="East Asia relief map">
+<canvas id="map" tabindex="0" aria-label="Drag the map, zoom with plus and minus, or select a strait for a closer look."></canvas>
+<div id="loading" role="status"><img src="logo.svg" alt="">Loading East Asia…</div>
+<div id="markers"></div>
+<div class="toolbar glass">
+<button id="resetView" title="Reset East Asia view"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6"/></svg>Region</button>
+<button id="layersBtn" aria-label="Map layers" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>Layers</button>
+</div>
+<div class="glass layerPanel" hidden id="layerPanel">
+<label class="choice">Modern coastline<input data-layer="coast" type="checkbox" checked></label>
+<label class="choice">Rivers & possible routes<input data-layer="rivers" type="checkbox" checked></label>
+<label class="choice">Place names<input data-layer="labels" type="checkbox" checked></label>
+<label class="choice">Strait markers<input data-layer="pins" type="checkbox" checked></label>
+<label class="choice">Latitude & longitude<input data-layer="grid" type="checkbox" checked></label>
+</div>
+<div class="zoom glass"><button id="more" aria-label="Zoom in">+</button><button id="less" aria-label="Zoom out">−</button></div>
+<div class="gateInfo glass" id="gateInfo" hidden></div>
+<div class="key glass"><span><b class="sand"></b>Exposed shelf</span><span id="waterKey"><b class="blue"></b>Isolated water</span><span id="retreat"><b class="clay"></b>Lake retreat</span><span id="modern"><b class="dash"></b>Modern coast</span></div>
+</section>
+<aside class="settings">
+<div class="titleBlock"><div class="eyebrow">Sea of Japan · East Sea</div><h1>Was this sea a lake?</h1></div>
+<div class="tabs" role="group" aria-label="Choose a model"><button id="basinMode" aria-pressed="true">Closed basin</button><button id="seaMode" aria-pressed="false">Ocean history</button></div>
+<section id="budget">
+<p class="introText">At <strong>−500 ft</strong> (−152.4 m) all four straits close in the model. Try a paper’s climate inputs with the ocean held fixed.</p>
+<div class="rowTitle"><h2>Water balance</h2><button class="plain" id="restoreBudget">Reset</button></div>
+<div id="climatePresets" class="climatePresets"></div>
+<div id="citation" class="applied"></div>
+<div class="fields">
+<label for="rivers">River inflow <output id="riv"></output></label><input id="rivers" type="range" min="0" max="450" value="150" step=".01">
+<label for="rain">Precipitation <output id="pr"></output></label><input id="rain" type="range" min="0" max="1300" value="521.95" step=".01">
+<label for="evap">Evaporation <output id="ev"></output></label><input id="evap" type="range" min="0" max="1600" value="788.4" step=".01">
+</div>
+<label class="choice variability">Vary by year <input type="checkbox" checked id="variable"></label>
+<div id="annual" class="applied"></div>
+<div class="budgetResult">
+<div class="readout"><span>Lake level</span><strong id="lakeLevel"></strong></div><div class="readout"><span>Net input</span><strong id="net"></strong></div>
+<p id="finding"></p><small id="salt"></small>
+</div>
+<p class="smallnote"><a href="#caspian">Try the Caspian Sea</a> &nbsp;·&nbsp; <a href="#balance">Model notes</a></p>
+</section>
+<section id="history" hidden>
+<p class="introText">Select a dot on the timeline to load a paper’s date, or adjust the sea level to test a crossing.</p>
+<div class="snapshots"><button data-level="-152.4">−500 ft</button><button data-level="-134">Glacial low</button><button data-level="0">Today</button></div>
+<div class="rowTitle"><label for="ocean">Pacific level</label><output id="os"></output></div>
+<input type="range" min="-170" max="0" step=".1" value="-134" id="ocean" aria-label="Pacific level in metres">
+<div id="dated" class="applied" hidden></div>
+<div class="statusLine"><strong id="oceanStatus"></strong><span id="numberOpen"></span></div>
+<div id="gateList"></div>
+<p class="smallnote" id="routeText"></p>
+</section>
+</aside>
+<section id="timeline" class="timeline">
+<div class="timeHeader">
+<button class="gold" id="run" aria-label="Play"><svg viewBox="0 0 24 24" id="stateIcon"><path d="M7 4l13 8-13 8z"/></svg></button>
+<div class="timeRead"><strong id="when"></strong><span id="timeUnits"></span></div>
+<div class="spacer"></div><div id="graphKey">Lake level</div>
+<button id="speedBtn" class="shade" title="Change speed" aria-label="Change playback speed">1×</button>
+</div>
+<div class="track"><canvas id="graph" aria-label="Water level over time"></canvas><input id="cursor" type="range" min="0" max="1000" value="500" aria-label="Years since isolation"><div id="timeLinks" hidden></div></div>
+</section>
+</main>
+<article id="evidence">
+<div class="eyebrow">Reading the evidence</div>
+<h2>Where did the ocean end?</h2>
+<div class="columns"><div>
+<p>The Yellow and East China seas cover broad, shallow shelves. As the shoreline moved seaward, rivers crossed plains that now lie underwater. Sediment from the shelf edge places the <a href="https://doi.org/10.1111/sed.70071">glacial Yangtze</a> near the Okinawa Trough. The deep basin east of Korea posed a different question. How much seawater could still get in?</p>
+<h3>Two ways to reach Japan</h3>
+<p>The <a href="https://www.jstage.jst.go.jp/article/jaqua1957/29/3/29_3_183/_article/-char/en">northern land bridge</a> ran from the mainland through Sakhalin to Hokkaido. From there, reaching Honshu depended on Tsugaru. In the south, even a link between Tsushima and Kyushu would leave the crossing from Korea to Tsushima to explain.</p>
+<p>The atlas tests a uniform sea level against modern seabed relief. <a href="https://doi.org/10.1016/j.qsa.2026.100344">Okuno and Izuho (2026)</a> modeled how the land responded to changing water loads. Their reconstructions retain water across Tsugaru and between Korea and Tsushima at the glacial low. A continuous land route at −500 ft is a scenario to explore.</p>
+</div><div>
+<h3>Did the basin become fresh?</h3>
+<p>Shells preserved in sediment record a strong drop in surface salinity. <a href="https://doi.org/10.1029/2022PA004486">Zheng et al. (2023)</a> modeled a minimum near 20 on the practical salinity scale roughly 20,000 years ago. That is brackish water. Fresh runoff can spread over denser saline water, leaving the surface fresher than the depths.</p>
+<p>Even a narrow channel could carry water with relatively low salinity into the basin, as <a href="https://doi.org/10.1016/j.quaint.2007.03.021">Lee et al. (2008)</a> propose. The four straits need not have closed completely for the surface to freshen.</p>
+<h3>When did the sea return?</h3>
+<p>Water passing a sill and a powerful current returning are different events. A <a href="https://doi.org/10.1029/91PA00560">sediment core from Oki Ridge</a> records the return of warm Tsushima water about 10,000 years ago. The atlas tracks possible openings. It cannot date a sudden flood.</p>
+</div></div>
+<section id="references">
+<div class="eyebrow">Reference settings</div>
+<h2>What do the papers change?</h2>
+<p>The dots on the controls load published values. Both glacial studies allow seawater exchange. This experiment borrows their climate inputs while holding the basin isolated. The result is a new scenario.</p>
+<div id="paperGrid"></div>
+<p class="under">Values use a 365-day year. For river discharge, 1 sverdrup equals 31,536 km³ per year. Use steady inputs to apply published means every year. The switch adds illustrative variation around those values.</p>
+<button class="shade" id="browse">Browse dated measurements</button>
+</section>
+<section id="caspian">
+<div class="eyebrow">Caspian Sea · A modern comparison</div>
+<h2>Can a shrinking lake stabilize?</h2>
+<p>As the shore retreats, less water is exposed to the air. If evaporation exceeds rainfall, the smaller surface loses less water each year. Eventually, the rivers may replace exactly what the lake loses.</p>
+<div class="casGrid">
+<div class="casControls">
+<h3>Try a water balance</h3>
+<div class="casCases" role="group" aria-label="Caspian water budgets">
+<button data-case="0" aria-pressed="true">Steady example</button><button data-case="1">1940–1977</button>
+<button data-case="2">1977–1995</button><button data-case="3">2008–2015</button>
+</div>
+<p class="under" id="casSource"></p>
+<label for="casQ">River inflow <output id="casFlux"></output></label>
+<input id="casQ" type="range" min="230" max="330" value="270">
+<label for="casE">Evaporation minus rain <output id="casDepth"></output></label>
+<input id="casE" type="range" min="620" max="850" value="750">
+</div>
+<div class="casResult">
+<div class="casMetrics"><div class="readout"><span>Level</span><strong id="casLevel"></strong></div>
+<div class="readout"><span>Surface area</span><strong id="casArea"></strong></div>
+<div class="readout"><span>Rate of change</span><strong id="casRate"></strong></div></div>
+<canvas id="casChart" role="img" aria-label="Simulated Caspian level in metres over time"></canvas>
+<div class="casPlayback"><button class="gold" id="casPlay">Play</button><input id="casTime" type="range" aria-label="Simulated Caspian year" min="0" max="250" value="0"><output id="casYear"></output></div>
+<p class="under" id="casOutcome"></p>
+</div></div>
+<p class="under"><a href="https://doi.org/10.1088/1748-9326/abaad8" target="_blank" rel="noopener">Akbari et al. (2020)</a> supply the three period averages and the area change of about 7,684 km² per metre. Each run starts at −27.5 m and holds the inputs steady so you can compare them. The atlas estimates area from 380,000 km² at −26 m and stops before leaving the −29 to −26 m range. It omits groundwater and transfers to neighboring bays. These curves illustrate the feedback under fixed conditions. They do not reconstruct individual years or predict the Caspian’s future.</p>
+<p class="under">Adapted from M. Akbari et al., <a href="https://doi.org/10.1088/1748-9326/abaad8">Vulnerability of the Caspian Sea shoreline to changes in hydrology and climate</a>, <i>Environmental Research Letters</i> 15, 115002 (2020), Table 1 and section 3.3, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<a href="#viewport">Return to the Japan basin ↑</a>
+</section>
+<section id="passages">
+<div class="eyebrow">The four straits</div>
+<h2>Try each crossing</h2>
+<p>Select a strait to see what changes just below and above its modeled threshold. The numbers come from the atlas grid. A single metre can change a result in the model even when uncertainty in the historical sea level is much larger.</p>
+<div id="gateCards"></div>
+</section>
+<section id="balance">
+<div class="eyebrow">Model notes</div>
+<h2>What makes the lake rise or fall?</h2>
+<div class="columns">
+<div><h3>Water coming in and going out</h3>
+<p>Each year, the change in stored water equals river inflow plus precipitation over the lake, less evaporation and any overflow. The Net input readout gives the annual balance before any overflow. An annual depth of 1 mm over 1,000 km² adds 0.001 km³ of water. The model recalculates the surface area as the lake level moves.</p>
+<p>The experiment starts with the lake at −136 m, one metre below the grid’s lowest outlet. The Pacific stays at −152.4 m. If the lake reaches −135 m, excess water spills out. The simulation stops at −335 m or 1,000 years. Elapsed years describe the experiment alone.</p>
+<p>The initial rain and evaporation settings use annualized precipitation and evaporation estimates from <a href="https://doi.org/10.1016/j.quaint.2007.03.021">Lee et al.</a> The starting river discharge of 150 km³ per year is an illustrative input. Solid pale blue lines mark selected modern rivers, including the Tumen, Mogami, Ishikari and Tumnin. Dashed cyan paths show possible courses on the exposed shelf to the west. River volume is a basin-wide input independent of those lines.</p></div>
+<div><h3>Wet spells and dry spells</h3>
+<p>Vary by year uses a repeatable sequence of wetter and drier periods. In wet years the rivers carry more water, precipitation increases and evaporation weakens. Annual deviations are bounded by 55%, 32% and 20% respectively. Over 1,000 years their averages return to the selected inputs. These fluctuations illustrate sensitivity. They do not represent a recovered climate record.</p>
+<h3>What happens to the salt?</h3>
+<p>Evaporation removes water and leaves the salt behind. The readout tracks the percentage change in average salt concentration relative to the start. It assumes freshwater inflow, no groundwater exchange and well-mixed overflow. It cannot resolve a fresh surface layer or establish the original salinity.</p>
+<h3>How the shore is drawn</h3>
+<p>The lake occupies the low part of the basin bounded by the −136 m outline. The level–volume relation uses one-arc-minute <a href="https://doi.org/10.5285/37c52e96-24ea-67ce-e063-7086abc05f29">GEBCO 2025</a> cells weighted by latitude. All remaining pools within that outline share a modeled level. The uppermost metre uses the starting area. Sediment, tectonic uplift, ice loading and erosion can change these thresholds.</p>
+<p>Ocean history uses the atlas curve for the last 21,000 years and includes horizontal plate motion. An isolated basin in this view is shaded at the selected ocean height as a reference. Use Closed basin to change its water level independently. Read the <a href="index.html?info=1">atlas methods and source credits</a>.</p></div>
+</div>
+</section>
+</article>
+<footer><a href="intro.html">Introducing Tide Atlas</a><a href="index.html?region=china">Yellow &amp; East China seas</a><a href="index.html">World map</a><a href="#viewport">Return to map</a></footer>
+<dialog id="modal"><div id="dialogBody"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script type="module" src="caspian.js"></script>
+<script type="module" src="east-asia.js"></script>
+</body>
+</html>

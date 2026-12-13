@@ -106,6 +106,8 @@ export function paint(canvas,f,opt,dpr=1,extra=0){
  const full=f.span<=107,st=60/(dpr*f.sx),ys=60/(dpr*f.sy),x0=(f.lon(0)+180)*60+st/2,y0=(90-f.lat(0))*60+ys/2
  const shelf=opt.shelf,gray=opt.gray,terrain=opt.terrain
  const sea=base.color,bz=base.a
+ const lakeGrid=opt.lakeGrid,independent=Number.isFinite(opt.lakeHeight)
+ let enclosedVisible=false
  for(let j=0;j<h;j++){
   let v=y0+j*ys,q=j*w
   if(v<0||v>=10800){out.fill(0xff352211,q,q+w);continue}
@@ -134,9 +136,23 @@ export function paint(canvas,f,opt,dpr=1,extra=0){
      if(water||lake){r=22;green=59;blue=82}
      else{r=143;green=156;blue=126}
     }
-    if(!lake&&!water&&z<181){
+    // Closed Japan Sea. Use the connected basin mask, not a hand-drawn polygon.
+    // The main atlas can detect the same deep basin from the marine spill code.
+    const inside=ix>=18420&&ix<19320&&iy>=2340&&iy<3360
+    const code=inside&&lakeGrid?lakeGrid[(iy-2340)*900+ix-18420]:0
+    const pocket=inside&&sill===46&&z<=lim&&lim<46
+    const inland=independent?code>0&&code>=-135-opt.lakeHeight:
+       level< -135&&(lakeGrid?code>0&&code>=-135-level:pocket)
+    const retreat=independent&&code>0&&!inland
+    if(inland){
+      const detail=(green-72)*.48
+      r=37+detail*.55;green=170+detail;blue=167+detail*.84
+      if(j<f.h*dpr)enclosedVisible=true
+    }else if(retreat){
+      r=193;green=113;blue=65
+    }else if(!lake&&!water&&z<181){
      const isolated=lim>=z
-     if(isolated&&z===0){r=58;green=109;blue=125}
+     if(isolated&&z===0){r=49;green=157;blue=164;if(j<f.h*dpr)enclosedVisible=true}
      else if(shelf){
       const light=.5*(green-115)+(z-115)*.12
       r=Math.min(255,231+light*.5);green=176+light*.72;blue=89+light*.74
@@ -145,7 +161,7 @@ export function paint(canvas,f,opt,dpr=1,extra=0){
     }else if(water&&z>181){r=68;green=181;blue=193}
     else if(water&&z>0&&lim-z<35){r+=13;green+=16;blue+=13}
     if(gray){
-     const t=water?232:lake?202:z<181?169:Math.min(143,40+.42*green)
+     const t=inland?194:retreat?146:water?232:lake?202:z<181?169:Math.min(143,40+.42*green)
      r=t;green=t;blue=t
     }
     out[q]=0xff000000|(blue<<16)|(green<<8)|r
@@ -156,6 +172,8 @@ export function paint(canvas,f,opt,dpr=1,extra=0){
  ctx.setTransform(dpr,0,0,dpr,0,0)
  if(!gray){ctx.fillStyle='rgba(4,19,28,.115)';ctx.fillRect(0,0,f.w,f.h+extra)}
  overlays(ctx,f,opt,extra)
+ if(opt.annotate)opt.annotate(ctx,f,opt)
+ return enclosedVisible
 }
 function overlays(c,f,o,extra){
  const {sx,sy,span}=f,w=f.w,h=f.h+extra
@@ -192,12 +210,12 @@ function overlays(c,f,o,extra){
   c.strokeStyle=o.gray?'#1a1a1a':span>130?'rgba(255,251,230,.8)':'#fff7df';c.lineWidth=span>130?.8:1.25;c.stroke();c.setLineDash([])
  }
  if(o.rivers)drawRivers(c,f,o)
- if(o.labels)labels(c,f,o)
+ if(o.labels&&!o.eastAsia)labels(c,f,o)
 }
 const continents=[[-104,48,'NORTH|AMERICA'],[-59,-13,'SOUTH|AMERICA'],[17,7,'AFRICA'],[21,53,'EUROPE'],[89,47,'ASIA'],[134,-24,'AUSTRALIA'],[32,-79,'ANTARCTICA']]
 const oceans=[[-139,-4,'Pacific|Ocean'],[-33,22,'Atlantic|Ocean'],[78,-21,'Indian|Ocean'],[158,4,'Pacific|Ocean'],[56,80,'Arctic Ocean'],[-60,-60,'Southern Ocean']]
 const regional=[
- [67.55,24.2,'Indus delta',21],[66.3,25.9,'PAKISTAN',34],[70.43,23.63,'KUTCH',15],[71.72,21.33,'GUJARAT',24],[72.65,21.43,'Gulf of Khambhat',9,1],
+ [135.6,39.7,'Sea of Japan|East Sea',82,1], [67.55,24.2,'Indus delta',21],[66.3,25.9,'PAKISTAN',34],[70.43,23.63,'KUTCH',15],[71.72,21.33,'GUJARAT',24],[72.65,21.43,'Gulf of Khambhat',9,1],
  [89.9,22.4,'Bengal delta',28],[88.3,17.9,'Bay of Bengal',75,1],[80.7,7.8,'SRI LANKA',42],[79.6,9.64,'Palk Strait',13,1],[77.95,11.1,'TAMIL NADU',14],
  [42.51,13.76,'Hanish sill',12,1],[43.44,12.51,'Bab el-Mandeb',16,1],[44.32,13.61,'YEMEN',17],[41.95,13,'ERITREA',10],[47.22,12.3,'Gulf of Aden',45,1],[37.7,17.7,'SUDAN',28],
  

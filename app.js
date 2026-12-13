@@ -113,7 +113,8 @@ function draw(){
    if(!f.h||!f.w)return
    const extra=map.clientHeight-f.h
    const ratio=fast||playing?Math.min(1,1100/f.w):Math.min(2,Math.max(1.5,devicePixelRatio),Math.sqrt(4600000/(f.w*(f.h+extra))))
-   paint(map,f,{...opt,age:opt.custom?0:opt.age},ratio,extra)
+   const showInland=paint(map,f,{...opt,age:opt.custom?0:opt.age},ratio,extra)
+   $('inlandKey').hidden=!showInland
    if(!fast)focus(f)
    refreshReadouts();storyUI(f);inspectUI(f)
    const km=111.195*Math.cos(view.lat*rad)/f.sx,limit=km*(innerWidth<620?64:111)
@@ -211,6 +212,7 @@ function storyUI(f){
   let sunda=id==='sunda'
   content='<div class="status">'+(sunda?'Sundaland · '+(idx+1)+' of 8':'East China & Yellow seas')+'</div><h3>'+(sunda?steps[idx][1]:'Rivers across the shelf')+'</h3>'
   content+='<p>'+(sunda?['Borneo, Sumatra and Java share land routes to mainland Asia.','Water advances into valleys across the exposed shelf.','A barrier still separates the deep basin from the open sea.','The Gulf fills. A land route to Java remains in this model.','The last modeled route from Java closes near −45 m.','Near −34 m, the sea cuts the last route to Borneo.','Near −30 m, Sumatra also loses its route to the peninsula.','The shelf lies underwater. Compare the islands with the first stage.'][idx]:'Trace the Yangtze and Yellow River beyond today’s coastline. Routes stop at the −120 m shore.')+'</p>'
+  if(!sunda)content+='<a href="east-asia.html" class="guideJump">Explore the Sea of Japan</a>'
   content+='<div class="actions">'+(sunda?'<button class="shade" data-go="'+steps[Math.max(0,idx-1)][0]+'" '+(idx===0?'disabled':'')+'>Previous</button>':'<button class="shade" data-go="16250">−120 m</button>')+'<button class="gold" id="replay">Replay</button>'+(sunda?'<button class="shade" data-go="'+steps[Math.min(7,idx+1)][0]+'" '+(idx===7?'disabled':'')+'>Next stage</button>':'<button class="shade" data-go="0">Present</button>')+'</div>'
   content+=opt.rivers?'<p class="river"><small>Dashed cyan · Possible river paths</small><small>'+count+' of '+(sunda?9:2)+' model groups have ≥50 km exposed.'+(sunda?'':' Solid blue marks modern rivers.')+'</small></p>':'<p><small>Approximate dates and terrain estimates.</small></p>'
  }else{
@@ -313,8 +315,8 @@ map.onkeydown=e=>{
  e.preventDefault()
 }
 const menus={
- regions:()=>'<h3>Explore a region</h3><input type="search" id="find" placeholder="Find a region" aria-label="Filter regions">'+Object.entries(regions).map(([id,r])=>row('place',id,r[0],id==='sunda'?'8 stages':['china','south','gujarat','indus','bengal'].includes(id)?'Rivers':id==='hanish'?'Sill':'',!mapTouched&&region===id)).join('')+'<p id="none" hidden>No preset here. Pan and zoom the map to explore any other shore.</p>',
- eventsList:()=>'<h3>Flood events</h3><p>Explore a shelf or replay a crossing. Each date estimates when seawater could reach a basin.</p>'+row('story','sunda','Sundaland','8 stages')+row('story','china','East China & Yellow seas','River routes')+row('story','hanish','Red Sea passage','−137 m')+'<hr>'+Object.entries(events).map(([k,v])=>row('story',k,v.name,val(v.h)+' m')).join(''),
+ regions:()=>'<h3>Explore a region</h3><input type="search" id="find" placeholder="Find a region" aria-label="Filter regions"><a class="row guideLink" href="east-asia.html"><span>Sea of Japan · East Sea</span><em>Lake model</em></a>'+Object.entries(regions).map(([id,r])=>row('place',id,r[0],id==='sunda'?'8 stages':['china','south','gujarat','indus','bengal'].includes(id)?'Rivers':id==='hanish'?'Sill':'',!mapTouched&&region===id)).join('')+'<p id="none" hidden>No preset here. Pan and zoom the map to explore any other shore.</p>',
+ eventsList:()=>'<h3>Flood events</h3><p>Explore a shelf or replay a crossing. Each date estimates when seawater could reach a basin.</p><a class="row guideLink" href="east-asia.html"><span>Sea of Japan · East Sea</span><em>Lake model</em></a>'+row('story','sunda','Sundaland','8 stages')+row('story','china','East China & Yellow seas','River routes')+row('story','hanish','Red Sea passage','−137 m')+'<hr>'+Object.entries(events).map(([k,v])=>row('story',k,v.name,val(v.h)+' m')).join(''),
  layerList:()=>'<h3>Map layers</h3>'+Object.entries({shelf:'Highlight exposed land',coast:'Modern coastline',rivers:'Possible river routes',motion:'Tectonic plate motion',boundaries:'Modern plate boundaries',terrain:'Shaded relief',labels:'Place names',grid:'Latitude and longitude'}).map(([id,l])=>'<label>'+l+'<input type="checkbox" data-layer="'+id+'" '+(opt[id]?'checked':'')+'></label>').join('')+'<p>River routes cover selected parts of South Asia, Sundaland and the East China and Yellow seas. Tap the map for local details.</p><hr><a href="intro.html" class="link">Introduction</a><button class="link" data-act="about">Data & methods</button>',
  ranges:()=>'<h3>Timeline span</h3><p>Equal distances always represent equal time. Dates run toward the present.</p>'+presets.map(([a,b,name],i)=>row('range',i,i===0?'All three cycles':name,short(a)+' – '+short(b),stage===presets[i])).join('')+row('range','near','Zoom around this date','5k years'),
  speeds:()=>'<h3>Playback</h3>'+row('direction','forward','Toward the present','',!backward)+row('direction','back','Toward the past','',backward)+'<hr>'+[.1,.25,.5,1,2,4].map(v=>row('speed',v,v+'×',v===1?'Normal':'',speed===v)).join(''),
@@ -343,7 +345,7 @@ function showMenu(button){
  pop.style.top=(bottom?Math.max(8,r.top-pop.offsetHeight-10):r.bottom+10)+'px'
  if($('find'))$('find').oninput=()=>{
   let n=0
-  pop.querySelectorAll('.row').forEach(b=>{b.hidden=!b.textContent.toLowerCase().includes($('find').value.toLowerCase().trim());if(!b.hidden)n++})
+  pop.querySelectorAll('.row').forEach(b=>{b.hidden=!(b.textContent+(b.classList.contains('guideLink')?' Japan Korea lake East Asia':'')).toLowerCase().includes($('find').value.toLowerCase().trim());if(!b.hidden)n++})
   $('none').hidden=!!n
  }
  if($('dateForm'))$('dateForm').onsubmit=e=>{e.preventDefault();select('date',$('ageInput').value)}

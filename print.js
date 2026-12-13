@@ -47,6 +47,11 @@ function describe(o){
  const source=o.custom?'User-selected water level':o.age>=24000?'Spratt & Lisiecki (2016), NOAA/WDS':o.age>23000?'Lambeck et al. (2014) and Spratt & Lisiecki (2016)':'Lambeck et al. (2014) via Creel et al. and Fig. 4B'
  const label=when+'   ·   '+sea+' relative to present'
  const method='Tide Atlas  •  '+source+'  •  '+(o.motion&&o.age>0?'Horizontal plate motion':'Fixed terrain')+'  •  Modeled coastlines'
+ if(Number.isFinite(o.lakeHeight)){
+  const model='Closed basin experiment • '+o.elapsed+' yr after isolation  ·  Lake '+o.lakeHeight.toFixed(1).replace('-','−')+' m  ·  Pacific −152.4 m'
+  const detail='Tide Atlas  •  '+(o.annual?'Variable climate, means':'Steady inputs')+'  •  Rivers '+o.flux[0]+' km³/yr  •  Rain '+o.flux[1]+' mm/yr  •  Evaporation '+o.flux[2]+' mm/yr'
+  return {label:model,lines:[detail,...credit]}
+ }
  return {label,lines:[method,...credit]}
 }
 function drawCaption(c,g,o,caption){
@@ -67,6 +72,8 @@ function drawCaption(c,g,o,caption){
   if(o.coast)items.push('Dashed line shows modern coast')
   if(o.boundaries)items.push('Solid lines show plate boundaries')
   if(o.rivers)items.push('Dashed channels are modeled')
+  if(Number.isFinite(o.lakeHeight))items.splice(0,items.length,o.gray?'Medium gray shows shelf, light gray lake, dark rim retreat':'Teal shows lake, rust shows retreat, gold shows exposed shelf', ...(o.rivers?['Dashed channels are modeled']:[]))
+  else if(o.level< -135)items.push(o.gray?'Gray enclosed basin':'Teal enclosed basin')
   if(!items.length)items.push('Global sea level applied to modern topography')
   ctx.font='500 '+(dpi*.104)+'px DM, sans-serif'
   ctx.fillText(items.join('   ·   '),pad,mapH+dpi*.354,space)

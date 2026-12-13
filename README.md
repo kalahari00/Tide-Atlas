@@ -12,6 +12,14 @@ Explore world coastlines and exposed continental shelves over the last 330,000 y
 
 Use the linear time graph to follow the global sea-level record or set sea level directly to find matching dates. Use the speed menu to switch direction. The map supports zoom, drag, touch, keyboard controls, point inspection and PNG export.
 
+## East Asia and closed basins
+
+[Explore the Sea of Japan / East Sea](https://kalahari00.github.io/Tide-Atlas/east-asia.html). A hypothetical −500 ft Pacific closes four gateways in this grid. The lake then responds independently to freshwater, evaporation and overflow. The experiment uses a fixed basin footprint and a volume table derived from GEBCO with [build-japan-lake.py](build-japan-lake.py). The optional weather sequence is synthetic. The rival mechanisms for freshening surface water include river runoff and restricted marine exchange. The well-mixed model measures only relative changes in bulk salt concentration.
+
+- Compare [Lee et al. (2008)](https://kalahari00.github.io/Tide-Atlas/east-asia.html?ref=lee) with [Zheng et al. (2023)](https://kalahari00.github.io/Tide-Atlas/east-asia.html?ref=zheng). The atlas borrows climate inputs and imposes closure as an experiment. The Lee preset retains the river setting.
+- In [Ocean history](https://kalahari00.github.io/Tide-Atlas/east-asia.html?mode=history), select a point to set its date or sea level. Paper settings includes 84 dated samples from eight cores. Source credits, license links and age notes are in the Samples tab, [cores.json](cores.json) and [shelf.json](shelf.json). Ages locate samples on the atlas curve. A shell measurement alone does not determine local water level.
+- The [Caspian comparison](https://kalahari00.github.io/Tide-Atlas/east-asia.html#caspian) uses three published period averages from [Akbari et al. (2020)](https://doi.org/10.1088/1748-9326/abaad8) and an illustrative steady case. Each starts at −27.5 m with constant forcing. The linear area approximation applies only between −29 m and −26 m.
+
 ## Running locally
 
 Serve the repository root over HTTP, for example with `python -m http.server 8000`, and open the local server in a browser. No build, API key, or remote map provider is required. All assets are local. The site is configured for GitHub Pages at the root of main.

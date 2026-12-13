@@ -84,3 +84,9 @@ body.expanded{--panel:0px;--gap:18px}body.expanded #deck{display:none}body.expan
 @media(max-height:520px) and (max-width:735px){#seaBox{display:flex;grid-area:1/3}#level,#seaReadout #feet,#seaReadout i:first-child{display:none}#timeRange{grid-area:1/4}.deckTop{grid-template-columns:auto 1fr auto auto;gap:3px}}
 #riverKey:before{content:"";width:19px;border-top:2px dashed #50d8ee}#riverKey{color:#b3eff9}
 @media(max-width:900px){#legend:has(#riverKey:not([hidden])){display:grid;grid-template-columns:auto auto;gap:6px 11px}#riverKey{grid-column:1/-1;max-width:240px;white-space:normal}}
+
+#legend #inlandKey b{background:#249795;border-color:#9cf7eb}
+.guideLink{align-items:center;color:white;font-size:15px;text-decoration:none;font-weight:500;border-radius:8px}
+.guideLink:hover{background:#ffffff15}.guideLink em,.guideJump,.guideNav{color:#8de3dd}.guideJump{display:inline-block;font-size:14px;margin:0 5px 8px}
+@media(max-width:1175px) and (min-width:1091px){.guideNav{display:none}}
+@media(max-width:660px){#legend:has(#inlandKey:not([hidden])){display:grid;grid-template-columns:auto auto;gap:6px 11px}}
