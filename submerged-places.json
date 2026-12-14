@@ -574,5 +574,33 @@
   "moreUrl": "https://news.liverpool.ac.uk/2023/09/20/archaeologists-discover-worlds-oldest-wooden-structure/",
   "region": "Africa · South & East",
   "number": 32
+ },
+ {
+  "id": "shigir",
+  "name": "Shigir Idol",
+  "lon": 60.1,
+  "lat": 57.4,
+  "area": "Shigir peat bog, Middle Urals, Russia",
+  "kind": "trace",
+  "period": "Monumental wood carving · date debated",
+  "age": null,
+  "estimates": [
+   {
+    "age": 12050,
+    "study": "Terberger 2021"
+   },
+   {
+    "age": 11550,
+    "study": "Zhilin 2018"
+   }
+  ],
+  "title": "Can you see where the tree became a face?",
+  "note": "A carver used a projecting branch to form the nose of one face. More faces and deep zigzags run down both sides of the larch. In 1890, gold miners recovered the fragments from peat. A drawing made before part of the sculpture went missing records a figure about 5.3 m (17 ft) tall. The surviving portion measures 3.4 m.",
+  "source": "Terberger et al. (2021) · Revised dating",
+  "url": "https://doi.org/10.1016/j.quaint.2020.10.025",
+  "more": "Zhilin et al. (2018) · Drawings and dates",
+  "moreUrl": "https://doi.org/10.15184/aqy.2018.48",
+  "region": "Northern Eurasia",
+  "number": 33
  }
 ]

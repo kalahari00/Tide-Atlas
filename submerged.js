@@ -2,14 +2,14 @@ import {init,json,frame,focus,paint,clamp,wrap,rad} from './terrain.js?atlas=3'
 import {sea,startSeries,val} from './time.js?pulses=1'
 import {openExport} from './print.js?fields=1'
 import {addArrows} from './place-pages.js'
-import {date,year,parseAge} from './field-model.js'
+import {date,year,parseAge,format} from './field-model.js'
 import {types,pins,pickMarker,visible} from './submerged-pins.js'
 import {inDryas} from './younger-dryas.js'
 const $=id=>document.getElementById(id),vp=$('viewport'),c=$('surface'),pick=$('pick')
 const q=new URLSearchParams(location.search)
 const press=(el,b)=>el.setAttribute('aria-pressed',String(b))
 let all,list,site,mode,view,hits=[],ready=false,task,moving=false,running=false,clock,delay,toast,updateArrows
-let age=parseAge(q.get('age'),q.get('place')==='kalambo'?0:12500,24000)
+let age=parseAge(q.get('age'),q.get('place')==='kalambo'?0:q.get('place')==='shigir'?12050:12500,24000)
 function notify(text){
  $('toast').textContent=text;$('toast').hidden=false
  clearTimeout(toast);toast=setTimeout(()=>$('toast').hidden=true,4000)
@@ -58,6 +58,7 @@ function draw(){
  $('world').href='atlas.html?sites=1&age='+age
  for(const btn of document.querySelectorAll('[data-t]'))press(btn,+btn.dataset.t===age)
  $('goDate').disabled=site.age===age
+ for(const b of $('estimates').children)press(b,Number(b.dataset.age)===age)
  if(!moving&&!running){
   const u=new URLSearchParams({place:site.id,age,view:mode})
   for(const id of ['kind','region'])if($(id).value)u.set(id,$(id).value)
@@ -81,7 +82,7 @@ function note(){
   const a=add('a',text+' →','source')
   a.target='_blank';a.rel='noopener';a.href=url
  }
- if(['ohalo','kalambo','bouldnor'].includes(site.id)){
+ if(['ohalo','kalambo','bouldnor','shigir'].includes(site.id)){
   const a=add('a','Compare preserved woodworking →','source');a.href='#wood'
  }
  if(site.id==='kalambo'){
@@ -91,9 +92,20 @@ function note(){
   const a=add('a','Could travelers have worked an existing ledge? →','source');a.href='#stone'
  }
  $('toNotes').textContent=site.number+' · '+site.name+' · Read notes ↓'
+ const estimates=$('estimates')
+ estimates.replaceChildren()
+ estimates.hidden=!site.estimates?.length
+ for(const option of site.estimates||[]){
+  const b=document.createElement('button'),by=document.createElement('small')
+  b.dataset.age=option.age
+  by.textContent=option.study
+  b.append('≈ '+format(option.age-1950)+' BCE',by)
+  b.onclick=()=>{go(option.age);$('explore').scrollIntoView({block:'start'})}
+  estimates.append(b)
+ }
  $('goDate').hidden=site.age===null
  $('goDate').textContent=site.age===null?'':'View '+date(site.age)
- $('when').textContent=site.id==='kalambo'?'Waterlogged river site. For location only, well beyond the ocean record.':site.id==='ohalo'?'The study date marks the occupation. Lake Kinneret had its own water level, independent of the global ocean.':site.age===null?'No study date is assigned on this timeline. The ocean slider is for comparison only.':'The study button sets a reference year for the find. The year of submergence can be different.'
+ $('when').textContent=site.id==='shigir'?'Compare two estimates for the carving. The map marks the bog area. Sea level does not model this inland wetland.':site.id==='kalambo'?'Waterlogged river site. For location only, well beyond the ocean record.':site.id==='ohalo'?'The study date marks the occupation. Lake Kinneret had its own water level, independent of the global ocean.':site.age===null?'No study date is assigned on this timeline. The ocean slider is for comparison only.':'The study button sets a reference year for the find. The year of submergence can be different.'
  for(const button of $('siteList').children)press(button,button.dataset.id===site.id)
 }
 function choose(p,zoom=false){
@@ -192,7 +204,7 @@ function bind(){
  new ResizeObserver(refresh).observe(vp.parentElement)
 }
 try{
- const [,series,data]=await Promise.all([init(refresh,notify),json('record.json'),json('submerged-places.json')])
+ const [,series,data]=await Promise.all([init(refresh,notify),json('record.json'),json('submerged-places.json?v=2')])
  startSeries(series);all=data;bind();filter(q.get('place'))
  const m=q.get('view')
  extent(['local','globe','compare'].includes(m)?m:q.has('place')?'local':'globe')
@@ -201,7 +213,7 @@ try{
  document.fonts.ready.then(()=>{
   refresh()
   const id=location.hash.slice(1)
-  if(['explore','directory','reader','methods','stone','survival','wood'].includes(id)){
+  if(['explore','directory','reader','methods','stone','survival','wood','shigir'].includes(id)){
    const item=id==='reader'&&matchMedia('(min-width:961px)').matches?$('explore'):$(id)
    item.scrollIntoView({block:'start'})
   }

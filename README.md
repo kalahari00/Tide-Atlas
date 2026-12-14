@@ -103,7 +103,7 @@ Keep the [source-specific terms, changes and citations](https://kalahari00.githu
 
 ## Desert landscapes and settlement history
 
-- [Submerged places](https://kalahari00.github.io/Tide-Atlas/submerged.html) brings together 32 entries with evidence classes, side-by-side maps and two references each. Open Layers in the world atlas to switch on the markers.
+- [Submerged places](https://kalahari00.github.io/Tide-Atlas/submerged.html) brings together 33 entries with evidence classes, side-by-side maps and two references each. Open Layers in the world atlas to switch on the markers. The [Shigir Idol](https://kalahari00.github.io/Tide-Atlas/submerged.html?place=shigir&age=12050#reader) has two published carving dates for comparison across the end of the Younger Dryas.
 - [All Arabia](https://kalahari00.github.io/Tide-Atlas/arabia.html) groups Rose’s numbered places into regions. It shows seven alluvial study areas and five basins. Three lake tests at Umm Athelah use independent 15″ terrain.
 - [Green Sahara](https://kalahari00.github.io/Tide-Atlas/sahara.html) compares four basins and 229 dated rainfall estimates from four cores off western Africa. A blank interval means no automatic lake test. It does not establish dry conditions.
 - [Indus Valley and deep time](https://kalahari00.github.io/Tide-Atlas/indus.html) has Indus towns, early stone tools, two reconstructions of land use, the Indus margin and Timta Cave isotope records and independent salt basin tests. Before 330,000 BP the map displays a modern locator.

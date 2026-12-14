@@ -34,5 +34,15 @@
 .cases a{display:block;color:#d4e2e9;text-decoration:none;border-top:1px solid #436677;padding:12px 0}
 .cases strong{display:block;color:var(--aqua);margin-bottom:6px;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:690px){.cases{grid-template-columns:1fr;gap:0}}
-#wood{scroll-margin:15px}
+#wood,#shigir{scroll-margin:15px}
+.woodScale{margin:1em 0;padding:15px 18px;border-left:2px solid var(--gold);background:#102a39;border-radius:0 9px 9px 0}
+.woodScale figcaption{color:var(--gold);font-weight:600}
+.woodScale span{display:block;font-size:14px;margin-top:10px}
+.woodScale i{display:block;height:9px;margin-top:4px;border-radius:2px;background:repeating-linear-gradient(-45deg,#e2b254 0 3px,#6a5839 3px 6px)}
+.woodScale i:last-child{width:calc(100% * 3.4 / 5.3);background:var(--aqua)}
+#estimates button{display:block;text-align:center;line-height:1.5;padding:8px 2px}
+#estimates button small{display:block;font-size:12px;color:#bfdaeb}
+#estimates button[aria-pressed=true]{border-color:var(--gold);color:var(--gold);background:#213945}
+#estimates[hidden]{display:none}
+@media(max-width:640px){.seaGuide #era{display:inline;font-size:12px}}
 .seaGuide #coldBand{left:calc(8px + (100% - 16px)*.4625);width:calc((100% - 16px)*.05)}

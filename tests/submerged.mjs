@@ -3,7 +3,11 @@ import assert from 'node:assert/strict'
 import {types,visible,pins,pickMarker} from '../submerged-pins.js'
 import {frame} from '../terrain.js?atlas=3'
 const data=JSON.parse(readFileSync(new URL('../submerged-places.json',import.meta.url)))
-assert.equal(data.length,32)
+assert.equal(data.length,33)
+const shigir=data.find(p=>p.id==='shigir')
+assert.equal(shigir.age,null)
+assert.deepEqual(shigir.estimates.map(e=>e.age-1950),[10100,9600])
+assert.ok(shigir.estimates.every(e=>e.study))
 assert.equal(new Set(data.map(p=>p.id)).size,data.length)
 for(const p of data){
  assert.equal(data[p.number-1],p)
@@ -27,4 +31,4 @@ for(const [w,h] of [[350,270],[890,460],[1200,550]]){
   assert.equal(pickMarker(markers,m.x,m.y),p)
  }
 }
-console.log('32 underwater and preservation entries, 64 study links, evidence categories and marker separation passed')
+console.log('33 underwater and preservation entries, 66 study links, Shigir date presets, evidence categories and marker separation passed')
