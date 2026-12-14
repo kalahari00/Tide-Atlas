@@ -2,7 +2,8 @@ import {init,frame,paint,focus,clamp,json,rad} from './terrain.js?atlas=3'
 import {startSeries,sea,fmt,val} from './time.js?pulses=1'
 import {openExport} from './print.js?zones=1'
 import {regions,themes,stageIndex,regionAt,landscapes,feeders,regionNames} from './rose-landscapes.js'
-import {figureNumber,wireIndex} from './rose-compare.js?paper=2'
+import {figureNumber,wireIndex} from './rose-compare.js?paper=3'
+import {addArrows} from './place-pages.js'
 import {gulfWater,habitat} from './gulf-water.js'
 const $=id=>document.getElementById(id)
 const vp=$('viewport'),canvas=$('gulfMap'),q=new URLSearchParams(location.search)
@@ -57,7 +58,7 @@ let selected=all.find(p=>p[0]===q.get('place'))||(Number(q.get('age'))>=6000&&Nu
 let group=Object.keys(places).find(k=>places[k].includes(selected))
 let age=q.has('age')&&Number.isFinite(+q.get('age'))?clamp(Math.round(+q.get('age')),6000,74000):18000
 if(q.has('drop')&&Number.isFinite(+q.get('drop')))$('drop').value=clamp(+q.get('drop'),0,34)
-let labelBoxes=[]
+let labelBoxes=[],updatePicker
 let view,ready=false,data,zones,routes,paperIndex,req,timer,play=false,last,quick=false,idle,fit=true
 function message(s){
  $('toast').hidden=false;$('toast').textContent=s
@@ -171,7 +172,7 @@ function showPlace(p,recenter=false){
  if($('markers').hidden)$('pins').click()
  selected=p
  if(group==='earlier')paperIndex.choose(figureNumber[p[0]])
- $('pick').value=p[0]
+ $('pick').value=p[0];updatePicker()
  for(const b of $('markers').children)b.setAttribute('aria-pressed',places[group][b.dataset.i]===p)
  $('point').innerHTML='<h3>'+p[1]+'</h3><small>'+p[5]+'</small><p>'+p[6]+'</p><button class="atDate">View at '+fmt(p[4])+' BP</button>'
  if(group==='land'){
@@ -186,6 +187,13 @@ function showPlace(p,recenter=false){
   vp.scrollIntoView({block:'nearest'})
  }
  $('point').append(closeUp)
+ if(group==='earlier'){
+  const link=document.createElement('a')
+  link.href='arabia.html?mode=places&place=ref'+figureNumber[p[0]]+'#reader'
+  link.textContent='Read the full place note →'
+  link.className='fullNote'
+  $('point').append(link)
+ }
  if(recenter&&!fit){view.lon=p[2];view.lat=p[3]}
  render()
 }
@@ -231,6 +239,7 @@ function zoom(k){
  view.span=clamp(view.span*k,3,45);fit=false;flash()
 }
 function wire(){
+ updatePicker=addArrows($('pick'),$('reader'))
  paperIndex=wireIndex($,id=>{
   const p=places.earlier.find(item=>item[0]===id)
   if(!p)return

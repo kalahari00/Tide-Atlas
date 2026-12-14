@@ -2,7 +2,9 @@ import {init,json,frame,paint,focus,rad,clamp} from './terrain.js?atlas=3'
 import {sea,startSeries,fmt,val} from './time.js?pulses=1'
 import {openExport} from './print.js?dry=2'
 import {arabia,clusters} from './regions.js?v=1'
-import {keyEntries} from './rose-compare.js?paper=2'
+import {keyEntries} from './rose-compare.js?paper=3'
+import {placeNotes} from './rose-notes.js'
+import {addArrows} from './place-pages.js'
 import {gulfWater} from './gulf-water.js'
 import {contains} from './rose-landscapes.js'
 
@@ -12,10 +14,10 @@ const q=new URLSearchParams(location.search)
 const whole=arab?[47.3,24.9,30.3,26.6]:[8.9,23.5,59.5,30]
 let age=q.has('age')&&Number.isFinite(+q.get('age'))?clamp(Math.round(+q.get('age')),0,21000):arab?18000:9000
 let view,auto=true,playing=false,ready=false,moving=false,task,finish,timer,points=[],hits=[],markerMode=q.get('mode')==='places',names=true
-let selected,network,basins,fans,gulf,levelChoice={},extra
-const index=keyEntries.map(({number,name,reference})=>{
+let updatePicker,selected,network,basins,fans,gulf,levelChoice={},extra
+const index=keyEntries.map(({number,name,reference,country})=>{
  const [ids,x,y,area]=clusters.find(g=>g[0].includes(number))
- return ['ref'+number,number+' · '+name,x,y,5.2,area,'Figure 2, number '+number+' · '+reference+'. This label locates a wider region. The chronology of the surroundings can be explored independently of the find.','Rose (2010), Figure 2','https://www.academia.edu/figures/1648631/figure-2-new-light-on-human-prehistory-in-the-arabo-persian']
+ return ['ref'+number,number+' · '+name,x,y,5.2,...placeNotes[number],{area,country,reference,ids,number}]
 })
 function notify(s){$('toast').hidden=false;$('toast').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,4800)}
 function refresh(){if(ready&&!task)task=requestAnimationFrame(draw)}
@@ -100,7 +102,7 @@ function labels(c,f,s,g){
  const numbered=arab&&s.mode
  let labels=numbered?clusters.map(([ids,x,y])=>{
   const first=ids.includes(+s.current.slice(3))?+s.current.slice(3):ids[0]
-  const title=ids.length===1?String(ids[0]):ids[1]===ids[0]+1?ids[0]+'–'+ids.at(-1):ids.join(',')
+  const title=ids.includes(+s.current.slice(3))?String(first):ids.length===1?String(ids[0]):ids[1]===ids[0]+1?ids[0]+'–'+ids.at(-1):ids.join(',')
   return ['ref'+first,title,x,y]
  }):s.points.slice()
  labels.sort((a,b)=>Number(b[0]===s.current)-Number(a[0]===s.current))
@@ -183,10 +185,25 @@ function draw(){
  }
 }
 function display(p){
- selected=p;$('pick').value=p[0]
+ selected=p;$('pick').value=p[0];updatePicker()
  $('toNotes').textContent=p[1]+' · Read notes ↓'
- $('detail').innerHTML='<h3>'+p[1]+'</h3><small>'+p[5]+'</small><p>'+p[6]+'</p><a href="'+p[8]+'" target="_blank" rel="noopener">'+p[7]+' →</a>'
- if(p[8].startsWith('#'))$('detail').querySelector('a').removeAttribute('target')
+ const box=$('detail')
+ box.replaceChildren()
+ const line=(tag,txt,cls='')=>{
+  const el=document.createElement(tag)
+  el.textContent=txt;el.className=cls;box.append(el);return el
+ }
+ line('h3',p[1])
+ if(arab&&markerMode)line('div','Approximate area · '+p[9].area+', '+p[9].country,'siteRegion')
+ line('small',p[5])
+ line('p',p[6])
+ const link=line('a',p[7]+' →')
+ link.href=p[8]
+ if(!p[8].startsWith('#')){link.target='_blank';link.rel='noopener'}
+ if(arab&&markerMode){
+  line('p','Rose’s reference · '+p[9].reference,'studyRef')
+  line('div','The map date sets the shoreline. The finds may be from a different period.','siteRegion')
+ }
  if(!arab)extra.show(p)
  refresh()
 }
@@ -214,7 +231,14 @@ function localLake(){
 function stop(){playing=false;$('animate').textContent='Play';refresh()}
 function go(t){stop();age=clamp(Math.round(t),0,21000);refresh()}
 function bind(){
- $('pick').onchange=()=>{const p=points.find(r=>r[0]===$('pick').value);display(p);if(!auto){view.lon=p[2];view.lat=p[3]};vp.scrollIntoView({block:'nearest'})}
+ updatePicker=addArrows($('pick'),$('reader'))
+ $('pick').onchange=()=>{
+  const p=points[$('pick').selectedIndex]
+  if(!p)return
+  if(!names){names=true;toggleName()}
+  if(!auto){view.lon=p[2];view.lat=p[3];if(arab&&markerMode)view.span=Math.max(4,view.span)}
+  display(p)
+ }
  $('geo').onclick=()=>{group(false);fit()}
  $('places').onclick=()=>{group(true);fit()}
  $('names').onclick=()=>{names=!names;toggleName()}
@@ -253,6 +277,10 @@ function bind(){
    const box=canvas.getBoundingClientRect(),x=e.clientX-box.left,y=e.clientY-box.top
    const hit=hits.find(([a,b,w])=>Math.abs(a-x)<w+2&&Math.abs(y-b)<13)||hits.find(h=>Math.hypot(h[4]-x,h[5]-y)<10)
    let id=hit?.[3]
+   if(arab&&markerMode&&id===selected[0]){
+    const {ids,number}=selected[9]
+    id='ref'+ids[(ids.indexOf(number)+1)%ids.length]
+   }
    if(!id&&!markerMode){
     const f=frame(view,vp.clientWidth,vp.clientHeight),lon=f.lon(x),lat=f.lat(y)
     const keys=options().landscape.levels
@@ -279,5 +307,11 @@ try{
  }else if(q.has('zoom')){view={lon:selected[2],lat:selected[3],span:selected[4]};auto=false}
  ready=true;draw()
  $('loading').hidden=true;$('save').disabled=$('animate').disabled=false
- document.fonts.ready.then(refresh)
+ document.fonts.ready.then(()=>{
+  refresh()
+  if(location.hash==='#reader'){
+   const start=matchMedia('(min-width:961px)').matches?vp.parentElement:$('reader')
+   start.scrollIntoView({block:'start'})
+  }
+ })
 }catch(e){console.error(e);$('loading').textContent='Could not load the map. Reload to try again. The research notes are available below.'}

@@ -1,6 +1,11 @@
+import {addArrows} from './place-pages.js'
+import {placeNotes} from './rose-notes.js'
 // Reading key for J. I. Rose (2010), Figure 2, p. 852, doi:10.1086/657397.
 // References follow the printed key. Only entries with independent atlas
 // notes have a map link. Several numbers describe regions or multiple sites.
+// The modern country in the printed legend helps orient the reader.
+const countries=[[1,'Iraq'],[18,'Iran'],[19,'Qatar'],[23,'United Arab Emirates'],
+ [27,'Oman'],[33,'Yemen'],[39,'Saudi Arabia'],[40,'Israel']]
 export const keyEntries=[
  ['Shanidar Cave','Solecki & Solecki (1994)'],
  ['Bisitun','Coon (1951), Dibble (1984)'],
@@ -42,18 +47,27 @@ export const keyEntries=[
  ['Yabrin Oasis and Wadi Sahba','Adams et al. (1977)'],
  ['Northern Province','Parr et al. (1978)'],
  ['Skhul and Qafzeh Caves','Schwarcz et al. (1988), Mercier et al. (1993)']
-].map(([name,reference,id],i)=>({number:i+1,name,reference,id}))
+].map(([name,reference,id],i)=>({number:i+1,name,reference,id,country:countries.find(([last])=>i<last)[1]}))
 
 export const figureNumber=Object.fromEntries(keyEntries.filter(item=>item.id).map(item=>[item.id,item.number]))
 
 export function wireIndex($,locate){
  const picker=$('paperNumber'),toggle=$('indexToggle'),panel=$('paperKey')
  for(const item of keyEntries)picker.add(new Option(item.number+' · '+item.name,item.number))
+ const updateIndex=addArrows(picker,$('paperTurn'))
  function choose(number){
   const item=keyEntries[number-1]
   if(!item)return
   picker.value=String(number)
-  $('paperRef').textContent=item.reference
+  const [title,story,credit,link]=placeNotes[number]
+  $('paperStory').textContent=item.name+', '+item.country
+  $('paperQuestion').textContent=title
+  $('paperBody').textContent=story
+  $('paperMore').textContent=credit+' →'
+  $('paperMore').href=link
+  $('paperRef').textContent='Rose’s reference · '+item.reference
+  $('paperWide').href='arabia.html?mode=places&place=ref'+number+'#explore'
+  updateIndex()
   $('locateNumber').hidden=!item.id
  }
  function open(visible){
@@ -66,6 +80,6 @@ export function wireIndex($,locate){
   const item=keyEntries[+picker.value-1]
   if(item?.id)locate(item.id)
  }
- choose(19)
+ choose(1)
  return {choose,open}
 }
