@@ -4,7 +4,7 @@ body.lakePage{overflow:auto;background:#091b29}
 .lakePage header a:hover{color:var(--gold)}
 #lakeLab{--line:#b0d6ec31;--teal:#7ce2d5;--muted:#bdd1dc;color:#f6f3ea;max-width:1240px;position:relative;height:auto;min-height:0;background:none;margin:auto}
 main#lakeLab{width:92%;padding:27px 0 50px}
-.asia article #caspian{padding-top:26px}
+.asia article #aral{padding-top:26px}
 .lkNav{display:flex;align-items:center;gap:5px;border-bottom:1px solid var(--line);padding:0}
 #lakeLab .lkNav a{display:block;flex:none;color:#c6d6df;text-decoration:none;padding:11px clamp(12px,1.8vw,26px) 14px;font-size:16px;font-weight:500;position:relative;text-align:center}
 #lakeLab .lkNav a[aria-current],#lakeLab .lkNav a:hover{color:var(--gold)}
@@ -30,9 +30,8 @@ main#lakeLab{width:92%;padding:27px 0 50px}
 .lkKeys span{gap:7px}.lkKeys i{height:11px;width:13px;border:1px solid #ffffff52;border-radius:2px;background:#37b7b1}
 .lkKeys .lkColor1{background:#e9b467}.lkKeys .lkColor2{background:#62e2cb}
 [data-lake=natural] .lkKeys .lkColor2{background:#569adc}
-[data-lake=bay] .lkKeys .lkColor1{background:#dbc197}
-[data-lake=aral] .lkKeys i{height:2px;width:18px;border:none;background:#6defe0}
-[data-lake=aral] .lkKeys .lkColor1{background:#f6ce65}
+.lkBoard:not([data-lake=natural]) .lkKeys i{height:2px;width:18px;border:none;background:#6defe0}
+.lkBoard:not([data-lake=natural]) .lkKeys .lkColor1{background:#f6ce65}
 .lkData{padding:clamp(17px,2vw,28px);display:flex;flex-direction:column;justify-content:center;gap:14px}
 .lkStats{align-items:stretch;gap:0}.lkStats>div{flex:1;min-width:0;padding-left:4%;border-left:1px solid var(--line)}
 .lkStats>div:first-child{border:0;padding-left:0}
@@ -106,7 +105,7 @@ main#lakeLab{width:92%;padding:27px 0 50px}
  .lkStats>div{padding-left:2.5%}.lkData{padding:12px 10px}
  .lkPlot{height:118px}.lkPlayer{gap:9px}.lkPlayer button#lkPlay{min-width:61px;padding:8px}
  .lkOptions button{font-size:13px;padding:7px}
- [data-lake=caspian] .lkOptions{display:grid;grid-template-columns:1fr 1fr}
+ .lkBoard:not([data-lake=natural]) .lkOptions{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
  .lkInputs{grid-template-columns:1fr}
  .lkInputs label{font-size:14px}
  .lkMore{gap:13px;font-size:14px}.lkNotes{font-size:14px}
@@ -121,4 +120,30 @@ main#lakeLab{width:92%;padding:27px 0 50px}
  .lkPlot{height:108px}.lkStats span{margin-bottom:0}
  .lkCredit{font-size:9px}.lkTools{padding-block:5px}
  #lakeLab .lkNav a{padding:6px 4px}
+}
+#lkDate{position:absolute;left:14px;top:14px;font:500 26px/1.1 Source,serif;color:#fff7e1;background:#041926d9;letter-spacing:-.5px;border-radius:7px;padding:7px 13px;border:1px solid #efeff338}
+.lkBoard:not([data-lake=natural]) .lkPlot{height:clamp(148px,21vh,228px)}
+[data-lake=aral] #lkMetric1,[data-lake=south] #lkMetric1{color:#ffce78}
+.lkBoard:not([data-lake=natural]) .lkMapWrap{min-height:470px}
+#lakeLab #lkSource{font-size:13px;color:#a9c5d1;line-height:1.45}
+.lkBoard:not([data-lake=natural]) .lkKeys{padding-top:1px}
+.lkBoard:not([data-lake=natural]) .lkKeys span{white-space:nowrap}
+@media(min-width:881px){
+ .lkBoard:not([data-lake=natural]) #lkCaption{min-height:3.1em}
+ .lkBoard:not([data-lake=natural]) .lkData{gap:16px}
+ .lkBoard:not([data-lake=natural]) .lkVisual{background:linear-gradient(100deg,#102b3b,#0e2533)}
+}
+@media(max-width:880px){
+ .lkBoard:not([data-lake=natural]) .lkMapWrap{min-height:0;height:clamp(280px,38svh,415px)}
+ .lkBoard:not([data-lake=natural]) .lkPlot{height:126px}
+ #lkDate{font-size:21px;left:9px;top:9px;padding:4px 8px}
+}
+@media(max-width:540px){
+ .lkBoard:not([data-lake=natural]) .lkMapWrap{height:clamp(238px,31svh,340px)}
+ .lkBoard:not([data-lake=natural]) .lkPlot{height:108px}
+ .lkBoard:not([data-lake=natural]) .lkZoom button{font-size:12px;padding:5px}
+ .lkBoard:not([data-lake=natural]) .lkStats strong{font-size:clamp(13px,4.15vw,20px)}
+ #lakeLab .lkHeading p{line-height:1.35}
+ .lkBoard:not([data-lake=natural]) .lkKeys{font-size:11.5px}
+ .lkBoard:not([data-lake=natural]) .lkCredit{bottom:4px;right:4px}
 }

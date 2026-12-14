@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict'
 import {valley,evolve} from '../divide.js'
-import {caspian,caspianCases} from '../lake-model.js'
-import {areas,flows,ridgeCases} from '../lake-cases.js'
+import {cases,ridgeCases,message} from '../lake-cases.js'
 import {readFileSync} from 'node:fs'
 
 // Recompute storage by keeping a single total. Excess above the local pass
@@ -36,23 +35,31 @@ assert.equal(runs[0].findIndex(s=>!s.joined),18)
 assert(runs[0].at(-1).w.h>runs[0].at(-1).e.h)
 assert(runs[1].at(-1).spill>0)
 assert(runs[2].every(s=>s.joined))
-for(const [q,e] of caspianCases){
- const {points,equilibrium}=caspian(q,e)
- for(let j=1;j<points.length;j++){
-  const a=points[j-1],b=points[j]
-  assert(b.h>=-29&&b.h<=-26)
-  assert(Math.abs(b.h-equilibrium)<=Math.abs(a.h-equilibrium)+1e-9)
-  assert(Math.abs((b.h-a.h)*(a.a+b.a)/2000-(q-e*a.a/1e6))<1e-8)
+const file=p=>readFileSync(new URL('../'+p,import.meta.url))
+const annual=JSON.parse(file('aral-history.json'))
+const satellite=JSON.parse(file('whole-aral.json'))
+assert.equal(annual.length,59)
+assert.equal(satellite.paths.length,19)
+assert.equal(satellite.northPaths.length,19)
+assert.equal(satellite.dates.length,19)
+const baseline=new Map([[1960,68900],[1970,58920],[1980,49210],[1990,36420],[2000,25550],[2014,7660],[2018,6990]])
+for(const [i,r] of annual.entries()){
+ assert.equal(r.t,1960+i)
+ if(baseline.has(r.t))assert.equal(r.total,baseline.get(r.t))
+ if(r.t>=1986)assert.equal(r.north+r.south,r.total)
+ if(r.t>=2007)assert.equal(r.west+r.east,r.south)
+ assert.equal(!!r.interpolated,(r.t>=1966&&r.t<=1969)||(r.t>=1976&&r.t<=1979))
+ if(r.t<2000)assert(r.path.startsWith('M')&&r.path.endsWith('Z'))
+ else{
+  assert.equal(satellite.dates[r.t-2000].slice(0,7),r.t+'-08')
+  assert.equal(file('aral/'+r.t+'.jpg').readUInt16BE(0),0xffd8)
+  for(const key of ['paths','northPaths'])assert(satellite[key][r.t-2000].length>100)
+ }
+ for(const key of ['aral','north','south']){
+  if(key!=='aral'&&r.t<2000)continue
+  const y=key==='aral'?r.total:r[key]
+  assert(y>=cases[key].range[0]&&y<=cases[key].range[1])
+  assert(!message(key,r).includes('undefined'))
  }
 }
-const file=p=>readFileSync(new URL('../'+p,import.meta.url))
-const aral=JSON.parse(file('north-aral.json'))
-assert.equal(aral.dates.length,areas.length)
-aral.dates.forEach((date,i)=>{
- const year=2000+i
- assert.equal(+date.slice(0,4),year)
- assert(aral.paths[i].length>80)
- assert.equal(file('aral/'+year+'.jpg').readUInt16BE(0),0xffd8)
-})
-assert.equal(flows.length,16)
-console.log('Lake scenarios and dated records passed')
+console.log('Lake scenarios, all 59 annual values and 19 dated satellite frames passed')

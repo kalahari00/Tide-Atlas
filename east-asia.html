@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#091b29">
 <title>Was the Sea of Japan a lake? · Tide Atlas</title>
 <meta name="description" content="Explore the exposed shelves of China and Korea, test the four straits around Japan and simulate a closed basin fed by rivers and rain.">
-<link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="east-asia.css"><link rel="stylesheet" href="lakes.css">
+<link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="east-asia.css"><link rel="stylesheet" href="lakes.css?aral=1">
 <link rel="preload" as="image" href="maps/earth.webp"><link rel="preload" as="image" href="maps/earthd.webp">
 </head>
 <body class="asia">
@@ -57,7 +57,7 @@
 <div class="readout"><span>Lake level</span><strong id="lakeLevel"></strong></div><div class="readout"><span>Net input</span><strong id="net"></strong></div>
 <p id="finding"></p><small id="salt"></small>
 </div>
-<p class="smallnote"><a href="#caspian">Caspian Sea</a> &nbsp;·&nbsp; <a href="lakes.html#natural">Natural divide</a> &nbsp;·&nbsp; <a href="#balance">Model notes</a></p>
+<p class="smallnote"><a href="#aral">Aral Sea</a> &nbsp;·&nbsp; <a href="lakes.html#natural">Natural divide</a> &nbsp;·&nbsp; <a href="#balance">Model notes</a></p>
 </section>
 <section id="history" hidden>
 <p class="introText">Select a dot on the timeline to load a paper’s date, or adjust the sea level to test a crossing.</p>
@@ -103,7 +103,7 @@
 <p class="under">Values use a 365-day year. For river discharge, 1 sverdrup equals 31,536 km³ per year. Use steady inputs to apply published means every year. The switch adds illustrative variation around those values.</p>
 <button class="shade" id="browse">Browse dated measurements</button>
 </section>
-<section id="caspian"><div id="lakeLab"></div><a href="#viewport">Return to the Japan basin ↑</a></section>
+<section id="aral"><div id="lakeLab"></div><a href="#viewport">Return to the Japan basin ↑</a></section>
 <section id="passages">
 <div class="eyebrow">The four straits</div>
 <h2>Try each crossing</h2>
@@ -131,7 +131,7 @@
 <footer><a href="intro.html">Introducing Tide Atlas</a><a href="index.html?region=china">Yellow &amp; East China seas</a><a href="index.html">World map</a><a href="#viewport">Return to map</a></footer>
 <dialog id="modal"><div id="dialogBody"></div></dialog>
 <div id="toast" role="status" hidden></div>
-<script type="module" src="caspian.js"></script>
-<script type="module" src="east-asia.js"></script>
+<script type="module" src="lakes.js"></script>
+<script type="module" src="east-asia.js?aral=1"></script>
 </body>
 </html>

@@ -8,29 +8,16 @@ function image(path){
  }
  return images.get(path)
 }
-async function pixels(path,mono=true){
- const img=await image(path),c=document.createElement('canvas')
- c.width=img.width;c.height=img.height
- const g=c.getContext('2d')
- g.drawImage(img,0,0)
- const data=g.getImageData(0,0,c.width,c.height).data
- if(!mono)return data
- const channel=new Uint8Array(img.width*img.height)
- for(let i=0;i<channel.length;i++)channel[i]=data[4*i]
- return channel
-}
-let rasters,north
-export async function prepareMap(id){
- if(id==='natural')return {}
- if(id==='aral'){
-   north??=await fetch('north-aral.json').then(r=>r.json())
-   return north
- }
- rasters??=Promise.all(['caspian-mask.png','caspian-lagoon.png'].map(p=>pixels(p)).concat([19,20,18].map(n=>pixels('maps/'+n+'.webp',false))))
- const [main,lagoon,earth,east,west]=await rasters
- return {main,lagoon,earth,east,west}
-}
 export const photo=year=>image('aral/'+year+'.jpg')
+const read=async path=>{
+ const r=await fetch(path)
+ if(!r.ok)throw Error('Missing '+path)
+ return r.json()
+}
+let records
+export function loadAral(){
+ return records??=Promise.all([read('aral-history.json'),read('whole-aral.json')])
+}
 
 function title(g,x,y,text,size=15,water=false){
  g.save()
@@ -73,30 +60,59 @@ function setup(canvas,density=2){
  g.setTransform(nx/w,0,0,ny/h,0,0)
  return {g,w,h,nx,ny}
 }
-export function drawAral(canvas,data,img,s,wide,reference){
+export function drawAral(canvas,data,img,s,region,reference,trace){
  const {g,w,h}=setup(canvas)
- const k=wide?Math.min(w/584,h/720):Math.min(w/300,h/220)
- const x=w/2-k*(wide?360:437),y=wide?(h-720*k)/2:(h-219*k)/2
- g.fillStyle='#0a202b';g.fillRect(0,0,w,h)
- g.save();g.translate(x,y);g.scale(k,k)
+ const north=region==='north',south=region==='south',historic=s.t<2000
+ const k=north?Math.min(w/305,h/222):south?Math.min(w/450,h/510):Math.min(w/575,h/718)
+ const x=w/2-k*(north?437:south?303:360)
+ const y=north?(h-219*k)/2:h/2-k*(south?349:360)
+ const i=s.t-2000,edge=historic?s.path:north?data.northPaths[i]:data.paths[i]
+ const frame=new Path2D(edge)
+ const old=new Path2D(data.baselinePath)
+ g.save()
+ // Neutral margins maintain a consistent scale across the entire record.
+ const matte=g.createLinearGradient(0,0,0,h)
+ matte.addColorStop(0,'#152f3d');matte.addColorStop(1,'#0b1c29')
+ g.fillStyle=matte;g.fillRect(0,0,w,h)
+ g.translate(x,y);g.scale(k,k)
  g.drawImage(img,0,0)
- if(reference){
-   const baseline=new Path2D(data.paths[4])
-   g.setLineDash([4/k,3/k]);g.strokeStyle='#0c2028aa';g.lineWidth=3/k;g.stroke(baseline)
-   g.strokeStyle='#fffcef';g.lineWidth=1.3/k;g.stroke(baseline);g.setLineDash([])
+ if(historic){
+   g.fillStyle='#142d3b35';g.fillRect(0,0,720,720)
+   g.fillStyle='#d5ac72e6';g.fill(old,'evenodd')
+   const blue=g.createLinearGradient(150,650,500,50)
+   blue.addColorStop(0,'#084667');blue.addColorStop(.46,'#0a6684');blue.addColorStop(1,'#27acac')
+   g.fillStyle=blue;g.fill(frame,'evenodd')
+   g.save();g.clip(frame,'evenodd')
+   // Soft edge on the water side emphasizes the modeled shoreline.
+   g.lineWidth=8;g.strokeStyle='#91fcff26';g.stroke(frame)
+   g.lineWidth=20;g.strokeStyle='#91fcff0e';g.stroke(frame);g.restore()
+   g.lineWidth=1.7/k;g.strokeStyle='#ffcf77';g.stroke(old)
  }
- const path=new Path2D(data.paths[s.t-2000])
- g.strokeStyle='#6defe0';g.lineWidth=1.5/k;g.stroke(path)
+ if(reference){
+   const ref=new Path2D(north?data.northPaths[4]:data.paths[0])
+   g.setLineDash([4/k,3/k]);g.strokeStyle='#0c2028aa';g.lineWidth=3/k;g.stroke(ref)
+   g.strokeStyle='#fffcef';g.lineWidth=1.3/k;g.stroke(ref);g.setLineDash([])
+ }
+ if(trace){
+   g.strokeStyle='#061f2966';g.lineWidth=2.5/k;g.stroke(frame)
+   g.strokeStyle='#6defe0';g.lineWidth=1.25/k;g.stroke(frame)
+ }
  g.restore()
- const [dx,dy]=data.dam
- pin(g,x+dx*k,y+dy*k,s.t<2005?'Future dam site':s.t===2005?'Dam year':'Kok-Aral Dam',wide?56:65,wide?29:36)
- if(wide){
-  title(g,x+396*k,y+88*k,'North Aral',14,true)
-  title(g,x+220*k,y+378*k,'South Aral',16,true)
- }else{
+ if(!historic){
+  const [dx,dy]=data.dam
+  pin(g,x+dx*k,y+dy*k,s.t<2005?'Future dam site':s.t===2005?'Dam year':'Kok-Aral Dam',north?65:56,north?(w<400?26:36):29)
+ }
+ if(north){
   title(g,x+409*k,y+99*k,'North Aral Sea',w<370?14:18,true)
   title(g,x+531*k,y+178*k,'Syr Darya',13,true)
-  scale(g,h,20,35.2*k)
+ }else if(south){
+  title(g,x+160*k,y+365*k,'West',16,true)
+  title(g,x+352*k,y+405*k,'Eastern basin',15,true)
+ }else if(s.t<1986){
+  title(g,x+325*k,y+325*k,'Aral Sea',w<385?19:25,true)
+ }else{
+  title(g,x+392*k,y+93*k,'North Aral',w<390?13:15,true)
+  title(g,x+(historic?338:193)*k,y+383*k,'South Aral',w<390?14:17,true)
  }
 }
 const bound=n=>Math.max(0,Math.min(255,n))
@@ -108,72 +124,6 @@ function dataLayer(g,nx,ny,key,build){
  if(cache.key!==key||cache.nx!==nx||cache.ny!==ny)
    cache={nx,ny,key,im:g.createImageData(nx,ny),...build()}
  return cache
-}
-export function drawCaspian(canvas,data,s,bay,near,reference){
- const {g,w,h,nx,ny}=setup(canvas,1.65)
- // Local equirectangular view. Images are georeferenced by outer pixel edges.
- const [lon,lat,spanX,spanY]=bay&&near?[53.48,41.25,4.3,2.95]:near?[50.65,45.75,10.9,5.65]:[51.1,42.05,10.5,13.9]
- const cos=Math.cos(lat*Math.PI/180),sy=Math.min(h/spanY,w/(spanX*cos)),sx=sy*cos
- const X=v=>w/2+(v-lon)*sx,Y=v=>h/2+(lat-v)*sy
- const stage=bay?128:Math.round(255-(s.h+29)*254/3),lag=bay?256-Math.round(255*s.share):1
- const cacheKey=[bay,near,w,h].join(':')
- const {im,land,depth,base,mask,wet,pale}=dataLayer(g,nx,ny,cacheKey,()=>{
-   const count=nx*ny,land=new Uint32Array(count),depth=new Uint32Array(count),base=new Uint8Array(count),mask=new Uint8Array(count),wet=new Uint8Array(count),pale=new Uint32Array(count)
-   const L=new Float32Array(nx)
-   for(let i=0;i<nx;i++)L[i]=lon+((i+.5)/nx-.5)*w/sx
-   for(let j=0;j<ny;j++){
-    const phi=lat-( (j+.5)/ny-.5)*h/sy
-    for(let i=0;i<nx;i++){
-      const k=j*nx+i,x=Math.floor((L[i]-45)*120),y=Math.floor((49-phi)*120)
-      const m=x>=0&&x<1440&&y>=0&&y<1680?y*1440+x:-1
-      const tile=L[i]>=60?data.east:L[i]<30?data.west:data.earth
-      const p=4*(Math.min(899,Math.max(0,Math.floor((60-phi)*30)))*900+Math.floor((L[i]%30)*30))
-      let r=tile[p],v=tile[p+1],b=tile[p+2]
-      const a=mask[k]=data.main[m]||0,t=wet[k]=data.lagoon[m]||0
-      const light=5*Math.sin(i*12.548+j*8.23)+3*Math.sin(i*.71-j*1.31)+3*Math.sin(i*.32+j*.23)
-      if(b>r+24&&L[i]>45&&L[i]<57&&phi>35&&phi<48.7){
-        r=184+light;v=158+light;b=111+light
-      }
-      land[k]=rgba(r*.86+6,v*.87+10,b*.83+13)
-      pale[k]=bay?rgba(218+light,193+light,149+light):rgba(243+light,175+light,81+light)
-      if(a||t){
-       const d=Math.min(31,Math.round(31*120/sy*h/ny))
-       const edge=([1,3,7,15].reduce((sum,k)=>{
-          const e=Math.max(1,Math.round(d*k*.1))
-          return sum+[e,-e,1440*e,-1440*e].filter(z=>!data.main[m+z]).length
-       },0))
-       depth[k]=t?rgba(46+light,147+light,151+light):water(73+Math.min(115,Math.max(-34,(phi-40)*16))+edge*9+light*.55)
-       base[k]=+(bay?t>=256-Math.round(255*9500/18428):a>=128)
-      }
-    }
-   }
-   return {land,depth,base,mask,wet,pale}
- })
- const pixels=new Uint32Array(im.data.buffer)
- for(let k=0;k<pixels.length;k++){
-    const active=mask[k]>=stage||wet[k]>=lag
-    const changed=bay?wet[k]:mask[k]
-    pixels[k]=active?(changed&&!base[k]?0xffcbe262:depth[k]):changed&&base[k]?pale[k]:land[k]
-    if(bay&&wet[k]&&!active)pixels[k]=pale[k]
-    if(reference&&base[k]&&(!base[k-1]||!base[k+1]||!base[k-nx]||!base[k+nx])&&k%8<5&&k>nx&&k<pixels.length-nx&&k%nx>0&&k%nx<nx-1)pixels[k]=0xfffef7ff
- }
- g.putImageData(im,0,0)
- const text=(x,y,t,size=14,isWater=false)=>{if(X(x)>24&&X(x)<w-24&&Y(y)>13&&Y(y)<h-16)title(g,X(x),Y(y),t,size,isWater)}
- if(bay&&near){
-    text(52.24,41.91,'Caspian|Sea',16,true);text(53.75,41.41,'Kara-Bogaz-Gol',w<380?14:17,true)
-    text(54.06,40.21,'TURKMENISTAN',12)
-    pin(g,X(52.91),Y(41.08),s.t<1980?'Open strait':s.t>=1992?'Dam removed':s.t>=1984?'Limited inflow':'Strait closed',-33,55)
- }else if(near){
-    text(48.2,47.34,'Volga delta',14);text(51.8,47.55,'Ural River',14);text(54.07,46.01,'KAZAKHSTAN',12)
-    text(50,44.45,'North Caspian',18,true)
- }else{
-    text(50.8,41.53,'Caspian|Sea',w<380?16:19,true)
-    text(46.4,45.85,'RUSSIA',12);text(54.4,47.5,'KAZAKHSTAN',12);text(w<440?47.9:49.7,36.45,'IRAN',12)
-    text(55.7,39,'TURKMENISTAN',11);text(46.0,40,'AZERBAIJAN',11)
-    pin(g,X(52.91),Y(41.08),bay?'Dam site':'Kara-Bogaz-Gol',Math.min(w*.2,90),-43)
- }
- const units=near?(bay?30:100):200
- scale(g,h,units,units*sy/111.195)
 }
 // Continuous shaded ground outside the modeled water. The display texture
 // never changes bed elevations or water storage.

@@ -1,17 +1,15 @@
-import {caspianCases,caspian} from './lake-model.js'
 import {valley,evolve} from './divide.js'
-import {cases,history as records,ridgeCases} from './lake-cases.js'
-import {prepareMap,photo,drawAral,drawCaspian,drawDivide} from './lake-maps.js'
+import {cases,message,ridgeCases} from './lake-cases.js?aral=1'
+import {loadAral,photo,drawAral,drawDivide} from './lake-maps.js?aral=1'
 import {fmt,val} from './time.js'
 
 const $=id=>document.getElementById(id)
-const root=$('lakeLab'),embedded=!!$('caspian')
-let id,config,table,settings,values,scenario,rows,terrain,idx,timer,playing,near,reference,assets,mapRequest=0,firstSplit
+const root=$('lakeLab'),embedded=!!$('aral')
+let id,config,table,settings,values,scenario,rows,terrain,idx,timer,playing,reference,series,data,trace=true,short=false,mapRequest=0,firstSplit
 const tabList=Object.keys(cases)
 const heading=embedded?'h2':'h1'
 const range=(name,key,min,max,step)=>'<label>'+name+'<output id="lkOut'+key+'"></output><input data-parameter="'+key+'" type="range" aria-label="'+name+'" min="'+min+'" max="'+max+'" step="'+step+'"></label>'
 const controls={
- caspian:range('River inflow',0,230,330,1)+range('Evaporation minus rain',1,620,850,1),
  natural:range('Ridge height',0,6,21,1)+range('West river',1,.1,1.8,.01)+range('East river',2,.1,1.2,.01)
 }
 let runId=0
@@ -29,25 +27,25 @@ function update(){
   scenario=table.findIndex(entry=>entry.every((n,i)=>n===values[i]))
   settings.forEach((el,i)=>{
     el.value=values[i]
-    $('lkOut'+i).value=fmt(values[i],2)+(id==='natural'&&i===0?' m':id==='caspian'&&i===1?' mm/yr':' km³/yr')
+    $('lkOut'+i).value=fmt(values[i],2)+(i===0?' m':' km³/yr')
   })
  }
  let bound
- if(id==='caspian'){
-   const model=caspian(...values)
-   bound=model.equilibrium
-   rows=model.points.map((s,t)=>({...s,t,y:s.h}))
-   const a=fmt(Math.round(model.target/100)*100)
-   $('lkCaption').textContent=(scenario>0?'Akbari et al. · '+config.presets[scenario]+' averages. ':scenario===0?'Illustrative inputs. ':'Custom inputs. ')+(bound>=-29&&bound<=-26?'Inflow balances evaporation minus rain at '+a+' km², near '+fmt(bound,2)+' m.':'Balance at '+a+' km² lies outside this elevation range.')+(rows.length<=250?' The run stops at the edge of the study range.':'')
- }else if(id==='natural'){
+ if(id==='natural'){
    if(terrain?.sill!==values[0])terrain=valley(values[0])
    bound=values[0]
    rows=evolve(terrain,values[1],values[2],750).map(s=>({...s,y:s.w.h,y2:s.e.h}))
    firstSplit=rows.findIndex(s=>!s.joined)
    const split=$('lkSplit');split.disabled=firstSplit<0
    split.textContent=firstSplit<0?'No split':'Split · year '+firstSplit
- }else rows=records(id)
+  }else{
+   rows=series.filter(s=>s.t>=((id==='aral'&&!short)?1960:2000))
+      .map(s=>({...s,y:id==='aral'?s.total:s[id]}))
+   idx=Math.max(0,Math.min(idx,rows.length-1))
+   root.querySelectorAll('[data-year]').forEach(b=>b.hidden=+b.dataset.year<rows[0].t)
+ }
  config={...config,bound}
+ if(id==='aral')config.range=short?[0,30000,6000]:[0,75000,15000]
  if(config.presets)root.querySelectorAll('[data-preset]').forEach((btn,i)=>btn.setAttribute('aria-pressed',i===scenario))
  $('lkTime').max=rows.length-1
  $('lkChart').setAttribute('aria-label',config.axis+' · '+rows[0].t+' to '+rows.at(-1).t)
@@ -66,16 +64,23 @@ function chart(){
   g.beginPath();g.moveTo(a,b);g.lineTo(l,m);g.lineWidth=weight;g.strokeStyle=col;g.stroke()
  }
  g.textBaseline='middle';g.fillStyle='#cadbe1';g.font='12px DM,sans-serif';g.textAlign='right'
- for(let v=low;v<=high;v+=step){line(x(0),y(v),x(n),y(v),'#c5e3ec2c');g.fillText(fmt(v),x(0)-6,y(v))}
+ for(let v=low;v<=high;v+=step){line(x(0),y(v),x(n),y(v),'#c5e3ec2c');g.fillText(high>=10000&&v?fmt(v/1000)+'k':fmt(v),x(0)-6,y(v))}
  g.textAlign='center'
  const ticks=Math.min(n,w<380?4:5)
- for(let i=0;i<=ticks;i++){
-   const j=Math.round(i*n/ticks)
+ const positions=id==='natural'?Array.from({length:ticks+1},(_,i)=>Math.round(i*n/ticks)):
+   n===58?(w<380?[0,20,40,58]:[0,10,20,30,40,50,58]):[0,5,10,15,18]
+ for(const j of positions){
    line(x(j),y(high),x(j),y(low),'#c5e3ec19')
    g.fillText(rows[j].t,x(j),h-8)
  }
  if(config.bound>=low&&config.bound<=high){
    g.setLineDash([5,4]);line(x(0),y(config.bound),x(n),y(config.bound),'#efc275',1.25);g.setLineDash([])
+ }
+ if(id==='aral'&&!short){
+   const p=x(40)
+   g.fillStyle='#7ce2d50d';g.fillRect(p,7,x(n)-p,y(low)-7)
+   g.setLineDash([3,4]);line(p,7,p,y(low),'#76d8d1aa');g.setLineDash([])
+   g.fillStyle='#a8d5d5';g.textAlign='left';g.fillText('Satellite',p+5,13)
  }
  if(config.mark){
    const p=x(config.mark-rows[0].t)
@@ -93,7 +98,10 @@ function chart(){
      p.lineTo(x(n),y(low));p.lineTo(x(0),y(low));p.closePath()
      const grad=g.createLinearGradient(0,0,0,h);grad.addColorStop(0,'#59d7c84a');grad.addColorStop(1,'#59d7c805');g.fillStyle=grad;g.fill(p)
    }
-   if(config.mark)rows.forEach((s,i)=>dot(i,s.y,3.35,tint))
+   if(id!=='natural')rows.forEach((s,i)=>{
+     if(s.interpolated)return
+     if(n<20||s.t%5===0||i===n)dot(i,s.y,n<20?3.35:2.6,tint)
+   })
  }
  if(id==='natural')curve('y2','#88b9ff')
  curve('y','#73e0d1')
@@ -108,15 +116,13 @@ async function map(){
  try{
    if(id==='natural')drawDivide(m,terrain,s,reference)
    else{
-    const data=await assets
+    const year=s.t<2000?2014:s.t
+    const wait=setTimeout(()=>{if(version===mapRequest){status.textContent='Loading map…';status.hidden=false}},90)
+    const img=await photo(year).finally(()=>clearTimeout(wait))
     if(version!==mapRequest)return
-    if(id==='aral'){
-      const wait=setTimeout(()=>{if(version===mapRequest){status.textContent='Loading August '+s.t+'…';status.hidden=false}},90)
-      const img=await photo(s.t).finally(()=>clearTimeout(wait))
-      if(version!==mapRequest)return
-      drawAral(m,data,img,s,!near,reference)
-      if(s.t<2014)photo(s.t+1).catch(()=>{})
-    }else drawCaspian(m,data,s,id==='bay',near,reference)
+    drawAral(m,data,img,s,id,reference,trace)
+    if(s.t>=1996&&s.t<2018)photo(Math.max(s.t+1,2000)).catch(()=>{})
+
    }
    status.hidden=true
  }catch(err){
@@ -130,15 +136,19 @@ function show(){
  $('lkTime').value=idx
  $('lkTime').setAttribute('aria-valuetext',year)
  root.querySelectorAll('[data-index]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.index===idx))
+ root.querySelectorAll('[data-year]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.year===s.t))
  let stats,note
- if(id==='caspian'){
-   stats=[fmt(s.h,2)+' m',fmt(Math.round(s.a/100)*100)+' km²',val(s.rate,2)+' cm/yr']
- }else if(id==='aral'){
-   stats=[fmt(s.y)+' km²',val(s.y-2884)+' km²',s.t<2005?'Before':s.t===2005?'Built':'In place']
-   note=s.t<2005?'The two basins already exist. Toggle the 2004 shoreline to compare the northern basin before the dam.':s.t===2005?'The permanent dam was completed this year. The August scene may precede completion.':'From 2006 to 2014, the northern lake varied between 3,169 and 3,340 km². The southern shoreline kept changing.'
- }else if(id==='bay'){
-   stats=[fmt(s.y,1)+' km³',fmt(Math.round(s.a/50)*50)+' km²',s.t<1980?'Open':s.t<1984?'Closed':s.t<1992?'Limited':'Open']
-   note=s.t<1980?'The bay receives water through a narrow channel.':s.t<1984?'The barrier cuts off the supply. With evaporation continuing, the bay shrinks.':s.t===1984?'By midyear the bay was nearly dry. A small opening began supplying water in September.':s.t<1992?'A small flow returns through the barrier. The bay remains much smaller than before closure.':s.t===1992?'The map shows April. In June the dam was removed. The graph totals the entire year.':'Water rushes back into the bay. The map interpolates toward a refilled bay by 1996.'
+ if(id!=='natural'){
+   const north=id==='north'
+   const base=north?2810:id==='south'?22930:68900
+   const change=s.y-base
+   stats=[fmt(s.y)+' km²',val(100*change/base,1)+'%',north?(s.t<2005?'Before':s.t===2005?'Built':'In place'):fmt(-change)+' km²']
+   note=message(id,s)
+   const historic=s.t<2000
+   $('lkCredit').textContent=historic?'Estimated shore · GEBCO + NASA backdrop':'NASA · Terra/MODIS · '+Number(data.dates[s.t-2000].slice(-2))+' Aug '+s.t
+   $('lkDate').textContent=s.t
+   $('lkSource').textContent=s.interpolated?'Interpolated area between published years.':historic?'UNESCO area estimate · Modeled shoreline':'UNESCO annual area · August satellite image'
+   if(id==='south'&&s.t>=2007)$('lkSource').textContent+=' · East '+fmt(s.east)+' km² · West '+fmt(s.west)+' km²'
  }else{
    stats=[fmt(s.w.h,2)+' m',fmt(s.e.h,2)+' m',fmt(s.area)+' km²']
    note=idx===firstSplit?'The ridge has emerged. The two water levels can now change independently.':s.joined?'One lake. Both sides share the same level above the '+s.sill+' m ridge.':Math.abs(s.spill)>.001?(s.spill>0?'The west spills into the east':'The east spills into the west')+' at '+fmt(Math.abs(s.spill),2)+' km³ this year.':'Two lakes. The west covers '+fmt(s.w.a)+' km² and the east covers '+fmt(s.e.a)+' km². Each now has its own water balance.'
@@ -158,43 +168,53 @@ async function play(){
    await show()
    if(!playing||runId!==version)return
    if(idx===rows.length-1){halt();return}
-   timer=setTimeout(()=>{idx++;advance()},Math.max(28,8500/(rows.length-1)))
+   timer=setTimeout(()=>{idx++;advance()},id==='natural'?43:rows.length>20?275:625)
  }
  advance()
 }
-function mount(key){
+function mount(key,year){
  halt();mapRequest++;id=key;config=cases[id]
- const exp=!!controls[id],isValley=id==='natural',isAral=id==='aral',isBay=id==='bay'
- near=id!=='caspian';reference=true;idx=0;scenario=0
- table=isValley?ridgeCases:caspianCases
+ const exp=!!controls[id],isValley=id==='natural',isAral=id==='aral'
+ reference=id==='north';trace=true
+ if(!isAral)short=false
+ const begin=isAral&&!short?1960:2000
+ idx=exp?0:Math.max(0,Math.min(2018,year||begin)-begin);scenario=0
+ table=ridgeCases
  values=table[0].slice()
- assets=prepareMap(id)
  const toggles=(list,attr)=>list.map((title,i)=>'<button data-'+attr+'="'+i+'" aria-pressed="'+(i===0)+'">'+title+'</button>').join('')
- const label=id==='caspian'?'Source: EC JRC/Google · Modeled shore':isAral?'NASA Earth Observatory · Terra/MODIS':isValley?'Illustrative terrain · 250 m grid':'Source: EC JRC/Google · Illustrative shore'
+ const label=isValley?'Illustrative terrain · 250 m grid':''
  root.innerHTML='<nav class="lkNav" aria-label="Lake views">'+tabList.map(k=>'<a href="#'+k+'" data-view="'+k+'" '+(k===id?'aria-current="page"':'')+'>'+cases[k].label+'</a>').join('')+'</nav>'+
  '<div class="lkHeading"><div class="lkTag">'+config.tag+'</div><'+heading+'>'+config.title+'</'+heading+'><p>'+config.intro+'</p></div>'+
  '<div class="lkBoard" data-lake="'+id+'"><div class="lkVisual">'+
- '<div class="lkMapWrap"><canvas id="lkMap" role="img"></canvas><span id="lkStatus" role="status">Loading map…</span><span class="lkCredit">'+label+'</span></div>'+
- '<div class="lkTools">'+(config.views.length?'<div class="lkZoom">'+toggles(config.views,'zoom')+'</div>':'')+
- '<label class="lkRef"><input type="checkbox" id="lkRef" checked>'+config.base+'</label></div>'+
+ '<div class="lkMapWrap"><canvas id="lkMap" role="img"></canvas>'+(isValley?'':'<span id="lkDate"></span>')+'<span id="lkStatus" role="status">Loading map…</span><span class="lkCredit" id="lkCredit">'+label+'</span></div>'+
+ '<div class="lkTools">'+(isAral?'<div class="lkZoom">'+toggles(['Full record','Satellite years'],'zoom')+'</div>':'')+
+ (isValley||isAral?'':'<label class="lkRef"><input type="checkbox" id="lkTrace" checked>Trace shore</label>')+
+ '<label class="lkRef"><input type="checkbox" id="lkRef" '+(reference||isValley?'checked':'')+'>'+config.base+'</label></div>'+
  '<div class="lkKeys">'+config.keys.map((k,i)=>'<span><i class="lkColor'+i+'"></i>'+k+'</span>').join('')+'</div></div>'+
  '<div class="lkData"><div class="lkStats">'+config.metrics.map((t,i)=>'<div><span>'+t+'</span><strong id="lkMetric'+i+'"></strong></div>').join('')+'</div>'+
  '<div class="lkAxis">'+config.axis+(isValley?'<span>– – Ridge</span>':'')+'</div>'+
  '<div class="lkPlot"><canvas id="lkChart" role="img"></canvas></div>'+
  '<div class="lkPlayer"><button class="gold" id="lkPlay">Play</button><input type="range" id="lkTime" min="0" aria-label="'+config.label+' year"><output id="lkYear"></output></div>'+
- '<div class="lkOptions">'+(exp?toggles(config.presets,'preset'):config.jumps.map(([t,u])=>'<button data-index="'+(t-(isAral?2000:1978))+'">'+u+'</button>').join(''))+'</div>'+
+ '<div class="lkOptions">'+(exp?toggles(config.presets,'preset'):config.jumps.map(([t,u])=>'<button data-year="'+t+'">'+u+'</button>').join(''))+'</div>'+
  (exp?'<div class="lkInputs">'+controls[id]+'</div>':'')+
  (isValley?'<div class="lkMarks"><button data-index="0">Start</button><button id="lkSplit"></button><button data-index="200">Year 200</button></div>':'')+
- '<p id="lkCaption"></p>'+(isBay?'<small>Bay area is interpolated between reference dates. The graph shows published annual flow.</small>':'')+
+ '<p id="lkCaption"></p>'+(isValley?'':'<small id="lkSource"></small>')+
  '</div></div><details class="lkNotes"><summary>How to read this map and graph · Sources</summary>'+config.notes+'</details>'+
  '<div class="lkMore"><a href="'+(embedded?'lakes.html#'+id:'east-asia.html?view=lake')+'">'+(embedded?'Open the full lake explorer':'Explore the Sea of Japan')+'</a><a href="index.html">Return to world map</a></div>'
+ if(isValley)reference=true
  settings=exp?[...root.querySelectorAll('[data-parameter]')]:null
  settings?.forEach((el,i)=>el.oninput=()=>{values[i]=+el.value;idx=0;update()})
  root.querySelectorAll('[data-preset]').forEach((b,i)=>b.onclick=()=>{values=table[i].slice();idx=0;update()})
- root.querySelectorAll('[data-zoom]').forEach((b,i)=>b.onclick=()=>{
-   near=id==='caspian'?i===1:i===0
-   root.querySelectorAll('[data-zoom]').forEach(btn=>btn.setAttribute('aria-pressed',btn===b));map()
+ root.querySelectorAll('[data-zoom]').forEach((b,i)=>{
+   b.setAttribute('aria-pressed',Boolean(i)===short)
+   b.onclick=()=>{
+     const t=rows[idx].t
+     short=i===1
+     mount('aral',short?Math.max(t,2000):1960)
+   }
  })
+ if($('lkTrace'))$('lkTrace').onchange=()=>{trace=$('lkTrace').checked;map()}
+ root.querySelectorAll('[data-year]').forEach(b=>b.onclick=()=>go(+b.dataset.year-rows[0].t))
  root.querySelectorAll('[data-index]').forEach(b=>b.onclick=()=>go(+b.dataset.index))
  if(isValley)$('lkSplit').onclick=()=>go(firstSplit)
  $('lkRef').onchange=()=>{reference=$('lkRef').checked;map()}
@@ -208,16 +228,29 @@ function mount(key){
  observer.disconnect();observer.observe($('lkMap'));observer.observe(plot)
 }
 const observer=new ResizeObserver(()=>{chart();map()})
-function route(){
- const key=location.hash.slice(1)
- if(!id||tabList.includes(key)&&id!==key)mount(tabList.includes(key)?key:'caspian')
- if(embedded&&tabList.includes(key))$('caspian').scrollIntoView()
+function route(retain=false){
+ const fragment=location.hash.slice(1)
+ const key=['caspian','bay'].includes(fragment)?'aral':fragment
+ if(tabList.includes(key)||!embedded||!id){
+   const target=tabList.includes(key)?key:'aral'
+   const year=retain&&id&&id!=='natural'?rows[idx].t:Math.round(Number(new URLSearchParams(location.search).get('year')))
+   if(target!==id){short=false;mount(target,year)}
+   if(embedded&&tabList.includes(key))$('aral').scrollIntoView()
+ }
 }
 root.addEventListener('click',e=>{
  const link=e.target.closest('a[data-view]')
- if(link){e.preventDefault();history.pushState(null,'',link.href);route()}
+ if(link){e.preventDefault();history.pushState(null,'',link.href);route(true)}
 })
-window.addEventListener('hashchange',route)
+window.addEventListener('hashchange',()=>route())
 document.addEventListener('visibilitychange',()=>{if(document.hidden)halt()})
-route()
-document.fonts.ready.then(()=>{chart();map()})
+try{
+ ;[series,data]=await loadAral()
+ route()
+ document.fonts.ready.then(()=>{chart();map()})
+}catch(e){
+ console.error(e)
+ root.innerHTML='<p>The lake record could not load. <button class="shade" id="reloadLake">Retry</button></p>'
+ $('reloadLake').onclick=()=>location.reload()
+}
+

@@ -58,21 +58,3 @@ export const gates=[
  {id:'tatar',name:'Tatar',lon:141.5417,lat:52.4417,sill:-5,span:5,area:'Sakhalin and the mainland',text:'The shallow Nevelskoy narrows sit at the northern end of the Tatar Strait. This is the first of the four routes to close as sea level falls.'}
 ]
 export const openCount=level=>gates.filter(g=>level>=g.sill).length
-
-// Akbari et al. (2020), section 3.3, Fig. 5 and Table 1.
-// First pair illustrates equilibrium, others are historical period means.
-// Discharge (km³/y), evaporation less rain (mm/y).
-export const caspianCases=[[270,750],[264,755],[305,690],[260,786]]
-export function caspian(q,e) {
- const slope=7684, area=h=>380000+slope*(h+26)
- const target=q*1e6/e, equilibrium=-26+(target-380000)/slope
- const points=[]
- let h=-27.5
- for(let t=0;t<=250&&h>=-29&&h<=-26;t++){
-   const a=area(h),balance=q-a*e/1e6
-   points.push({h,a,rate:1e5*balance/a})
-   // Solve ΔV = (A Δh + slope Δh²/2) / 1000 exactly for this year's flux.
-   h+=2000*balance/(a+Math.sqrt(a*a+2000*slope*balance))
- }
- return {points,target,equilibrium}
-}

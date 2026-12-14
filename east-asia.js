@@ -2,7 +2,7 @@ import {init,paint,focus,frame,clamp,rad,json,shift} from './terrain.js'
 import {simulate,gates,openCount} from './lake-model.js'
 import {startSeries,sea,fmt,val,plot,matches} from './time.js'
 import {openExport} from './print.js'
-import {setupPapers} from './paper-settings.js'
+import {setupPapers} from './paper-settings.js?aral=1'
 import {tributaries} from './japan-rivers.js'
 const $=id=>document.getElementById(id),vp=$('viewport'),map=$('map'),cursor=$('cursor'),graph=$('graph')
 const qs=new URLSearchParams(location.search)
