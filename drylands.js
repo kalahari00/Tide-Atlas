@@ -1,0 +1,260 @@
+import {init,json,frame,paint,focus,rad,clamp} from './terrain.js?atlas=3'
+import {sea,startSeries,fmt,val} from './time.js?pulses=1'
+import {openExport} from './print.js?dry=1'
+import {arabia,clusters} from './regions.js?v=1'
+import {keyEntries} from './rose-compare.js?paper=2'
+import {gulfWater} from './gulf-water.js'
+import {contains} from './rose-landscapes.js'
+
+const $=id=>document.getElementById(id)
+const key=document.body.dataset.map,arab=key==='arabia',canvas=$('surface'),vp=$('viewport')
+const q=new URLSearchParams(location.search)
+const whole=arab?[47.3,24.9,30.3,26.6]:[8.9,23.5,59.5,30]
+let age=q.has('age')&&Number.isFinite(+q.get('age'))?clamp(Math.round(+q.get('age')),0,21000):arab?18000:9000
+let view,auto=true,playing=false,ready=false,moving=false,task,finish,timer,points=[],hits=[],markerMode=q.get('mode')==='places',names=true
+let selected,network,basins,fans,gulf,levelChoice={},extra
+const index=keyEntries.map(({number,name,reference})=>{
+ const [ids,x,y,area]=clusters.find(g=>g[0].includes(number))
+ return ['ref'+number,number+' · '+name,x,y,5.2,area,'Figure 2, number '+number+' · '+reference+'. This label locates a wider region. The chronology of the surroundings can be explored independently of the find.','Rose (2010), Figure 2','https://www.academia.edu/figures/1648631/figure-2-new-light-on-human-prehistory-in-the-arabo-persian']
+})
+function notify(s){$('toast').hidden=false;$('toast').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,4800)}
+function refresh(){if(ready&&!task)task=requestAnimationFrame(draw)}
+function quick(){moving=true;clearTimeout(finish);finish=setTimeout(()=>{moving=false;refresh()},150);refresh()}
+function fit(){
+ const [lon,lat,w,h]=whole
+ view={lon,lat,span:Math.max(w,h*vp.clientWidth/Math.max(1,vp.clientHeight)/Math.cos(lat*rad))}
+ auto=true;refresh()
+}
+function closeup(p){
+ stop();view={lon:p[2],lat:p[3],span:p[4]};auto=false;refresh()
+ vp.scrollIntoView({block:'nearest'})
+}
+function scale(k){auto=false;view.span=clamp(view.span*k,.83,arab?63:94);quick()}
+function path(shape,f,close){
+ const line=new Path2D()
+ for(const ring of shape){
+  for(let i=0;i<ring.length;i++){
+   const [x,y]=ring[i]
+   if(!i)line.moveTo(f.x(x),f.y(y));else line.lineTo(f.x(x),f.y(y))
+  }
+  if(close)line.closePath()
+ }
+ return line
+}
+function patch(c,f,rings,fill,edge,dots=false){
+ const p=path(rings,f,true)
+ c.fillStyle=fill;c.fill(p,'evenodd')
+ c.lineWidth=1;c.strokeStyle=edge;c.stroke(p)
+ if(!dots)return
+ c.save();c.clip(p,'evenodd')
+ const step=Math.min(12,Math.max(6,.23*f.sx))
+ c.beginPath()
+ for(let i=0,y=f.y(27)%(2*step)-step;y<f.h;i++,y+=step)
+  for(let x=f.x(50)%step+(i%2)*step/2-step;x<f.w;x+=step)c.rect(x,y,1.8,1.1)
+ c.fillStyle=edge;c.fill();c.restore()
+}
+function ink(c,f,data,color,w,halo){
+ if(!data)return
+ const p=path(data,f,false)
+ if(halo){c.strokeStyle=halo;c.lineWidth=w+1.4;c.stroke(p)}
+ c.lineWidth=w;c.strokeStyle=color;c.stroke(p)
+}
+function layers(c,f,o){
+ const s=o.landscape,g=o.gray
+ c.save();c.beginPath();c.rect(0,0,f.w,f.h);c.clip()
+ c.lineCap=c.lineJoin='round'
+ if(s.fan)for(const rings of Object.values(fans))patch(c,f,rings,g?'#eeeeeeaf':'#ffb673ab',g?'#333':'#933f21',true)
+ if(s.low)for(const [id,b] of Object.entries(basins)){
+  if(id==='athelah')continue
+  b.levels.forEach((l,i)=>patch(c,f,l.rings,g?'#626262ac':id==='samim'&&!i?'#39877aa5':'#105f58e0',g?'#222':'#073f42'))
+ }
+ if(s.flow){
+  const w=clamp(f.sx/25,.81,1.75)
+  ink(c,f,network.minor,g?'#444':'#11597fcc',w*.79)
+  ink(c,f,network.major,g?'#202020':'#05517e',w*1.19,'#d2f4ff96')
+ }
+ if(s.modern)ink(c,f,network.modern,g?'#eee':'#c8f5ff',1.45,g?'#222':'#07679c')
+ if(arab)gulfWater(c,f,gulf,{...o,water:{rivers:s.flow,marsh:false,lakes:s.wet,drop:0}})
+ if(s.wet)for(const [id,n] of Object.entries(s.levels)){
+  if(n<0)continue
+  patch(c,f,basins[id].levels[n].rings,g?'#383838':'#149fc2e8',g?'#fff':'#a3fbff')
+ }
+ if(s.names)s.boxes=labels(c,f,s,g)
+ c.restore()
+}
+function labels(c,f,s,g){
+ const boxes=[]
+ const small=f.w<620
+ const fs=clamp(f.w/69,11,16)
+ c.textBaseline='middle';c.textAlign='center';c.font='600 '+fs+'px DM, sans-serif'
+ const numbered=arab&&s.mode
+ let labels=numbered?clusters.map(([ids,x,y])=>{
+  const first=ids.includes(+s.current.slice(3))?+s.current.slice(3):ids[0]
+  const title=ids.length===1?String(ids[0]):ids[1]===ids[0]+1?ids[0]+'–'+ids.at(-1):ids.join(',')
+  return ['ref'+first,title,x,y]
+ }):s.points.slice()
+ labels.sort((a,b)=>Number(b[0]===s.current)-Number(a[0]===s.current))
+ for(const [id,name,lon,lat] of labels){
+  const x=f.x(lon),y=f.y(lat)
+  if(x<0||y<0||x>f.w||y>f.h)continue
+  const active=id===s.current
+  const w=c.measureText(name).width/2+5,h=fs/2+4
+  let label
+  const candidates=numbered?[[0,0],[0,24],[0,-24],[30,0],[-30,0]]:[[0,-20],[0,20],[w+9,0],[-w-9,0],[w*.7,25],[-w*.7,-25],[w*.7,-25],[-w*.7,25],[0,-42],[0,42]]
+  for(const [dx,dy] of candidates){
+   const u=clamp(x+dx,w+2,f.w-w-2),v=clamp(y+dy,h+2,f.h-h-2)
+   if(v<135&&u+w>f.w-50)continue
+   if(boxes.some(([a,b,half])=>Math.abs(a-u)<half+w+3&&Math.abs(b-v)<2*h+3))continue
+   if(!numbered&&!active&&labels.some(t=>t[0]!==id&&Math.abs(f.x(t[2])-u)<w+4&&Math.abs(f.y(t[3])-v)<h+5))continue
+   label=[u,v,w,id,x,y];break
+  }
+  if(label){
+   boxes.push(label)
+   const [u,v]=label
+   if(Math.hypot(x-u,y-v)>4){
+    c.beginPath();c.moveTo(x,y);c.lineTo(u,v)
+    c.strokeStyle='#102535';c.lineWidth=2.8;c.stroke();c.strokeStyle='#fff9df';c.lineWidth=.95;c.stroke()
+   }
+   c.fillStyle=active&&!g?'#ffdb91':'#081f2ee6'
+   c.beginPath();c.roundRect(u-w,v-h,w*2,h*2,5);c.fill()
+   c.fillStyle=active&&!g?'#132434':'white';c.fillText(name,u,v)
+  }else boxes.push([x,y,4,id,x,y])
+  if(!numbered||!label||Math.abs(label[1]-y)>14||Math.abs(label[0]-x)>20){
+   c.fillStyle=g?'white':active?'#ffcb62':s.mode?'#ffb576':'#a2ffeb'
+   c.strokeStyle='#102536';c.lineWidth=1.6;c.beginPath();c.arc(x,y,active?4.5:3.2,0,Math.PI*2);c.fill();c.stroke()
+  }
+ }
+ return boxes
+}
+const on=id=>!!$(id)?.checked
+function options(){
+ const levels=arab?{athelah:levelChoice.athelah??-1}:extra.levels(age,levelChoice)
+ const landscape={key,levels,heights:Object.fromEntries(Object.entries(basins).map(([k,b])=>[k,b.levels.map(l=>l.height)])),fan:on('fan'),low:on('low'),flow:on('flow'),modern:on('modern'),wet:on('wet'),names,mode:markerMode,current:selected[0],points}
+ return {age,level:sea(age),coast:on('coast'),terrain:true,motion:false,shelf:true,labels:false,grid:false,landscape,annotate:layers}
+}
+function arabTime(t){
+ if(t>=15000)return ['At the glacial low','The Gulf plain is exposed. Desert channels preserve clues from other, wetter intervals.']
+ if(t>=9000)return ['A rising Gulf','As the ocean entered the Gulf, inland basins still depended on rain, runoff and evaporation.']
+ if(t>=5000)return ['Wetter intervals','Freshwater deposits in Arabia record renewed runoff in the early and middle Holocene.']
+ return ['A changing desert','Many wadis flow intermittently today. Gravel fans and lake sediments can outlast the water that formed them.']
+}
+function draw(){
+ task=0
+ if(!vp.clientWidth||!vp.clientHeight)return
+ const f=frame(view,vp.clientWidth,vp.clientHeight),o=options()
+ paint(canvas,f,o,playing||moving?Math.min(1,800/f.w):Math.min(2,Math.max(devicePixelRatio,1.5),Math.sqrt(3000000/f.w/f.h)))
+ focus(f);hits=o.landscape.boxes||[]
+ $('stamp').textContent=age?fmt(age)+' BP':'Today'
+ $('heightSea').textContent='Sea '+val(o.level,1)+' m'
+ $('dateSlide').value=21000-age
+ $('dateSlide').setAttribute('aria-valuetext',age?age+' years before 1950':'Present')
+ document.querySelectorAll('[data-age]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.age===age))
+ const [title,note]=arab?arabTime(age):extra.phase(age)
+ if($('epoch').dataset.phase!==title){
+  $('epoch').dataset.phase=title;$('epoch').innerHTML='<div class="cap">'+title+'</div><p>'+note+'</p>'
+ }
+ if(!arab)extra.update(age,selected,o.landscape)
+ if(!playing&&!moving){
+  const u=new URLSearchParams({age,place:selected[0]})
+  if(markerMode)u.set('mode','places')
+  for(const [k,n] of Object.entries(levelChoice))u.set(k,n)
+  if(!on('wet'))u.set('water','off')
+  const url='?'+u+location.hash
+  if(url!==location.search+location.hash)history.replaceState(null,'',url)
+ }
+}
+function display(p){
+ selected=p;$('pick').value=p[0]
+ $('detail').innerHTML='<h3>'+p[1]+'</h3><small>'+p[5]+'</small><p>'+p[6]+'</p><a href="'+p[8]+'" target="_blank" rel="noopener">'+p[7]+' →</a>'
+ if(!arab)extra.show(p)
+ refresh()
+}
+function group(mode,id){
+ markerMode=mode
+ points=arab?(mode?index:arabia):(mode?extra.people:extra.features)
+ $('geo').setAttribute('aria-pressed',!mode);$('places').setAttribute('aria-pressed',mode)
+ $('placeLabel').textContent=mode?(arab?'Figure 2 · Regional index':'Archaeological evidence'):'Explore a feature'
+ $('pick').replaceChildren(...points.map(p=>new Option(p[1],p[0])))
+ display(points.find(p=>p[0]===id)||points[0]);names=true;toggleName()
+}
+function toggleName(){
+ $('names').textContent=names?'Hide names':'Show names';$('names').setAttribute('aria-pressed',names);refresh()
+}
+function localLake(){
+ const b=basins.athelah
+ const n=levelChoice.athelah??-1
+ $('lakePanel').innerHTML='<div class="levels">'+[-1,0,1,2].map(i=>'<button data-test="'+i+'" aria-pressed="'+(n===i)+'">'+(i<0?'Off':b.levels[i].height+' m')+'</button>').join('')+'</div><output>'+(n<0?'Choose a level to fill the hollow':fmt(b.levels[n].km2)+' km² · '+b.levels[n].km3+' km³')+'</output><small>15″ GEBCO model · <a href="https://doi.org/10.1038/s43247-025-02224-1">Zaki et al. (2025)</a></small>'
+ for(const btn of $('lakePanel').querySelectorAll('button'))btn.onclick=()=>{
+  levelChoice.athelah=+btn.dataset.test;localLake()
+  if(levelChoice.athelah>=0){$('wet').checked=true;group(false,'athelah');closeup(selected)}
+  else refresh()
+ }
+}
+function stop(){playing=false;$('animate').textContent='Play';refresh()}
+function go(t){stop();age=clamp(Math.round(t),0,21000);refresh()}
+function bind(){
+ $('pick').onchange=()=>{const p=points.find(r=>r[0]===$('pick').value);display(p);if(!auto){view.lon=p[2];view.lat=p[3]};vp.scrollIntoView({block:'nearest'})}
+ $('geo').onclick=()=>{group(false);fit()}
+ $('places').onclick=()=>{group(true);fit()}
+ $('names').onclick=()=>{names=!names;toggleName()}
+ $('zoomHere').onclick=()=>closeup(selected);$('showAll').onclick=()=>{fit();vp.scrollIntoView({block:'nearest'})}
+ $('reset').onclick=fit;$('plus').onclick=()=>scale(.69);$('minus').onclick=()=>scale(1/.69)
+ for(const b of document.querySelectorAll('[data-age]'))b.onclick=()=>go(+b.dataset.age)
+ $('dateSlide').oninput=e=>{go(21000- +e.target.value);quick()}
+ let last=0
+ function tick(now){
+  if(!playing)return
+  if(now-last>55){
+   age=Math.max(0,age-Math.round(Math.min(now-last,500)*.59));last=now;refresh()
+   if(!age)return stop()
+  }
+  requestAnimationFrame(tick)
+ }
+ $('animate').onclick=()=>{
+  if(playing)return stop()
+  if(age===0)age=21000
+  last=performance.now();playing=true;$('animate').textContent='Pause';requestAnimationFrame(tick)
+ }
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
+ document.querySelectorAll('.layers input').forEach(el=>el.onchange=refresh)
+ $('save').onclick=()=>{stop();openExport($('modal'),$('dialogBody'),view,options(),notify)}
+ let drag,start
+ canvas.onpointerdown=e=>{start=drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)}
+ canvas.onpointermove=e=>{
+  if(!drag||start===drag&&Math.hypot(e.clientX-start[0],e.clientY-start[1])<5)return
+  const f=frame(view,vp.clientWidth,vp.clientHeight)
+  view.lon=clamp(view.lon-(e.clientX-drag[0])/f.sx,arab?31:-20,arab?63:38)
+  view.lat=clamp(view.lat+(e.clientY-drag[1])/f.sy,8,39)
+  auto=false;drag=[e.clientX,e.clientY];quick()
+ }
+ canvas.onpointerup=e=>{
+  if(start===drag&&start){
+   const box=canvas.getBoundingClientRect(),x=e.clientX-box.left,y=e.clientY-box.top
+   const hit=hits.find(([a,b,w])=>Math.abs(a-x)<w+2&&Math.abs(y-b)<13)||hits.find(h=>Math.hypot(h[4]-x,h[5]-y)<10)
+   let id=hit?.[3]
+   if(!id&&!markerMode){
+    const f=frame(view,vp.clientWidth,vp.clientHeight),lon=f.lon(x),lat=f.lat(y)
+    const keys=options().landscape.levels
+    id=Object.keys(basins).find(k=>{const level=k in keys?(on('wet')?keys[k]:-1):on('low')?0:-1;return level>=0&&contains(basins[k].levels[level].rings,lon,lat)})
+    if(!id&&on('fan'))id=Object.keys(fans).find(k=>contains(fans[k],lon,lat))
+   }
+   if(id){const p=points.find(t=>t[0]===id);if(p){display(p);if(window.innerWidth<=960)notify(p[1]+' · '+p[5])}}
+  }
+  drag=start=null
+ }
+ canvas.onpointercancel=canvas.onlostpointercapture=()=>{drag=start=null}
+ new ResizeObserver(()=>auto?fit():refresh()).observe(vp)
+}
+try{
+ const [,record,net,water,areas,trunk]=await Promise.all([init(refresh,notify),json('record.json'),json(key+'-network.json'),json(arab?'arabia-basins.json':'sahara-lakes.json'),arab?json('arabia-fans.json'):null,arab?json('gulf-river.json'):null])
+ network=net;basins=water;fans=areas;gulf=trunk;startSeries(record)
+ for(const [id,b] of Object.entries(basins))if(b.levels.length===3&&q.has(id)&&Number.isInteger(+q.get(id))&&+q.get(id)>=-1&&+q.get(id)<3)levelChoice[id]=+q.get(id)
+ if(q.get('water')==='off')$('wet').checked=false
+ if(arab)localLake()
+ else extra=await (await import('./sahara.js')).setup({$,basins,levelChoice,refresh,go,closeup,group})
+ bind();group(markerMode,q.get('place'));fit()
+ if(q.has('zoom')||arab&&levelChoice.athelah>=0){view={lon:selected[2],lat:selected[3],span:selected[4]};auto=false}
+ ready=true;draw()
+ $('loading').hidden=true;$('save').disabled=$('animate').disabled=false
+ document.fonts.ready.then(refresh)
+}catch(e){console.error(e);$('loading').textContent='Could not load the map. Reload to try again. The research notes are available below.'}

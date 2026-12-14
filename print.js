@@ -117,7 +117,17 @@ function describe(o){
   'Modeled coastlines · '+(moving?'Horizontal plate motion':'Fixed terrain')+(o.boundaries?' · Modern plate boundaries':'')
  ]
  let label=when+'   ·   '+sea+' relative to present'
- if(o.oasis){
+ if(o.landscape){
+  const s=o.landscape,arab=s.key==='arabia'
+  label=(arab?'Arabia':'North Africa')+' · '+label
+  const info=[s.flow?'Potential drainage':'',s.fan?'Alluvial study areas':'',s.low?'Depressions':'',s.modern?'Modern rivers':''].filter(Boolean)
+  if(info.length)lines.push(info.join(' · '))
+  if(arab)lines.push('Regional context · Rose (2010), Fig. 2 · doi:10.1086/657397')
+  const tests=s.wet?Object.entries(s.levels).filter(([k,n])=>n>=0).map(([k,n])=>k+' '+s.heights[k][n]+' m'):[]
+  if(tests.length)lines.push('Lake tests, above sea datum · '+tests.join(' · '))
+  if(arab&&s.wet&&s.levels.athelah>=0)lines.push('Umm Athelah · Zaki et al. (2025) · doi:10.1038/s43247-025-02224-1')
+  notes.push('Terrain-derived drainage and regional reference areas are illustrative. Inland lake levels are scenarios. The ocean date does not establish the date of a deposit, lake or settlement. '+site+'sources.html#drylands')
+ }else if(o.oasis){
   label='Persian Gulf · '+label
   lines.push('Gulf Oasis chronology · Jeffrey I. Rose (2010) · doi:10.1086/657397')
   notes.push('Rose, Jeffrey I. (2010). New Light on Human Prehistory in the Arabo-Persian Gulf Oasis. https://doi.org/10.1086/657397 · Article © 2010 The Wenner-Gren Foundation for Anthropological Research. Rose provides historical context. Tide Atlas calculates the coastline.')
@@ -193,7 +203,7 @@ function drawCaption(c,g,o,caption,description){
    if(o.water.lakes)items.push(o.gray?'Dark pools':'Blue pools')
    if(o.water.marsh)items.push(o.gray?'Gray shallow margins':'Green shallow margins')
   }
-  else if(!o.gate&&o.level< -35&&!o.oasis)items.push(o.gray?'Gray enclosed basin':'Teal enclosed basin')
+  else if(!o.gate&&!o.landscape&&o.level< -35&&!o.oasis)items.push(o.gray?'Gray enclosed basin':'Teal enclosed basin')
   if(!items.length)items.push('Global sea level applied to modern topography')
   ctx.font='500 '+(dpi*.104)+'px DM, sans-serif'
   ctx.fillText(items.join(' · '),pad,mapH+dpi*.354,space)

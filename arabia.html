@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rivers and lakes of ancient Arabia · Tide Atlas</title><meta name="description" content="Follow channels from the highlands into the Empty Quarter and the exposed Gulf. Tap a name to explore a basin, or switch to the numbered places in Jeffrey Rose’s Figure 2."><meta name="author" content="Salman Akhtar">
+<link rel="canonical" href="https://kalahari00.github.io/Tide-Atlas/arabia.html"><link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="style.css?atlas=3"><link rel="stylesheet" href="drylands.css?v=1">
+</head>
+<body data-map="arabia"><header><a class="brand" href="index.html"><img src="logo.svg" alt="">Tide Atlas</a>
+<div class="spacer"></div><a href="atlas.html">World map</a><button id="save" class="gold" disabled>Export map</button></header>
+<main>
+<div class="lead"><div class="cap">From the Zagros to Yemen</div><h1>Rivers and lakes of ancient Arabia</h1><p>Follow channels from the highlands into the Empty Quarter and the exposed Gulf. Tap a name to explore a basin, or switch to the numbered places in Jeffrey Rose’s Figure 2.</p>
+<nav><a href="rose.html">Gulf detail</a><a href="https://www.academia.edu/figures/1648631/figure-2-new-light-on-human-prehistory-in-the-arabo-persian" target="_blank" rel="noopener">Original Figure 2</a><a href="#methods">How to read the map</a></nav></div>
+<section id="explore" aria-label="Regional atlas">
+<div class="ages" aria-label="Jump to a date"><button data-age="21000">Ice maximum<small>21,000 BP</small></button><button data-age="18000">Open Gulf<small>18,000 BP</small></button><button data-age="11000">Rising seas<small>11,000 BP</small></button><button data-age="8000">Wetter Arabia<small>8,000 BP</small></button><button data-age="0">Today<small>0 BP</small></button></div>
+<div class="layout">
+<div class="mapWrap">
+<div class="bar"><button id="geo" aria-pressed="true">Landscapes</button><button id="places" aria-pressed="false">Rose’s 40 places</button><button id="names" aria-pressed="true">Hide names</button></div>
+<div id="viewport"><canvas id="surface" aria-label="Terrain with interactive drainage and basin overlays" role="img"></canvas>
+<div class="zoom"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="reset">Fit</button></div>
+<div id="loading" role="status">Loading terrain and drainage…</div>
+</div>
+<div class="readout"><button id="animate" disabled class="gold">Play</button><strong id="stamp"></strong><span id="heightSea"></span></div>
+<div class="scrub"><input type="range" id="dateSlide" aria-label="Calendar years from glacial maximum toward present" min="0" max="21000" step="1" value="3000"><div><span>21,000 BP</span><span>14,000</span><span>7,000</span><span>Today</span></div></div>
+<div class="layers"><label><input type="checkbox" id="flow" checked><i class="flow"></i>Possible drainage</label><label><input type="checkbox" id="fan" checked><i class="dots"></i>Alluvial study areas</label><label><input type="checkbox" id="low" checked><i class="low"></i>Depressions</label>
+<label><input type="checkbox" id="wet" checked><i class="wet"></i>Lake tests</label><label><input type="checkbox" id="coast" checked>Modern coast</label><span><i class="shelf"></i>Exposed shelf</span></div>
+<p class="notice"><b>Across Arabia</b> · The ocean moves with the date. Valley traces, sediments and lowlands span many climates. The lake experiment has its own control.</p>
+</div>
+<aside>
+<div id="epoch"></div>
+<label class="pickLabel" for="pick" id="placeLabel">Explore a feature</label><select id="pick"></select>
+<div id="detail" aria-live="polite"></div>
+<div class="actions"><button id="zoomHere">Zoom here</button><button id="showAll">Whole region</button></div>
+<div class="lakeStudy"><div class="cap">Lake experiment</div><h3>Umm Athelah</h3><p>Choose a proposed lake height above modern sea level. The map zooms to the basin. Its filling date is uncertain.</p><div id="lakePanel"></div></div></aside></div>
+</section>
+<div id="extra"></div>
+<div class="story"><section id="people"><h2>Where did the water go?</h2>
+<p>Follow a wadi from the mountains until its channel disappears under sand. Where would you look for its next bend? A spread of gravel, a buried streambed or shells in a dry basin can offer clues. The shaded study areas help you look for these features. Their edges are approximate. The coastline changes with the date, while the deposits record many different wet periods.</p>
+<article>
+<h3>A fan across three countries</h3>
+<p>Start at Hafr al-Batin in Saudi Arabia and look northeast. As floodwater spread across flatter ground, it left sand and gravel in a widening fan. <a href="https://doi.org/10.1016/0037-0738(95)00011-V">Al-Sulaimi and Pitty</a> describe how the Wadi al-Batin fan extends across parts of Kuwait and southwestern Iraq.</p>
+</article>
+<article>
+<h3>When a riverbed becomes a ridge</h3>
+<p>Near Haradh, west of Qatar, old branches of Wadi as-Sahba stand above the surrounding plain. Wind removed finer sediment between channels and left the gravel behind. <a href="https://files.core.ac.uk/download/79437443.pdf#page=12">Matter and colleagues</a> describe how this great fan also diverted the neighboring Dawasir drainage east toward Sabkha Matti.</p>
+</article>
+<article>
+<h3>Fresh water beyond the dunes</h3>
+<p>Trace Wadi Tathlith from the Asir highlands toward Wadi ad-Dawasir. Far downstream, freshwater shells and layered sediments tell of streams and lakes during <a href="https://doi.org/10.1016/j.geomorph.2016.07.013">wet intervals around 7,900 to 4,000 years ago</a>. Near Umm Athelah, <a href="https://doi.org/10.1038/s43247-025-02224-1">Zaki and colleagues</a> propose that a larger lake once breached its rim. The timing remains uncertain.</p>
+</article>
+<article>
+<h3>Two routes into the Empty Quarter</h3>
+<p>At the southwestern desert margin, gravel from the highlands built the <a href="https://waterinventory.org/sites/waterinventory.org/files/chapters/Chapter-11-Wajid-Aquifer-System-web.pdf#page=13">Najran fan</a>. Farther east in Oman, parallel wadis cut north across <a href="https://doi.org/10.1371/journal.pone.0028239">Dhofar’s Nejd plateau</a> and open onto a gravel plain beside the dunes. Water could soak into these deposits long before reaching the sea.</p>
+</article>
+<article>
+<h3>Through the valleys of Yemen</h3>
+<p>Follow Wadi Hadramawt east past Shibam toward Wadi Masila. In the northern valleys, <a href="https://doi.org/10.1016/j.quaint.2011.10.037">Berger and colleagues</a> found soils buried beneath successive floods. The deposits record several periods of stability and renewed flooding.</p>
+</article>
+<article>
+<h3>Where the Hajar Mountains meet the plain</h3>
+<p>South of Adam in Oman, neighboring fans merge into a broad, gently sloping plain. <a href="https://doi.org/10.1016/j.geomorph.2009.04.002">Blechschmidt and colleagues</a> describe fans extending over 100 kilometres. Younger gravels lie across much older deposits. Imagine how many times a stream could change course while building that landscape.</p>
+</article>
+</section></div>
+<section id="methods"><h2>Reading the evidence</h2>
+<p>BP counts years before 1950. Drag the linear time control or press Play. The coastline follows the <a href="sources.html#sea-level">Tide Atlas global sea-level series</a> on fixed modern terrain. Gold shows exposed shelf. Drag the map to pan and use Fit to return to the overview.</p>
+<p>Blue branches follow the slope of modern terrain. The model lets small hollows fill by up to 15 m and allows larger basins to trap runoff. It cannot tell us whether a channel carried water at the selected date. Dunes can redirect paths. Narrow valleys can disappear in the roughly 2 km grid.</p>
+<p>Rust stippling shows broad study areas for fans and alluvial valleys. Their outlines come from relief and approximate valley axes. They do not establish the extent or age of buried deposits. Dark teal marks terrain depressions, including dry salt flats. Brighter water inside the Gulf shows a separate test of filling shelf hollows to their outlets.</p>
+<p>The numbered view follows <a href="https://www.academia.edu/386944/New_Light_on_Human_Prehistory_in_the_Arabo_Persian_Gulf_Oasis">Rose (2010), Figure 2</a>. Nearby entries share regional labels. Use the list to select any one of the 40 references. Positions give geographic context only. They do not identify excavations or establish settlement at the selected date.</p>
+<a href="sources.html#drylands">Research, map data and reuse terms</a></section>
+<footer><a href="index.html">Tide Atlas home</a><a href="sources.html#credit">Cartography by Salman Akhtar · CC BY 4.0</a></footer>
+</main>
+<dialog id="modal"><div id="dialogBody"></div></dialog><div id="toast" hidden role="status"></div>
+<script type="module" src="drylands.js?v=1"></script></body></html>

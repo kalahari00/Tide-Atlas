@@ -1,0 +1,29 @@
+// Coordinates here centre a regional explanation, not an excavation.
+export const arabia=[
+ ['athelah','Umm Athelah',49.275,23.21,1.25,'A lake with an outlet','A delta and a valley suggest that a lake once filled this hollow and spilled eastward. Compare the three proposed lake surfaces below. The breach may date to a humid interval in the early Holocene or an earlier wet phase. Its age is unresolved.','Zaki et al. (2025)','https://doi.org/10.1038/s43247-025-02224-1'],
+ ['samim','Umm as Samim',55.9,21.65,4.6,'A depression divided by dunes','Water draining the Hajar reaches a salt flat in the eastern Empty Quarter. The dark core and broader shaded lowland show two terrain contours. Dunes separate several flats within this region. A single lake covering it all would require independent evidence.','Smith (1982)','https://pubs.usgs.gov/of/1982/0387/report.pdf#page=10'],
+ ['matti','Sabkhat Matti',51.8,23.31,3,'Where the desert meets the Gulf','This long salt flat slopes inland from the coast. A vast drainage area feeds a much smaller lowland. Look for the gap between the Gulf shoreline and the inland basin when the ocean retreats.','Saeed et al. (2020)','https://doi.org/10.3390/hydrology7040094'],
+ ['huqf','Huqf',57.85,20.75,2.65,'A chain of depressions','The Huqf of Oman contains several low basins. The shaded area shows one northern depression. Its modern shape cannot tell us when it last held water or which hollows were connected.','Glennie et al. (1998)','https://eurekamag.com/research/018/408/018408774.php'],
+ ['mundafan','Mundafan',45.32,18.57,1.7,'A lake on the desert margin','Former shorelines and stone tools survive near the southwestern edge of the Empty Quarter. The terrain outline is broader than the minimum Holocene lake extent inferred from deposits. Lake size varied between wet phases.','Crassard et al. (2013)','https://doi.org/10.1371/journal.pone.0069665'],
+ ['batin','Wadi al-Batin',46.72,29.32,5,'An alluvial fan across three countries','From Hafr al-Batin, follow the valley northeast toward Kuwait and Iraq. Where its slope eases, water spreads out and leaves sand and gravel. A fan can preserve the traces of many different channels.','Al-Sulaimi & Pitty (1995)','https://doi.org/10.1016/0037-0738(95)00011-V'],
+ ['sahba','Wadi as-Sahba',49.97,24.19,5,'Gravel ridges in the desert','From Haradh the fan spreads toward Qatar. Hard gravel in abandoned channels can resist erosion and eventually stand higher than the surrounding plain.','Matter et al. (2016)','https://doi.org/10.1016/j.geomorph.2016.07.013'],
+ ['dawasir','Wadi ad-Dawasir',46.21,20.49,8,'Runoff from the Asir highlands','Freshwater shells and sediments record wet intervals in the Dawasir and Tathlith system around 7,900–4,000 years ago. The paths through modern dunes are especially uncertain.','Matter et al. (2016)','https://doi.org/10.1016/j.geomorph.2016.07.013'],
+ ['najran','Najran',44.93,17.69,4.5,'The southwestern margin','A gravel fan opens out from the highlands along the desert margin. Water could sink into the gravel or pool behind younger dunes.','UN-ESCWA & BGR (2013)','https://waterinventory.org/sites/waterinventory.org/files/chapters/Chapter-11-Wajid-Aquifer-System-web.pdf#page=13'],
+ ['nejd','Dhofar Nejd',53.52,19.04,5,'North from the Arabian Sea','Just inland of the coastal mountains, wadis cross the plateau north toward a gravel plain and the dunes of the Empty Quarter.','Rose et al. (2011)','https://doi.org/10.1371/journal.pone.0028239'],
+ ['hajar','Hajar foothills',57.46,21.79,5,'Where alluvial fans merge','At the foot of the mountains in Oman, gravel spreads across the lowlands in overlapping fans. Several generations of deposits survive.','Blechschmidt et al. (2009)','https://doi.org/10.1016/j.geomorph.2009.04.002'],
+ ['hadramawt','Wadi Hadramawt',48.64,15.94,5,'Through Yemen’s valleys','Tributaries converge on a narrow eastward valley near Shibam. Flood deposits bury older soils. The terrain grid misses some canyon connections toward Wadi Masila.','Berger et al. (2012)','https://doi.org/10.1016/j.quaint.2011.10.037'],
+ ['gulf','Ur-Schatt valley',52.9,26.44,14,'Beneath the Persian Gulf','When sea level fell, the river could continue beyond today’s coast. Follow the dashed channel across the exposed shelf. The smaller pools are terrain hollows filled to their outlets.','Explore the Gulf in detail','rose.html'],
+ ['plain','Tigris & Euphrates',45.3,32.1,10,'Above the ancient coast','Rivers from Anatolia and the Zagros crossed the alluvial plain toward the exposed Gulf. Sediment has changed the river channels and the coast since then.','See Rose’s original map','https://www.academia.edu/figures/1648631/figure-2-new-light-on-human-prehistory-in-the-arabo-persian']
+]
+// Rounded centres group figure references geographically. Some entries
+// describe survey districts and some describe several places.
+export const clusters=[
+ [[1],44.25,36.75,'Baradost foothills'],[[2,3,4,5],47.2,34.4,'Kermanshah'],[[6,7,8],48.35,33.5,'Khorramabad'],
+ [[9],49.86,31.83,'Izeh'],[[10,12],51.4,30.3,'Dasht-e Rostam'],[[11],51.55,32.5,'Isfahan region'],
+ [[13],52.85,29.95,'Marvdasht'],[[14,15],53.35,28.8,'Khafr and Jahrom'],[[16],52.1,28,'Jam-o-Riz'],
+ [[17],57.1,26.8,'Kuhestak'],[[18],60.4,25.45,'Konarak'],[[19],51,26,'Qatar'],[[20],52.3,24,'Abu Dhabi coast'],
+ [[21,22,23],56,25,'Hajar foothills'],[[24],58.5,23.5,'Muscat'],[[25,26],57.5,20,'Huqf and Duqm'],[[27],54,18,'Dhofar'],
+ [[28],52.5,16.5,'Mahra'],[[29,30],49,16,'Hadramawt'],[[31],47,15.5,'Shabwa'],[[32],44,15.5,'Yemeni highlands'],
+ [[33],43,15,'Tihama'],[[34],45,20,'Faw area · uncertain'],[[35],39.5,21.5,'Jeddah region'],[[36],44,20,'Tathlith and Dawasir'],
+ [[37],45.5,24.5,'Dawadmi to Riyadh'],[[38],49,23.5,'Yabrin and Sahba'],[[39],41,28,'Northern survey region'],[[40],35.15,32.7,'Mount Carmel and Lower Galilee']
+]
