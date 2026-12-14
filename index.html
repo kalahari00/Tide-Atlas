@@ -49,7 +49,7 @@
 if(['region','event','age','info','pulse'].some(k=>new URLSearchParams(location.search).has(k)))location.replace('atlas.html'+location.search+location.hash)
 </script>
 <meta name="author" content="Salman Akhtar">
-<meta name="description" content="Explore coastlines through three ice ages. Follow ancient waterways and settlements from the Sahara and the Persian Gulf to Anatolia, Syria and the Indus Valley.">
+<meta name="description" content="Explore 330,000 years of changing coastlines, ancient rivers and human settlement. Compare the Younger Dryas across regions and export maps with source credits.">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/source-serif-4-500.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -86,7 +86,7 @@ p{font-size:1.06rem;color:var(--mute);line-height:1.65;max-width:64ch}
 .hero-copy p{margin:1.55rem 0 2.15rem;font-size:clamp(1.05rem,1.35vw,1.2rem);line-height:1.6}
 .button{display:inline-flex;justify-content:center;gap:11px;font-weight:600;background:var(--gold);color:var(--night);border-radius:9px;padding:15px 23px;font-size:1.04rem;transition:background .2s}
 .button:hover{color:var(--night);background:#ffe2a5}
-.slide{position:relative;aspect-ratio:38/28;border:1px solid #44616b;isolation:isolate;border-radius:15px;overflow:hidden;background:#0c2838;--cut:51%}
+.slide{position:relative;aspect-ratio:38/28;border:1px solid #44616b;isolation:isolate;border-radius:15px;overflow:hidden;background:#0c2838;--cut:43%}
 .slide canvas,.slice,.slide input,.geo,.marker,.modern,.then{position:absolute;inset:0;width:100%;height:100%}
 .slice{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
 .slide input{appearance:none;background:transparent;cursor:ew-resize;margin:0;opacity:0;touch-action:pan-y}
@@ -193,7 +193,6 @@ footer .together{gap:20px}
 footer{padding-bottom:2.5rem}
 .eyebrow{font-size:.76rem}
 }
-.stages{display:block;margin-top:22px;font-size:1rem;color:#a5e1dd;text-decoration:underline;text-underline-offset:4px}
 footer .together{flex-wrap:wrap;row-gap:14px}footer{gap:22px;flex-wrap:wrap}
 .openAtlas{color:var(--gold);border:1px solid #c8a56680;padding:9px 15px;border-radius:8px}
 .hero{padding-block:clamp(36px,4.5vw,70px)}
@@ -216,7 +215,7 @@ footer .together{flex-wrap:wrap;row-gap:14px}footer{gap:22px;flex-wrap:wrap}
 #gulfNote,#chadNote{color:var(--mute);font-size:.91rem;line-height:1.55}
 .finalLink{border-top:1px solid var(--line);padding:34px 0;display:flex;flex-wrap:wrap;gap:5px 32px;align-items:center;justify-content:space-between}
 .finalLink p{margin-top:9px}
-@media(max-width:725px){nav .how{display:none}.tour ol{display:grid;grid-template-columns:1fr 1fr;gap:13px;font-size:.92rem}.hero h1 br{display:none}.hero .eyebrow{font-size:.67rem;letter-spacing:.12em}.hero .button{display:flex}.stages{margin-top:16px;text-align:center}.dates button{font-size:13px}.openAtlas{padding:8px 11px}.hero{padding:27px 0;gap:22px}.hero-copy p{margin:14px 0 18px}.hero h1{font-size:clamp(30px,8.9vw,49px)}.interlude{padding-block:28px}}
+@media(max-width:725px){nav .how{display:none}.tour ol{display:grid;grid-template-columns:1fr 1fr;gap:13px;font-size:.92rem}.hero h1 br{display:none}.hero .eyebrow{font-size:.67rem;letter-spacing:.12em}.hero .button{display:flex}.dates button{font-size:13px}.openAtlas{padding:8px 11px}.hero{padding:27px 0;gap:22px}.hero-copy p{margin:14px 0 18px}.hero h1{font-size:clamp(30px,8.9vw,49px)}.interlude{padding-block:28px}}
 @media(max-width:366px){.tour ol{grid-template-columns:1fr}.brand{font-size:1.35rem}.openAtlas{font-size:13px;padding:7px}}
 .localGuide{min-width:0;container-type:inline-size}
 .localMap{aspect-ratio:8/5;position:relative;border-radius:12px;overflow:hidden;background:#102b39;border:1px solid var(--line)}
@@ -236,10 +235,10 @@ footer .together{flex-wrap:wrap;row-gap:14px}footer{gap:22px;flex-wrap:wrap}
 .localGuide figcaption span{display:block;margin-top:5px;min-height:3.04em}
 .localMap:not([hidden])+figcaption:after{content:'Approximate locations on modern terrain · Present-day rivers';display:block;font-size:.82rem;color:#9fb9c4;margin-top:7px}
 @media(min-width:726px){.tour ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 28px}}
-@media(max-width:1050px){nav .regionNav{display:none}}
 @media(max-width:450px){.localGuide figcaption span{min-height:4.56em}}
 </style>
 <link rel="stylesheet" href="site-photos.css">
+<link rel="stylesheet" href="home-guide.css">
 </head>
 <body>
 <svg aria-hidden="true" style="display:none"><defs>
@@ -247,18 +246,52 @@ footer .together{flex-wrap:wrap;row-gap:14px}footer{gap:22px;flex-wrap:wrap}
 <symbol id="play" viewBox="0 0 24 24"><path d="M7 5.8a1 1 0 011.5-.9l10.3 6.2a1 1 0 010 1.8L8.5 19.1a1 1 0 01-1.5-.9z" fill="currentColor"/></symbol>
 </defs></svg>
 <div class="wrap">
-<nav aria-label="Main navigation">
+<nav class="mainNav" aria-label="Main navigation">
 <a href="index.html" class="brand"><img src="logo.svg" alt="">Tide Atlas™</a>
-<div><a href="#guide" class="how">Start here</a><a href="#deserts" class="how">Sahara &amp; Arabia</a><a href="#anatolia" class="how regionNav">Anatolia &amp; Syria</a><a href="#indus" class="how regionNav">Indus Valley</a><a href="sources.html" class="how">Sources</a><a class="openAtlas" href="atlas.html">Global atlas →</a></div>
+<div class="navItems">
+<details id="exploreMenu">
+<summary>Explore</summary>
+<div class="destinations">
+<section><h2>Explore the atlas</h2>
+<a href="atlas.html">Global atlas</a>
+<a href="#regions">World overview</a>
+<a href="#guide">Guided tour</a>
+<a href="#dryas">Younger Dryas</a>
+<a href="settlement.html#compare">Water and the first cities</a>
+<a href="submerged.html#explore">Submerged places</a>
+<a href="photos.html">Site photographs</a>
+<a href="sources.html">Sources and papers</a>
+<a href="#author">Author and map credits</a></section>
+<section><h2>Regional maps</h2>
+<a href="atlas.html?region=sunda">Sundaland</a>
+<a href="rose.html">Persian Gulf</a>
+<a href="arabia.html">All Arabia</a>
+<a href="sahara.html">Green Sahara</a>
+<a href="anatolia.html">Anatolia and Syria</a>
+<a href="indus.html">Indus Valley</a>
+<a href="gateways.html">Black Sea</a>
+<a href="east-asia.html">Sea of Japan</a>
+<a href="lakes.html#aral">Aral Sea</a>
+<a href="lakes.html#bay">Caspian bay</a></section>
+</div>
+</details>
+<a href="#guide" class="how">Guided tour</a>
+<a href="photos.html" class="how">Gallery</a>
+<a href="sources.html" class="how">Sources</a>
+<a class="openAtlas" href="atlas.html">Global atlas →</a>
+</div>
 </nav>
 <main>
 <section class="hero">
 <div class="hero-copy">
 <div class="eyebrow">330,000 years · Three glacial cycles</div>
 <h1>Where was <br>the coast?</h1>
-<p>Drag the divider across Southeast Asia. About 21,000 years ago, sea level was roughly 134 metres lower. The gold plain joined Sumatra, Java and Borneo to the mainland. Now try any coast in the world.</p>
+<p>Watch coastlines change, trace vanished rivers and explore settlements beside ancient lakes. Choose a date or sea level, then export a map with source credits.</p>
 <a class="button" href="atlas.html"><svg width="22" height="22" stroke="currentColor" fill="none" stroke-width="1.6" aria-hidden="true"><use href="#globe"/></svg>Open the global atlas</a>
-<a href="#guide" class="stages">Take the guided tour ↓</a>
+<div class="heroLinks">
+<a href="#regions"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="m2 5 6-2 8 2 6-2v16l-6 2-8-2-6 2zM8 3v16M16 5v16"/></svg>Ancient landscapes</a>
+<a href="photos.html"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" fill="none" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><circle cx="8" cy="9" r="1.8"/><path d="m3 18 5-5 3 3 5-6 6 7"/></svg>Site photographs</a>
+</div>
 </div>
 <figure>
 <div class="slide" id="slide" aria-busy="true">
@@ -276,15 +309,79 @@ footer .together{flex-wrap:wrap;row-gap:14px}footer{gap:22px;flex-wrap:wrap}
 <div class="then slice"><span class="tag">21,000 years ago</span></div>
 <div class="modern"><span class="tag">Today</span></div>
 <div class="marker"><b><svg width="25" height="25" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 7.5 4 12l4.5 4.5m7-9L20 12l-4.5 4.5"/></svg></b></div>
-<input type="range" min="0" max="100" value="51" id="compare" aria-label="Compare the Sunda Shelf at the last glacial maximum and today" aria-describedby="map-note">
+<input type="range" min="0" max="100" value="43" id="compare" aria-label="Compare the Sunda Shelf at the last glacial maximum and today" aria-describedby="map-note">
 <div id="waiting" role="status" class="map-load">Loading the Sunda Shelf…</div>
 </div>
-<figcaption class="credit" id="map-note"><span class="legend"><strong>Exposed shelf</strong> at −134 m</span><span>Sunda Shelf · Fixed modern terrain</span></figcaption>
+<figcaption id="map-note"><span class="credit"><span class="legend"><strong>Sunda Shelf</strong> · −134 m</span><span>Drag the divider to compare</span></span>
+<span class="sundaNote">When sea level was 134 metres lower, the plain shown in gold joined Sumatra, Java and Borneo to mainland Asia. <a href="atlas.html?region=sunda">Watch it flood in eight stages →</a></span></figcaption>
 </figure>
 </section>
-<section class="tour" id="guide"><div class="eyebrow">The guided tour</div><h2>From a shoreline to a settlement</h2>
-<p>Start with a change you can see, then explore what it might have meant for rivers, lakes and people. Each stop includes a map you can explore.</p>
-<ol><li><a href="#shelves">Exposed shelves</a></li><li><a href="#valley">Rivers and people</a></li><li><a href="#deserts">Deserts and cities</a></li><li><a href="#anatolia">Anatolia &amp; Syria</a></li><li><a href="#indus">Indus Valley</a></li><li><a href="#submerged">Submerged places</a></li><li><a href="#pictures">Site photographs</a></li><li><a href="#flood">Sea-level pulses</a></li><li><a href="#blackSea">Lake levels</a></li><li><a href="#eastAsia">Closed seas</a></li><li><a href="#aral">Changing lakes</a></li></ol></section>
+<section id="regions" aria-labelledby="regionTitle">
+<div class="overviewHead"><div><div class="eyebrow">Ancient landscapes</div><h2 id="regionTitle">Explore by place</h2></div>
+<div id="mapChoices" role="group" aria-label="Places to show" hidden><button type="button" aria-controls="coastsList" aria-pressed="true" data-index="coasts">World coasts</button><button type="button" aria-controls="studiesList" aria-pressed="false" data-index="studies">Regional studies</button><button type="button" aria-controls="sitesList" aria-pressed="false" data-index="sites">Archaeology</button></div></div>
+<div class="overviewGrid"><figure id="overview" hidden>
+<div id="locator"><img src="maps/earth.webp" width="3600" height="1800" loading="lazy" alt="" decoding="async">
+<svg id="leaders" aria-hidden="true"></svg>
+<div role="group" id="locatorPins" aria-label="Preview a place on the map"></div></div>
+<figcaption id="pinReadout" aria-live="polite" aria-atomic="true"><a id="visitPin"></a><span id="pinNote"></span></figcaption>
+</figure>
+<div class="indexLists"><p id="indexHint" hidden>Select a number to preview a place, or choose a name to open its map.</p><section id="coastsList" class="placeIndex" aria-label="World coasts"><h3>World coasts</h3><ol>
+<li><a href="atlas.html?region=sunda" data-lon="108" data-lat="2" data-note="Follow the breakup of a single plain into the islands of Southeast Asia.">Sundaland</a></li>
+<li><a href="atlas.html?region=beringia" data-lon="-170" data-lat="64" data-note="Find the land bridge between Siberia and Alaska.">Beringia</a></li>
+<li><a href="atlas.html?region=dogger" data-lon="2.6" data-lat="55" data-note="Watch the North Sea cover the plain between Britain and Europe.">Doggerland</a></li>
+<li><a href="atlas.html?region=hanish" data-lon="42.97" data-lat="13.17" data-note="Examine the narrow entrance to the Red Sea at Bab el-Mandeb.">Red Sea</a></li>
+<li><a href="atlas.html?region=indus" data-lon="67.47" data-lat="24.15" data-note="Trace the river beyond its present mouth onto the exposed shelf.">Indus delta</a></li>
+<li><a href="atlas.html?region=china" data-lon="122" data-lat="33.7" data-note="Follow possible paths of the Yangtze across the continental shelf.">East China Sea</a></li>
+<li><a href="atlas.html?region=sahul" data-lon="135" data-lat="-16" data-note="Lower the sea between Australia and New Guinea.">Sahul</a></li>
+<li><a href="atlas.html?region=florida" data-lon="-81" data-lat="26" data-note="See how a wider Florida faced the shallow banks of the Bahamas.">Florida</a></li>
+<li><a href="atlas.html?region=amazon" data-lon="-49" data-lat="0" data-note="Explore the broad shelf beyond the river mouth.">Amazon delta</a></li>
+<li><a href="atlas.html?region=patagonia" data-lon="-62" data-lat="-47" data-note="Compare the Atlantic shelf with the steep Pacific coast.">Patagonia</a></li>
+</ol></section>
+<section id="studiesList" class="placeIndex" aria-label="Regional studies"><h3>Regional studies</h3><ol>
+<li><a href="sahara.html?place=chad&amp;age=9000#explore" data-lon="15.6" data-lat="15.5" data-note="Test three outlines of Lake Mega-Chad and follow old drainage channels.">Green Sahara</a></li>
+<li><a href="anatolia.html?place=gobekli&amp;age=11000#explore" data-lon="38.9" data-lat="37.2" data-note="Visit early gathering places and villages along the Euphrates.">Anatolia &amp; Syria</a></li>
+<li><a href="arabia.html#explore" data-lon="47.3" data-lat="21" data-note="Trace ancient waterways and explore 40 places from Jeffrey Rose’s study.">All Arabia</a></li>
+<li><a href="rose.html?age=18000#explore" data-lon="53.2" data-lat="26.7" data-note="Explore a river valley, marshes and possible lakes before the sea returned.">Persian Gulf</a></li>
+<li><a href="gateways.html?scenario=gradual&amp;view=shelf" data-lon="32" data-lat="44.5" data-note="Compare proposed lake levels and the passage through the Bosporus.">Black Sea</a></li>
+<li><a href="indus.html?place=harappa&amp;age=4200#explore" data-lon="72.9" data-lat="30.6" data-note="See how the Indus cities related to rivers and monsoon rainfall.">Indus Valley</a></li>
+<li><a href="lakes.html#aral" data-lon="59.6" data-lat="45.5" data-note="Follow the recorded retreat of the sea and the recovery of its northern basin.">Aral Sea</a></li>
+<li><a href="lakes.html#bay" data-lon="53.5" data-lat="41.1" data-note="See how a dam changed the water supply to Kara-Bogaz-Gol.">Caspian bay</a></li>
+<li><a href="east-asia.html?mode=history" data-lon="135" data-lat="39" data-note="Compare core samples with the four passages to the ocean.">Sea of Japan</a></li>
+<li><a href="settlement.html?region=nile&amp;age=5300#compare" data-lon="32.78" data-lat="25.1" data-note="Compare Nile settlements with the retreat of water in the Sahara.">Nile Valley</a></li>
+<li><a href="settlement.html?region=yellow&amp;age=5000#compare" data-lon="112.8" data-lat="34.6" data-note="Follow changes in the settlement record in the Yiluo Valley.">Yellow River</a></li>
+<li><a href="settlement.html?region=yangtze&amp;age=4800#compare" data-lon="120.0" data-lat="30.4" data-note="Place the Liangzhu dams on the same timeline as five other regions.">Lower Yangtze</a></li>
+</ol></section>
+<section id="sitesList" class="placeIndex" aria-label="Archaeology"><h3>Archaeology</h3><ol>
+<li><a href="submerged.html?place=kalambo&amp;age=0#reader" data-lon="31.2" data-lat="-8.6" data-note="Examine a notched wooden joint far older than the atlas timeline.">Kalambo Falls</a></li>
+<li><a href="submerged.html?place=shigir&amp;age=12050#reader" data-lon="60.1" data-lat="57.4" data-note="Compare two dates for a monumental carving preserved in peat.">Shigir Idol</a></li>
+<li><a href="anatolia.html?place=karahantepe&amp;age=10800#reader" data-lon="39.3" data-lat="37.1" data-note="Look across a chamber cut into solid rock.">Karahantepe</a></li>
+<li><a href="indus.html?place=mohenjodaro&amp;age=4250#reader" data-lon="68.1" data-lat="27.3" data-note="Inspect the brickwork of the Great Bath.">Mohenjo-daro</a></li>
+<li><a href="submerged.html?place=kuahuqiao&amp;age=7700#reader" data-lon="120.2" data-lat="30.1" data-note="See a wooden canoe recovered from a coastal wetland.">Kuahuqiao</a></li>
+<li><a href="submerged.html?place=huron&amp;age=9000#reader" data-lon="-82.9" data-lat="44.7" data-note="Explore traces of hunting on a ridge that now lies underwater.">Lake Huron</a></li>
+<li><a href="submerged.html?place=quintero#reader" data-lon="-71.5" data-lat="-32.8" data-note="What can bones recovered off Chile tell us about a lost landscape?">Quintero Bay</a></li>
+<li><a href="submerged.html?place=bouldnor&amp;age=8050#reader" data-lon="-1.5" data-lat="50.7" data-note="See how erosion reveals and threatens traces of woodworking.">Bouldnor Cliff</a></li>
+<li><a href="submerged.html?place=hoyonegro&amp;age=12800#reader" data-lon="-87.4" data-lat="20.3" data-note="Follow a record of human presence into a flooded cave in Mexico.">Hoyo Negro</a></li>
+<li><a href="submerged.html?place=murujuga#reader" data-lon="116.8" data-lat="-20.5" data-note="Investigate the debate over stone finds off Australia’s northwest coast.">Murujuga</a></li>
+</ol></section>
+<div class="indexMore"><a href="atlas.html?sites=1">33 submerged places →</a> <a href="settlement.html#compare">Compare six regions →</a></div>
+</div></div>
+<div class="overviewFoot"><span>Present-day terrain · Approximate locations</span><a href="#guide">Take the guided tour ↓</a></div>
+</section>
+<section class="tour" id="guide" aria-labelledby="tourTitle"><div class="eyebrow">The guided tour</div><h2 id="tourTitle">From a shoreline to a settlement</h2>
+<p>Follow the chapters in order or start with a question of your own. <strong>BP</strong> means “before present.” The timeline counts years back from 1950.</p>
+<ol><li><a href="#shelves">Exposed shelves</a></li>
+<li><a href="#valley">Persian Gulf rivers</a></li>
+<li><a href="#deserts">Green Sahara &amp; Arabia</a></li>
+<li><a href="#dryas">Younger Dryas</a></li>
+<li><a href="#anatolia">Anatolia &amp; Syria</a></li>
+<li><a href="#indus">Indus Valley</a></li>
+<li><a href="#submerged">Submerged places</a></li>
+<li><a href="#pictures">Site photographs</a></li>
+<li><a href="#flood">Sea-level pulses</a></li>
+<li><a href="#blackSea">Black Sea</a></li>
+<li><a href="#eastAsia">Sea of Japan</a></li>
+<li><a href="#aral">Aral Sea &amp; Caspian bay</a></li>
+</ol></section>
 <section class="interlude" id="shelves" aria-label="How to use Tide Atlas">
 <div class="eyebrow shelfTitle">1 &nbsp; / &nbsp; Exposed shelves</div>
 <article>
@@ -304,18 +401,18 @@ footer .together{flex-wrap:wrap;row-gap:14px}footer{gap:22px;flex-wrap:wrap}
 </article>
 </section>
 <section class="story" id="valley">
-<div><div class="eyebrow">2 &nbsp; / &nbsp; Rivers and people</div><h2>What lay beneath the Persian Gulf?</h2>
+<div><div class="eyebrow">2 &nbsp; / &nbsp; Persian Gulf rivers</div><h2>What lay beneath the Persian Gulf?</h2>
 <p>Before the sea returned, rivers crossed a low plain. Which hollows could have held lakes? Where might marshes, springs and camps have been?</p>
-<p>Explore Jeffrey Rose’s Gulf Oasis hypothesis. Try a drier basin, then visit the archaeological sites around the new coast.</p>
+<p>Explore Jeffrey Rose’s Gulf Oasis hypothesis. Start at 18,000 BP (years before 1950), then visit the archaeological sites around the new coast.</p>
 <a class="button" href="rose.html">Before the Gulf flooded →</a>
 <p class="sub"><a href="arabia.html">Explore all Arabia</a> &nbsp; · &nbsp; <a href="rose.html?place=h3&amp;age=7250">Settlement evidence</a></p>
 </div>
 <figure id="gulfPreview"><a id="gulfLink" href="rose.html"><canvas id="gulfSample" width="870" height="506" role="img" aria-label="Possible Gulf basins and river route at 18,000 BP"></canvas></a>
-<div class="dates" role="group" aria-label="Compare the Gulf at three dates"><button data-view="18000" aria-pressed="true">18,000 BP</button><button data-view="11000" aria-pressed="false">11,000 BP</button><button data-view="7500" aria-pressed="false">7,500 BP</button></div>
+<div class="dates" role="group" aria-label="Compare the Gulf at three dates in years before 1950"><button data-view="18000" aria-pressed="true">18,000 BP</button><button data-view="11000" aria-pressed="false">11,000 BP</button><button data-view="7500" aria-pressed="false">7,500 BP</button></div>
 <figcaption id="gulfNote">Explore possible lakes, marshes and a river route on modern terrain.</figcaption></figure>
 </section>
 <section class="story" id="deserts">
-<div><div class="eyebrow">3 &nbsp; / &nbsp; Deserts and cities</div>
+<div><div class="eyebrow">3 &nbsp; / &nbsp; Green Sahara &amp; Arabia</div>
 <h2>Where did people go when the lakes shrank?</h2>
 <p>At its highstand, Lake Mega-Chad spread far into the Sahara. Compare three outlines, then explore rainfall and settlement records from the Atlantic to the Nile.</p>
 <a class="button" href="sahara.html">Explore the Green Sahara →</a>
@@ -328,8 +425,27 @@ footer .together{flex-wrap:wrap;row-gap:14px}footer{gap:22px;flex-wrap:wrap}
 <button data-lake="2" aria-pressed="true">325 m · High</button><button data-lake="1" aria-pressed="false">290 m</button><button data-lake="0" aria-pressed="false">285 m · Low</button></div>
 <figcaption id="chadNote">Compare lake heights above present sea level on the same terrain.</figcaption></figure>
 </section>
+<section class="story dryasStory" id="dryas" aria-labelledby="dryasTitle">
+<div><div class="eyebrow">4 &nbsp; / &nbsp; Younger Dryas</div>
+<h2 id="dryasTitle">When the cold returned, where did people find food?</h2>
+<p>During the Younger Dryas, about <strong>12,900–11,700 BP</strong>, the North Atlantic region cooled sharply. <a href="https://doi.org/10.1073/pnas.2007869117">The timing varied by region</a>. Along the Euphrates in Syria, charred seeds at <a href="anatolia.html?place=abuhureyra&amp;age=12500#reader">Tell Abu Hureyra</a> show a change in what people ate.</p>
+<p>Did families <a href="https://doi.org/10.1191/095968301678302823">sow wild rye</a> or <a href="https://doi.org/10.1179/146141010X12640787648504">gather a wider range of plants</a>? Could less reliable harvests have changed their seasonal routes? The seeds alone cannot tell us how far people traveled.</p>
+<a class="button" href="settlement.html?region=anatolia&amp;age=12500#compare">Compare six regions at 12,500 BP →</a>
+<p class="sub"><a href="anatolia.html?place=abuhureyra&amp;age=12500#dryas">Food and mobility in the Levant</a> &nbsp; · &nbsp; <a href="indus.html?age=12500#dryas">India’s monsoon record</a></p>
+</div>
+<div class="iceStudy">
+<div class="chart-title">Food and settlement along the Euphrates</div>
+<div id="excavation"></div>
+<div class="iceDates" aria-label="Open the settlement timeline at three dates">
+<a href="settlement.html?region=anatolia&amp;age=13000#compare">Before<span>13,000 BP</span></a>
+<a href="settlement.html?region=anatolia&amp;age=12500#compare">During<span>12,500 BP</span></a>
+<a href="settlement.html?region=anatolia&amp;age=11000#compare">After<span>11,000 BP</span></a>
+</div>
+<p>Select a date to see the settlement timeline. By 11,000 BP, villagers at <a href="anatolia.html?place=jerf&amp;age=11000#reader">Jerf el Ahmar</a>, farther up the same river, were grinding wild barley in large quantities.</p>
+</div>
+</section>
 <section class="story" id="anatolia" aria-labelledby="anatoliaTitle">
-<div><div class="eyebrow">4 &nbsp; / &nbsp; Anatolia &amp; northern Syria</div>
+<div><div class="eyebrow">5 &nbsp; / &nbsp; Anatolia &amp; Syria</div>
 <h2 id="anatoliaTitle">What could people build together before cities?</h2>
 <p>At Göbekli Tepe, people carved animals into towering limestone pillars. At nearby Karahantepe, builders cut a room into the hillside, leaving columns of solid rock standing inside. Both projects took planning, skilled hands and cooperation.</p>
 <p>Follow the Euphrates south into Syria. At <a href="anatolia.html?place=jerf&amp;age=11000#reader">Jerf el Ahmar</a>, rows of grinding stones tell a different story of shared work. How did people process so much wild barley?</p>
@@ -342,7 +458,7 @@ footer .together{flex-wrap:wrap;row-gap:14px}footer{gap:22px;flex-wrap:wrap}
 </figure>
 </section>
 <section class="story" id="indus" aria-labelledby="indusTitle">
-<div><div class="eyebrow">5 &nbsp; / &nbsp; The Indian subcontinent</div>
+<div><div class="eyebrow">6 &nbsp; / &nbsp; Indus Valley</div>
 <h2 id="indusTitle">How did the Indus cities manage water?</h2>
 <p>Harappa grew beside an old course of the Ravi. On an island in the Great Rann of Kutch, the people of Dholavira stored water from two seasonal streams. Follow the rivers from the mountains to the Arabian Sea and compare the two cities.</p>
 <p>For a much longer view, travel south to <a href="indus.html?place=attirampakkam#reader">Attirampakkam</a>. People shaped stone tools there more than a million years ago, long before the oldest coastline in this atlas.</p>
@@ -355,30 +471,30 @@ footer .together{flex-wrap:wrap;row-gap:14px}footer{gap:22px;flex-wrap:wrap}
 </figure>
 </section>
 <section class="notes" id="submerged">
-<div><div class="eyebrow">Field guide &nbsp; / &nbsp; 33 places</div><h2>What survives beneath the water?</h2></div>
+<div><div class="eyebrow">7 &nbsp; / &nbsp; Submerged places</div><h2>What survives beneath the water?</h2></div>
 <div><p>Start with a stone-lined well at <a href="submerged.html?place=atlit&amp;age=8500#reader">Atlit-Yam</a>. Compare a buried shoreline in <a href="submerged.html?place=jingtoushan&amp;age=8000#reader">China</a> with the <a href="submerged.html#stone">debated rock terraces</a> off <a href="submerged.html?place=yonaguni#reader">Yonaguni, Japan</a> and in <a href="submerged.html?place=khambhat#reader">India’s Gulf of Khambhat</a>.</p>
 <p>At <a href="submerged.html?place=kalambo&amp;age=0#reader">Kalambo Falls in Zambia</a>, waterlogged sediment preserved two logs fitted together about 476,000 years ago. What would we know about those builders if only their stone tools had survived?</p>
 <p>In the Urals, a bog preserved the faces carved into the <a href="submerged.html?place=shigir&amp;age=12050#reader">Shigir Idol</a>. Compare <a href="submerged.html#wood">three rare finds in wood</a> and see <a href="submerged.html#survival">what flooding can erase or preserve</a>.</p>
 <a class="jump" href="submerged.html#explore">Explore all 33 places →</a> &nbsp; <a class="jump" href="atlas.html?sites=1">Show on the world atlas →</a></div></section>
 <section class="picHome" id="pictures" aria-labelledby="photoHeading">
-<div class="eyebrow">Field guide &nbsp; / &nbsp; In pictures</div>
+<div class="eyebrow">8 &nbsp; / &nbsp; Site photographs</div>
 <div class="picHomeTop"><h2 id="photoHeading">Look closer at the evidence</h2><a class="photoMore" href="photos.html">Browse all site images →</a></div>
 <div class="picGrid" id="picGrid"></div>
 </section>
 <script type="module">import {startPhotos} from './site-photos.js';startPhotos()</script>
 <section class="story" id="flood">
 <div>
-<div class="eyebrow">6 &nbsp; / &nbsp; Sea-level pulses</div>
+<div class="eyebrow">9 &nbsp; / &nbsp; Sea-level pulses</div>
 <h2>How did the sea enter the Persian Gulf?</h2>
 <p>A basin can lie below sea level and still be cut off from the ocean. The water has to reach the lowest pass in the surrounding ridge. Geologists call this a sill.</p>
 <p>In the atlas, seawater reaches a depression in the eastern Gulf at about −83 m. A second depression farther west opens to the sea at about −65 m. Replay each crossing to see the change in ocean access.</p>
-<p>The violet band marks <a href="atlas.html?region=sunda&amp;pulse=1a">Meltwater Pulse 1A</a>. Select a pulse in the atlas to zoom in and replay the rise. Compare it with <a href="gateways.html?scenario=oasis&amp;pulse=gulf2">the later Gulf advance</a>, when rising water spread across a shallow plain.</p>
+<p>The blue band marks the <a href="#dryas">Younger Dryas (YD)</a>. The earlier violet band marks <a href="atlas.html?region=sunda&amp;pulse=1a">Meltwater Pulse 1A</a>. Select a pulse in the atlas to zoom in and replay the rise. Compare it with <a href="gateways.html?scenario=oasis&amp;pulse=gulf2">the later Gulf advance</a>, when rising water spread across a shallow plain.</p>
 <p>What happened to people living on the exposed plain? Archaeologist <a href="rose.html">Jeffrey I. Rose</a> proposed that some may have moved to the new shoreline as water covered the valley.</p>
 <a class="jump" href="rose.html">Explore Rose’s Gulf Oasis</a> &nbsp; <a class="jump" href="gateways.html?scenario=oasis">Replay the flood</a>
 </div>
 <figure>
 <div class="chart-title">Global sea level relative to today</div>
-<svg id="chart" class="chart" viewBox="0 0 520 266" role="img" aria-label="Sea level rose past the eastern Gulf threshold around 13,900 years ago and the central Gulf threshold around 12,400 years ago."></svg>
+<svg id="chart" class="chart" viewBox="0 0 520 266" role="img" aria-label="Sea level rose past the eastern Gulf threshold around 13,900 years ago and the central Gulf threshold around 12,400 years ago. The blue band shows the Younger Dryas from 12,900 to 11,700 BP."></svg>
 <figcaption class="replays">
 <a class="jump" href="atlas.html?event=gulf"><svg width="21" height="21" aria-hidden="true"><use href="#play"/></svg>Replay eastern Gulf</a>
 <a class="jump" href="atlas.html?event=central"><svg width="21" height="21" aria-hidden="true"><use href="#play"/></svg>Replay central Gulf</a>
@@ -390,12 +506,12 @@ footer .together{flex-wrap:wrap;row-gap:14px}footer{gap:22px;flex-wrap:wrap}
 <p><strong>How do the dates compare?</strong> <a href="https://doi.org/10.1016/0012-821X(96)00069-6">Kurt Lambeck’s regional reconstruction</a> places an opening at Hormuz near 14,000 radiocarbon years BP and marine entry into the central basin near 12,500 radiocarbon years BP. Those ages need calibration before comparison with the atlas timeline in calendar years.</p>
 </div>
 <section class="notes" id="blackSea" aria-labelledby="bosporusTitle">
-<div><div class="eyebrow">7 &nbsp; / &nbsp; The Black Sea</div><h2 id="bosporusTitle">How big was the lake?</h2></div>
+<div><div class="eyebrow">10 &nbsp; / &nbsp; Black Sea</div><h2 id="bosporusTitle">How big was the lake?</h2></div>
 <div><p>The Persian Gulf began flooding first. At the Bosporus, evidence of outward flow, marine inflow and a change in lake life points to different moments in the story. How much land disappeared depends on how low the lake stood before seawater arrived.</p><p>Compare <a href="gateways.html?scenario=barrier&amp;bed=-107&amp;view=shelf">three lake levels on the northwest shelf</a> and follow the possible paths of the Danube, Dniester and Dnieper. Then <a href="gateways.html?scenario=gradual&amp;sill=-37">change the sill height</a> to see when water could flow out.</p>
 <a class="jump" href="gateways.html">Explore the Black Sea</a> &nbsp; <a class="jump" href="gateways.html?scenario=gulf">Test a barrier at Hormuz</a></div>
 </section>
 <section class="story" id="eastAsia">
-<div><div class="eyebrow">8 &nbsp; / &nbsp; East Asia</div>
+<div><div class="eyebrow">11 &nbsp; / &nbsp; Sea of Japan</div>
 <h2>Was the Sea of Japan a lake?</h2>
 <p>Four shallow straits connect a deep basin to the surrounding seas. Lower the ocean until the last passage closes, then decide how much water the rivers bring back each year.</p>
 <a class="button" href="east-asia.html">Explore the closed basin</a></div>
@@ -404,7 +520,7 @@ footer .together{flex-wrap:wrap;row-gap:14px}footer{gap:22px;flex-wrap:wrap}
 </section>
 <section class="story" id="aral">
 <div>
-<div class="eyebrow">9 &nbsp; / &nbsp; Changing lakes</div>
+<div class="eyebrow">12 &nbsp; / &nbsp; Aral Sea &amp; Caspian bay</div>
 <h2>Where did the Aral Sea go?</h2>
 <p>In 1960 the Aral Sea covered about 68,900 km². By 2018 only a tenth remained. Follow the retreat, then zoom in on the northern lake that recovered behind the Kok-Aral Dam.</p>
 <a class="button" href="lakes.html#aral">Play the 1960–2018 record</a>
@@ -518,6 +634,7 @@ async function comparison(){
 comparison().catch(()=>{byId('waiting').textContent='The map could not load. Reload the page to try again.'})
 async function chart(){
  const svg=byId('chart')
+ const {dryas}=await import('./younger-dryas.js')
  const all=await (await fetch('record.json')).json()
  const series=all.filter(([age])=>age>=10000 && age<=16000)
  function interp(data,x){
@@ -539,6 +656,7 @@ async function chart(){
    html+='<path d="M'+L+' '+gy+' H'+R+'" stroke="#35525f"/><text x="'+(L-11)+'" y="'+(gy+4)+'" text-anchor="end" fill="currentColor">−'+(-level)+' m</text>'
   }
   html+='<rect x="'+pos(14500)+'" y="'+T+'" width="'+(pos(14000)-pos(14500))+'" height="'+(B-T)+'" fill="#be9eff" fill-opacity=".24" stroke="#cab4ff" stroke-width="1"/><text x="'+pos(14250)+'" y="'+(T+18)+'" text-anchor="middle" fill="#e0d3ff">1A</text>'
+  html+='<rect x="'+pos(dryas.older)+'" y="'+T+'" width="'+(pos(dryas.younger)-pos(dryas.older))+'" height="'+(B-T)+'" fill="#79caff" fill-opacity=".20" stroke="#80c5fa" stroke-width="1"/><text x="'+pos((dryas.older+dryas.younger)/2)+'" y="'+(T+18)+'" text-anchor="middle" fill="#c4e9ff" font-size="'+(mobile?14:11.4)+'">'+(mobile?'YD':'Younger Dryas')+'</text>'
   const path=pathData.map(([a,l])=>pos(a).toFixed(2)+' '+y(l).toFixed(2)).join(' L')
   html+='<path d="M'+path+' V'+B+' H'+L+' Z" fill="url(#area)"/><path d="M'+path+'" fill="none" stroke="#87dcdf" stroke-linejoin="round" stroke-width="2.6"/>'
   for(const age of [16000,14000,12000,10000]){
@@ -549,7 +667,7 @@ async function chart(){
    const px=pos(age),py=y(threshold),cx=px+side*11,cy=py+side*26
    html+='<path d="M'+px+' '+py+'V'+B+'" stroke="#ffce72" stroke-opacity=".65" stroke-dasharray="3 4"/><circle cx="'+px+'" cy="'+py+'" r="5.2" fill="#ffce72" stroke="#081923" stroke-width="2"/><text text-anchor="'+(side===1?'start':'end')+'" x="'+cx+'" y="'+cy+'" fill="#ffce72" font-weight="600">'+name+'<tspan x="'+cx+'" dy="17">−'+(-threshold)+' m</tspan></text>'
   }
-  svg.innerHTML=html+'<text x="'+((L+R)/2)+'" y="'+(h-4)+'" text-anchor="middle" fill="currentColor">Years before present</text>'
+  svg.innerHTML=html+'<text x="'+((L+R)/2)+'" y="'+(h-4)+'" text-anchor="middle" fill="currentColor">Years before 1950 (BP)</text>'
  }
  plot()
  window.addEventListener('resize',plot)
@@ -557,5 +675,6 @@ async function chart(){
 chart().catch(()=>{byId('chart').style.display='none';document.querySelector('#flood .chart-title').textContent='Replay the two modelled crossings'})
 </script>
 <script type="module" src="home.js?tour=2"></script>
+<script type="module" src="home-guide.js"></script>
 </body>
 </html>
