@@ -1,0 +1,38 @@
+.filters,.filters label,#legendPlaces,#legendPlaces span,.seaGuide .jumps{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.filters{gap:10px 22px;margin-bottom:13px;color:var(--sub);font-size:14px}
+.filters select{width:auto;font-size:15px}
+#clear{color:var(--aqua);font-size:14px;text-decoration:underline}
+#total{margin-left:auto;color:var(--gold)}
+#legendPlaces{gap:7px 17px;font-size:13px;padding:12px 17px 1px}
+#legendPlaces span{gap:6px}
+#legendPlaces i{width:12px;height:12px;background:var(--tone);border-radius:50%}
+#detail .tag{display:inline-block;color:var(--tone);font-size:13px;letter-spacing:.06em;font-weight:600;text-transform:uppercase}
+.seaGuide h3{font-size:25px}
+.seaGuide .jumps{padding:0 17px;gap:6px}
+.seaGuide .jumps button{flex:1;font-size:13px;padding:7px 3px}
+.seaGuide .scrub{padding-bottom:10px}
+#pair{display:grid;grid-template-columns:1fr 1fr;gap:3px;background:#102a39}
+#pair figure{margin:0;min-width:0}
+#pair canvas{display:block;width:100%;height:clamp(375px,31vw,550px)}
+#pair figcaption{color:var(--gold);font-size:14px;text-align:center;padding:8px}
+#directory{margin:32px 0;scroll-margin:18px}
+#siteList{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#siteList button{display:grid;grid-template-columns:30px 1fr;align-items:center;gap:3px 11px;white-space:normal;text-align:left;border:1px solid var(--line);background:#102835;min-height:70px}
+#siteList button:hover,#siteList button[aria-pressed=true]{background:#1a3948;border-color:var(--tone)}
+#siteList button small{color:var(--sub);font-weight:400}
+#siteList b{display:grid;place-items:center;border-radius:50%;width:29px;height:29px;grid-row:span 2;background:var(--tone);color:#112131;font-size:14px}
+.seaGuide .story{padding:20px 0 0}
+.seaGuide #when{margin-bottom:0}
+.seaGuide #viewport{height:clamp(375px,34vw,535px)}
+@media(max-width:960px){#siteList{grid-template-columns:1fr 1fr}.seaGuide #viewport{height:clamp(270px,52vw,400px)}.seaGuide #viewport.local{height:clamp(315px,76vw,450px)}}
+@media(max-width:635px){.filters{display:grid;grid-template-columns:1fr 1fr;gap:5px 10px}.filters label{display:block;min-width:0}.filters select{width:100%;font-size:14px;margin-top:3px}#clear{padding:5px;justify-self:start}#siteList{grid-template-columns:1fr}#legendPlaces{gap:6px 11px;padding:9px 10px}#legendPlaces span{font-size:12px}#pair{grid-template-columns:1fr}#pair canvas{height:clamp(175px,50vw,260px)}.seaGuide .jumps{display:grid;grid-template-columns:1fr 1fr;padding:0 12px}.seaGuide .jumps button{min-height:36px}}
+#stone,#survival{scroll-margin:20px}
+#survival{margin:24px 0 38px;padding:clamp(15px,2.4vw,30px);background:#0d2736;border-radius:14px;border:1px solid #325668}
+#survival h2{margin-top:10px}
+#survival p{max-width:950px}
+.cases{display:grid;gap:15px;grid-template-columns:repeat(3,1fr);margin:22px 0}
+.cases a{display:block;color:#d4e2e9;text-decoration:none;border-top:1px solid #436677;padding:12px 0}
+.cases strong{display:block;color:var(--aqua);margin-bottom:6px;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:690px){.cases{grid-template-columns:1fr;gap:0}}
+#wood{scroll-margin:15px}
+.seaGuide #coldBand{left:calc(8px + (100% - 16px)*.4625);width:calc((100% - 16px)*.05)}

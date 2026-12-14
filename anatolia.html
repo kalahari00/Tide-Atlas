@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ancient Anatolia and northern Syria · Tide Atlas</title><meta name="description" content="Map Göbekli Tepe, Karahantepe and the first villages on the Euphrates. Compare ritual architecture, ancient grain processing and changing lakes."><meta name="author" content="Salman Akhtar"><meta name="theme-color" content="#081a26">
+<link rel="canonical" href="https://kalahari00.github.io/Tide-Atlas/anatolia.html"><link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="style.css?atlas=3"><link rel="stylesheet" href="drylands.css?v=4"><link rel="stylesheet" href="place-pages.css?v=1">
+<link rel="stylesheet" href="field.css"><link rel="stylesheet" href="field-chart.css">
+</head><body data-map="anatolia" class="field">
+<header><a class="brand" href="index.html"><img src="logo.svg" alt="">Tide Atlas</a><div class="spacer"></div>
+<a href="atlas.html" id="world">World map</a><button class="gold" id="save" disabled>Export map</button></header>
+<main><div class="lead"><div class="cap">Türkiye &amp; northern Syria &nbsp; / &nbsp; The upper Tigris and Euphrates</div>
+<h1>Before the cities of Anatolia</h1>
+<p>What did it take to carve a pillar, move it and raise it among its neighbors? At Göbekli Tepe and Karahantepe, communities planned and built monumental spaces thousands of years before the first cities. Follow the Euphrates south to explore early evidence for tending and processing grain.</p>
+<nav><a href="anatolia.html?place=abuhureyra&amp;age=13000#reader">Early grain use in Syria →</a>
+<a href="#dryas">Younger Dryas</a><a href="#waterRecord">Climate records</a>
+<a href="settlement.html?region=anatolia#compare" id="compare">Compare six regions</a><a id="other" href="indus.html">Indus Valley</a><a href="submerged.html?place=atlit#explore">Submerged places</a><a href="#methods">Reading the map</a></nav></div>
+<section id="explore" aria-label="Regional atlas">
+<div class="ages" aria-label="Dated research stops"><button data-stop="van" data-age="21000">Ice maximum<small>21,000 BP</small></button><button data-stop="abuhureyra" data-age="12500">Younger Dryas<small>12,500 BP</small></button><button data-stop="gobekli" data-age="11000">Göbekli Tepe<small>11,000 BP</small></button><button data-stop="karahantepe" data-age="10800">Karahantepe<small>10,800 BP</small></button><button data-stop="catalhoyuk" data-age="8600">Çatalhöyük<small>8,600 BP</small></button><button data-stop="hattusa" data-age="3200">Hattusa<small>3,200 BP</small></button></div>
+<div class="layout"><div class="mapWrap">
+<div class="bar" role="group" aria-label="Map guide"><button data-mode="0">Early communities</button><button data-mode="1">Cities &amp; shrines</button><button data-mode="2">Waterways</button><button id="names" aria-pressed="true">Hide names</button></div>
+<div class="overlays"><div class="cap">Survey layers</div>
+<div id="overlayButtons" role="group" aria-label="Additional research overlays"><button data-layer="none">Off</button><button data-layer="sites">Bronze Age</button><button data-layer="mba">Middle</button><button data-layer="lba">Late</button><button data-layer="dates">¹⁴C coverage</button></div>
+<div id="layerLegend"></div></div>
+<div id="viewport"><canvas id="surface" role="img" aria-label="Map Göbekli Tepe, Karahantepe and the first villages on the Euphrates. Compare ritual architecture, ancient grain processing and changing lakes."></canvas><div class="zoom"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="reset">Fit</button></div>
+<div id="mapLabel"></div><div id="loading" role="status">Loading terrain and rivers…</div></div>
+<a class="toNotes" href="#reader" id="toNotes">Read notes ↓</a>
+<div class="readout"><button id="animate" class="gold" disabled>Play</button><strong id="stamp"></strong><span id="era"></span><span id="heightSea"></span></div>
+<div class="scrub"><div class="rail"><i id="coldBand"></i><input type="range" aria-label="Map date in years before present" id="dateSlide" min="0" max="21000" step="1" value="10000"></div><div id="ticks"></div></div>
+<div class="ageTools"><button id="cold">Younger Dryas · 12,900–11,700 BP</button>
+<button id="present">Present day</button></div>
+<div class="layers"><label><input type="checkbox" id="flow" checked><i class="flow"></i>Possible drainage</label>
+<label><input type="checkbox" id="modern" checked><i class="modern"></i>Modern rivers</label>
+<label><input type="checkbox" id="coast" checked>Modern coast</label><label><input type="checkbox" id="only">Only dated matches</label></div>
+<p class="notice"><b>Gold</b> marks your selection. <em>Turquoise</em> marks other entries within their study dates. The Black Sea follows the global terrain model here. <a href="gateways.html">Compare independent lake levels.</a></p>
+<div class="layerInfo"><p id="dataNote"></p><output id="cell"></output></div>
+</div>
+<aside>
+<div id="reader"><label class="pickLabel" for="pick" id="placeLabel">Read the place notes</label><select id="pick"></select></div>
+<div id="detail" aria-live="polite"></div>
+<div id="when"></div><div class="actions"><button id="goDate">Show date</button><button id="zoomHere">Zoom in</button><button id="showAll">Full map</button><a class="toMap" href="#explore">Map ↑</a></div>
+<label class="lock"><input type="checkbox" id="lock">Keep the date when switching places</label>
+<div class="lakeStudy"><div class="cap">Lake experiment</div>
+<label for="basin">Test a basin</label><select id="basin"></select>
+<div id="lakePanel" class="levels"></div><output id="lakeResult"></output>
+<p class="fine">Measure the old lake bed against shoreline traces from near the ice maximum. Heights are in meters above modern sea level. Each test is independent of the map date.</p></div>
+</aside></div></section>
+<section id="dryas"><div><div class="cap">Younger Dryas &nbsp; / &nbsp; about 12,900–11,700 BP</div>
+<h2>What happened when familiar food sources changed?</h2></div>
+<div><p>At the end of the last ice age, warming reversed abruptly around the North Atlantic. The <a href="https://doi.org/10.1073/pnas.2007869117">timing and effects varied across regions</a>. A family moving with the seasons could lose access to a familiar herd or a patch of wild grain even if the species survived elsewhere.</p>
+<p><strong>A hypothesis to explore.</strong> Could changes in the availability of game and edible plants have led some groups to change their seasonal routes, return more often to reliable water, or tend wild stands of grain? Look for changes in animal bones, seeds and the seasons when people visited each site.</p>
+<p>At Tell Abu Hureyra in Syria, people brought home a different mix of plants as the climate changed. Farther south, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4839398/">gazelle teeth</a> record cooler growing seasons. The researchers suggest some families may have moved more often in search of productive grain stands. Revisiting a camp, staying year-round and moving between seasonal camps leave different traces.</p><div class="jumps"><button data-visit="13500">Before · 13,500 BP</button><button data-visit="12500">During · 12,500 BP</button><button data-visit="11000">After · 11,000 BP</button></div>
+<p class="fine"><a href="indus.html?age=12500&amp;place=fahienreturn#reader">Compare a rainforest shelter in Sri Lanka →</a> &nbsp; <a href="sahara.html?age=12500#explore">See the Sahara at 12,500 BP →</a></p></div></section>
+<section id="waterRecord" class="plotWrap"></section>
+<div class="story"><section id="people"><h2>What can a building tell us about its builders?</h2>
+<article><h3>Planning a space in stone</h3>
+<p>At <a href="anatolia.html?place=gobekli&amp;age=11000&amp;zoom=1#explore">Göbekli Tepe</a>, quarrying, carving and raising large pillars required people to coordinate their work. Their images of animals show a shared visual tradition. The <a href="https://whc.unesco.org/en/list/1572/">monumental enclosures</a> and <a href="https://doi.org/10.34780/efb.v0i2.1012">traces of daily life</a> raise an intriguing question. Who lived on the hill, and who came for particular gatherings?</p></article>
+<article><h3>Carving the room itself</h3>
+<p>At <a href="anatolia.html?place=karahantepe&amp;age=10800&amp;zoom=1#explore">Karahantepe</a>, the columns of Structure AB survive because builders removed the surrounding bedrock. A carved human head faces the interior. The <a href="https://dergipark.org.tr/en/pub/arkeolojiveetnografya/article/909296">excavators also documented how people filled the structure</a>. The sequence preserves decisions about design, use and closure. The meaning of the ceremonies remains open.</p></article>
+<article><h3>Was wild rye deliberately sown?</h3>
+<p>At <a href="anatolia.html?place=abuhureyra&amp;age=13000#reader">Tell Abu Hureyra</a>, <a href="https://doi.org/10.1191/095968301678302823">Hillman and colleagues</a> proposed cultivation by about 13,000 BP. <a href="https://doi.org/10.1179/146141010X12640787648504">A reassessment</a> offered another explanation. As some staples became harder to find, people may have gathered a wider range of wild plants.</p>
+<p>Compare <a href="submerged.html?place=ohalo&amp;age=23000#reader">Ohalo II on the Sea of Galilee</a>, where people processed wild cereals about 23,000 years ago. People can deliberately sow a wild cereal for generations before a visibly domesticated form appears. Identifying the wild plant, showing that people processed it, and demonstrating deliberate sowing each require different evidence.</p></article>
+<article><h3>A row of grinding stones</h3>
+<p>Farther up the Euphrates at <a href="anatolia.html?place=jerf&amp;age=11000#reader">Jerf el Ahmar</a>, villagers set grinding stones in rows inside buildings. They processed wild barley on a large scale and used cereal chaff in walls. This evidence of <a href="https://doi.org/10.1017/S0003598X00062487">organized grain processing</a> overlaps in time with monumental construction in the hills to the north.</p>
+<p>Compare the <a href="https://tastepeler.org/en/research/sanliurfa-neolithic-research-project">Taş Tepeler project</a> with the much later <a href="anatolia.html?place=yazilikaya#reader">Hittite sanctuary at Yazılıkaya</a>. The two traditions are separated by millennia.</p></article></section></div><section id="methods"><h2>Reading the map</h2><p>Choose a group, tap a place or use the arrows to read each entry. Gold follows the selected place. The date buttons set a viewing year within a published study interval. Turn on <b>Only dated matches</b> to hide places outside that interval. A match may date a sample, a building or an archaeological phase. The groups are selective. Missing evidence cannot establish that an area was empty.</p>
+<p>BP means years before 1950. The ocean changes on a linear timeline over modern terrain. Rivers in pale blue follow modern reference courses. Finer lines follow downslope paths on the elevation grid. Runoff, sediment, groundwater, reservoirs and changes in the river course can all alter the paths. Place markers are approximate. The lake buttons test modern basin geometry separately.</p><p>The <a href="https://doi.org/10.5281/zenodo.17128262">LuwianSiteAtlas catalogue</a> and <a href="https://doi.org/10.1038/s41597-025-06241-9">accompanying study</a> include settlements, cemeteries and other finds across western Anatolia and its neighbors. Middle and Late Bronze Age tags overlap at 332 sites. The <a href="https://doi.org/10.5281/zenodo.7107507">Near East Radiocarbon Dates</a> layer shows sampling coverage in Türkiye across periods. Uncalibrated measurements remain separate from the calendar timeline. For more surveys explore the <a href="https://camelab.uchicago.edu/project/anatolian_atlas/">University of Chicago’s Anatolian Atlas</a>.</p><p><a href="sources.html#anatolia">Full data credits, study references and reuse terms →</a></p></section>
+<footer><a href="index.html#guide">Tide Atlas home</a><a href="sahara.html">Green Sahara</a><a href="arabia.html">All Arabia</a><a href="sources.html#credit">Cartography by Salman Akhtar · CC BY 4.0</a></footer></main>
+<dialog id="modal"><div id="dialogBody"></div></dialog><div id="toast" hidden role="status"></div>
+<script type="module" src="field.js"></script></body></html>

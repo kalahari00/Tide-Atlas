@@ -40,4 +40,16 @@
     <loc>https://kalahari00.github.io/Tide-Atlas/settlement.html</loc>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://kalahari00.github.io/Tide-Atlas/indus.html</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kalahari00.github.io/Tide-Atlas/anatolia.html</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kalahari00.github.io/Tide-Atlas/submerged.html</loc>
+    <priority>0.8</priority>
+  </url>
 </urlset>

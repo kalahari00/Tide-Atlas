@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Salman Akhtar"><meta name="theme-color" content="#081a26">
+<title>Submerged places · Where people once lived · Tide Atlas</title>
+<meta name="description" content="Explore submerged villages, tools, ancient shorelines and disputed sites around the world. Compare published evidence with the changing coast from the ice age to today.">
+<link rel="canonical" href="https://kalahari00.github.io/Tide-Atlas/submerged.html">
+<link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css?atlas=3"><link rel="stylesheet" href="drylands.css?v=3">
+<link rel="stylesheet" href="place-pages.css?v=1"><link rel="stylesheet" href="field.css"><link rel="stylesheet" href="submerged.css">
+</head>
+<body class="field seaGuide"><header><a class="brand" href="index.html"><img src="logo.svg" alt="">Tide Atlas</a>
+<div class="spacer"></div><a id="world" href="atlas.html?sites=1">World atlas</a><button class="gold" id="save" disabled>Export map</button></header>
+<main>
+<div class="lead"><div class="cap">Underwater archaeology &nbsp; / &nbsp; A world guide</div>
+<h1>Where people lived before the water rose</h1>
+<p>A well on the seabed can mark a village. A loose tool may have traveled far from where someone used it. Explore the evidence from drowned coasts, caves and lake beds, and see why researchers disagree about some of the most striking finds.</p>
+<nav><a href="submerged.html?place=kalambo&amp;age=0#reader">Kalambo Falls</a><a href="#wood">Preserved wood</a><a href="#stone">Carving natural rock</a><a href="#survival">What survives flooding?</a><a href="#directory">Browse the sites</a><a href="#methods">How to read the evidence</a><a href="indus.html">Indus Valley</a><a href="east-asia.html">East Asia</a><a href="anatolia.html">Anatolia &amp; Syria</a><a href="sources.html#submerged">Sources</a></nav></div>
+<section id="explore" aria-label="Atlas of submerged places">
+<div class="filters"><label>Region <select id="region"><option value="">All regions</option></select></label>
+<label>Evidence <select id="kind"><option value="">All evidence</option></select></label><button id="clear">Clear filters</button><span id="total"></span></div>
+<div class="layout"><div class="mapWrap">
+<div class="bar"><button id="globe">World view</button><button id="local">Selected coast</button><button id="compare">Then &amp; now</button></div>
+<div id="viewport"><canvas id="surface" role="img" aria-label="Approximate numbered locations on changing coastal terrain"></canvas>
+<div class="zoom"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="reset">Fit</button></div>
+<div id="loading">Loading coastlines…</div></div>
+<div id="pair" hidden><figure><canvas id="past" role="img" aria-label="Regional map for the selected date"></canvas><figcaption id="pastLabel"></figcaption></figure>
+<figure><canvas id="now" role="img" aria-label="The same region today"></canvas><figcaption>Present coast</figcaption></figure></div>
+<a id="toNotes" href="#reader" class="toNotes">Read notes ↓</a><div id="legendPlaces"></div>
+<div class="readout"><button id="animate" class="gold" disabled>Play</button><strong id="stamp"></strong><span id="era"></span><span id="heightSea"></span></div>
+<div class="scrub"><div class="rail"><i id="coldBand"></i><input id="slider" type="range" min="0" max="24000" step="1" value="11500" aria-label="Coastline date"></div><div><span>24,000</span><span>16,000</span><span>8,000</span><span>0 BP</span></div></div>
+<div class="jumps"><button data-t="21000">Ice maximum</button><button data-t="12500">Younger Dryas</button><button data-t="8000">8,000 BP</button><button data-t="0">Today</button></div>
+<p class="notice">The slider changes the modeled ocean. Numbers identify places across all periods. A line connects a displaced number to its approximate location. Modern lake outlines, dams, local subsidence and sediment can all make the actual history different.</p>
+</div>
+<aside>
+<div id="reader"><label class="pickLabel" for="pick">Read the evidence</label><select id="pick"></select></div>
+<div id="detail" aria-live="polite"></div>
+<div class="actions"><button id="goDate">Use study date</button><button id="zoomHere">View region</button><a class="toMap" href="#explore">Map ↑</a></div>
+<p class="fine" id="when"></p>
+</aside></div></section>
+<section id="wood" class="story"><section>
+<h2>What would be missing if only stone survived?</h2>
+<p>Wood usually decays. In some waterlogged deposits, low oxygen slows the process enough to preserve a cut surface or even the joint between two logs. These finds let us ask different questions about how early communities built, worked and slept.</p>
+<article><h3>Kalambo Falls · a joint in two logs</h3>
+<p>At the <a href="submerged.html?place=kalambo&amp;age=0#reader">Kalambo River in Zambia</a>, one log fits across another at a deliberately cut notch. The <a href="https://doi.org/10.1038/s41586-023-06557-9">dated deposits</a> place this work at least about 476,000 years ago. A platform, a walkway and a dwelling foundation are among the possibilities. The surviving wood does not reveal a complete cabin.</p>
+<p>This inland discovery shows how water can preserve evidence. Its age is beyond the atlas sea-level record.</p></article>
+<article><h3>Ohalo II · a floor beside the lake</h3>
+<p>At <a href="submerged.html?place=ohalo&amp;age=23000#reader">Ohalo II</a> roughly 23,000 years ago, people arranged grass bedding around a hearth. When lake water covered the camp, it helped preserve <a href="https://doi.org/10.1016/j.jhevol.2005.12.010">worked wood</a> and <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC404215/">the layout of a brush hut</a>. A home becomes visible through the way people organized the floor.</p>
+<p>Residents also <a href="https://www.cambridge.org/core/journals/antiquity/article/abs/new-evidence-for-the-processing-of-wild-cereal-grains-at-ohalo-ii-a-23-000-year-old-campsite-on-the-shore-of-the-sea-of-galilee-israel/3F1C519692D8923D4FD321001CB87359">processed wild grain</a>. Some researchers <a href="https://doi.org/10.1371/journal.pone.0131422">propose small-scale trial cultivation</a>. Compare that interpretation with the much later evidence from <a href="anatolia.html?place=abuhureyra&amp;age=13000#reader">Tell Abu Hureyra in Syria</a>.</p></article></section></section>
+<section class="story" id="stone"><section>
+<h2>Could people have adapted a natural terrace?</h2>
+<p>Imagine a group returning each season to a flat ledge above a bay. The rock already provides a level surface. People might use it as they found it, or cut a foothold, a recess or a channel where they needed one. Only the second possibility requires carving. Either could leave a much smaller trace than a permanent building.</p>
+<article><h3>The question at Yonaguni</h3>
+<p>On <a href="submerged.html?place=yonaguni&amp;view=compare&amp;age=12500#explore">Japan’s westernmost island</a>, sandstone beds and fractures offer natural explanations for straight edges. <a href="https://doi.org/10.4157/ejgeo.15.44">Outcrops on land</a> provide a useful comparison. Which marks underwater, if any, differ from the shapes that rock produces on its own?</p>
+<p>One hypothesis is that travelers made limited changes to a natural feature. Repeated tool marks cutting across the rock’s natural fractures, worked chips in a protected layer, or a securely associated hearth would help test that idea. No construction date is assigned here.</p></article>
+<article><h3>A comparison in bedrock</h3>
+<p>At <a href="anatolia.html?place=karahantepe&amp;age=10800#reader">Karahantepe</a>, builders cut away limestone and left columns standing. At <a href="submerged.html?place=atlit&amp;age=8500#reader">Atlit-Yam</a>, villagers dug into bedrock for water and lined the shaft with stone. The surrounding archaeological evidence helps explain what people did in both places.</p>
+<p>These examples show why the natural origin of the rock and the later use of its surface are separate questions. The comparison does not establish a connection between those communities and Yonaguni.</p></article>
+</section></section>
+<section id="survival"><div class="cap">Preservation and discovery</div><h2>What survives when the sea comes in?</h2>
+<p>A brief stop on a seasonal route might leave only a hearth, scattered flakes and food remains. Waves can strip away the surface. Currents can carry an object away from the material that would have helped date it. Where sediment builds up quickly, the same coastline can disappear beneath a protective layer.</p>
+<div class="cases"><a href="submerged.html?place=bouldnor&amp;age=8050#reader"><strong>Bouldnor Cliff</strong>Peat preserved worked wood. Erosion exposes the remains and puts them at risk.</a>
+<a href="submerged.html?place=jingtoushan&amp;age=8000#reader"><strong>Jingtoushan</strong>Marine sediment buried a shell heap that now lies beneath dry land.</a>
+<a href="submerged.html?place=penghu#reader"><strong>Penghu Channel</strong>A fishing net recovered a human fossil without its original sediment layer.</a></div>
+<p>Empty water on a map may reflect erosion, deep burial or a lack of surveys. It cannot settle whether people lived there. Compare <a href="https://maritimearchaeologytrust.org/projects-research/bouldnor-cliff/">Bouldnor’s underwater excavations</a> with the <a href="https://whitelevy.fas.harvard.edu/publication/atlit-yam-submerged-pre-pottery-neolithic-c-site-carmel-coast-israel-9000-years-under">preserved village at Atlit-Yam</a>.</p></section>
+<section id="directory"><h2>Explore the evidence by place</h2><p>Choose a place to center its coastline and open the reading note. The list follows the filters above.</p>
+<div id="siteList"></div></section>
+<section id="methods"><h2>How do we know people were there?</h2>
+<div class="story"><section>
+<article><h3>Look for the original setting</h3><p>A floor, wall or well preserved with associated tools can show how people used one place. A fossil or artifact recovered in a net can establish a remarkable find while leaving its original layer unknown. A buried shore in a modern field can preserve evidence as valuable as a discovery at sea.</p></article>
+<article><h3>Ask what the date measures</h3><p>A radiocarbon date on wood measures the age of that material. Linking it to a building requires evidence that they belonged together. The study button appears only for a supported reference date in the last 24,000 years. The slider alone cannot date a feature.</p></article>
+<article><h3>Separate the causes of flooding</h3><p>Global sea level rose as ice melted. Land also sank or rose, rivers rebuilt deltas, and some caves filled as groundwater rose. Historical reservoirs and changes in lake levels offer useful comparisons. Each place note describes the setting.</p></article>
+<article><h3>Inspect the disputed claims</h3><p>Regular joints in rock can resemble masonry. An ancient object can turn up beside a much younger deposit. Compare the proposed interpretation with geological alternatives, then ask what an excavation could establish. A marker identifies the subject of a study or claim.</p></article>
+</section></div><p>Positions are rounded for regional study. The maps cannot locate individual structures or guide navigation. BP counts years before 1950. <a href="sources.html#submerged">Sources and cartography →</a></p></section>
+<footer><a href="index.html#guide">Tide Atlas home</a><a href="sahara.html">Green Sahara</a><a href="arabia.html">All Arabia</a><a href="sources.html#credit">Cartography by Salman Akhtar · CC BY 4.0</a></footer>
+</main><dialog id="modal"><div id="dialogBody"></div></dialog><div id="toast" role="status" hidden></div><script type="module" src="submerged.js"></script></body></html>

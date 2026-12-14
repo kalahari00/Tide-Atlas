@@ -2,16 +2,16 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>When the Sahara was green · Tide Atlas</title><meta name="description" content="Watch the coast change as the ice melts. Compare lake highstands, rainfall estimates and the dates of settlements across North Africa."><meta name="author" content="Salman Akhtar">
 <link rel="canonical" href="https://kalahari00.github.io/Tide-Atlas/sahara.html"><link rel="icon" href="logo.svg">
-<link rel="stylesheet" href="style.css?atlas=3"><link rel="stylesheet" href="drylands.css?v=2">
+<link rel="stylesheet" href="style.css?atlas=3"><link rel="stylesheet" href="drylands.css?v=3">
 <link rel="stylesheet" href="place-pages.css?v=1">
 </head>
 <body data-map="sahara"><header><a class="brand" href="index.html"><img src="logo.svg" alt="">Tide Atlas</a>
 <div class="spacer"></div><a href="atlas.html">World map</a><button id="save" class="gold" disabled>Export map</button></header>
 <main>
 <div class="lead"><div class="cap">From the Atlantic to the Nile</div><h1>When the Sahara was green</h1><p>Watch the coast change as the ice melts. Compare lake highstands, rainfall estimates and the dates of settlements across North Africa.</p>
-<nav><a href="#rain">Rainfall records</a><a href="#people">Migration evidence</a><a href="arabia.html" id="otherMap">All Arabia</a><a href="settlement.html" id="compareCities">Compare early cities</a><a href="#methods">Reading the map</a></nav></div>
+<nav><a href="#rain">Rainfall records</a><a href="#people">Migration evidence</a><a href="arabia.html" id="otherMap">All Arabia</a><a href="indus.html" id="indusMap">Indus Valley</a><a href="anatolia.html" id="anatoliaMap">Anatolia &amp; Syria</a><a href="settlement.html" id="compareCities">Compare early cities</a><a href="#methods">Reading the map</a></nav></div>
 <section id="explore" aria-label="Regional atlas">
-<div class="ages" aria-label="Jump to a date"><button data-age="21000">Ice maximum<small>21,000 BP</small></button><button data-age="14500">Rains return<small>14,500 BP</small></button><button data-age="12300">Dry reversal<small>12,300 BP</small></button><button data-age="9000">Green Sahara<small>9,000 BP</small></button><button data-age="5300">Retreat<small>5,300 BP</small></button><button data-age="0">Today<small>0 BP</small></button></div>
+<div class="ages" aria-label="Jump to a date"><button data-age="21000">Ice maximum<small>21,000 BP</small></button><button data-age="14500">Rains return<small>14,500 BP</small></button><button class="dryasPreset" data-age="12500" title="Jump to 12,500 BP within the Younger Dryas, about 12,900–11,700 BP">Younger Dryas<small>12,500 BP</small></button><button data-age="9000">Green Sahara<small>9,000 BP</small></button><button data-age="5300">Retreat<small>5,300 BP</small></button><button data-age="0">Today<small>0 BP</small></button></div>
 <div class="layout">
 <div class="mapWrap">
 <div class="bar"><button id="geo" aria-pressed="true">Landscapes</button><button id="places" aria-pressed="false">Settlement evidence</button><button id="names" aria-pressed="true">Hide names</button></div>
@@ -21,7 +21,8 @@
 </div>
 <a class="toNotes" id="toNotes" href="#reader"></a>
 <div class="readout"><button id="animate" disabled class="gold">Play</button><strong id="stamp"></strong><span id="heightSea"></span></div>
-<div class="scrub"><input type="range" id="dateSlide" aria-label="Calendar years from glacial maximum toward present" min="0" max="21000" step="1" value="12000"><div><span>21,000 BP</span><span>14,000</span><span>7,000</span><span>Today</span></div></div>
+<div class="scrub"><span class="dryasTrack"><i aria-hidden="true"></i><input type="range" id="dateSlide" aria-describedby="dryasRange" aria-label="Calendar years from glacial maximum toward present" min="0" max="21000" step="1" value="12000"></span><div><span>21,000 BP</span><span>14,000</span><span>7,000</span><span>Today</span></div>
+<div class="dryasKey"><span id="dryasRange">Younger Dryas · 12,900–11,700 BP</span><a href="anatolia.html?place=abuhureyra&amp;age=12500#dryas">What happened at Abu Hureyra? →</a></div></div>
 <div class="layers"><label><input type="checkbox" id="flow" checked><i class="flow"></i>Possible drainage</label><label><input type="checkbox" id="modern" checked><i class="modern"></i>Modern rivers</label>
 <label><input type="checkbox" id="wet" checked><i class="wet"></i>Lake tests</label><label><input type="checkbox" id="coast" checked>Modern coast</label><span><i class="shelf"></i>Exposed shelf</span></div>
 <p class="notice"><b>Across North Africa</b> · Lake tests appear in selected evidence windows. A gap means no outline is assigned. The ocean follows a separate global curve.</p>
@@ -40,8 +41,8 @@
 <h2>How much rain fell in the western Sahara?</h2>
 <p>As plants grow, their leaf wax preserves a chemical signature of the water they take up. Wind and rivers carry some of that wax to the Atlantic. Researchers measure hydrogen isotopes in the buried wax to estimate past rainfall on land. Pick a core to compare latitudes, then tap a sample or use the arrow keys on the graph to change the map date.</p>
 <div class="curveTop"><label for="core">Core latitude</label><select id="core"></select><output id="rainValue"></output></div>
-<canvas id="rainChart" tabindex="0" role="img" aria-label="Inferred annual precipitation in millimetres by years BP. Use the left and right arrows to select samples."></canvas>
-<div class="underCurve">Years before 1950 · White dots show annual rainfall estimates in mm/year. The shaded band gives the one-sigma range. The gold line follows the map.</div>
+<canvas id="rainChart" tabindex="0" role="img" aria-label="Inferred annual precipitation in millimetres by years BP. Blue shading marks the Younger Dryas, about 12,900 to 11,700 BP. Use the left and right arrows to select samples."></canvas>
+<div class="underCurve">Years before 1950 · White dots show annual rainfall estimates in mm/year. The teal band gives the one-sigma range. The blue stripe marks the Younger Dryas, about 12,900–11,700 BP. The gold line follows the map.</div>
 <p>One core represents a broad source region. Its rainfall estimate cannot be assigned to a particular campsite or extended across the whole desert. The most recent samples predate the present. <a href="https://doi.org/10.1126/sciadv.1601503">Tierney, Pausata &amp; deMenocal (2017)</a> · <a href="sources.html#rainfall">Download and sources</a></p>
 <a href="#explore">Return to the map ↑</a>
 </section>
@@ -66,6 +67,7 @@
 </div>
 <section id="methods"><h2>Reading the evidence</h2>
 <p>BP counts years before 1950. Drag the linear time control or press Play. The coastline follows the <a href="sources.html#sea-level">Tide Atlas global sea-level series</a> on fixed modern terrain. Gold shows exposed shelf. Drag the map to pan and use Fit to return to the overview.</p>
+<p>The blue stripe marks the <a href="https://doi.org/10.1073/pnas.2007869117">Younger Dryas</a>, a cold interval around the North Atlantic roughly 12,900–11,700 years ago. The <a href="https://doi.org/10.1016/S0277-3791(99)00081-5">dust record off Cap Blanc</a> shows a dry spell within a much longer humid period. Compare <a href="arabia.html?age=12500#explore">Arabia at 12,500 BP</a> and <a href="settlement.html?age=12500#younger-dryas">evidence for human movement</a>.</p>
 <p>Blue branches follow the slope of modern terrain. The model lets small hollows fill by up to 15 m and allows larger basins to trap runoff. It cannot tell us whether a channel carried water at the selected date. Dunes can redirect paths. Narrow valleys can disappear in the roughly 2 km grid.</p>
 <p><strong>What changes with time?</strong> The coastline moves continuously. Lake outlines switch between separate terrain tests at the dates described in the <a href="sources.html#sahara-water">evidence guide</a>. A disappearing outline can mean a gap in the record. Switch each lake on independently to test different levels.</p>
 <p><strong>Settlement evidence.</strong> The markers locate places discussed in the studies. Select a time interval to jump to its middle. Bright orange markers indicate the highlighted period, and muted markers give the other locations for comparison. People may have lived there at other times.</p>
@@ -74,4 +76,4 @@
 <footer><a href="index.html">Tide Atlas home</a><a href="sources.html#credit">Cartography by Salman Akhtar · CC BY 4.0</a></footer>
 </main>
 <dialog id="modal"><div id="dialogBody"></div></dialog><div id="toast" hidden role="status"></div>
-<script type="module" src="drylands.js?v=3"></script></body></html>
+<script type="module" src="drylands.js?v=4"></script></body></html>

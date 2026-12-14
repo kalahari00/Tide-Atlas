@@ -7,6 +7,7 @@ import {placeNotes} from './rose-notes.js'
 import {addArrows} from './place-pages.js'
 import {gulfWater} from './gulf-water.js'
 import {contains} from './rose-landscapes.js'
+import {inDryas,dryasBand} from './younger-dryas.js'
 
 const $=id=>document.getElementById(id)
 const key=document.body.dataset.map,arab=key==='arabia',canvas=$('surface'),vp=$('viewport')
@@ -152,6 +153,7 @@ function options(){
 }
 function arabTime(t){
  if(t>=15000)return ['At the glacial low','The Gulf plain is exposed. Desert channels preserve clues from other, wetter intervals.']
+ if(inDryas(t))return ['The Younger Dryas','Follow the rising sea across the Gulf plain. The blue stripe marks the North Atlantic cold interval. Dating a stream or lake in Arabia takes local evidence.']
  if(t>=9000)return ['A rising Gulf','As the ocean entered the Gulf, inland basins still depended on rain, runoff and evaporation.']
  if(t>=5000)return ['Wetter intervals','Freshwater deposits in Arabia record renewed runoff in the early and middle Holocene.']
  return ['A changing desert','Many wadis flow intermittently today. Gravel fans and lake sediments can outlast the water that formed them.']
@@ -165,7 +167,9 @@ function draw(){
  $('stamp').textContent=age?fmt(age)+' BP':'Today'
  $('heightSea').textContent='Sea '+val(o.level,1)+' m'
  $('dateSlide').value=21000-age
- $('dateSlide').setAttribute('aria-valuetext',age?age+' years before 1950':'Present')
+ const cold=inDryas(age)
+ $('dateSlide').setAttribute('aria-valuetext',age?age+' years before 1950'+(cold?', Younger Dryas':''):'Present')
+ $('dryasRange').classList.toggle('within',cold)
  document.querySelectorAll('[data-age]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.age===age))
  const [title,note]=arab?arabTime(age):extra.phase(age)
  if($('epoch').dataset.phase!==title){
@@ -174,6 +178,8 @@ function draw(){
  if(!arab)extra.update(age,selected,o.landscape)
  if(!playing&&!moving){
   if($('otherMap'))$('otherMap').href=(arab?'sahara.html':'arabia.html')+'?age='+age
+  $('indusMap').href='indus.html?age='+age+'#explore'
+  $('anatoliaMap').href='anatolia.html?age='+age+'#explore'
   if($('compareCities'))$('compareCities').href=age<=15000?'settlement.html?age='+age:'settlement.html'
   const u=new URLSearchParams({age,place:selected[0]})
   if(markerMode)u.set('mode','places')
@@ -231,6 +237,10 @@ function localLake(){
 function stop(){playing=false;$('animate').textContent='Play';refresh()}
 function go(t){stop();age=clamp(Math.round(t),0,21000);refresh()}
 function bind(){
+ const [startPct,widthPct]=dryasBand({left:0,right:100,past:+$('dateSlide').max,recent:0})
+ const track=$('dateSlide').parentElement
+ track.style.setProperty('--band-start',startPct+'%')
+ track.style.setProperty('--band-width',widthPct+'%')
  updatePicker=addArrows($('pick'),$('reader'))
  $('pick').onchange=()=>{
   const p=points[$('pick').selectedIndex]
@@ -300,7 +310,7 @@ try{
  for(const [id,b] of Object.entries(basins))if(b.levels.length===3&&q.has(id)&&Number.isInteger(+q.get(id))&&+q.get(id)>=-1&&+q.get(id)<3)levelChoice[id]=+q.get(id)
  if(q.get('water')==='off')$('wet').checked=false
  if(arab)localLake()
- else extra=await (await import('./sahara.js')).setup({$,basins,levelChoice,refresh,go,closeup,group})
+ else extra=await (await import('./sahara.js?v=2')).setup({$,basins,levelChoice,refresh,go,closeup,group})
  bind();group(markerMode,q.get('place'));fit()
  if(['x','y','span'].every(k=>q.has(k)&&Number.isFinite(+q.get(k)))){
   view={lon:clamp(+q.get('x'),arab?31:-20,arab?63:38),lat:clamp(+q.get('y'),8,39),span:clamp(+q.get('span'),.83,arab?63:94)};auto=false

@@ -1,8 +1,35 @@
 import {readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
-import {activeAt,dateFromQuery,events,extent,focus,full,regions,civil} from '../settlement.js'
-assert.equal(regions.length,4)
-assert.equal(events.length,14)
+import {activeAt,dateFromQuery,events,extent,focus,full,regions,civil,regionKeys,regionOrder,timelineQuery,noteAt,mapFor,youngerDryas} from '../settlement.js'
+assert.equal(regions.length,6)
+assert.equal(events.length,26)
+assert.equal(new Set(regionKeys).size,regions.length)
+assert.equal(new Set(events.map(e=>e.label)).size,events.length)
+assert.deepEqual(regionOrder(-1),[0,1,2,3,4,5])
+assert.deepEqual(regionOrder(4),[4,0,1,2,3,5])
+assert.deepEqual(regionOrder(5),[5,0,1,2,3,4])
+for(const [key,first] of [['indus',4],['anatolia',5]]){
+ for(const age of [0,3500,4200,5300,8000,12500,15000]){
+  assert.deepEqual(timelineQuery('?region='+key+'&age='+age),{age,first})
+  assert.equal(mapFor(key,age),key+'.html?age='+age+'#explore')
+ }
+}
+assert.deepEqual(timelineQuery('?region=indus'),{first:4,age:4450})
+assert.deepEqual(timelineQuery('?region=anatolia'),{first:5,age:11000})
+assert.deepEqual(timelineQuery('?region=unknown'),{first:-1,age:5300})
+assert.equal(noteAt(4200,4).label,'Urban Harappa')
+assert.equal(noteAt(4200,5).label,'Lake Nar dry spell')
+assert.equal(noteAt(0,4),undefined)
+assert.equal(noteAt(12500,5).label,'Tell Abu Hureyra')
+assert.equal(noteAt(11000,5).label,'Göbekli Tepe')
+assert.equal(noteAt(9000,5).label,'Çatalhöyük East')
+assert.equal(noteAt(3300,5).label,'Hattusa')
+assert.equal(noteAt(7000,4).label,'Mehrgarh burials')
+assert.equal(noteAt(5000,4).label,'Early Harappa')
+assert.equal(noteAt(3500,4).label,'Later Harappa')
+assert.deepEqual(extent(youngerDryas,full),{left:14,width:8})
+assert.equal(extent(youngerDryas,focus),null)
+assert.ok(youngerDryas.older>youngerDryas.anchor&&youngerDryas.anchor>youngerDryas.younger)
 assert.equal(dateFromQuery(null),5300)
 assert.equal(dateFromQuery(''),5300)
 assert.equal(dateFromQuery('missing'),5300)
@@ -28,7 +55,7 @@ for(const e of events){
  }
 }
 const selected=age=>activeAt(age).map(e=>e.label)
-assert.deepEqual(selected(5300),['Hierakonpolis','Uruk','Yangshao growth'])
+assert.deepEqual(selected(5300),['Hierakonpolis','Uruk','Yangshao growth','Khambhat highstand'])
 assert.ok(selected(4850).includes('Liangzhu dams'))
 assert.ok(selected(4850).includes('Liangzhu city'))
 assert.equal(selected(7000).includes('Uruk'),false)
@@ -43,4 +70,10 @@ for(const [,key] of read('settlement.js').matchAll(/\$\('([^']+)'\)/g))assert.ok
 assert.ok(html.includes('sources.html#sea-level'))
 assert.ok(html.includes('sahara.html'))
 assert.ok(html.includes('arabia.html'))
-console.log('Settlement chronology verified across four regions, both scales and 14 dated evidence bands.')
+assert.deepEqual(selected(11000).filter(s=>s.includes('Tepe')||s.includes('Ahmar')),['Göbekli Tepe','Jerf el Ahmar'])
+for(const key of ['indus','anatolia']){
+ assert.ok(html.includes('data-map="'+key+'"'))
+ assert.ok(html.includes(key+'.html?age=12500#explore'))
+}
+for(const site of ['abuhureyra','jerf'])assert.ok(html.includes('anatolia.html?place='+site+'&amp;age='))
+console.log('Settlement chronology verified across six regions, 26 evidence bands, two scales, Younger Dryas and dated map links.')

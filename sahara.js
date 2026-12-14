@@ -1,7 +1,14 @@
 import {json} from './terrain.js?atlas=3'
 import {fmt} from './time.js?pulses=1'
-import {levels,nearest,phase} from './sahara-model.js'
+import {levels,nearest,phase as regionalPhase} from './sahara-model.js'
+import {dryas,dryasBand,shadeDryas,inDryas} from './younger-dryas.js'
 const doi='https://doi.org/'
+// The North Atlantic marker ends slightly before the first automatic Chad lake test.
+function phase(t){
+ if(inDryas(t))return ['The Younger Dryas','Dust off Cap Blanc records a drier spell. Compare the four <a href="#rain">rainfall records</a> to see how the estimates differ across latitudes.']
+ if(t<dryas.younger&&t>11500)return ['After the Younger Dryas','The cold interval in the North Atlantic has ended. The first dated Lake Mega-Chad highstand window on this map begins at 11,500 BP.']
+ return regionalPhase(t)
+}
 const features=[
  ['chad','Lake Mega-Chad',15.6,15.5,17,'A shoreline across the desert','High beaches and dated sediments record a vast lake that connected the Chad and Bodélé basins. Compare the 325 m test with the smaller southern lake after the northern basin was cut off.','Armitage et al. (2015)',doi+'10.1073/pnas.1417655112'],
  ['shati','Wadi ash Shati',13.9,27.4,3,'A salt lake in Fezzan','A core records changes in salinity from about 7,400 to 5,300 BP. The high test approximates the scale of the Holocene playa. A far larger lake existed in an earlier interglacial.','Drake et al. (2018)',doi+'10.1016/j.quascirev.2018.09.042'],
@@ -86,6 +93,11 @@ export async function setup({$,basins,levelChoice,refresh,go,closeup,group}){
   c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h)
   const x=u=>52+(w-73)*(1-u/21000),max=Math.ceil(Math.max(...series.samples.map(a=>a[3]))/1000)*1000
   const y=v=>h-29-(h-50)*v/max
+  plot.coords={left:x(21000),right:x(0),past:21000,recent:0,y,hi:max,lo:0}
+  shadeDryas(plot)
+  const [start,width]=dryasBand(plot.coords)
+  c.font='600 12px DM, sans-serif';c.textAlign='center';c.fillStyle='#a8dcff'
+  c.fillText(w<520?'Younger Dryas':'Younger Dryas · 12,900–11,700 BP',start+width/2,14)
   c.font='12px DM, sans-serif';c.lineWidth=1;c.textAlign='right';c.fillStyle='#b1cbd7'
   for(let v=0;v<=max;v+=max/4){
    c.strokeStyle='#91b0bb38';c.beginPath();c.moveTo(52,y(v));c.lineTo(w-20,y(v));c.stroke();c.fillText(fmt(v),44,y(v)+4)
@@ -101,7 +113,7 @@ export async function setup({$,basins,levelChoice,refresh,go,closeup,group}){
   c.stroke()
   c.fillStyle='#f5fded'
   for(const [a,v] of series.samples){c.beginPath();c.arc(x(a),y(v),2,0,Math.PI*2);c.fill()}
-  c.strokeStyle='#ffd080';c.lineWidth=1.5;c.beginPath();c.moveTo(x(t),7);c.lineTo(x(t),h-28);c.stroke()
+  c.strokeStyle='#ffd080';c.lineWidth=1.5;c.beginPath();c.moveTo(x(t),y(max));c.lineTo(x(t),h-28);c.stroke()
   const point=nearest(series.samples,t)
   if(point){
    const [a,v,lo,hi]=point

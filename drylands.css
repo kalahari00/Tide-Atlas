@@ -103,3 +103,19 @@ footer{justify-content:space-between;padding:32px 0 42px}
  .toMap{display:block;font-size:13px;align-self:center;white-space:nowrap;margin:0 4px}
  #testBasin,#pick,#core{font-size:16px}
 }
+/* Shared climate marker on the two regional shorelines. */
+:is([data-map=arabia],[data-map=sahara]) .dryasPreset{border-color:#609aca;color:#bde6ff;background:#15364f;white-space:normal}
+:is([data-map=arabia],[data-map=sahara]) .dryasPreset small{color:#aad9f5}
+:is([data-map=arabia],[data-map=sahara]) .dryasPreset:is(:hover,[aria-pressed=true]){background:#215276;border-color:#91d6ff;color:white}
+:is([data-map=arabia],[data-map=sahara]) .dryasPreset[aria-pressed=true]{box-shadow:inset 0 0 0 1px #91d6ff}
+:is([data-map=arabia],[data-map=sahara]) .dryasTrack{display:block;position:relative;padding:2px 0}
+:is([data-map=arabia],[data-map=sahara]) .dryasTrack i{position:absolute;inset:0 8px;pointer-events:none}
+:is([data-map=arabia],[data-map=sahara]) .dryasTrack i::before,
+:is([data-map=arabia],[data-map=sahara]) #dryasRange::before{content:'';display:inline-block;background:#79caff45;border-inline:1px solid #79caff}
+:is([data-map=arabia],[data-map=sahara]) .dryasTrack i::before{position:absolute;height:100%;left:var(--band-start);width:var(--band-width);box-sizing:border-box}
+:is([data-map=arabia],[data-map=sahara]) .dryasTrack input{position:relative;background:transparent}
+:is([data-map=arabia],[data-map=sahara]) .dryasKey{gap:4px 14px;flex-wrap:wrap;margin-top:7px;font-size:13px;color:#bbdef7}
+:is([data-map=arabia],[data-map=sahara]) #dryasRange{display:inline-flex;align-items:center;gap:7px}
+:is([data-map=arabia],[data-map=sahara]) #dryasRange::before{width:10px;height:14px}
+:is([data-map=arabia],[data-map=sahara]) #dryasRange.within{color:white;font-weight:600}
+:is([data-map=arabia],[data-map=sahara]) #dryasRange.within::before{background:#79caff}

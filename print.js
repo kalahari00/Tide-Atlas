@@ -117,7 +117,35 @@ function describe(o){
   'Modeled coastlines · '+(moving?'Horizontal plate motion':'Fixed terrain')+(o.boundaries?' · Modern plate boundaries':'')
  ]
  let label=when+'   ·   '+sea+' relative to present'
- if(o.landscape){
+ if(o.underwater){
+  const u=o.underwater
+  const selection=u.points.find(p=>p.id===u.selected)
+  label='Submerged places · '+label
+  lines.push('Study locations across periods · Map date applies only to the ocean')
+  if(selection)lines.push('Selected · '+selection.number+' · '+selection.name+' · '+selection.period)
+  lines.push('Evidence, claims and sources · '+site+'submerged.html#directory')
+  notes.push('Locations are rounded and symbols may be displaced. The sea-level model cannot establish occupation or date local inundation.')
+  for(const p of u.points)notes.push(p.number+' · '+p.name+' · '+p.kind+' · '+p.period+' · '+p.source+' '+p.url+' · '+p.more+' '+p.moreUrl)
+ }else if(o.field){
+  const s=o.field
+  label=s.title+' · '+when+(s.locator?' · Modern locator only':' · '+sea+' relative to present')
+  lines.push('Regional references · '+(s.only?'Dated matches':'Selected group across periods')+' · '+site+'sources.html#'+s.key)
+  if(s.flow||s.modern)lines.push([s.flow?'Possible drainage from terrain':'',s.modern?'Modern river references':''].filter(Boolean).join(' · '))
+  if(s.record){
+   lines.push(s.record.title+' · Independent of ocean date',s.record.credit)
+   notes.push(s.catalog.source,s.catalog.credit,s.catalog.license,s.catalog.units)
+   if(s.record.kind==='land'){
+    lines.push('Hill & LandCover6k · Bates et al. (2025) · doi:10.1371/journal.pone.0313409')
+    notes.push('Dissolved land-use cells. Light ochre for occasional use, green for foraging and fishing, red for farming.')
+   }
+   if(s.record.kind==='bronze')lines.push('Aşınmaz, Mutlu & Zangger (2025) · doi:10.1038/s41597-025-06241-9')
+   if(s.record.kind==='dates')lines.push('Near East Radiocarbon Dates · doi:10.5334/joad.90 · Sampling coverage, all periods')
+  }
+  if(s.lake)lines.push(s.basin+' · '+s.lake.height+' m above modern sea level · Undated terrain test')
+  if(s.locator)notes.push('Older than the atlas curve. Modern coast for orientation only. No sea level is assigned.')
+  notes.push('Rounded place markers. Archaeological evidence may be older or younger than this shoreline. Source links for the displayed research group:')
+  for(const p of s.points)notes.push(p.name+' · '+p.period+' · '+p.source+' '+p.url+(p.moreUrl?' · '+p.more+' '+p.moreUrl:''))
+ }else if(o.landscape){
   const s=o.landscape,arab=s.key==='arabia'
   label=(arab?'Arabia':'North Africa')+' · '+label
   const info=[s.flow?'Potential drainage':'',s.fan?'Alluvial study areas':'',s.low?'Depressions':'',s.modern?'Modern rivers':''].filter(Boolean)
@@ -144,7 +172,7 @@ function describe(o){
  }else{
   lines.push('Modeled coastlines · '+(moving?'Horizontal plate motion':'Fixed terrain')+(o.custom?' · User-selected water level':''))
  }
- if(!o.custom&&!lake)seaCredits(o.age,lines,notes)
+ if(!o.custom&&!lake&&!o.field?.locator)seaCredits(o.age,lines,notes)
  lines.push('Tide Atlas cartography © Salman Akhtar · CC BY 4.0 · '+ccBy,
   'GEBCO Compilation Group (2025), GEBCO 2025 Grid · doi:'+gebco,
   'Natural Earth · Third-party terms and references · '+site+'sources.html')
@@ -199,7 +227,14 @@ function drawCaption(c,g,o,caption,description){
   if(o.level>0&&!o.gray)items.push('Turquoise flooded land')
   if(o.coast)items.push('Modern coast (dashed)')
   if(o.boundaries)items.push('Plate edges (solid)')
-  if(o.rivers)items.push('Modeled channels')
+  if(o.rivers&&!o.field?.locator&&o.level<0)items.push('Modeled channels')
+  if(o.field){
+   const s=o.field
+   if(s.locator)items.push('No ancient coastline assigned')
+   if(s.record?.kind==='land')items.push(o.gray?'Light to dark: occasional, foraging, farming':'Ochre: occasional · Green: foraging · Rose: farming')
+   if(s.record&&s.record.kind!=='land')items.push(s.record.kind==='dates'?'Blue grid: record counts':'Rose grid: site counts')
+   if(s.lake)items.push('Lake test')
+  }
   if(Number.isFinite(o.lakeHeight))items.splice(0,items.length,o.gray?'Mid-gray shelf, light gray lake, dark rim of retreat':'Teal lake, rust rim of retreat, gold exposed shelf', ...(o.rivers?['Dashed channels are modeled']:[]))
   else if(o.gate&&!o.gate.marine&&o.gate.local!=null)items.push(o.gray?'Gray lake':'Teal lake')
   else if(o.water){
@@ -280,7 +315,7 @@ export function openExport(dlg,body,view,options,notice){
    if(!valid())return
    const link=document.createElement('a')
    link.href=URL.createObjectURL(file)
-   link.download='Tide-Atlas-'+(o.custom?'scenario':Math.round(o.age)+'BP')+'-'+Number(o.level.toFixed(1))+'m-'+g.dpi+'dpi'+(gray?'-gray':'')+'.png'
+   link.download='Tide-Atlas-'+(o.custom?'scenario':Math.round(o.age)+'BP')+'-'+(o.field?.locator?'modern-locator':Number(o.level.toFixed(1))+'m')+'-'+g.dpi+'dpi'+(gray?'-gray':'')+'.png'
    body.append(link)
    link.click()
    link.remove()

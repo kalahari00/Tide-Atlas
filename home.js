@@ -99,3 +99,78 @@ if(chad&&'IntersectionObserver' in window){
  },{rootMargin:'450px'})
  observer.observe(chad)
 }else if(chad)chadMap()
+
+// These are location guides. Modern rivers give context for places of different ages.
+// The full maps carry the selected dates and independent shoreline controls.
+const locationViews={
+ anatolia:{
+  view:{lon:38.77,lat:36.70,span:4.9},
+  stops:[
+   ['gobekli','west','Hearths and traces of bead making reveal daily life alongside monumental buildings.'],
+   ['karahantepe','east','In one room, a human head carved out of the wall faces ten columns left standing in the bedrock.'],
+   ['jerf','west','People ground wild barley in large quantities. Did they also sow the grain?'],
+   ['abuhureyra','east','Charred seeds preserve a shift in the plants people gathered as the climate cooled.']
+  ]
+ },
+ indus:{
+  view:{lon:70,lat:27.3,span:17.2},
+  stops:[
+   ['harappa','east','Generations built on the remains of earlier houses, leaving more than 13 metres of deposits.'],
+   ['mehrgarh','west','Tooth enamel from 23 burials helped archaeologists revise the date of an early farming community.'],
+   ['mohenjodaro','east','Builders sealed the Great Bath with natural tar. A well in the next room may have supplied the water.'],
+   ['dholavira','east','Reservoirs stored seasonal runoff. Could boats once have reached the city across today’s salt flats?']
+  ]
+ }
+}
+async function placeMap(figure){
+ const region=figure.dataset.region,{view,stops}=locationViews[region]
+ const panel=figure.querySelector('.localMap')
+ try{
+  const t=await import('./terrain.js?atlas=3')
+  const frame=t.frame(view,576,360)
+  const [,groups,water]=await Promise.all([loadTerrain(t),t.json(region+'-places.json'),t.json(region+'-network.json')])
+  await t.focus(frame,true)
+  t.paint(panel.querySelector('canvas'),frame,{age:0,level:0,terrain:true,coast:true,shelf:false,labels:false,motion:false,
+   annotate(c,f){
+    c.save();c.lineJoin='round';c.lineCap='round';c.beginPath()
+    for(const line of water.modern)line.forEach(([lon,lat],i)=>{
+     if(i)c.lineTo(f.x(lon),f.y(lat))
+     else c.moveTo(f.x(lon),f.y(lat))
+    })
+    c.lineWidth=2.9;c.strokeStyle='#f1fff9b0';c.stroke()
+    c.lineWidth=1.55;c.strokeStyle='#005a84';c.stroke();c.restore()
+   }
+  },1.5)
+  const details=figure.querySelector('figcaption span'),link=figure.querySelector('figcaption a')
+  const pins=stops.map(([id,side,note],i)=>{
+   const p=groups[0].find(place=>place.id===id)
+   const pin=document.createElement('button'),label=document.createElement('span')
+   pin.type='button';pin.className=side
+   label.textContent=p.name;pin.append(label)
+   pin.style.left=100*frame.x(p.lon)/frame.w+'%'
+   pin.style.top=100*frame.y(p.lat)/frame.h+'%'
+   pin.setAttribute('aria-pressed',String(i===0))
+   pin.onclick=()=>{
+    for(const b of pins)b.setAttribute('aria-pressed',String(b===pin))
+    link.href=region+'.html?age='+p.age+'&place='+id+'#reader'
+    link.textContent=p.name+' · '+p.age.toLocaleString('en-US')+' BP →'
+    details.textContent=note
+   }
+   return pin
+  })
+  panel.append(...pins)
+  panel.setAttribute('aria-busy','false')
+ }catch{
+  panel.hidden=true
+  figure.querySelector('.chart-title').textContent='Read a place note'
+ }
+}
+const nearby='IntersectionObserver' in window?new IntersectionObserver(entries=>{
+ for(const e of entries)if(e.isIntersecting){nearby.unobserve(e.target);placeMap(e.target)}
+},{rootMargin:'360px'}):null
+for(const fig of document.querySelectorAll('.localGuide')){
+ const panel=fig.querySelector('.localMap')
+ panel.setAttribute('aria-busy','true');panel.hidden=false
+ if(nearby)nearby.observe(fig)
+ else placeMap(fig)
+}

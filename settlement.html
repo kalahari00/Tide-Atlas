@@ -6,21 +6,21 @@
 <meta name="theme-color" content="#081a26">
 <meta name="author" content="Salman Akhtar">
 <title>Water, migration and the first cities · Tide Atlas</title>
-<meta name="description" content="Compare 15,000 years of changing water, settlement and city growth in the Nile Valley, Mesopotamia, the Yangtze delta and the middle Yellow River.">
+<meta name="description" content="Compare 15,000 years of changing water, settlement and city growth in the Indus Valley, Anatolia, northern Syria, the Nile Valley, Mesopotamia and China.">
 <link rel="icon" href="logo.svg">
 <link rel="stylesheet" href="style.css?atlas=3">
-<link rel="stylesheet" href="settlement.css">
+<link rel="stylesheet" href="settlement.css?v=2">
 </head>
 <body class="history">
 <header>
 <a class="brand" href="index.html"><img src="logo.svg" alt="">Tide Atlas</a><div class="spacer"></div>
-<a class="intro" href="sahara.html">Sahara</a><a class="intro" href="arabia.html">Arabia</a><a class="intro wide" href="atlas.html?region=china">East China</a><a class="intro shade" href="atlas.html">World map</a>
+<a class="intro regional" data-map="indus" href="indus.html#explore">Indus</a><a class="intro regional" data-map="anatolia" href="anatolia.html#explore">Anatolia &amp; Syria</a><a class="intro" href="sahara.html">Sahara</a><a class="intro" href="arabia.html">Arabia</a><a class="intro wide" href="atlas.html?region=china">East China</a><a class="intro shade" href="atlas.html">World map</a>
 </header>
 <main>
 <div class="lead">
-<div class="eyebrow">Settlement history &nbsp; / &nbsp; Four river regions</div>
+<div class="eyebrow">Settlement history &nbsp; / &nbsp; Six regions</div>
 <h1>Water, migration and the first cities</h1>
-<p>Did people gather along rivers as lakes shrank and seas covered coastal plains? Compare the dates when water changed, villages shifted and cities grew. At 5,300 BP, homes were clustering beside the Nile at Hierakonpolis while Uruk expanded in Mesopotamia. What was happening in China?</p>
+<p>Did people gather along rivers as lakes shrank and seas covered coastal plains? Compare the dates of new homes, changing rivers and major building projects. Start with the debate over early grain cultivation in Syria, or see which settlements flourished while Harappa was a city.</p>
 </div>
 <section id="compare" aria-label="Interactive timeline of environmental and archaeological evidence" hidden>
 <div class="timeline">
@@ -28,21 +28,25 @@
 <div class="dateReadout"><strong id="bp"></strong><span id="civil"></span></div>
 <div class="period" role="group" aria-label="Time span"><button id="whole" aria-pressed="true">15,000–0 BP</button><button id="narrow" aria-pressed="false">9,000–3,000 BP</button></div>
 </div>
+<div class="regionOrder"><label for="firstRegion">Show first</label><select id="firstRegion"></select><a href="#evidence">Read evidence ↓</a></div>
 <div class="key"><span class="water">Water &amp; climate</span><span class="village">Settlement</span><span class="city">Cities &amp; public works</span></div>
+<div class="coldKey"><a href="#younger-dryas">Younger Dryas · 12,900–11,700 BP</a><button id="coldJump" type="button">Go to 12,500 BP</button></div>
 <div class="tracks">
-<div class="scale"><strong>Years BP</strong><div class="rail"><div id="ticks" aria-hidden="true"></div><input type="range" id="cursor" min="0" max="15000" step="5" value="9700" aria-label="Comparison date, older to more recent" aria-describedby="instructions"></div></div>
+<div class="scale"><strong id="scaleAge" aria-hidden="true">Years BP</strong><div class="rail"><div id="ticks" aria-hidden="true"></div><input type="range" id="cursor" min="0" max="15000" step="5" value="9700" aria-label="Comparison date, older to more recent" aria-describedby="instructions"></div></div>
 <div class="sea" hidden><div>Global sea level<strong id="metres"></strong></div>
 <div class="strip"><svg id="curve" viewBox="0 0 1000 60" preserveAspectRatio="none" role="img" aria-label="Global mean sea level relative to present, reconstructed using the Tide Atlas record">
 <path id="fill"/><path id="line"/></svg><i id="seaPoint"></i></div>
 </div>
+<div class="coldTrack" aria-hidden="true"><div id="coldBand"></div></div>
 <div id="bands"></div>
 <div class="hairline" aria-hidden="true"></div>
 </div>
-<p id="instructions">Move the slider or select a row for its dates and source. Each band shows the approximate time span of a study finding. A blank space means no interval is shown here.</p>
+<p id="instructions">Move the slider or select a row for its dates and source. Each band shows an approximate interval or dating window. A blank space means no interval is shown here.</p>
 </div>
 <aside id="evidence" aria-label="Selected evidence">
 <div class="snapshot">
 <div class="eyebrow" id="atDate"></div>
+<p id="noLocal" hidden></p>
 <div id="matches" role="group" aria-label="Evidence at this date"></div>
 </div>
 <div class="note" aria-live="polite" aria-atomic="true">
@@ -54,11 +58,19 @@
 </div>
 <div class="mapLinks">
 <p id="linksTitle"></p>
-<div><a id="africa" href="sahara.html">Sahara &amp; Nile →</a><a id="gulf" href="arabia.html">Arabia &amp; Gulf →</a><a id="china" href="atlas.html?region=china">East China →</a></div>
+<div><a id="africa" href="sahara.html">Sahara &amp; Nile →</a><a id="gulf" href="arabia.html">Arabia &amp; Gulf →</a><a id="china" href="atlas.html?region=china">East China →</a><a data-map="indus" href="indus.html#explore">Indus Valley →</a><a data-map="anatolia" href="anatolia.html#explore">Anatolia &amp; Syria →</a></div>
+<a class="backToDates" href="#compare">Back to dates ↑</a>
 </div>
 </aside>
 </section>
 <noscript><p>Enable JavaScript to use the timeline. The evidence and links below can be read without it.</p></noscript>
+<section class="ideas" id="younger-dryas">
+<div><div class="eyebrow">Younger Dryas &nbsp; / &nbsp; 12,900–11,700 BP</div><h2>Who moved as the climate changed?</h2></div>
+<div>
+<p>The blue stripe marks a <a href="https://www.sciencedirect.com/science/article/pii/S0277379122004413">cold interval around the North Atlantic</a>. <a href="https://doi.org/10.1038/ncomms9061">Rainfall changed differently across regions</a>. Toward the end of this interval, people gathered at ‘Ain Mallaha in the Jordan Valley. <a href="https://doi.org/10.1038/s41598-021-90795-2">Tooth enamel</a> suggests some had spent their childhood elsewhere. It leaves open why they moved and whether they traveled seasonally. <a href="https://doi.org/10.1017/ext.2024.4">Large mammals disappeared at different times</a> around the world, often thousands of years apart.</p>
+<div class="dateMaps"><a href="indus.html?age=12500#explore">Indus at 12,500 BP →</a><a href="anatolia.html?age=12500#explore">Anatolia &amp; Syria at 12,500 BP →</a></div>
+</div>
+</section>
 <section class="ideas" id="test">
 <div><div class="eyebrow">Testing the hypothesis</div><h2>Did the population grow, or did people move closer together?</h2></div>
 <div>
@@ -82,6 +94,20 @@
 <p>In southern Mesopotamia between about 5500 and 4000 BCE, <a href="https://www.metmuseum.org/essays/the-ubaid-period-5500-4000-b-c">Ubaid villagers</a> fished and irrigated crops. <a href="https://doi.org/10.1080/15564890600586283">Kennett and Kennett</a> suggest that as sea-level rise slowed, expanding marshes gave communities food and waterways for trade.</p>
 <p><a href="https://www.cambridge.org/core/books/worlds-of-the-indian-ocean/birth-of-the-state/B1C0C980A44DFF3EC38C4FFBBA0F7D12">Uruk expanded</a> from about 3600 BCE. By <a href="https://www.metmuseum.org/essays/uruk-the-first-city">3200 BCE</a>, people there recorded workers’ rations on clay tablets. That urban growth overlapped the concentration of homes at Hierakonpolis, more than a millennium after the earlier surge in Gulf sites.</p>
 <a class="map" href="rose.html?age=7500&amp;place=h3">Explore the Gulf at 7,500 BP →</a></article>
+<article><div class="eyebrow">Indus Valley</div>
+<h3>Where was the river when the cities grew?</h3>
+<p>In present-day Pakistan, <a href="https://doi.org/10.1038/s41598-025-92621-5">tooth enamel from 23 burials</a> places the beginning of Mehrgarh’s early cemetery around 5200–4900 BCE. More than two millennia later, <a href="https://whc.unesco.org/en/tentativelists/1878/">Harappa</a> grew into a city beside the Ravi. People built on top of earlier homes until their settlements formed mounds.</p>
+<p>Farther east, <a href="https://doi.org/10.1038/s41467-017-01643-9">river sands</a> show that the main Sutlej had left the Ghaggar–Hakra valley well before the Indus cities flourished. Did smaller channels still carry water? <a href="https://doi.org/10.1038/s41598-019-53489-4">Another team</a> proposes that branches from the Sutlej continued to feed the valley until around 4,500 BP.</p>
+<p>Compare <a href="https://doi.org/10.5194/cp-15-73-2019">evidence of weakening monsoons</a> by about 4,100 BP with the <a href="https://doi.org/10.1073/pnas.1112743109">shift toward smaller settlements</a> from roughly 3,900 BP. Different communities had access to different rivers, wells and seasonal rains. Which could keep farming through a dry spell?</p>
+<a class="map" data-map="indus" href="indus.html#explore">Explore the Indus Valley →</a></article>
+<article><div class="eyebrow">Anatolia &amp; northern Syria</div>
+<h3>What could communities do before cities?</h3>
+<p>At Tell Abu Hureyra on the Euphrates, <a href="https://doi.org/10.1191/095968301678302823">Hillman and colleagues</a> proposed that people sowed rye by about 13,000 BP. <a href="https://doi.org/10.1179/146141010X12640787648504">Colledge and Conolly</a> found that more varied gathering could explain the same seeds. At <a href="https://hoyuk.gov.tr/eng/full-text/130/eng">Jerf el Ahmar</a>, around 9500–8700 BCE, rows of <a href="https://doi.org/10.1017/S0003598X00062487">grinding stones</a> show that people processed wild barley in quantity.</p>
+<p>Across the hills of southeastern Türkiye, communities raised carved pillars at <a href="https://whc.unesco.org/en/list/1572/">Göbekli Tepe</a> and cut buildings into the limestone at <a href="https://dergipark.org.tr/en/pub/arkeolojiveetnografya/article/909296">Karahantepe</a>. How did they organize the work and teach the next generation to shape stone?</p>
+<p>Farther west, <a href="https://whc.unesco.org/en/list/1405/">Çatalhöyük</a> preserves generations of closely packed homes. Thousands of years later, engineers at the Hittite capital of <a href="https://doi.org/10.1007/s12665-024-11781-1">Hattusa</a> tapped groundwater to supply ponds. Each place tells us about a different kind of cooperation.</p>
+<div class="siteLinks"><a class="map" href="anatolia.html?place=abuhureyra&amp;age=13000#reader">Abu Hureyra at 13,000 BP →</a>
+<a class="map" href="anatolia.html?place=jerf&amp;age=11000#reader">Jerf el Ahmar at 11,000 BP →</a>
+<a class="map" data-map="anatolia" href="anatolia.html#explore">Explore Anatolia and northern Syria →</a></div></article>
 <article><div class="eyebrow">Lower Yangtze</div>
 <h3>Did the rising sea push everyone inland?</h3>
 <p>Along the East China Sea, some families moved toward the water. A <a href="https://doi.org/10.1016/j.earscirev.2018.08.012">study of 344 sediment cores</a> found that rapid sea-level rise eroded tidal flats at the Yangtze mouth around 10,000–8,000 BP. As the delta grew, <a href="https://doi.org/10.1016/j.yqres.2008.03.011">new settlements appeared behind shell ridges</a> that stood just a metre above the surrounding plain. That small difference could shelter a village.</p>
@@ -95,11 +121,11 @@
 </section>
 <section class="method">
 <h2>How to read the dates</h2>
-<p>BP counts back from 1950 CE. On the full timeline, the right edge at 0 BP is 1950. Each “k” on the scale means a thousand years. A date of 5,300 BP corresponds to about 3350 BCE. Where a study gives dates in BCE, we add 1,950 to give approximate calendar years BP. Most boundaries are rounded. Radiocarbon ranges and archaeological phases can overlap, and neither fixes a precise year for a move.</p>
+<p>BP counts back from 1950 CE. On the full timeline, the right edge at 0 BP is 1950. Each “k” on the scale means a thousand years. A date of 5,300 BP corresponds to about 3350 BCE. Where a study gives dates in BCE, we add 1,950 to give approximate calendar years BP. Most boundaries are rounded. The band for Mehrgarh gives a window for the start of burial. Buildings such as those at Göbekli Tepe are grouped with public works because of the labor involved. They predate cities in this comparison. Radiocarbon ranges and archaeological phases can overlap, and neither fixes a precise year for a move.</p>
 <p>The <a href="sources.html#sea-level">global sea-level curve</a> gives a common reference in metres relative to present. Local land movement, river sediment, rainfall and lake outlets can change water levels independently. The map links carry the selected date to a physical landscape. Select any band for a short explanation and its published source. For the dates of the Gulf advance, see <a href="sources.html#oasis">the Gulf Oasis evidence</a>.</p>
 </section>
 <footer><a href="index.html#author">Salman Akhtar · Tide Atlas</a><a href="sources.html#drylands">Data and methods</a><a href="sources.html#credit">Credits and reuse</a></footer>
 </main>
-<script type="module" src="settlement.js"></script>
+<script type="module" src="settlement.js?v=2"></script>
 </body>
 </html>

@@ -1,0 +1,16 @@
+#timeMarkers{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:11px}
+#dryasTools{display:flex;align-items:center;gap:10px;white-space:nowrap;font-size:13px;color:#bbdef7}
+#dryasJump{gap:6px;font-size:inherit;min-height:32px;padding:5px 9px;line-height:1.25;border:1px solid #79caff50;color:#b9e3ff;background:#79caff0a;border-radius:6px}
+#dryasJump:before{content:'';width:8px;height:12px;background:#79caff45;border-inline:1px solid #79caff}
+#dryasJump:hover,#dryasJump.atDryas{background:#79caff28;border-color:#79caff;color:#e7f6ff}
+#dryasGuide{display:inline-flex;align-items:center;min-height:32px;color:#b9e3ff;text-underline-offset:3px}
+#dryasGuide:hover{color:white}
+@media(max-width:1170px){#dryasSpan{display:none}}
+@media(max-width:820px){#dryasTools{font-size:12px;gap:7px}#timeMarkers{gap:6px}}
+@media(max-width:665px){
+ #timeMarkers{grid-template-columns:1fr;gap:3px}
+ #dryasTools{justify-content:space-between}
+ #dryasJump{flex:auto}
+}
+@media(min-width:455px) and (max-width:665px){#dryasSpan{display:inline}}
+@media(max-height:520px){#dryasJump,#dryasGuide{min-height:27px;padding-block:2px}}

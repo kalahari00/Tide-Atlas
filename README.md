@@ -103,10 +103,15 @@ Keep the [source-specific terms, changes and citations](https://kalahari00.githu
 
 ## Desert landscapes and settlement history
 
+- [Submerged places](https://kalahari00.github.io/Tide-Atlas/submerged.html) brings together 32 entries with evidence classes, side-by-side maps and two references each. Open Layers in the world atlas to switch on the markers.
 - [All Arabia](https://kalahari00.github.io/Tide-Atlas/arabia.html) groups Rose’s numbered places into regions. It shows seven alluvial study areas and five basins. Three lake tests at Umm Athelah use independent 15″ terrain.
 - [Green Sahara](https://kalahari00.github.io/Tide-Atlas/sahara.html) compares four basins and 229 dated rainfall estimates from four cores off western Africa. A blank interval means no automatic lake test. It does not establish dry conditions.
-- [Water, migration and the first cities](https://kalahari00.github.io/Tide-Atlas/settlement.html) compares dates in the Nile, Persian Gulf, lower Yangtze and middle Yellow River regions. The bands show study intervals. They cannot quantify migration or population growth.
+- [Indus Valley and deep time](https://kalahari00.github.io/Tide-Atlas/indus.html) has Indus towns, early stone tools, two reconstructions of land use, the Indus margin and Timta Cave isotope records and independent salt basin tests. Before 330,000 BP the map displays a modern locator.
+- [Anatolia and northern Syria](https://kalahari00.github.io/Tide-Atlas/anatolia.html) has early villages, monumental buildings, ancient cities, two archaeological research grids, four lake records and a separate Lake Konya experiment.
+- [Water, migration and the first cities](https://kalahari00.github.io/Tide-Atlas/settlement.html) compares dates in six regions from the Nile to the Yellow River. The bands show study intervals. They cannot quantify migration or population growth.
 
-Run the six regional build scripts from the repository root with the input folders documented at the top of each script. The two network builders use GEBCO one-minute GMT JP2 files and the atlas land mask. The North African network also uses the Natural Earth 1:10m river dataset. For the western African core files see NOAA/WDS study 21091, Tierney, Pausata and deMenocal (2017), https://doi.org/10.25921/fk1z-zv66. [Regional methods, data citations and terms](https://kalahari00.github.io/Tide-Atlas/sources.html#drylands).
+Run the regional build scripts from the repository root with the input folders documented at the top of each script. The network builders use GEBCO one-minute GMT JP2 files and the atlas land mask. The North African network also uses the Natural Earth 1:10m river dataset. For the western African core files see NOAA/WDS study 21091, Tierney, Pausata and deMenocal (2017), https://doi.org/10.25921/fk1z-zv66. [Regional methods, data citations and terms](https://kalahari00.github.io/Tide-Atlas/sources.html#drylands).
+
+See the [research layer credits](https://kalahari00.github.io/Tide-Atlas/sources.html#indus) for licenses, limitations, citations and data transformations. The Younger Dryas interval is a comparison window, approximately 12,900–11,700 calendar years BP. Research overlays are independent of the coastline model. The regional network builder imports the drainage code in build-sahara-network.py. The regional place files contain narrative notes and study windows, with references on every entry.
 
 Run all tests with Node.js 24 or later from the repository root using `for test in tests/*.mjs; do node "$test" || exit 1; done`.

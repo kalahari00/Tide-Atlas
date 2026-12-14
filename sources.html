@@ -112,6 +112,9 @@ footer .brand img{width:30px;height:30px}
 <li><a href="#pulses">Sea-level pulses</a></li>
 <li><a href="#gateways">Straits &amp; rivers</a></li>
 <li><a href="#oasis">Gulf Oasis</a></li>
+<li><a href="#submerged">Underwater archaeology</a></li>
+<li><a href="#indus">Indus &amp; South Asia</a></li>
+<li><a href="#anatolia">Anatolia &amp; Syria</a></li>
 <li><a href="#black-sea">Black Sea</a></li>
 <li><a href="#east-asia">East Asia</a></li>
 <li><a href="#cores">Sediment cores</a></li>
@@ -266,6 +269,72 @@ footer .brand img{width:30px;height:30px}
 <p><a href="https://doi.org/10.1371/journal.pone.0329084">Giosan and Goodman (2025), <i>Morphodynamic Foundations of Sumer</i></a>, propose that tides pushed river water inland and helped farmers irrigate crops before the growing delta weakened the tidal influence.</p>
 <p>The maps use the atlas sea-level curve and modern topography. The dates link the maps to the papers. They cannot establish a migration route, reconstruct the ancient river delta or demonstrate the collapse of a dam at Hormuz.</p>
 </article>
+</section>
+
+<section id="submerged"><h2>Submerged places and preservation</h2>
+<article><p>The <a href="submerged.html#directory">world guide</a> links two sources per place. The <a href="submerged-places.json">reading list and data</a> include approximate regional coordinates, a short account, the type of evidence, the age of a dated finding where available and source URLs. Tide Atlas created the text and symbols. Linked articles, figures and institutional resources retain their own terms.</p>
+<p>Study numbers span periods. Some mark features buried on land today or covered by lakes and reservoirs. A reference year within a supported archaeological interval sets a coastline for comparison. A missing reference year means no suitable calendar date was assigned. Rounded positions and displaced symbols are unsuitable for locating objects.</p>
+<p>Compare <a href="https://doi.org/10.4157/ejgeo.15.44">the geology of Yonaguni</a>, <a href="https://doi.org/10.60339/kasekiken.36.2_33">Kimura’s interpretation</a> and <a href="https://www.nationalgeographic.com/history/article/yonaguni-jima-japan-underwater-city">the geological debate</a>. See also <a href="https://maritimearchaeologytrust.org/projects-research/bouldnor-cliff/">Bouldnor Cliff</a>, <a href="https://whitelevy.fas.harvard.edu/excavations-submerged-neolithic-site-atlit-yam-carmel-coast-israel">Atlit-Yam</a> and <a href="https://www.unesco.org/en/underwater-heritage/threats">UNESCO on threats to underwater heritage</a>. For examples of woodworking preserved in waterlogged deposits, compare <a href="https://doi.org/10.1038/s41586-023-06557-9">Kalambo Falls</a> and <a href="https://doi.org/10.1016/j.jhevol.2005.12.010">Ohalo II</a>. The proposal that mobile groups might have modified particular ledges is a question to test.</p></article></section>
+<section id="indus">
+<h2>The Indus Valley and South Asia</h2>
+<p>On the <a href="indus.html">South Asia map</a>, compare Harappan cities with much earlier evidence of people on the subcontinent. Markers give approximate locations. Each <a href="indus.html#reader">place note</a> identifies what researchers dated. A date for sediment surrounding a stone tool may differ from the date someone made it. Finds at <a href="https://doi.org/10.1126/science.1200183">Attirampakkam</a> reach beyond the <a href="#sea-level">330,000-year sea-level record</a>.</p>
+<article id="regional-drainage">
+<h3>How the two regional maps trace rivers</h3>
+<p>The <a href="indus-network.json">South Asia</a> and <a href="anatolia-network.json">Anatolia</a> layers include clipped, simplified <a href="https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/">Natural Earth rivers and lake centerlines</a> (1:10 million, v5.0.0, public domain). A separate layer traces possible drainage across the <a href="#terrain">GEBCO 2025 Grid via GMT</a>. On the one-arc-minute grid, each cell drains to one of eight neighbors where possible. The model can fill depressions by up to 15 m.</p>
+<p>South Asian paths start at 1,600 km² of contributing land and become major channels at 14,000 km². The thresholds for Anatolia are 600 and 5,200 km². The <a href="build-regional-rivers.py">calculation</a> removes short branches. Modern terrain can miss buried channels, dams can alter water routes and a low path can stay dry.</p>
+<p>In the Ghaggar–Hakra valley, <a href="https://doi.org/10.1038/s41467-017-01643-9">Singh et al. (2017)</a> date the main Sutlej diversion to well before the Harappan cities grew. <a href="https://doi.org/10.1038/s41598-019-53489-4">Chatterjee et al. (2019)</a> suggest branches still carried water there between 9,000 and 4,500 BP. A <a href="https://doi.org/10.1038/s43247-026-04204-5">2026 study</a> proposes that seasonal runoff could have moved older river sands. Compare the <a href="https://doi.org/10.1073/pnas.1112743109">changing distribution of settlements</a> with the <a href="settlement.html#compare">regional timeline</a>.</p>
+</article>
+<article>
+<h3>Two snapshots of land use</h3>
+<p>Austin Hill (2025), <a href="https://doi.org/10.6084/m9.figshare.24356209.v1">Landcover6k South Asia</a>, Figshare v1, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="https://doi.org/10.1371/journal.pone.0313409">Bates et al. (2025), §§3.1–3.2</a>, describe two windows of 500 years centered on 12,000 and 6,000 BP. Each 8 × 8 km square represents the team’s estimate of the predominant activity. Field evidence is sparse across much of the region.</p>
+<p>Tide Atlas <a href="build-indus-land.py">merged adjacent squares</a> in three categories and converted the <a href="indus-land.json">outlines</a> to WGS84 longitude and latitude. Occasional use includes passing through or camping. Foraging includes hunting, fishing and some food production. The younger map assigns 471 squares to agriculture, with 277 rated low quality. A square gives no measure of planted area. Blank areas include unclassified cells and places coded as lacking evidence.</p>
+</article>
+<article>
+<h3>Timta Cave and the Younger Dryas</h3>
+<p>A. Sinha, K. G. Cannariato, L. D. Stott, H.-C. Li, C.-F. You, H. Cheng, R. L. Edwards and I. B. Singh (23 June 2011), <a href="https://doi.org/10.25921/bpbp-q022">NOAA/WDS Timta Cave, India Stalagmite Oxygen Isotope Data</a>. NOAA National Centers for Environmental Information, <a href="https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=noaa-cave-11712">study 11712 and terms</a>. Accessed 13 December 2026.</p>
+<p>Stalagmite T1, section 2, supplies <a href="timta.json">362 measurements of δ¹⁸O</a> in parts per thousand (‰) relative to VPDB. The <a href="build-timta.py">extraction</a> preserves the original ages. The map rounds them to whole years, 15,215–11,665 BP. <a href="https://doi.org/10.1130/G21498.1">Sinha et al. (2005)</a> relate the changes to summer monsoon rainfall. The <a href="indus.html#dryas">Younger Dryas comparison</a> uses a rounded North Atlantic interval of 12,900–11,700 BP following <a href="https://doi.org/10.1073/pnas.2007869117">Cheng et al. (2020)</a>. <a href="https://doi.org/10.1016/j.palaeo.2020.110137">Jukar et al. (2021)</a> review regional mammal losses across a longer span.</p>
+</article>
+<article>
+<h3>Plankton shells off the Indus delta</h3>
+<p>M. Staubwasser, F. Sirocko, P. M. Grootes and M. Segl (1 July 2003), <a href="https://doi.org/10.25921/s962-f780">NOAA/WDS Arabian Sea Cores Foraminiferal Oxygen Isotope Data</a>. NOAA National Centers for Environmental Information, <a href="https://www.ncei.noaa.gov/access/paleo-search/study/2606">study 2606</a>. Accessed 13 December 2026. See the <a href="https://doi.org/10.1029/2000PA000608">2002 chronology</a> and <a href="https://doi.org/10.1029/2002GL016822">2003 interpretation</a>.</p>
+<p>The <a href="indus.html#waterRecord">63KA chart</a> uses the archive’s age model, <a href="indus-core.json">808 measurements</a> of δ¹⁸O (‰ PDB) in <i>Globigerinoides ruber</i> shells and 881 distinct 210-year running means through 0 BP. The <a href="build-indus-core.py">extraction</a> retains both samples where two share an age. Temperature, ocean currents, global ice volume and freshwater all affect this signal. <a href="https://doi.org/10.5194/cp-15-73-2019">Giesche et al. (2019)</a> revisit the timing with three plankton species.</p>
+</article>
+<article>
+<h3>Sambhar and Didwana salt basins</h3>
+<p>Lake sediments document changing water conditions at <a href="https://doi.org/10.1016/j.palaeo.2005.09.012">Sambhar</a> and <a href="https://doi.org/10.1016/0031-0182(84)90006-3">Didwana</a>. Tide Atlas chose <a href="indus-lakes.json">six independent height tests</a> at 361, 362 and 363 m for Sambhar and 330, 331 and 333 m for Didwana. These heights have no assigned dates. The <a href="build-indus-lakes.py">model</a> fills connected cells below or at each height on the 15-arc-second GEBCO 2025 grid, including diagonal neighbors. Areas use the original grid on a sphere. Whole-meter elevations, salt works and small barriers can strongly affect the outlines.</p>
+</article>
+<div class="links"><a href="https://indusatlas.vercel.app/maps/harappan-sites-pakistan">External map · Indus Atlas</a><a href="indus-places.json">Place notes and citations · JSON</a><a href="#credit">Map credits</a></div>
+</section>
+
+<section id="anatolia">
+<h2>Anatolia and northern Syria</h2>
+<p>Explore the <a href="anatolia.html">regional map</a> and its <a href="anatolia.html#reader">place notes</a> for early villages, gathering places and later cities. Dates can refer to one building or one group of finds. The <a href="#regional-drainage">drainage model</a> uses modern terrain. The two archaeological grids below count different collections and may include the same places.</p>
+<article>
+<h3>Where have researchers collected radiocarbon samples?</h3>
+<p>A. Palmisano, A. Bevan, D. Lawrence and S. Shennan (2022), <a href="https://doi.org/10.5281/zenodo.7107507">Near East Radiocarbon Dates (NERD) v6.0</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. See the <a href="https://doi.org/10.5334/joad.90">data paper</a> for methods. Tide Atlas <a href="build-anatolia-dates.py">grouped records for Türkiye</a> into <a href="anatolia-dates.json">80 half-degree cells</a>. The 2,902 records cover 144 site identifiers. The archive flags 134 records for issues including missing or duplicate laboratory numbers.</p>
+<p>Each 1,000-year group uses the central laboratory age in <strong>uncalibrated radiocarbon years</strong>. These ages need calibration before comparison with the calendar slider. One site may appear in several groups. Sampling effort affects the counts, which include caves and mines as well as settlements.</p>
+</article>
+<article>
+<h3>Bronze Age sites in the west</h3>
+<p>E. Zangger and A. Aşınmaz (2025), <a href="https://doi.org/10.5281/zenodo.17128262">LuwianSiteAtlas</a>, Zenodo, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Tide Atlas <a href="build-anatolia-bronze.py">standardized period labels</a> and grouped 483 site identifiers into <a href="anatolia-bronze.json">172 quarter-degree cells</a>, including sites in Thrace and the eastern Aegean. These records span roughly 2000–1200 BCE. They include cemeteries and inscriptions.</p>
+<p>The grid counts 371 Middle Bronze Age sites and 440 Late Bronze Age sites. Of these, 332 carry both labels. Four other sites lack a period label. A site could have been abandoned and resettled between phases. The <a href="https://doi.org/10.1038/s41597-025-06241-9">article by Aşınmaz, Mutlu and Zangger (2025)</a> has separate <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0 terms</a>. The grid uses the Zenodo data exclusively.</p>
+</article>
+<article>
+<h3>Four lakes record changing water conditions</h3>
+<p>C. N. Roberts, M. D. Jones, A. Benkaddour, W. J. Eastwood, M. L. Filippi, M. R. Frogley, H. F. Lamb, M. J. Leng, J. M. Reed, M. Stein, L. R. Stevens, B. Valero-Garcés and G. Zanchetta (8 July 2013), <a href="https://doi.org/10.25921/tqev-zn70">NOAA/WDS ISOMED Mediterranean Lakes Late Quaternary Oxygen Isotope Data</a>. NOAA National Centers for Environmental Information, <a href="https://www.ncei.noaa.gov/access/paleo-search/study/24450">study 24450</a>, four lakes in Türkiye. Accessed 13 December 2026. See the <a href="https://doi.org/10.1016/j.quascirev.2008.09.005">regional synthesis</a>.</p>
+<p>The <a href="anatolia.html#waterRecord">lake charts</a> preserve <a href="anatolia-water.json">465 published three-point means</a> of carbonate δ¹⁸O (‰). <a href="https://doi.org/10.1191/0959683603hl653rp">Lake Van</a> uses digitized readings and <a href="https://doi.org/10.1016/j.quascirev.2009.03.002">adjusted ages</a>. The oldest <a href="https://doi.org/10.1191/09596830195744">Eski Acıgöl</a> ages are provisional. <a href="https://doi.org/10.1023/A:1008024127346">Akgöl</a> has a gap from 9,032 to 6,381 BP. <a href="https://doi.org/10.1002/jqs.1062">Gölhisar</a> combines two cores. The <a href="build-anatolia-water.py">extraction</a> applies no further smoothing. Evaporation, temperature and water sources affect the values, so they cannot give lake depth directly.</p>
+<p>For all NOAA records here, retain the dataset and original study citations, DOI links, subset and access date. NOAA and NCEI provide the records without warranty. The <a href="#credit">atlas license</a> covers the original illustrations and text. Source materials retain their own terms.</p>
+</article>
+<article>
+<h3>How wide could Lake Konya spread?</h3>
+<p><a href="https://doi.org/10.1093/gji/ggx074">Melnick et al. (2017)</a> measured remnants of one high shoreline at 24 locations, now 1,005.2–1,015.8 m above sea level. Fault movement contributed to the spread. The <a href="build-konya.py">terrain model</a> tests connected cells at 1,005, 1,010 and 1,015 m on the 15-arc-second <a href="#terrain">GEBCO 2025 grid</a> using the same method as the Rajasthan tests. These <a href="konya.json">alternative footprints</a> illustrate sensitivity to height. The main retreat around 22,000 BP long preceded the <a href="https://doi.org/10.1086/709176">wetland landscape at Çatalhöyük</a>.</p>
+</article>
+<article>
+<h3>What changed during the Younger Dryas?</h3>
+<p>For the <a href="anatolia.html#dryas">Middle Euphrates comparison</a>, <a href="https://doi.org/10.1191/095968301678302823">Hillman et al. (2001)</a> interpret seeds at Abu Hureyra as evidence of early cultivation. <a href="https://doi.org/10.1179/146141010X12640787648504">Colledge and Conolly (2010)</a> propose a wider range of wild foods gathered in response to changing conditions.</p>
+<p>Farther south, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4839398/">Hartman et al. (2016)</a> found signs of cooling in gazelle teeth in Galilee with little evidence of drying. <a href="https://doi.org/10.1038/s41598-021-90795-2">Human tooth enamel at ‘Ain Mallaha</a> suggests some people grew up elsewhere. Why they moved remains open.</p>
+</article>
+<div class="links"><a href="https://altinisik.ezgilab.com/C-Turkey/">External map · C-Turkey</a><a href="anatolia-places.json">Place notes and citations · JSON</a><a href="settlement.html#younger-dryas">Compare regions</a></div>
 </section>
 
 <section id="black-sea">
