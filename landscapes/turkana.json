@@ -1,0 +1,288 @@
+{
+ "title": "Lake Turkana",
+ "region": "East African Rift · Kenya and Ethiopia",
+ "heading": "When Turkana spilled toward the Nile",
+ "intro": "Follow the rising lake into the Omo valley. Then lower the water and visit the fishing grounds and stone monuments along its former shores.",
+ "tag": "Watch the Rift Valley lake rise toward a Nile outlet.",
+ "bounds": [
+  33.4,
+  0.2,
+  39,
+  7.6
+ ],
+ "start": 15000,
+ "initial": 11000,
+ "view": [
+  36.06,
+  3.59,
+  3.7,
+  3.5
+ ],
+ "overview": [
+  36.2,
+  3.9,
+  5.5,
+  7.3
+ ],
+ "legend": "The dashed line marks the modern shore. Pins span several periods.",
+ "chart": "Beaches, spillways and falling water",
+ "method": "The gold points are viewing scenarios built from shoreline studies. Test 459 m for three proposed overflow intervals. Outside them, heights illustrate reported changes and bounds relative to a 360 m reference. The modern grid lake is at 361 m. At 455 m, water reaches the edge of the calculation window. The 459 m test shows the connected terrain within that window, including possible overflow. Long gaps have no assigned height. The local line connects examples and is not an annual lake record.",
+ "credit": "Bloszies et al. (2015), Garcin et al. (2012) and the Kenya Rift drainage synthesis (2022). Independent terrain scenarios and approximate locations.",
+ "basins": [
+  {
+   "name": "Lake Turkana",
+   "bounds": [
+    34.3,
+    1.6,
+    37.4,
+    6.2
+   ],
+   "seeds": [
+    [
+     36.18,
+     3.5
+    ]
+   ],
+   "range": [
+    361,
+    459
+   ],
+   "levels": [
+    361,
+    380,
+    410,
+    430,
+    450,
+    459
+   ],
+   "curve": [
+    [
+     15000,
+     null
+    ],
+    [
+     14000,
+     430
+    ],
+    [
+     13000,
+     410
+    ],
+    [
+     12000,
+     459
+    ],
+    [
+     10600,
+     459
+    ],
+    [
+     10200,
+     420
+    ],
+    [
+     10100,
+     459
+    ],
+    [
+     8500,
+     459
+    ],
+    [
+     8200,
+     410
+    ],
+    [
+     7200,
+     459
+    ],
+    [
+     6500,
+     459
+    ],
+    [
+     5900,
+     380
+    ],
+    [
+     5200,
+     450
+    ],
+    [
+     4500,
+     380
+    ],
+    [
+     4499,
+     null
+    ],
+    [
+     0,
+     361
+    ]
+   ]
+  }
+ ],
+ "stops": [
+  [
+   14000,
+   "Older beaches",
+   "Beach deposits suggest at least 70 m of rise above a modern reference sometime around 14,500–13,000 BP. This early estimate has a broad dating range.",
+   0
+  ],
+  [
+   11000,
+   "Nile connection",
+   "A reconstructed high lake fed an outlet toward the White Nile. Compare the white shore with the expanded blue lake near the Omo delta.",
+   1
+  ],
+  [
+   8200,
+   "Water recedes",
+   "Shorelines suggest a fall exceeding 40 m around this time. Choose an earlier highstand to see how far the water could retreat.",
+   0
+  ],
+  [
+   6800,
+   "Overflow returns",
+   "One synthesis places the last of three high-water connections to the White Nile here, between 7,200 and 6,500 BP.",
+   1
+  ],
+  [
+   5200,
+   "Final high water",
+   "One reconstruction places a major oscillation near 5,200 BP. A separate study reports a drop of about 50 m around 5,270 ± 300 BP. Compare the sites rather than treating this date as exact.",
+   2
+  ],
+  [
+   4500,
+   "New shores",
+   "Low water exposed ground along the margins. Mobile herders and fishers used these shores during an interval of changing rainfall.",
+   0
+  ]
+ ],
+ "places": [
+  [
+   "Lothagam cove",
+   36.06,
+   2.91,
+   11000,
+   0.68,
+   "Two ridges of basalt formed a peninsula beside a large lake roughly 11,000–8,000 BP. A protected cove lay on one side of a beach ridge and a seasonal swamp on the other. Bones and stone tools document use of the shore.",
+   3
+  ],
+  [
+   "Lothagam North",
+   36.05,
+   2.94,
+   5000,
+   0.6,
+   "Around 5,000 BP mobile herders built a communal cemetery with a platform and standing stones. Coordinating construction and burial over generations required sustained cooperation.",
+   4
+  ],
+  [
+   "Kalokol",
+   35.85,
+   3.5,
+   4300,
+   1.25,
+   "Old beach deposits on the west shore preserve a record of rising and falling water. Nearby stone pillars give this landscape a second history. A dated eggshell fragment is one clue to site use.",
+   6
+  ],
+  [
+   "Jarigole",
+   36.36,
+   3.63,
+   5000,
+   1.25,
+   "A platform, human burials, beads and pottery on the eastern shore invite comparison with Lothagam North across the lake. Changing burial practices complicate the idea of one uniform tradition.",
+   5
+  ],
+  [
+   "Koobi Fora shore",
+   36.21,
+   3.95,
+   4300,
+   1.35,
+   "Near Dongodien, campsite evidence includes livestock and use of aquatic resources. This region helps explore how herding and fishing could coexist on a retreating shore.",
+   7
+  ],
+  [
+   "Omo delta",
+   36.04,
+   4.58,
+   9500,
+   1.7,
+   "The Omo supplies water from the Ethiopian highlands. As water rises, low ground at its mouth floods far inland. A flat delta is especially sensitive to a small change in height.",
+   2
+  ],
+  [
+   "Northwest outlet",
+   35.45,
+   4.64,
+   6800,
+   2.25,
+   "Look northwest from the lake toward the low divide. This pin indicates a search area. Published reconstructions place water flowing into the White Nile drainage at high stands, but the terrain test alone cannot identify a buried river.",
+   1
+  ]
+ ],
+ "reading": [
+  [
+   "A lake that rose more than once",
+   "Nine changes in water level exceeding 30 m were identified in a study of old beaches. Select 11,000, 8,200 and 6,800 BP in sequence. A single arrow from wet to dry would miss the return of high water.",
+   0
+  ],
+  [
+   "What crossed the divide?",
+   "The proposed connections to the White Nile fall in three intervals, roughly 12,000–10,600, 10,100–8,500 and 7,200–6,500 BP. Scientists use changes in aquatic habitats to investigate how fish moved between basins. The routes of people are a separate question.",
+   1
+  ],
+  [
+   "Gathering on a changing shore",
+   "At Lothagam North, communities living with livestock created a shared place for the dead. Their monument offers evidence of collective planning in a mobile society. The earlier fishing cove and the later cemetery record different moments in the landscape.",
+   4
+  ]
+ ],
+ "refs": [
+  [
+   "Bloszies, Forman & Wright (2015) · Lake Turkana water levels",
+   "https://doi.org/10.1016/j.gloplacha.2015.06.006",
+   "Beach elevations and radiocarbon chronology."
+  ],
+  [
+   "Holocene rivers of the Kenya Rift (2022) · The northern river",
+   "https://doi.org/10.1073/pnas.2121388119",
+   "Outlet elevation and overflow intervals. The map uses illustrative ages within the published chronology."
+  ],
+  [
+   "Garcin et al. (2012) · Mid-Holocene wet–dry transition",
+   "https://doi.org/10.1016/j.epsl.2012.03.016",
+   "Independent chronology of the late decline."
+  ],
+  [
+   "Antiquity · Investigations at Lothagam",
+   "https://doi.org/10.15184/aqy.2017.215",
+   "Early Holocene shore and wetland setting."
+  ],
+  [
+   "Hildebrand et al. (2018) · Lothagam North Pillar Site",
+   "https://pubmed.ncbi.nlm.nih.gov/30127016/",
+   "Pastoralist communal cemetery."
+  ],
+  [
+   "The Jarigole mortuary tradition reconsidered",
+   "https://doi.org/10.15184/aqy.2022.141",
+   "Archaeology of the east shore."
+  ],
+  [
+   "Hildebrand & Grillo (2012) · Early herders and monumental sites",
+   "https://in-africa.org/wp-content/uploads/2012/12/Hildebrand-Grillo-Antiq-2012.pdf#page=9",
+   "Table 3 lists dated material from the pillar sites."
+  ],
+  [
+   "Dongodien · Dating a lakeshore occupation",
+   "https://doi.org/10.1007/s10437-017-9260-4",
+   "Late Holocene environmental history."
+  ]
+ ]
+}
