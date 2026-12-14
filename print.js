@@ -151,6 +151,16 @@ function describe(o){
   if(layers.length)lines.push('Hypothetical '+layers.join(', ')+(o.water.lakes||o.water.marsh?' · '+o.water.drop+' m below spill levels':''))
   notes.push('Possible environments on modern terrain, independent of occupation. Shallow water of up to 2 m is a marsh scenario. '+site+'rose.html#methods')
  }
+ if(o.study){
+  const s=o.study,parts=[]
+  if(s.areas&&s.opacity)parts.push('Five study areas')
+  if(s.belt&&s.opacity)parts.push(s.theme+' · '+s.year.toLocaleString('en-US')+' BP')
+  if(s.streams)parts.push('Possible tributaries')
+  if(parts.length){
+   lines.push('Tide Atlas interpretation · '+parts.join(' · '))
+   notes.push('Schematic regions derived independently from modern terrain. No surveyed occupation limits. Stage patterns use a fixed reference year. Dashed paths assume sufficient runoff. See '+site+'sources.html#gulf-drawings')
+  }
+ }
  if(o.rivers)notes.push('Natural Earth supplies modern river data. Tide Atlas models possible shelf channels using terrain slopes. The dashed courses are hypotheses.')
  return {label,lines,metadata:[label,...lines,'',...notes].join('\n')}
 }

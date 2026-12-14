@@ -63,6 +63,15 @@ Run `python build-whole-aral.py aral` to verify image hashes and regenerate whol
 
 Source: EC JRC/Google. The Caspian and bay layers use [Global Surface Water v1.5](https://global-surface-water.appspot.com/download) from 1984–2024. See [Pekel et al. (2016), Nature 540, 418–422](https://doi.org/10.1038/nature20584). Run [build-caspian.py](build-caspian.py) in a separate working directory to regenerate the two rasters. The bay extent is illustrative and the main sea stays at a fixed level for context.
 
+## Gulf landscape overlays
+
+The [landscape guide](https://kalahari00.github.io/Tide-Atlas/rose.html#explore) contains five selectable regional outlines, four illustrative stage patterns and 19 additional channel hypotheses. See the [source notes](https://kalahari00.github.io/Tide-Atlas/sources.html#gulf-drawings).
+
+- Run `python build-gulf-zones.py` to produce `gulf-zones.json` from the atlas tiles, river and sea-level series. It requires NumPy, SciPy, Pillow and contourpy.
+- Run `python build-gulf-feeders.py GMT_TILE_DIRECTORY` to produce `gulf-feeders.json`. The script lists the GEBCO 2025 inputs and dependencies.
+- The optional **Compare PDF** control reads Figures 2 and 5 from a matching local copy of Rose (2010). Selecting any of the 40 printed numbers on Figure 2 displays its entry from the paper. The number positions refer to the drawing and do not locate excavations. Only the known JPEG streams are decoded. No PDF is bundled, uploaded or included in map exports.
+- Run `node tests/rose.mjs` to check the regional geometry, routes, stage transitions, figure number lookup and separation of the source comparison from map exports.
+
 ## Pulse and shoreline comparisons
 
 The [last 21,000 years](https://kalahari00.github.io/Tide-Atlas/atlas.html?pulse=all) include selectable markers across the world, East Asia and gateway timelines. The atlas computes rise and mean rate from the unchanged linear interpolation in record.json. Dotted peaks have illustrative comparison windows. [Timing and credit notes](https://kalahari00.github.io/Tide-Atlas/sources.html#pulses) distinguish global evidence from shoreline advance in the Persian Gulf.
