@@ -1,0 +1,97 @@
+.survey{overflow:auto;background:radial-gradient(ellipse at 70% 8%,#153344,transparent 32%),#081a26;line-height:1.5;--line:#304b5a}
+.survey main{height:auto;width:min(94%,1420px);margin:auto;background:none}
+.survey header{padding:0 max(3vw,(100% - 1420px)/2);gap:1.4rem}
+.survey header a:not(.brand){font-size:15px;color:#e3f1f6;text-decoration:none}
+.survey .brand{white-space:nowrap}
+.survey h1,.survey h2,.survey h3{font:500 32px/1.1 Source,Georgia,serif;letter-spacing:-.033em;text-wrap:balance;margin:0}
+.survey h1{font-size:clamp(34px,4.4vw,64px);margin:9px 0}
+.survey h3,aside h2{font-size:25px!important}
+.survey main p{color:#c1d5dd;margin:9px 0;max-width:76ch}
+.survey main a{color:#86dfda;text-underline-offset:4px}
+.lead{padding:32px 0 19px}
+.lead p{font-size:17px}
+.cap,.moments small{color:#f6c97f;font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:600}
+.survey nav,.survey footer,.layers,.toolbar,.selector,.actions,.waterLine,.clock,#heights{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.survey nav{gap:6px 22px;margin-top:15px;font-size:15px}
+.survey button:not(.gold,.close),.survey select{background-color:#132f40;border:1px solid #3a5766;border-radius:8px;font-size:14px;font-weight:500;min-height:37px;padding:8px 12px}
+.survey select{padding-right:30px;min-width:0;max-width:100%;font-size:16px}
+.survey button:is(:hover,[aria-pressed=true]):not(.gold){border-color:#eac27b;color:#ffe2a6;background-color:#2a404a}
+.moments{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:7px;margin-bottom:12px}
+.survey .moments button{white-space:normal;display:block;text-align:left;line-height:1.25}
+.moments small{display:block;letter-spacing:.04em;margin-bottom:4px;font-variant-numeric:tabular-nums}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(330px,29%,392px);gap:16px;align-items:start}
+.mapPanel,aside{background:#0e2635;overflow:hidden;border-radius:14px;border:1px solid var(--line);min-width:0}
+.toolbar{gap:6px;padding:9px}
+.toolbar button{padding:6px 10px!important}
+.toolbar :is(#in,#out){font-size:22px!important;line-height:1;width:40px}
+.survey #viewport{position:relative;inset:auto;overflow:hidden;height:clamp(350px,49vh,620px);background:#142f40}
+#surface{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#surface:active{cursor:grabbing}
+.survey #loading{position:absolute;inset:0;background:#112f40;display:grid;place-items:center;padding:20px}
+#tag,.scale{pointer-events:none;position:absolute;background:#041622d9;font-size:12px;border-radius:5px;bottom:10px;padding:4px 9px}
+#tag{left:10px;max-width:64%;color:#c8f6ed}
+.scale{right:12px;white-space:nowrap;border-bottom:2px solid #fff;border-radius:2px;text-align:center;padding-inline:0}
+.clock{padding:12px 16px 7px;gap:14px}
+#play{min-width:76px}
+#year{font:500 27px/1.1 Source,Georgia,serif;font-variant-numeric:tabular-nums}
+#sea,.waterLine{color:var(--aqua);font-weight:600;font-size:15px}
+.plotTitle,#legend,.survey main p.minor,.bibliography li p{font-size:13px;color:#afc6d1}
+.plotTitle{margin:2px 16px 0}
+.series{height:104px;position:relative;margin:0 19px 0 63px}
+#graph{display:block;position:absolute;left:-48px;top:0;width:calc(100% + 48px);height:100%}
+#clock{position:absolute;inset:0 -8px;margin:0;width:calc(100% + 16px);height:100%;opacity:0;touch-action:none;cursor:ew-resize}
+.series:has(:focus-visible){outline:2px solid var(--gold)}
+.ticks{display:flex;justify-content:space-between;font-size:12px;color:#b4c8d2;margin:0 14px 10px 44px}
+.layers{border-top:1px solid var(--line);padding:10px 15px 4px;gap:6px 15px;font-size:14px}
+.layers label{display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+.survey input{accent-color:#70d6ca}
+#legend{margin:3px 16px 15px}
+#count{color:var(--gold)}
+aside section{padding:18px;border-bottom:1px solid var(--line);font-size:15px}
+aside section:last-child{border:0}
+aside .cap{margin-bottom:9px}
+#lakeName{font-weight:600}
+#lake:not([hidden]){display:block;width:100%;margin:6px 0}
+.waterLine{justify-content:space-between;padding:5px 0}
+#area{font-weight:400;font-variant-numeric:tabular-nums}
+#water{width:100%;margin:0;height:24px;cursor:ew-resize}
+#heights{gap:5px;margin:2px 0 7px}
+#heights button{flex:auto;font-size:13px;padding:4px 7px}
+#auto{width:100%;color:var(--aqua)}
+.selector{flex-wrap:nowrap;gap:5px}
+.selector select{flex:1}
+.selector button{font-size:18px!important;padding:6px 10px!important}
+.actions{margin-top:13px}
+.section{padding:34px 0;border-bottom:1px solid var(--line)}
+#records>p{max-width:96ch;margin:14px 0}
+#samples{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,186px),1fr));gap:7px;max-height:325px;overflow:auto}
+#samples button{text-align:left;display:block;white-space:normal;font-size:14px;line-height:1.45}
+#samples small{display:block;color:#b7ced7;font-size:13px}
+.columns{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,4vw,62px);margin-top:22px}
+.bibliography{padding-left:20px;columns:2;column-gap:50px}
+.bibliography li{break-inside:avoid;padding:6px 10px}
+.survey footer{padding:33px 0 50px;justify-content:space-between;font-size:14px}
+.survey #toast{z-index:20;position:fixed}
+@media(max-width:960px){
+ .layout{grid-template-columns:1fr}
+ .survey #viewport{height:clamp(315px,52vw,485px)}
+ .moments{grid-template-columns:repeat(3,1fr)}
+ .columns{grid-template-columns:1fr}
+ .bibliography{columns:1}
+ aside{display:grid;grid-template-columns:1fr 1fr}
+ #places{grid-column:1/-1}
+}
+@media(max-width:650px){
+ .survey .brand{font-size:21px;gap:5px;padding:0}.survey .brand img{width:28px;height:28px}
+ .survey header{gap:7px}.survey header a:not(.brand){font-size:13px}.allRegions{display:none}
+ .survey header .gold{font-size:13px;padding:9px 10px}
+ .lead{padding:20px 0 12px}.lead p{font-size:15px}.survey nav{font-size:14px;gap:7px 16px}
+ .survey .moments button{padding:7px;font-size:13px}.moments small{font-size:11px}
+ .moments{gap:5px}.toolbar{gap:4px;padding:7px}
+ .toolbar button{font-size:12px!important;padding:5px 7px!important}.toolbar :is(#in,#out){width:32px}
+ .clock{padding:10px;gap:8px}#play{min-width:55px;padding:9px;font-size:14px}#year{font-size:22px}
+ #sea{font-size:12px}.ticks{font-size:11px}.layers{font-size:13px;gap:5px 10px}
+ aside{display:block}.section{padding:25px 0}.survey h2{font-size:27px}
+ #samples{grid-template-columns:1fr 1fr}#samples button{padding:9px;font-size:13px}
+}
+@media(max-width:400px){.toolbar #locate{display:none}.survey header #atlasLink{display:none}.clock .spacer{display:none}#sea{margin-left:auto}.moments{grid-template-columns:repeat(2,1fr)}}

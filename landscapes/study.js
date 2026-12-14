@@ -1,0 +1,317 @@
+import {init,paint,frame,focus,clamp,rad,json} from '../terrain.js?atlas=3'
+import {sea,startSeries,fmt,val} from '../time.js?pulses=1'
+import {openExport} from '../print.js?regional=1'
+import {heightAt,closest,cells} from './model.js'
+const $=id=>document.getElementById(id),key=document.body.dataset.key
+const q=new URLSearchParams(location.search),vp=$('viewport'),canvas=$('surface'),clock=$('clock')
+const bp=t=>t===0?'Today':fmt(t)+' BP'
+let d,water,extra,age,b=0,p=0,manual=null,view,ready=false,job,playing=false,anim,last,quick=false,idle,timer,marks=[],sample=null
+function notice(s){clearTimeout(timer);$('toast').textContent=s;$('toast').hidden=false;timer=setTimeout(()=>$('toast').hidden=true,4100)}
+function fit([lon,lat,w,h]){
+ view={lon,lat,span:Math.max(w,h*vp.clientWidth/Math.max(1,vp.clientHeight)/Math.cos(lat*rad))}
+ render()
+}
+const fNow=()=>frame(view,vp.clientWidth,vp.clientHeight)
+function render(){if(ready&&!job)job=requestAnimationFrame(draw)}
+function preview(){quick=true;clearTimeout(idle);idle=setTimeout(()=>{quick=false;render()},145);render()}
+function stop(){playing=false;cancelAnimationFrame(anim);render()}
+function go(t){stop();age=clamp(Math.round(t),0,d.start);manual=null;sample=null;render()}
+function play(){
+ if(playing)return stop()
+ if(!age)age=d.start
+ manual=null;sample=null;playing=true;last=performance.now();render()
+ function tick(now){
+  if(!playing)return
+  if(now-last>=45){
+   age=Math.max(0,age-Math.max(1,Math.round(d.start*Math.min(200,now-last)/42000)));last=now;render()
+   if(!age)return stop()
+  }
+  anim=requestAnimationFrame(tick)
+ }
+ anim=requestAnimationFrame(tick)
+}
+async function unpack(layer){
+ const raw=Uint8Array.from(atob(layer.z),c=>c.charCodeAt(0))
+ const stream=new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))
+ layer.data=new Uint16Array(await new Response(stream).arrayBuffer())
+ if(layer.data.length!==layer.width*layer.height)throw Error('Incomplete lake grid')
+ layer.canvas=document.createElement('canvas')
+ layer.canvas.width=layer.width;layer.canvas.height=layer.height
+}
+function waterMask(c,f,layer,level){
+ if(level==null)return
+ const {width:w,height:h,canvas:mask,data:z}=layer
+ const m=Math.round(level)
+ if(layer.last!==m){
+  const cx=mask.getContext('2d'),im=cx.createImageData(w,h),a=im.data
+  const dry=i=>!z[i]||z[i]>m
+  for(let i=0;i<z.length;i++)if(!dry(i)){
+   const edge=dry(i-1)||dry(i+1)||dry(i-w)||dry(i+w)
+   const j=i*4,k=Math.max(0,40-(m-z[i])*2)
+   a[j]=edge?186:6+k;a[j+1]=edge?251:116+k;a[j+2]=edge?245:142+k;a[j+3]=edge?255:239
+  }
+  cx.putImageData(im,0,0);layer.last=m
+ }
+ c.imageSmoothingEnabled=true
+ c.drawImage(mask,f.x(layer.west),f.y(layer.north),w*f.sx/240,h*f.sy/240)
+}
+function lines(c,f,paths,color,width,dash=[]){
+ c.beginPath()
+ for(const line of paths)for(let i=0;i<line.length;i++){
+  const [x,y]=line[i]
+  if(i)c.lineTo(f.x(x),f.y(y));else c.moveTo(f.x(x),f.y(y))
+ }
+ c.setLineDash(dash);c.lineWidth=width;c.strokeStyle=color;c.stroke();c.setLineDash([])
+}
+function gridLayer(c,f,grid,summary){
+ if(!summary)return
+ const {west,south,step,cols}=grid
+ for(const [i,n] of summary.values.entries())if(n){
+  const x=f.x(west+(i%cols)*step),y=f.y(south+(Math.floor(i/cols)+1)*step),w=f.sx*step,h=f.sy*step
+  if(x>f.w||y>f.h||x+w<0||y+h<0)continue
+  const k=Math.min(1,Math.log(n)/Math.log(80))
+  c.fillStyle='rgba('+Math.round(255-94*k)+','+Math.round(197-150*k)+','+Math.round(63-30*k)+','+(.36+.44*k)+')'
+  c.fillRect(x+.4,y+.4,Math.max(w-.8,1),Math.max(h-.8,1))
+  if(w>28){c.font='600 12px DM, sans-serif';c.textAlign='center';c.fillStyle=k>.5?'white':'#281b14';c.fillText(n,x+w/2,y+h/2+4)}
+ }
+}
+function sites(c,f,selected){
+ const hit=[],used=[]
+ c.font='600 13px DM, sans-serif';c.textBaseline='middle';c.textAlign='left'
+ for(const i of [selected,...d.places.map((_,j)=>j).filter(j=>j!==selected)]){
+  const [label,lon,lat]=d.places[i],x=f.x(lon),y=f.y(lat)
+  if(x<0||y<0||x>f.w||y>f.h-32)continue
+  const active=i===selected,w=c.measureText(label).width+16
+  const item={i,x,y}
+  hit.push(item)
+  for(const a of [x+11,x-11-w]){
+   if(a<3||a+w>f.w-3||y<14||used.some(([u,v,length])=>Math.abs(v-y)<26&&u<a+w+5&&u+length+5>a))continue
+   if(!active&&d.places.some(([,lon,lat])=>Math.abs(f.y(lat)-y)<16&&f.x(lon)>a-8&&f.x(lon)<a+w+8))continue
+   used.push([a,y,w]);item.label=[a,w]
+   c.fillStyle=active?'#ffda92':'#061a2bdc';c.beginPath();c.roundRect(a,y-11,w,22,5);c.fill()
+   c.fillStyle=active?'#102332':'#fff9ec';c.fillText(label,a+8,y+.5);break
+  }
+ }
+ for(const {x,y,i} of [...hit].reverse()){
+  c.beginPath();c.arc(x,y,i===selected?6:4.4,0,Math.PI*2);c.fillStyle=i===selected?'#ffe1a0':'#ffbe6f';c.fill()
+  c.strokeStyle='#162736';c.lineWidth=1.8;c.stroke()
+ }
+ return hit
+}
+function model(){
+ const h=d.basins.map((basin,i)=>i===b&&manual!=null?manual:heightAt(basin.curve,age))
+ const paths=$('paths').checked,shores=$('shores').checked,pins=$('pins').checked,features=$('features').checked
+ const summary=extra?.grid&&features?cells(extra,age):null
+ const levels=h.map((z,i)=>d.basins[i].name+' '+(z==null?'unassigned':fmt(z,1)+' m')).join(' · ')
+ const symbol=[paths?'Modern rivers':'',shores?'Modern shores':'',features?d.feature:'',pins?'Place guide':''].filter(Boolean).join(' · ')
+ return {age,level:sea(age),terrain:true,motion:false,coast:shores,shelf:true,labels:false,grid:false,
+  regional:{title:d.title,levels,manual:manual!=null,symbol,summary,h,credit:d.credit,refs:d.refs,key},
+  annotate(c,f,o){
+   c.save();c.beginPath();c.rect(0,0,f.w,f.h);c.clip()
+   if(summary)gridLayer(c,f,extra.grid,summary)
+   if(paths){
+    lines(c,f,water.rivers,'#134d6dbe',2.6)
+    lines(c,f,water.rivers,'#99e4f6',1.15)
+   }
+   for(const [i,layer] of water.basins.entries())waterMask(c,f,layer,h[i])
+   if(shores)lines(c,f,water.shores,'#f6f5e6',1.1,[4,3])
+   if(features&&extra?.channels)seabed(c,f,extra)
+   if(features&&d.traces)for(const [older,younger,points] of d.traces)if(age<=older&&age>=younger)lines(c,f,[points],'#582f52',2.2,[6,4])
+   const hit=pins?sites(c,f,p):[]
+   if(c.canvas===canvas)marks=hit
+   c.restore()
+  }}
+}
+function graph(h){
+ const graph=$('graph'),w=graph.clientWidth,H=graph.clientHeight
+ if(!w||!H)return
+ const k=2
+ if(graph.width!==w*k||graph.height!==k*H){graph.width=w*k;graph.height=H*k}
+ const c=graph.getContext('2d')
+ c.setTransform(k,0,0,k,0,0);c.clearRect(0,0,w,H)
+ const basin=d.basins[b],curve=basin?.curve||[],[lo,hi]=basin?.range||[-140,0]
+ const x=t=>48+(w-48)*(1-t/d.start),y=z=>10+(H-22)*(hi-z)/(hi-lo)
+ c.font='12px DM,sans-serif';c.textAlign='right'
+ function line(x,y,u,v,color){c.strokeStyle=color;c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.stroke()}
+ if(d.start>=12900){c.fillStyle='#69a5fc36';c.fillRect(x(12900),4,x(11700)-x(12900),H-7)}
+ for(const z of [hi,Math.round((hi+lo)/2),lo]){
+  line(48,y(z),w,y(z),'#a3c1d432');c.fillStyle='#b5cdd6';c.fillText(fmt(z),43,y(z)+4)
+ }
+ c.strokeStyle='#67dad2';c.lineWidth=2;c.beginPath()
+ let up=true
+ const chain=basin?curve:Array.from({length:321},(_,i)=>{let t=d.start*(1-i/320);return [t,sea(t)]})
+ for(const [t,z] of chain){if(z==null){up=true;continue}if(up)c.moveTo(x(t),y(z));else c.lineTo(x(t),y(z));up=false}
+ c.stroke();c.lineWidth=1
+ const dots=extra?.dali?.map(row=>[row.age,row.elevation,row.error])||extra?.slips?.map(row=>[row[4],row[7]])||curve
+ c.fillStyle='#ffd38a'
+ for(const [t,z,e] of dots)if(z!=null){
+  if(e)line(x(t-e),y(z),x(Math.min(d.start,t+e)),y(z),'#ffc27199')
+  c.beginPath();c.arc(x(t),y(z),2.8,0,Math.PI*2);c.fill()
+ }
+ line(x(age),0,x(age),H,'#f8e4be')
+ if(h!=null){
+  if(manual!=null){c.setLineDash([4,4]);line(48,y(h),w,y(h),'#fff');c.setLineDash([])}
+  c.fillStyle='#fff9de';c.beginPath();c.arc(x(age),y(h),4.5,0,7);c.fill()
+ }
+}
+function draw(){
+ job=0
+ const f=fNow()
+ if(!f.w||!f.h)return
+ const o=model(),{summary,h}=o.regional,z=h[b],lake=d.basins[b]
+ paint(canvas,f,o,playing||quick?Math.min(1,950/f.w):Math.min(2,Math.max(1.5,devicePixelRatio)));focus(f)
+ $('year').textContent=bp(age);clock.value=d.start-age;clock.setAttribute('aria-valuetext',bp(age))
+ $('play').textContent=playing?'Pause':age?'Play':'Replay'
+ $('sea').textContent='Ocean '+val(o.level,1)+' m'
+ const km=f.w*.16*111.195*Math.cos(view.lat*rad)/f.sx
+ const unit=10**Math.floor(Math.log10(km)),n=unit*([5,2,1].find(r=>r*unit<=km)||1)
+ $('distance').textContent=fmt(n,1)+' km';$('distance').style.width=f.w*.16*n/km+'px'
+ const stop=closest(d.stops,age)
+ $('period').textContent='Nearest stop · '+bp(stop[0])
+ $('phaseTitle').textContent=stop[1];$('explanation').textContent=stop[2];$('reference').href=d.refs[stop[3]][1]
+ for(const btn of document.querySelectorAll('[data-stop]'))btn.setAttribute('aria-pressed',d.stops[btn.dataset.stop][0]===age)
+ $('plotTitle').textContent=(lake?lake.name+' · illustrative surface (m above sea level)':'Ocean curve · local peat observations in gold (m)')+(d.start>=12900?' · Blue band shows Younger Dryas':'')
+ graph(lake?z:o.level)
+ $('count').textContent=extra?.grid&&$('features').checked?(summary?fmt(summary.count)+' overlapping records across the region.':'Outside the site catalogue’s date range.'):''
+ $('tag').textContent=lake?(z==null?'No lake level assigned':lake.name+' · '+fmt(z,1)+' m'+(manual!=null?' · manual':' · model')):'Ocean · '+val(o.level,1)+' m'
+ if(lake){
+  const layer=water.basins[b],area=z==null?null:layer.area[Math.round(z)-lake.range[0]]
+  $('height').textContent=z==null?'Unassigned':fmt(z,1)+' m'
+  $('area').textContent=area==null?'':area?'≈ '+fmt(area)+' km²':'No connected cells'
+  $('water').value=Math.round(z??lake.range[0]);$('water').setAttribute('aria-valuetext',$('height').textContent)
+  $('auto').textContent=manual==null?'Following timeline':'Follow timeline'
+  $('auto').setAttribute('aria-pressed',manual==null)
+  for(const button of $('heights').children)button.setAttribute('aria-pressed',+button.dataset.z===z)
+  $('status').textContent=(z==null?'No test for this date. Choose a height to explore.':manual!=null?'Manual test. Move time to resume the model.':'Test heights in metres above sea level. The map uses the nearest metre.')+(z!=null&&z>=layer.edge?' Estimate clipped to the study window.':'')
+ }
+ if(!playing&&!quick)sync()
+}
+function sync(){
+ const u=new URLSearchParams({age,place:p+1})
+ if(b)u.set('basin',b)
+ if(manual!=null)u.set('level',manual)
+ const path='?'+u+location.hash
+ if(path!==location.search+location.hash)history.replaceState(null,'',path)
+ $('atlasLink').href='atlas.html?age='+age+(age<=21000?'&pulse=all':'')
+ $('compareTitle').textContent='Visit another landscape at '+bp(age)
+ let limited=false
+ for(const a of document.querySelectorAll('[data-other]')){
+  const other=a.dataset.other,bound=Number(a.dataset.max||21000),year=Math.min(age,bound)
+  if(!a.dataset.name)a.dataset.name=a.textContent
+  limited||=year!==age
+  a.textContent=a.dataset.name+(age>bound?' · '+bp(year):'')
+  a.href=other+'.html?age='+year+'#explore'
+ }
+ $('limits').textContent=limited?'Where the record starts later, the link shows the oldest available date.':'The regional maps share a calendar. Each basin follows its own water history.'
+}
+function chooseLake(i){
+ b=i;manual=null;sample=null;$('lake').value=String(b)
+ const basin=d.basins[b]
+ if(!basin)return
+ const range=$('water');range.min=basin.range[0];range.max=basin.range[1]
+ $('lakeName').textContent=d.basins.length>1?'Inspect a basin':basin.name
+ $('heights').replaceChildren()
+ for(const z of basin.levels){
+  const btn=document.createElement('button');btn.dataset.z=z;btn.textContent=fmt(z)+' m'
+  btn.onclick=()=>{stop();manual=z;sample=null;render()};$('heights').append(btn)
+ }
+ render()
+}
+function select(i){
+ p=i
+ const [name,lon,lat,t,zoom,note,ref]=d.places[i]
+ $('pick').value=String(p);$('num').textContent=' · '+(p+1)+' / '+d.places.length
+ $('description').textContent=note;$('placeRef').href=d.refs[ref][1]
+ $('dateHere').hidden=t==null;$('dateHere').textContent='View '+bp(t)
+ $('dateHere').onclick=()=>go(t)
+ $('locate').onclick=$('view').onclick=()=>{stop();fit([lon,lat,zoom,zoom*.54]);vp.scrollIntoView({block:'nearest'})}
+ if(ready){stop();$('pins').checked=true;view.lon=lon;view.lat=lat;render()}
+}
+function samples(){
+ for(const [t,label,hint,fn] of sampleRows()){
+  const btn=document.createElement('button'),sub=document.createElement('small')
+  btn.textContent=label;sub.textContent=hint;btn.append(sub)
+  btn.onclick=()=>{
+   go(t);fn?.();render()
+   $('sampleNote').textContent='Selected '+label+' · '+hint
+   vp.scrollIntoView({block:'start'})
+  }
+  $('samples').append(btn)
+ }
+}
+function sampleRows(){
+ if(extra?.dali)return extra.dali.map(r=>[r.age,r.id+' · '+bp(r.age)+(r.error?' ± '+fmt(r.error):''),fmt(r.elevation,1)+' m · '+fmt(r.area,1)+' ± '+fmt(r.areaError,1)+' km²',()=>{
+  manual=r.elevation;fit(d.view)
+ }])
+ return d.stops.map(([t,title])=>[t,bp(t),title])
+}
+function zoom(factor,x=vp.clientWidth/2,y=vp.clientHeight/2){
+ const old=fNow();view.span=clamp(view.span*factor,.35,55)
+ const next=fNow();view.lon+=old.lon(x)-next.lon(x);view.lat+=old.lat(y)-next.lat(y);pan()
+}
+function pan(){
+ const [west,south,east,north]=d.bounds
+ view.lon=clamp(view.lon,west,east);view.lat=clamp(view.lat,south,north);preview()
+}
+function wire(){
+ $('play').onclick=play
+ clock.onpointerdown=stop;clock.oninput=()=>{go(d.start-Number(clock.value));preview()}
+ $('water').oninput=e=>{stop();manual=+e.target.value;preview()}
+ $('auto').onclick=()=>go(age)
+ $('lake').onchange=e=>{stop();chooseLake(+e.target.value);fit(d.basins[b].view||d.view)}
+ for(const btn of document.querySelectorAll('[data-stop]'))btn.onclick=()=>go(d.stops[btn.dataset.stop][0])
+ for(const id of ['paths','pins','shores','features'])$(id).onchange=render
+ $('pick').onchange=()=>select(+$('pick').value)
+ $('prev').onclick=()=>select((p+d.places.length-1)%d.places.length)
+ $('next').onclick=()=>select((p+1)%d.places.length)
+ $('fit').onclick=()=>fit(d.overview);$('home').onclick=()=>fit(d.view)
+ $('in').onclick=()=>zoom(.65);$('out').onclick=()=>zoom(1.54)
+ canvas.onwheel=e=>{e.preventDefault();zoom(Math.exp(clamp(e.deltaY*.002,-.5,.5)),e.offsetX,e.offsetY)}
+ canvas.onkeydown=e=>{
+  if(e.key==='+'||e.key==='=')zoom(.65)
+  else if(e.key==='-')zoom(1.54)
+  else if(e.key.startsWith('Arrow')){view.lon+=((e.key==='ArrowRight')-(e.key==='ArrowLeft'))*view.span/9;view.lat+=((e.key==='ArrowUp')-(e.key==='ArrowDown'))*view.span/12;pan()}
+  else return
+  e.preventDefault()
+ }
+ const pointers=new Map()
+ let drag=false,origin
+ const metrics=()=>{const [a,b]=pointers.values();return b?[(a[0]+b[0])/2,(a[1]+b[1])/2,Math.max(1,Math.hypot(a[0]-b[0],a[1]-b[1]))]:[...a,1]}
+ canvas.onpointerdown=e=>{
+  canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,[e.offsetX,e.offsetY])
+  if(pointers.size===1){drag=false;origin=metrics()}else drag=true
+ }
+ canvas.onpointermove=e=>{
+  if(!pointers.has(e.pointerId))return
+  if(Math.hypot(e.offsetX-origin[0],e.offsetY-origin[1])>4)drag=true
+  const [x,y,r]=metrics();pointers.set(e.pointerId,[e.offsetX,e.offsetY])
+  if(!drag)return
+  const [X,Y,R]=metrics()
+  if(pointers.size===2)zoom(r/R,x,y)
+  const f=fNow();view.lon+=(x-X)/f.sx;view.lat+=(Y-y)/f.sy;pan()
+ }
+ canvas.onpointerup=e=>{
+  if(!drag&&pointers.has(e.pointerId)){
+   const hit=marks.find(({x,y,label})=>Math.hypot(x-e.offsetX,y-e.offsetY)<12||label&&Math.abs(e.offsetY-y)<13&&e.offsetX>=label[0]&&e.offsetX<=label[0]+label[1])
+   if(hit)select(hit.i)
+  }
+  pointers.delete(e.pointerId)
+ }
+ canvas.onpointercancel=canvas.onlostpointercapture=e=>pointers.delete(e.pointerId)
+ new ResizeObserver(render).observe(vp)
+ $('save').onclick=()=>{stop();openExport($('modal'),$('dialogBody'),view,model(),notice)}
+ $('modal').onclick=e=>{if(e.target===$('modal'))$('modal').close()}
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
+}
+try{
+ const [cfg,map,rec]=await Promise.all([json('landscapes/'+key+'.json'),json('landscapes/'+key+'-water.json'),json('record.json'),init(render,notice)])
+ d=cfg;water=map;startSeries(rec)
+ await Promise.all([Promise.all(map.basins.map(unpack)),d.extra?json('landscapes/'+d.extra).then(v=>extra=v):null])
+ age=q.has('age')&&Number.isFinite(+q.get('age'))?clamp(Math.round(+q.get('age')),0,d.start):d.initial
+ chooseLake(Object.hasOwn(d.basins,q.get('basin'))&&Number.isInteger(+q.get('basin'))?+q.get('basin'):0)
+ if(d.basins[b]&&q.has('level')&&Number.isFinite(+q.get('level')))manual=clamp(+q.get('level'),...d.basins[b].range)
+ fit(d.view);select(clamp(Math.round(+q.get('place')||1)-1,0,d.places.length-1))
+ samples();wire();ready=true;draw()
+ $('save').disabled=$('play').disabled=false;$('loading').hidden=true
+ document.fonts.ready.then(render)
+}catch(err){console.error(err);$('loading').textContent='Map unavailable. Reload this page to retry. Field notes and sources are below.'}

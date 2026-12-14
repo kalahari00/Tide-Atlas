@@ -177,4 +177,7 @@
       <image:loc>https://kalahari00.github.io/Tide-Atlas/photos/agulhas.jpg</image:loc>
     </image:image>
   </url>
+<!-- series -->
+  <url><loc>https://kalahari00.github.io/Tide-Atlas/mongolia.html</loc><priority>0.8</priority></url>
+<!-- /series -->
 </urlset>

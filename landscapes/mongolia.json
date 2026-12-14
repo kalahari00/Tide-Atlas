@@ -1,0 +1,267 @@
+{
+ "bounds": [
+  110,
+  34,
+  123,
+  46
+ ],
+ "simplify": 0.13,
+ "basins": [
+  {
+   "name": "Dali Lake",
+   "bounds": [
+    115.5,
+    42.6,
+    117.6,
+    43.9
+   ],
+   "seeds": [
+    [
+     116.6,
+     43.3
+    ]
+   ],
+   "range": [
+    1223,
+    1283
+   ],
+   "levels": [
+    1226,
+    1249,
+    1278,
+    1282
+   ],
+   "curve": [
+    [
+     12000,
+     1256.2
+    ],
+    [
+     9800,
+     1268.6
+    ],
+    [
+     7700,
+     1262
+    ],
+    [
+     6800,
+     1277.8
+    ],
+    [
+     5900,
+     1282.3
+    ],
+    [
+     5700,
+     1265.1
+    ],
+    [
+     5400,
+     1271.4
+    ],
+    [
+     4200,
+     1249
+    ],
+    [
+     1800,
+     1242.1
+    ],
+    [
+     1600,
+     1239.15
+    ],
+    [
+     1400,
+     1239.4
+    ],
+    [
+     700,
+     1233.3
+    ],
+    [
+     0,
+     1226
+    ]
+   ]
+  }
+ ],
+ "title": "Green Mongolia",
+ "region": "Inner Mongolia and northern China",
+ "heading": "When the grasslands lost their lakes",
+ "intro": "Start at Dali Lake, where old beach ridges run across dry ground. Then widen the map to compare the Hunshandake dune fields with settlements along the Yellow River.",
+ "tag": "Follow ancient beaches from the steppe to the Yellow River.",
+ "start": 12000,
+ "initial": 5900,
+ "view": [
+  116.7,
+  43.32,
+  1.44,
+  0.76
+ ],
+ "overview": [
+  116.5,
+  40,
+  13,
+  12
+ ],
+ "extra": "china-data.json",
+ "feature": "Dated site ranges",
+ "legend": "Amber cells show overlapping site records. Darker cells have more records.",
+ "chart": "Dali beach ridges",
+ "method": "The beach ridges constrain separate water levels. Their dating ranges overlap and ridge heights can differ at the same nominal age. The line between selected central ages is an illustration. It cannot resolve how rapidly the lake changed. R10 and R12 are both dated to about 1,600 BP. Their mean height is used only for the line.",
+ "credit": "Han 2019 · PANGAEA.905825 · CC BY 4.0. Hosner et al. 2016 · PANGAEA.860072 · CC BY 3.0.",
+ "stops": [
+  [
+   12000,
+   "Early shoreline",
+   "A dated ridge puts water well above the modern lake. The nearby sandy lands have their own history of drainage.",
+   0
+  ],
+  [
+   7700,
+   "Wetter grasslands",
+   "Soils and lake deposits record a wetter landscape on the monsoon margin. Compare the river courses to the east.",
+   2
+  ],
+  [
+   5900,
+   "High beach",
+   "Ridge R1 is 56.3 m above the study reference. Han estimated a lake covering about 1,321 km². Compare the calculated footprint below.",
+   0
+  ],
+  [
+   4200,
+   "Drying begins",
+   "Researchers propose that falling rainfall and drainage into the Xar Moron lowered groundwater. Dali’s dated beaches give a separate record nearby.",
+   2
+  ],
+  [
+   3800,
+   "New drainage",
+   "Look south toward the Yellow River. Changes in site distribution could reflect movement, new settlement or differences in the surveys.",
+   3
+  ],
+  [
+   0,
+   "Modern lake",
+   "The study uses a reference surface at 1,226 m. The beach ridges still mark former shorelines.",
+   0
+  ]
+ ],
+ "places": [
+  [
+   "Dali Lake",
+   116.61,
+   43.3,
+   5900,
+   1.5,
+   "The highest surveyed ridge in this series stands more than 50 m above the reference lake. The dated points below let you compare the study’s reconstructed areas with a separate terrain test.",
+   0
+  ],
+  [
+   "Hunshandake",
+   115.7,
+   42.64,
+   6800,
+   4.5,
+   "Old grassland soils and lake sands survive in a landscape now dominated by dunes. Streams and groundwater once supplied perennial lakes. The lake simulation to the north is a regional comparison.",
+   2
+  ],
+  [
+   "Xar Moron headwaters",
+   117.27,
+   42.8,
+   4200,
+   3.5,
+   "Also called the Xilamulun. One explanation for persistent drying is that erosion redirected surface water and groundwater eastward. The line on the map follows the present river.",
+   3
+  ],
+  [
+   "Hongshanhou",
+   118.96,
+   42.29,
+   5500,
+   2.6,
+   "This settlement near Chifeng gave the Hongshan culture its name. Its houses and material remains belong to an earlier landscape than the proposed drying around 4,200 BP.",
+   4
+  ],
+  [
+   "Niuheliang",
+   119.45,
+   41.27,
+   5200,
+   2.1,
+   "Raised platforms, burial mounds and jade objects reveal ceremonial activity in the hills. Its chronology matters when comparing religious centres with later environmental changes.",
+   4
+  ],
+  [
+   "Shimao",
+   110.33,
+   38.57,
+   4000,
+   4,
+   "Stone walls and monumental construction on the Loess Plateau tell a different regional story, roughly 2300–1800 BCE. Compare this setting with the northern lakes.",
+   5
+  ],
+  [
+   "Yellow River plain",
+   114.3,
+   35.2,
+   3800,
+   7,
+   "The amber cells group catalogued archaeological records. Compare several dates and watch the geographical spread. The same record may appear across many centuries.",
+   1
+  ]
+ ],
+ "reading": [
+  [
+   "Where did the water go?",
+   "On the southern margin of the sandy lands, buried soils and beach deposits put grass and standing water where wind now moves sand. Scuderi and colleagues describe severe drying around 4,200–3,800 BP. A river cutting into the landscape could also have drained groundwater, making recovery harder even if the rains returned.",
+   2
+  ],
+  [
+   "Did people move south?",
+   "A proposed link with the Yellow River Valley is testable. Begin with the Hongshan sites around 5,500 BP, then compare 4,200 and 3,800 BP at regional scale. Many well-known Hongshan sites are earlier than the drying interval. Establishing a movement of people needs evidence connecting communities across that gap.",
+   3
+  ],
+  [
+   "What a cell counts",
+   "The regional extract covers 26,674 site records in 12 survey volumes. A record appears if its broad published dates include the selected year. Many ranges span centuries. Surveys differ, places can overlap, and the counts do not measure population. The grid covers 110–123° E and 34–46° N.",
+   1
+  ]
+ ],
+ "refs": [
+  [
+   "Han (2019) · Dali Lake ridge elevations, dates and volumes",
+   "https://doi.org/10.1594/PANGAEA.905825",
+   "CC BY 4.0. Tables 905823 and 905824 joined by ridge, ages converted to years. Inundation-corrected ages used where available."
+  ],
+  [
+   "Hosner, Wagner, Tarasov, Chen & Leipe (2016) · Archaeological sites in China",
+   "https://doi.org/10.1594/PANGAEA.860072",
+   "CC BY 3.0. Filtered geographically and grouped by reported age range in 0.25° cells. Locations are aggregated."
+  ],
+  [
+   "Scuderi et al. (2019) · The 4.2 ka event in northeastern China",
+   "https://doi.org/10.5194/cp-15-367-2019",
+   "Regional evidence and competing chronologies. Article CC BY 4.0."
+  ],
+  [
+   "Yang et al. (2015) · Groundwater loss in Hunshandake",
+   "https://pubmed.ncbi.nlm.nih.gov/25561539/",
+   "Drainage capture and a proposed connection with population movement."
+  ],
+  [
+   "UNESCO tentative list · Sites of Hongshan culture",
+   "https://whc.unesco.org/en/tentativelists/5804/",
+   "Site descriptions and regional location references."
+  ],
+  [
+   "Antiquity · Excavations of the city of Shimao and its monuments",
+   "https://www.cambridge.org/core/journals/antiquity/article/excavations-of-the-city-of-shimao-and-its-monuments/AD1050E0DB5579F9DE2835ED5489752A",
+   "Archaeological context and chronology."
+  ]
+ ]
+}

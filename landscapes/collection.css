@@ -1,0 +1,9 @@
+#landscapes{padding:clamp(30px,5vw,70px) 0;border-top:1px solid var(--line)}
+#landscapes>p{margin:1rem 0 1.7rem}
+.landscapeCards{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+.landscapeCards a{display:block;overflow:hidden;border-radius:13px;max-width:580px;background:#102737;border:1px solid #36505f}
+.landscapeCards a:hover{border-color:var(--gold)}
+.landscapeCards img{display:block;width:100%;height:auto;aspect-ratio:480/222;object-fit:cover}
+.landscapeCards span{display:block;padding:18px 20px 23px;font-size:15px;color:var(--mute);line-height:1.48}
+.landscapeCards small{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.landscapeCards b{display:block;color:var(--cream);font:500 28px/1.1 Source,Georgia,serif;letter-spacing:-.025em;margin:10px 0}

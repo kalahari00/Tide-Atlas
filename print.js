@@ -117,7 +117,15 @@ function describe(o){
   'Modeled coastlines · '+(moving?'Horizontal plate motion':'Fixed terrain')+(o.boundaries?' · Modern plate boundaries':'')
  ]
  let label=when+'   ·   '+sea+' relative to present'
- if(o.underwater){
+ if(o.regional){
+  const r=o.regional
+  label=r.title+' · '+label
+  if(r.levels)lines.push((r.manual?'Manual test':'Illustrative levels')+' · '+r.levels)
+  if(r.symbol)lines.push(r.symbol)
+  lines.push(r.credit,'Regional sources and changes · '+site+r.key+'.html#sources')
+  notes.push('Study markers span different periods. Lake tests use connected modern terrain, independent of ocean level.')
+  for(const [title,url,note] of r.refs)notes.push(title+' · '+url+' · '+note)
+ }else if(o.underwater){
   const u=o.underwater
   const selection=u.points.find(p=>p.id===u.selected)
   label='Submerged places · '+label
@@ -223,6 +231,7 @@ function drawCaption(c,g,o,caption,description){
   ctx.font='600 '+(dpi*.172)+'px Source, Georgia, serif'
   ctx.fillText(label,pad,mapH+dpi*.16,space)
   const items=[]
+  if(o.regional?.levels)items.push('Shaded water · inland lake test')
   if(o.level<0&&o.shelf)items.push((o.gray?'Mid-gray':'Gold')+' exposed shelf')
   if(o.level>0&&!o.gray)items.push('Turquoise flooded land')
   if(o.coast)items.push('Modern coast (dashed)')
