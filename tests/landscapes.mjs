@@ -55,5 +55,5 @@ for(const [t,view,point,mode,title,note,ref] of story.tour){
  assert(['','jade','move'].includes(mode))
 }
 assert.equal(story.tour[1][3],'jade')
-assert.equal(story.tour[3][3],'move')
+assert.equal(story.tour[4][3],'move')
 assert(!read('mongolia.html').includes('id="features" checked'))

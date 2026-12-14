@@ -276,9 +276,16 @@ function draw(){
  const km=f.w*.16*111.195*Math.cos(view.lat*rad)/f.sx
  const unit=10**Math.floor(Math.log10(km)),n=unit*([5,2,1].find(r=>r*unit<=km)||1)
  $('distance').textContent=fmt(n,1)+' km';$('distance').style.width=f.w*.16*n/km+'px'
+ if(d.tour&&view.lon<110)$('tag').textContent='Steppe and desert · '+bp(age)
  const stop=key==='bonneville'&&age<=17999&&age>16750?d.stops[2]:closest(d.stops,age)
  $('period').textContent='Nearest stop · '+bp(stop[0])
  $('phaseTitle').textContent=stop[1];$('explanation').textContent=stop[2];$('reference').href=d.refs[stop[3]][1]
+ if(d.tour&&p>=10&&view.lon<110){
+  $('period').textContent='Across the steppe · '+bp(d.places[p][3])
+  $('phaseTitle').textContent=d.places[p][0]
+  $('explanation').textContent='The map has moved west of Dali Lake. The lake graph still shows the eastern shoreline at the same date. Select Opening view to return to the lake.'
+  $('reference').href=d.refs[d.places[p][6]][1]
+ }
  for(const btn of document.querySelectorAll('[data-stop]'))btn.setAttribute('aria-pressed',d.stops[btn.dataset.stop][0]===age)
  $('plotTitle').textContent=(lake?lake.name+' · illustrative surface (m above sea level)':'Ocean curve · local peat observations in gold (m)')+(d.start>=12900?' · Blue band shows Younger Dryas':'')
  graph(lake?z:o.level)
@@ -397,7 +404,7 @@ function wire(){
   for(const id of ['jade','move'])$(id).onclick=()=>{
    stop();const enable=!arrowKeys().includes(id)
    $(id).setAttribute('aria-pressed',enable)
-   if(enable){$('pins').checked=true;fit(arrowKeys().length===2?d.overview:d.tour[id==='jade'?1:3][1])}
+   if(enable){$('pins').checked=true;fit(arrowKeys().length===2?d.overview:d.tour.find(step=>step[3]===id)[1])}
    render()
   }
  }

@@ -64,7 +64,7 @@ def page(key,i,d):
 <ol class="bibliography">{sources}</ol><p class="minor">Elevation and relief from GEBCO Compilation Group (2025), via GMT. Modern rivers and shores from Natural Earth 1:10m. <a href="sources.html#terrain">Terrain credits</a> · <a href="sources.html#sea-level">Sea-level curve</a> · <a href="landscapes/{key}.json" download>Study settings</a> · <a href="landscapes/{key}-water.json" download>Map data</a>{extra}</p></section>
 <footer><a href="index.html#author">Tide Atlas™ · Salman Akhtar</a> <a href="sources.html#credit">Original maps and text · CC BY 4.0</a><a href="index.html#landscapes">All landscapes ↑</a></footer></main>
 <div id="toast" hidden role="status"></div><dialog id="modal"><div id="dialogBody"></div></dialog>
-<script type="module" src="landscapes/study.js?v=5"></script></body></html>
+<script type="module" src="landscapes/study.js?v=6"></script></body></html>
 '''
     options=counts=popup=''
     featureControl='<label'+('' if d.get('feature') else ' hidden')+'><input type="checkbox" id="features" checked> '+escape(d.get('feature',''))+'</label>'

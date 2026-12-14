@@ -1,9 +1,9 @@
 {
  "bounds": [
-  110,
+  86,
   34,
   123,
-  46
+  52
  ],
  "simplify": 0.13,
  "basins": [
@@ -90,7 +90,7 @@
  "title": "Green Mongolia",
  "region": "Inner Mongolia and northern China",
  "heading": "Where did people go when the lakes shrank?",
- "intro": "An old beach, a jade dragon and a valley full of villages tell three parts of the story. Follow the water from Dali Lake to the rivers of northern China.",
+ "intro": "An old beach, a jade dragon and a piece of cheese tell the story of a changing steppe. Some families built walled villages. Others found a way to take their food supply with them.",
  "tag": "Follow a shrinking lake, a trail of jade and the growth of walled villages.",
  "start": 12000,
  "initial": 5900,
@@ -140,7 +140,7 @@
   [
    3800,
    "Valley villages",
-   "Look east from the sandy lands. People raised walls around settlements in the valleys and on the canyon rims. Try the last stop of the story to see the Chifeng region.",
+   "In the valleys, people built walls around their homes. Farther west, other households followed their herds. Follow the story to visit the desert cemetery where their world left a trace in a piece of cheese.",
    7
   ],
   [
@@ -240,6 +240,33 @@
    2.7,
    "Along the valleys near Chifeng, families built houses close to one another. Low settlements had earth walls and ditches. In other places stone walls followed the high edges of canyons.",
    7
+  ],
+  [
+   "Central Mongolia",
+   100.9,
+   46.4,
+   4950,
+   7,
+   "A crust of mineralised plaque on ancient teeth preserved milk proteins at Shatar Chuluu. Across central and western Mongolia, the earliest samples place dairying on the steppe by about 3000 BCE. This is a regional marker.",
+   10
+  ],
+  [
+   "Xiaohe",
+   88.67,
+   40.34,
+   3500,
+   5.5,
+   "In the dry Tarim Basin, pieces of cheese survived alongside people buried at Xiaohe. Ancient DNA identified evidence of kefir fermentation. This is where a sample survived, and the technique could be much older.",
+   12
+  ],
+  [
+   "Mongolian steppe",
+   104.1,
+   47.6,
+   3150,
+   11,
+   "Herders today churn mare’s milk into airag in a hide vessel. Research on ancient teeth dates horse milk consumption in Mongolia to around 1200 BCE. Those proteins tell us the animal that gave the milk. The recipe is another question.",
+   13
   ]
  ],
  "reading": [
@@ -257,6 +284,21 @@
    "A closer look at the dark patches",
    "Near Chifeng, field teams walked the ground collecting fragments of pottery. The pieces gathered in clusters, marking communities separated by stretches of open country. Turn on site counts, choose Region and compare 5,900 with 3,800 BP. The deep reds in the east are a reason to look closer. One broad Bronze Age date range brings thousands of records onto this map together.",
    8
+  ],
+  [
+   "A different way to live",
+   "A field of grain tied a household to a place until harvest. With livestock, the search for grass and water could set the calendar. Meat supplied food when an animal was slaughtered. Milk fed people season after season while a herd grew. Dairying made a life organised around movement sustainable across the steppe.",
+   10
+  ],
+  [
+   "The secret inside the cheese",
+   "Fermentation changes the sugars in fresh milk. Making cheese also lets whey drain away, carrying more lactose with it. At Xiaohe, the preserved cheese gives us a rare look at one way early herders turned milk into food they could carry.",
+   11
+  ],
+  [
+   "The sound of the churn",
+   "In Mongolia today, families churn mare’s milk in a hide vessel to make airag. The practice offers a living glimpse of the work behind a travelling dairy household. Airag and kefir have different traditions. The oldest milk traces on the map predate the surviving cheese.",
+   13
   ]
  ],
  "refs": [
@@ -309,6 +351,26 @@
    "Huang et al. (2025) · Ancient genomes from the middle Yellow River",
    "https://pubmed.ncbi.nlm.nih.gov/40449690/",
    "A person buried at Lushanmao had genetic affinities with Hongshan populations. The study samples eight people at three sites."
+  ],
+  [
+   "Wilkin et al. (2020) · Five millennia of dairy pastoralism",
+   "https://doi.org/10.1038/s41559-020-1120-y",
+   "Milk proteins from human dental calculus in Mongolia. Regional dates for ruminant and horse milk."
+  ],
+  [
+   "Yang et al. (2014) · Kefir dairy at Xiaohe",
+   "https://doi.org/10.1016/j.jas.2014.02.005",
+   "Analysis of cheese proteins and fermentation."
+  ],
+  [
+   "Liu et al. (2024) · Bronze Age cheese and ancient DNA",
+   "https://doi.org/10.1016/j.cell.2024.08.008",
+   "Ancient DNA from kefir cheese at Xiaohe. Its survival documents the practice by this date."
+  ],
+  [
+   "UNESCO · Airag in Mongolia",
+   "https://ich.unesco.org/en/RL/traditional-technique-of-making-airag-in-khokhuur-and-its-associated-customs-01172",
+   "A living tradition of fermenting mare’s milk, distinct from kefir."
   ]
  ],
  "tour": [
@@ -339,6 +401,20 @@
    "A trail of jade across the hills",
    "At Zhengjiagou in Hebei, archaeologists found a carved jade dragon. Much of the jade at this site came from Liaoning. Ancient DNA links the people buried here with a community at Banlashan, 473 km away. People and precious materials were already moving across this landscape.",
    6
+  ],
+  [
+   4950,
+   [
+    102,
+    46.5,
+    12,
+    8
+   ],
+   10,
+   "",
+   "A herd can feed a family twice",
+   "Farther west on the Mongolian steppe, a trace of milk survived on someone’s teeth. Slaughter a cow and a family eats meat. Keep a cow with a calf and the family can draw milk again and again through the season. Herders were already doing this before Dali’s great retreat.",
+   10
   ],
   [
    4200,
@@ -381,6 +457,34 @@
    "The valleys fill with villages",
    "Look east toward Chifeng. Families built houses behind earthen walls on low ground and raised stone walls above the canyons. Surveys have found more than 2,000 walled sites across the wider region. The drying grasslands and the busy valleys belonged to the same changing world.",
    7
+  ],
+  [
+   3500,
+   [
+    94.9,
+    43.2,
+    19.7,
+    10
+   ],
+   11,
+   "",
+   "Cheese in a desert grave",
+   "At Xiaohe in the Tarim Basin, mourners buried pieces of cheese with their dead. The desert preserved them for 3,500 years. Their DNA tells us the makers used kefir fermentation. As microbes used up milk sugar, they made dairy easier for many adults to digest.",
+   12
+  ],
+  [
+   3150,
+   [
+    103.7,
+    46,
+    17,
+    9
+   ],
+   12,
+   "",
+   "When the grass moved, people could follow",
+   "By about 1200 BCE, herders in Mongolia were milking horses too. Imagine a household packing up as summer pasture faded. The animals that fed them could walk to the next grazing ground. A river valley could draw families together. A dairy herd gave others the freedom to keep moving.",
+   10
   ]
  ]
 }
