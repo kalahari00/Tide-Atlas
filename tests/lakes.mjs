@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import {valley,evolve} from '../divide.js'
-import {cases,ridgeCases,message} from '../lake-cases.js'
+import {cases,ridgeCases,message,bayHistory} from '../lake-cases.js'
 import {readFileSync} from 'node:fs'
 
 // Recompute storage by keeping a single total. Excess above the local pass
@@ -63,3 +63,23 @@ for(const [i,r] of annual.entries()){
  }
 }
 console.log('Lake scenarios, all 59 annual values and 19 dated satellite frames passed')
+
+// Switching to the bay must never change the default example or use the Aral years.
+assert.equal(Object.keys(cases)[0],'aral')
+const bay=bayHistory()
+assert.equal(bay.length,16)
+assert.deepEqual(bay.map(s=>s.t),Array.from({length:16},(_,i)=>1978+i))
+assert.deepEqual(bay.slice(2,6).map(s=>s.y),[0,0,0,0])
+assert.equal(bay[2].a,9500)
+assert.equal(bay[6].a,350)
+assert.equal(bay[14].a,4600)
+assert.equal(bay.at(-1).y,31.6)
+assert(bay.every(s=>s.share>0&&s.share<1&&message('bay',s)))
+for(const [year] of cases.bay.jumps)assert(bay.some(s=>s.t===year))
+for(const name of ['caspian-mask.png','caspian-lagoon.png']){
+ const p=file(name)
+ assert.equal(p.readUInt32BE(16),1440)
+ assert.equal(p.readUInt32BE(20),1680)
+}
+assert.match(file('intro.html').toString(),/href="lakes\.html#bay">Caspian bay history/)
+console.log('Caspian bay history, reference areas, map layers and Aral default passed')

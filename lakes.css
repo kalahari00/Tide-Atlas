@@ -30,8 +30,8 @@ main#lakeLab{width:92%;padding:27px 0 50px}
 .lkKeys span{gap:7px}.lkKeys i{height:11px;width:13px;border:1px solid #ffffff52;border-radius:2px;background:#37b7b1}
 .lkKeys .lkColor1{background:#e9b467}.lkKeys .lkColor2{background:#62e2cb}
 [data-lake=natural] .lkKeys .lkColor2{background:#569adc}
-.lkBoard:not([data-lake=natural]) .lkKeys i{height:2px;width:18px;border:none;background:#6defe0}
-.lkBoard:not([data-lake=natural]) .lkKeys .lkColor1{background:#f6ce65}
+.lkBoard:not([data-lake=natural],[data-lake=bay]) .lkKeys i{height:2px;width:18px;border:none;background:#6defe0}
+.lkBoard:not([data-lake=natural],[data-lake=bay]) .lkKeys .lkColor1{background:#f6ce65}
 .lkData{padding:clamp(17px,2vw,28px);display:flex;flex-direction:column;justify-content:center;gap:14px}
 .lkStats{align-items:stretch;gap:0}.lkStats>div{flex:1;min-width:0;padding-left:4%;border-left:1px solid var(--line)}
 .lkStats>div:first-child{border:0;padding-left:0}
@@ -146,4 +146,11 @@ main#lakeLab{width:92%;padding:27px 0 50px}
  #lakeLab .lkHeading p{line-height:1.35}
  .lkBoard:not([data-lake=natural]) .lkKeys{font-size:11.5px}
  .lkBoard:not([data-lake=natural]) .lkCredit{bottom:4px;right:4px}
+}
+
+[data-lake=bay] .lkKeys .lkColor0{background:#1a617e}
+[data-lake=bay] .lkKeys .lkColor1{background:#2e9397}
+[data-lake=bay] .lkKeys .lkColor2{background:#dac195}
+@media(max-width:540px){
+ #lakeLab .lkNav a[data-view=aral]{grid-column:1/-1}
 }

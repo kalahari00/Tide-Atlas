@@ -26,6 +26,7 @@ Use the linear time graph to follow the global sea-level record or set sea level
 - [Whole Aral Sea](https://kalahari00.github.io/Tide-Atlas/lakes.html#aral) uses the total area and percentage change from the 1960 baseline of 68,900 km².
 - [North Aral](https://kalahari00.github.io/Tide-Atlas/lakes.html#north) shows the Kok-Aral Dam site and the 2004 outline for comparison. The permanent dam was completed in 2005.
 - [South Aral](https://kalahari00.github.io/Tide-Atlas/lakes.html?year=2014#south) shows the dry eastern lobe in August 2014. Select 2015 to see the return of water. Switch between north and south to compare a single year.
+- [Caspian bay history](https://kalahari00.github.io/Tide-Atlas/lakes.html#bay) compares the 1980 closure at Kara-Bogaz-Gol with limited flow in 1984 and removal of the dam in 1992. The chart uses annual inflow from [IOC Workshop Report 108 supplement, Table 4](https://www.jodc.go.jp/info/ioc_doc/Workshop/138836eo.pdf#page=19). Approximate bay areas interpolate between references in [Panin, p. 35](https://archive.iwlearn.org/caspianenvironment.org/NewSite/DocCenter/Contract%20Reports/Climate_Change/Report_Panin_TDA_CC_1.pdf#page=35) and [Lebedev and Kostianoy (2008), §8](https://doi.org/10.3319/TAO.2008.19.1-2.71(SA)).
 - [Natural divide](https://kalahari00.github.io/Tide-Atlas/lakes.html#natural) uses illustrative terrain in divide.js. The lowest pass sets the elevation for joining the lakes or transferring water between them. The surface and storage tables come from one grid. The eastern and western basins have separate river inflows and a common net evaporation rate. The levels are hypothetical.
 
 ### Map credits and reproduction
@@ -37,6 +38,8 @@ The 1960–1999 shorelines are illustrative. The atlas ranks terrain within the 
 The 19 August images come from [NASA Earth Observatory, World of Change · Shrinking Aral Sea](https://science.nasa.gov/earth/earth-observatory/world-of-change/aral-sea/all-images/), Terra/MODIS, 2000–2018. The gold reference marks the 1960 shore. The atlas overlays approximate visible water edges derived from each image and the approximate dam site. Each August snapshot can differ from the reported area for the year. The graph uses the reported values.
 
 Run `python build-whole-aral.py aral` to verify image hashes and regenerate whole-aral.json and a temporary 1960 mask. Use `python build-aral-history.py /path/to/tiles` to regenerate aral-history.json with the two GEBCO tiles listed in that script.
+
+Source: EC JRC/Google. The Caspian and bay layers use [Global Surface Water v1.5](https://global-surface-water.appspot.com/download) from 1984–2024. See [Pekel et al. (2016), Nature 540, 418–422](https://doi.org/10.1038/nature20584). Run [build-caspian.py](build-caspian.py) in a separate working directory to regenerate the two rasters. The bay extent is illustrative and the main sea stays at a fixed level for context.
 
 ## Running locally
 

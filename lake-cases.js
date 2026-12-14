@@ -1,9 +1,10 @@
-// All area figures use the same annual series. Reported values and August
+// Aral Sea area figures use the same annual series. Reported values and August
 // water outlines are independent records, with their own temporal coverage.
 const observations='<p>The annual areas come from <a href="https://www.cawater-info.net/library/eng/aral-sic-icwc-2020-e.pdf#page=16">UNESCO, <i>Aral Sea and the Aral Region</i> (2020), Table 2.1, pp. 16–17</a>, compiled by SIC ICWC. The atlas converts thousands of square kilometres to km². From 1986 the total adds the northern and southern values. From 2007 the southern figure adds the eastern and western lobes.</p>'
 const satellites='<p><a href="https://science.nasa.gov/earth/earth-observatory/world-of-change/aral-sea/all-images/">NASA Earth Observatory · Terra/MODIS</a> provides one August image for each year from 2000 through 2018. The gold line is NASA’s 1960 shoreline. Tide Atlas traces the main bodies of visible water in turquoise. Wet mud, cloudy water and narrow channels make the edges approximate. The graph uses published yearly areas. A single summer image can show more or less water.</p>'
 const estimate='<p>Before 2000 the colored lake is an illustration. The atlas fits each year’s reported area to the 1960 boundary using relative elevations from <a href="https://doi.org/10.5285/37c52e96-24ea-67ce-e063-7086abc05f29">GEBCO 2025</a>. The fixed land background comes from NASA’s August 2014 image. The estimated shapes do not establish the exact shoreline or the date when a channel closed. Areas for 1966–69 and 1976–79 are linearly interpolated across gaps in the table.</p>'
 const cause='<p>Beginning in the 1960s, water from the Amu Darya and Syr Darya was diverted for irrigation. Less reached the lake. See <a href="https://science.nasa.gov/earth/earth-observatory/world-of-change/aral-sea/">NASA’s account of the retreat</a> and <a href="https://science.nasa.gov/earth/earth-observatory/north-aral-sea-recovery-7645/">the northern recovery</a>. The pin marks the approximate site of the permanent dam completed in 2005.</p>'
+const bayCredit='<p>Source: EC JRC/Google · <a href="https://global-surface-water.appspot.com/download">Global Surface Water v1.5</a> · <a href="https://doi.org/10.1038/nature20584">Pekel et al. (2016)</a>. The atlas ranks shoreline cells by Landsat water occurrence in 1984–2024 and proximity to the lake. Water fills connected cells until it reaches the selected area. These outlines approximate where water might spread. They cannot reconstruct the exact shore on a particular date. Land relief uses Natural Earth and GEBCO 2025.</p>'
 export const cases={
  aral:{
   label:'Aral Sea',tag:'Whole sea · 1960–2018',title:'Where did the Aral Sea go?',
@@ -29,6 +30,14 @@ export const cases={
   jumps:[[2000,'2000'],[2009,'2009'],[2010,'2010'],[2014,'2014'],[2015,'2015'],[2018,'2018']],
   notes:satellites+observations+cause
  },
+ bay:{
+  label:'Caspian bay',tag:'Kara-Bogaz-Gol · 1978–1993',title:'Why did the bay dry up?',
+  intro:'A dam cut off the bay’s water supply from the Caspian Sea in 1980. Press Play to see the bay shrink and water return after the strait reopened.',
+  metrics:['From Caspian','Bay area ≈','Passage'],axis:'Annual inflow to bay · km³',range:[0,32,8],mark:1980,
+  views:['Bay','Whole sea'],base:'1980 shore',keys:['Caspian Sea','Bay water','Salt flat'],
+  jumps:[[1978,'1978'],[1980,'Closed · 1980'],[1984,'1984'],[1988,'1988'],[1992,'1992'],[1993,'1993']],
+  notes:'<p>The graph shows annual flow into the bay from <a href="https://www.jodc.go.jp/info/ioc_doc/Workshop/138836eo.pdf#page=19">IOC Workshop Report 108 supplement, Table 4</a>. A limited supply resumed in September 1984. The dam came down in June 1992, so the 1992 graph includes months after reopening while the map uses the April reference.</p><p>Bay outlines illustrate a sequence of approximate areas. <a href="https://archive.iwlearn.org/caspianenvironment.org/NewSite/DocCenter/Contract%20Reports/Climate_Change/Report_Panin_TDA_CC_1.pdf#page=35">Panin, p. 35</a>, gives 9,500 km² before closure and 300–400 km² in 1984. <a href="https://doi.org/10.3319/TAO.2008.19.1-2.71(SA)">Lebedev and Kostianoy (2008), §8</a>, give 4,600 km² in April 1992. We hold the 1980 area for earlier years, use 350 km² in 1984 and connect these stages linearly, including a step toward the full satellite footprint by 1996. The parent sea stays fixed for context. See <a href="https://eros.usgs.gov/earthshots/kbg-water-level">USGS imagery</a>.</p>'+bayCredit
+ },
  natural:{
   label:'Natural divide',tag:'Illustrative terrain · 200 years',title:'Can one lake become two?',
   intro:'As the water falls below a ridge, each basin can settle at its own level. Change the ridge height or either river to test it.',
@@ -40,8 +49,25 @@ export const cases={
 }
 export const ridgeCases=[[16,.85,.38],[16,1.55,.18],[7,1.5,.5]]
 
+export const flows=[5.7,7.1,0,0,0,0,1,1.8,2,1.6,1.6,1.6,1.6,1.6,12.7,31.6]
+export function bayHistory(){
+ return flows.map((y,i)=>{
+   const t=1978+i
+   const a=t<=1980?9500:t<=1984?9500-9150*(t-1980)/4:t<=1992?350+4250*(t-1984)/8:4600+(18428-4600)*(t-1992)/4
+   return {t,y,a,share:a/18428}
+ })
+}
+
 export function message(id,s){
  const t=s.t
+ if(id==='bay'){
+   if(t<1980)return 'The strait carries Caspian water into the shallow bay. Evaporation leaves salt behind.'
+   if(t<1984)return 'The dam blocks inflow. Evaporation continues, exposing the salt flats.'
+   if(t===1984)return 'By midyear the bay was nearly dry. A small opening began supplying water in September.'
+   if(t<1992)return 'A small flow passes through the dam, but the bay still covers much less ground than before closure.'
+   if(t===1992)return 'The map shows the bay in April. The dam came down in June. The graph includes the full year of inflow.'
+   return 'With the strait open again, the bay is refilling. Its outline is estimated between the 1992 reference and the later full extent.'
+ }
  if(id==='north'){
    if(t<2005)return 'The northern lake is already separate. The dam site is at the narrow outlet near its southern edge.'
    if(t===2005)return 'The permanent Kok-Aral Dam was completed this year. The August image alone cannot date its completion.'

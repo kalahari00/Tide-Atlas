@@ -1,11 +1,11 @@
 import {valley,evolve} from './divide.js'
-import {cases,message,ridgeCases} from './lake-cases.js?aral=1'
-import {loadAral,photo,drawAral,drawDivide} from './lake-maps.js?aral=1'
+import {cases,message,ridgeCases,bayHistory} from './lake-cases.js?lakes=2'
+import {loadAral,photo,drawAral,drawDivide,loadBay,drawBay} from './lake-maps.js?lakes=2'
 import {fmt,val} from './time.js'
 
 const $=id=>document.getElementById(id)
 const root=$('lakeLab'),embedded=!!$('aral')
-let id,config,table,settings,values,scenario,rows,terrain,idx,timer,playing,reference,series,data,trace=true,short=false,mapRequest=0,firstSplit
+let id,config,table,settings,values,scenario,rows,terrain,idx,timer,playing,reference,series,data,trace=true,nearBay=true,short=false,mapRequest=0,firstSplit
 const tabList=Object.keys(cases)
 const heading=embedded?'h2':'h1'
 const range=(name,key,min,max,step)=>'<label>'+name+'<output id="lkOut'+key+'"></output><input data-parameter="'+key+'" type="range" aria-label="'+name+'" min="'+min+'" max="'+max+'" step="'+step+'"></label>'
@@ -38,7 +38,9 @@ function update(){
    firstSplit=rows.findIndex(s=>!s.joined)
    const split=$('lkSplit');split.disabled=firstSplit<0
    split.textContent=firstSplit<0?'No split':'Split · year '+firstSplit
-  }else{
+ }else if(id==='bay'){
+   rows=bayHistory()
+ }else{
    rows=series.filter(s=>s.t>=((id==='aral'&&!short)?1960:2000))
       .map(s=>({...s,y:id==='aral'?s.total:s[id]}))
    idx=Math.max(0,Math.min(idx,rows.length-1))
@@ -68,6 +70,7 @@ function chart(){
  g.textAlign='center'
  const ticks=Math.min(n,w<380?4:5)
  const positions=id==='natural'?Array.from({length:ticks+1},(_,i)=>Math.round(i*n/ticks)):
+   id==='bay'?(w<380?[0,5,10,15]:[0,3,6,9,12,15]):
    n===58?(w<380?[0,20,40,58]:[0,10,20,30,40,50,58]):[0,5,10,15,18]
  for(const j of positions){
    line(x(j),y(high),x(j),y(low),'#c5e3ec19')
@@ -115,7 +118,11 @@ async function map(){
  if(!m.clientWidth||!m.clientHeight)return
  try{
    if(id==='natural')drawDivide(m,terrain,s,reference)
-   else{
+   else if(id==='bay'){
+    const layers=await loadBay()
+    if(version!==mapRequest)return
+    drawBay(m,layers,s,nearBay,reference)
+   }else{
     const year=s.t<2000?2014:s.t
     const wait=setTimeout(()=>{if(version===mapRequest){status.textContent='Loading map…';status.hidden=false}},90)
     const img=await photo(year).finally(()=>clearTimeout(wait))
@@ -138,7 +145,14 @@ function show(){
  root.querySelectorAll('[data-index]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.index===idx))
  root.querySelectorAll('[data-year]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.year===s.t))
  let stats,note
- if(id!=='natural'){
+ if(id==='bay'){
+   const passage=s.t<1980?'Open':s.t<1984?'Closed':s.t<1992?'Limited':s.t===1992?'Reopened':'Open'
+   stats=[fmt(s.y,1)+' km³',fmt(Math.round(s.a/50)*50)+' km²',passage]
+   note=message(id,s)
+   $('lkCredit').textContent='Source: EC JRC/Google · Illustrative shore'
+   $('lkDate').textContent=s.t
+   $('lkSource').textContent='The graph shows reported yearly inflow. The map estimates bay area between reference dates.'
+ }else if(id!=='natural'){
    const north=id==='north'
    const base=north?2810:id==='south'?22930:68900
    const change=s.y-base
@@ -174,21 +188,22 @@ async function play(){
 }
 function mount(key,year){
  halt();mapRequest++;id=key;config=cases[id]
- const exp=!!controls[id],isValley=id==='natural',isAral=id==='aral'
- reference=id==='north';trace=true
+ const exp=!!controls[id],isValley=id==='natural',isAral=id==='aral',isBay=id==='bay'
+ reference=id==='north'||isBay;nearBay=true;trace=true
  if(!isAral)short=false
- const begin=isAral&&!short?1960:2000
- idx=exp?0:Math.max(0,Math.min(2018,year||begin)-begin);scenario=0
+ const begin=isBay?1978:isAral&&!short?1960:2000
+ idx=exp?0:Math.max(0,Math.min(isBay?1993:2018,year||begin)-begin);scenario=0
  table=ridgeCases
  values=table[0].slice()
  const toggles=(list,attr)=>list.map((title,i)=>'<button data-'+attr+'="'+i+'" aria-pressed="'+(i===0)+'">'+title+'</button>').join('')
+ if(!embedded)document.title=(isValley?'Natural divide':isBay?'Caspian bay history':config.label)+' · Changing lakes · Tide Atlas'
  const label=isValley?'Illustrative terrain · 250 m grid':''
  root.innerHTML='<nav class="lkNav" aria-label="Lake views">'+tabList.map(k=>'<a href="#'+k+'" data-view="'+k+'" '+(k===id?'aria-current="page"':'')+'>'+cases[k].label+'</a>').join('')+'</nav>'+
  '<div class="lkHeading"><div class="lkTag">'+config.tag+'</div><'+heading+'>'+config.title+'</'+heading+'><p>'+config.intro+'</p></div>'+
  '<div class="lkBoard" data-lake="'+id+'"><div class="lkVisual">'+
  '<div class="lkMapWrap"><canvas id="lkMap" role="img"></canvas>'+(isValley?'':'<span id="lkDate"></span>')+'<span id="lkStatus" role="status">Loading map…</span><span class="lkCredit" id="lkCredit">'+label+'</span></div>'+
- '<div class="lkTools">'+(isAral?'<div class="lkZoom">'+toggles(['Full record','Satellite years'],'zoom')+'</div>':'')+
- (isValley||isAral?'':'<label class="lkRef"><input type="checkbox" id="lkTrace" checked>Trace shore</label>')+
+ '<div class="lkTools">'+(isAral||isBay?'<div class="lkZoom">'+toggles(isBay?config.views:['Full record','Satellite years'],'zoom')+'</div>':'')+
+ (isValley||isAral||isBay?'':'<label class="lkRef"><input type="checkbox" id="lkTrace" checked>Trace shore</label>')+
  '<label class="lkRef"><input type="checkbox" id="lkRef" '+(reference||isValley?'checked':'')+'>'+config.base+'</label></div>'+
  '<div class="lkKeys">'+config.keys.map((k,i)=>'<span><i class="lkColor'+i+'"></i>'+k+'</span>').join('')+'</div></div>'+
  '<div class="lkData"><div class="lkStats">'+config.metrics.map((t,i)=>'<div><span>'+t+'</span><strong id="lkMetric'+i+'"></strong></div>').join('')+'</div>'+
@@ -208,6 +223,11 @@ function mount(key,year){
  root.querySelectorAll('[data-zoom]').forEach((b,i)=>{
    b.setAttribute('aria-pressed',Boolean(i)===short)
    b.onclick=()=>{
+     if(isBay){
+       nearBay=i===0
+       root.querySelectorAll('[data-zoom]').forEach(btn=>btn.setAttribute('aria-pressed',btn===b))
+       map();return
+     }
      const t=rows[idx].t
      short=i===1
      mount('aral',short?Math.max(t,2000):1960)
@@ -230,17 +250,25 @@ function mount(key,year){
 const observer=new ResizeObserver(()=>{chart();map()})
 function route(retain=false){
  const fragment=location.hash.slice(1)
- const key=['caspian','bay'].includes(fragment)?'aral':fragment
+ const key=fragment==='caspian'?'bay':fragment
  if(tabList.includes(key)||!embedded||!id){
    const target=tabList.includes(key)?key:'aral'
-   const year=retain&&id&&id!=='natural'?rows[idx].t:Math.round(Number(new URLSearchParams(location.search).get('year')))
+   // Only the three Aral views share a calendar. Start a new case at its first year.
+   const shareYear=['aral','north','south'].includes(id)&&['aral','north','south'].includes(target)
+   const year=retain?(shareYear?rows[idx].t:null):Math.round(Number(new URLSearchParams(location.search).get('year')))
    if(target!==id){short=false;mount(target,year)}
    if(embedded&&tabList.includes(key))$('aral').scrollIntoView()
  }
 }
 root.addEventListener('click',e=>{
  const link=e.target.closest('a[data-view]')
- if(link){e.preventDefault();history.pushState(null,'',link.href);route(true)}
+ if(link){
+   e.preventDefault()
+   const url=new URL(link.href)
+   url.searchParams.delete('year')
+   if(location.href!==url.href)history.pushState(null,'',url)
+   route(true)
+ }
 })
 window.addEventListener('hashchange',()=>route())
 document.addEventListener('visibilitychange',()=>{if(document.hidden)halt()})

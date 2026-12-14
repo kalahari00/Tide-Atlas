@@ -8,6 +8,23 @@ function image(path){
  }
  return images.get(path)
 }
+async function pixels(path,mono=true){
+ const img=await image(path),c=document.createElement('canvas')
+ c.width=img.width;c.height=img.height
+ const g=c.getContext('2d')
+ g.drawImage(img,0,0)
+ const data=g.getImageData(0,0,c.width,c.height).data
+ if(!mono)return data
+ const channel=new Uint8Array(img.width*img.height)
+ for(let i=0;i<channel.length;i++)channel[i]=data[4*i]
+ return channel
+}
+let rasters
+export async function loadBay(){
+ rasters??=Promise.all(['caspian-mask.png','caspian-lagoon.png'].map(p=>pixels(p)).concat([19,20,18].map(n=>pixels('maps/'+n+'.webp',false))))
+ const [main,lagoon,earth,east,west]=await rasters
+ return {main,lagoon,earth,east,west}
+}
 export const photo=year=>image('aral/'+year+'.jpg')
 const read=async path=>{
  const r=await fetch(path)
@@ -124,6 +141,66 @@ function dataLayer(g,nx,ny,key,build){
  if(cache.key!==key||cache.nx!==nx||cache.ny!==ny)
    cache={nx,ny,key,im:g.createImageData(nx,ny),...build()}
  return cache
+}
+export function drawBay(canvas,data,s,near,reference){
+ const {g,w,h,nx,ny}=setup(canvas,1.65)
+ // Local equirectangular view. Images are georeferenced by outer pixel edges.
+ const [lon,lat,spanX,spanY]=near?[53.48,41.25,4.3,2.95]:[51.1,42.05,10.5,13.9]
+ const cos=Math.cos(lat*Math.PI/180),sy=Math.min(h/spanY,w/(spanX*cos)),sx=sy*cos
+ const X=v=>w/2+(v-lon)*sx,Y=v=>h/2+(lat-v)*sy
+ const stage=128,lag=256-Math.round(255*s.share)
+ const cacheKey=['bay',near,w,h].join(':')
+ const {im,land,depth,base,mask,wet,pale}=dataLayer(g,nx,ny,cacheKey,()=>{
+   const count=nx*ny,land=new Uint32Array(count),depth=new Uint32Array(count),base=new Uint8Array(count),mask=new Uint8Array(count),wet=new Uint8Array(count),pale=new Uint32Array(count)
+   const L=new Float32Array(nx)
+   for(let i=0;i<nx;i++)L[i]=lon+((i+.5)/nx-.5)*w/sx
+   for(let j=0;j<ny;j++){
+    const phi=lat-( (j+.5)/ny-.5)*h/sy
+    for(let i=0;i<nx;i++){
+      const k=j*nx+i,x=Math.floor((L[i]-45)*120),y=Math.floor((49-phi)*120)
+      const m=x>=0&&x<1440&&y>=0&&y<1680?y*1440+x:-1
+      const tile=L[i]>=60?data.east:L[i]<30?data.west:data.earth
+      const p=4*(Math.min(899,Math.max(0,Math.floor((60-phi)*30)))*900+Math.floor((L[i]%30)*30))
+      let r=tile[p],v=tile[p+1],b=tile[p+2]
+      const a=mask[k]=data.main[m]||0,t=wet[k]=data.lagoon[m]||0
+      const light=5*Math.sin(i*12.548+j*8.23)+3*Math.sin(i*.71-j*1.31)+3*Math.sin(i*.32+j*.23)
+      if(b>r+24&&L[i]>45&&L[i]<57&&phi>35&&phi<48.7){
+        r=184+light;v=158+light;b=111+light
+      }
+      land[k]=rgba(r*.86+6,v*.87+10,b*.83+13)
+      pale[k]=rgba(218+light,193+light,149+light)
+      if(a||t){
+       const d=Math.min(31,Math.round(31*120/sy*h/ny))
+       const edge=([1,3,7,15].reduce((sum,k)=>{
+          const e=Math.max(1,Math.round(d*k*.1))
+          return sum+[e,-e,1440*e,-1440*e].filter(z=>!data.main[m+z]).length
+       },0))
+       depth[k]=t?rgba(46+light,147+light,151+light):water(73+Math.min(115,Math.max(-34,(phi-40)*16))+edge*9+light*.55)
+       base[k]=+(t>=256-Math.round(255*9500/18428))
+      }
+    }
+   }
+   return {land,depth,base,mask,wet,pale}
+ })
+ const pixels=new Uint32Array(im.data.buffer)
+ for(let k=0;k<pixels.length;k++){
+    pixels[k]=wet[k]?(wet[k]>=lag?depth[k]:pale[k]):mask[k]>=stage?depth[k]:land[k]
+    if(reference&&base[k]&&(!base[k-1]||!base[k+1]||!base[k-nx]||!base[k+nx])&&k%8<5&&k>nx&&k<pixels.length-nx&&k%nx>0&&k%nx<nx-1)pixels[k]=0xfffef7ff
+ }
+ g.putImageData(im,0,0)
+ const text=(x,y,t,size=14,isWater=false)=>{if(X(x)>24&&X(x)<w-24&&Y(y)>13&&Y(y)<h-16)title(g,X(x),Y(y),t,size,isWater)}
+ if(near){
+    text(52.24,41.91,'Caspian|Sea',16,true);text(53.75,41.41,'Kara-Bogaz-Gol',w<380?14:17,true)
+    text(54.06,40.21,'TURKMENISTAN',12)
+    pin(g,X(52.91),Y(41.08),s.t<1980?'Open strait':s.t>1992?'Dam removed':s.t===1992?'Dam removal year':s.t>=1984?'Limited inflow':'Strait closed',-33,55)
+ }else{
+    text(50.8,41.53,'Caspian|Sea',w<380?16:19,true)
+    text(46.4,45.85,'RUSSIA',12);text(54.4,47.5,'KAZAKHSTAN',12);text(w<440?47.9:49.7,36.45,'IRAN',12)
+    text(55.7,39,'TURKMENISTAN',11);text(46.0,40,'AZERBAIJAN',11)
+    pin(g,X(52.91),Y(41.08),'Kara-Bogaz-Gol',Math.min(w*.2,90),-43)
+ }
+ const units=near?30:200
+ scale(g,h,units,units*sy/111.195)
 }
 // Continuous shaded ground outside the modeled water. The display texture
 // never changes bed elevations or water storage.
