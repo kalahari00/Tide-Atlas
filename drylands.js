@@ -1,6 +1,6 @@
 import {init,json,frame,paint,focus,rad,clamp} from './terrain.js?atlas=3'
 import {sea,startSeries,fmt,val} from './time.js?pulses=1'
-import {openExport} from './print.js?dry=1'
+import {openExport} from './print.js?dry=2'
 import {arabia,clusters} from './regions.js?v=1'
 import {keyEntries} from './rose-compare.js?paper=2'
 import {gulfWater} from './gulf-water.js'
@@ -80,11 +80,21 @@ function layers(c,f,o){
   patch(c,f,basins[id].levels[n].rings,g?'#383838':'#149fc2e8',g?'#fff':'#a3fbff')
  }
  if(s.names)s.boxes=labels(c,f,s,g)
+ // Local east-west map scale at the centre latitude.
+ const kmPx=111.195*Math.cos(f.lat(f.h/2)*rad)/f.sx
+ const target=Math.min(115,f.w*.22)*kmPx
+ const size=10**Math.floor(Math.log10(target))
+ const length=[5,2,1].find(n=>n*size<=target)*size
+ const bar=length/kmPx
+ c.fillStyle=g?'#303030':'#061a27dc'
+ c.beginPath();c.roundRect(9,f.h-37,bar+20,29,5);c.fill()
+ c.font='500 11px DM, sans-serif';c.textAlign='center';c.textBaseline='middle'
+ c.fillStyle='white';c.fillText(length+' km',19+bar/2,f.h-27)
+ c.strokeStyle='white';c.lineWidth=1.5;c.beginPath();c.moveTo(19,f.h-18);c.lineTo(19,f.h-14);c.lineTo(19+bar,f.h-14);c.lineTo(19+bar,f.h-18);c.stroke()
  c.restore()
 }
 function labels(c,f,s,g){
  const boxes=[]
- const small=f.w<620
  const fs=clamp(f.w/69,11,16)
  c.textBaseline='middle';c.textAlign='center';c.font='600 '+fs+'px DM, sans-serif'
  const numbered=arab&&s.mode
@@ -98,9 +108,14 @@ function labels(c,f,s,g){
   const x=f.x(lon),y=f.y(lat)
   if(x<0||y<0||x>f.w||y>f.h)continue
   const active=id===s.current
+  const span=s.mode&&!arab?s.points.find(p=>p[0]===id)?.[9]:null
+  const relevant=span?.some(([a,b])=>a>=s.date&&s.date>=b)
   const w=c.measureText(name).width/2+5,h=fs/2+4
   let label
-  const candidates=numbered?[[0,0],[0,24],[0,-24],[30,0],[-30,0]]:[[0,-20],[0,20],[w+9,0],[-w-9,0],[w*.7,25],[-w*.7,-25],[w*.7,-25],[-w*.7,25],[0,-42],[0,42]]
+  // At phone width, leave secondary locations as dots until zoomed.
+  const dotsOnly=f.w<510&&f.span>26&&!numbered&&!s.mode&&!active&&
+    ['sahba','matti','najran','huqf','hajar','yoa','howar','niger'].includes(id)
+  const candidates=dotsOnly?[]:numbered?[[0,0],[0,24],[0,-24],[30,0],[-30,0]]:[[0,-20],[0,20],[w+9,0],[-w-9,0],[w*.7,25],[-w*.7,-25],[w*.7,-25],[-w*.7,25],[0,-42],[0,42]]
   for(const [dx,dy] of candidates){
    const u=clamp(x+dx,w+2,f.w-w-2),v=clamp(y+dy,h+2,f.h-h-2)
    if(v<135&&u+w>f.w-50)continue
@@ -115,12 +130,13 @@ function labels(c,f,s,g){
     c.beginPath();c.moveTo(x,y);c.lineTo(u,v)
     c.strokeStyle='#102535';c.lineWidth=2.8;c.stroke();c.strokeStyle='#fff9df';c.lineWidth=.95;c.stroke()
    }
-   c.fillStyle=active&&!g?'#ffdb91':'#081f2ee6'
+   c.fillStyle=relevant&&!g?'#ffac60':active&&!g&&!span?'#ffdb91':span?'#243441ca':'#081f2ee6'
    c.beginPath();c.roundRect(u-w,v-h,w*2,h*2,5);c.fill()
-   c.fillStyle=active&&!g?'#132434':'white';c.fillText(name,u,v)
+   if(span&&active){c.strokeStyle='#ffdf95';c.lineWidth=2;c.stroke()}
+   c.fillStyle=(relevant||active&&!span)&&!g?'#132434':'white';c.fillText(name,u,v)
   }else boxes.push([x,y,4,id,x,y])
   if(!numbered||!label||Math.abs(label[1]-y)>14||Math.abs(label[0]-x)>20){
-   c.fillStyle=g?'white':active?'#ffcb62':s.mode?'#ffb576':'#a2ffeb'
+   c.fillStyle=g?'white':span?relevant?'#ff9c41':'#b1c5ce':active?'#ffcb62':s.mode?'#ffb576':'#a2ffeb'
    c.strokeStyle='#102536';c.lineWidth=1.6;c.beginPath();c.arc(x,y,active?4.5:3.2,0,Math.PI*2);c.fill();c.stroke()
   }
  }
@@ -129,7 +145,7 @@ function labels(c,f,s,g){
 const on=id=>!!$(id)?.checked
 function options(){
  const levels=arab?{athelah:levelChoice.athelah??-1}:extra.levels(age,levelChoice)
- const landscape={key,levels,heights:Object.fromEntries(Object.entries(basins).map(([k,b])=>[k,b.levels.map(l=>l.height)])),fan:on('fan'),low:on('low'),flow:on('flow'),modern:on('modern'),wet:on('wet'),names,mode:markerMode,current:selected[0],points}
+ const landscape={key,levels,date:age,heights:Object.fromEntries(Object.entries(basins).map(([k,b])=>[k,b.levels.map(l=>l.height)])),fan:on('fan'),low:on('low'),flow:on('flow'),modern:on('modern'),wet:on('wet'),names,mode:markerMode,current:selected[0],points}
  return {age,level:sea(age),coast:on('coast'),terrain:true,motion:false,shelf:true,labels:false,grid:false,landscape,annotate:layers}
 }
 function arabTime(t){
@@ -155,8 +171,11 @@ function draw(){
  }
  if(!arab)extra.update(age,selected,o.landscape)
  if(!playing&&!moving){
+  if($('otherMap'))$('otherMap').href=(arab?'sahara.html':'arabia.html')+'?age='+age
+  if($('compareCities'))$('compareCities').href=age<=15000?'settlement.html?age='+age:'settlement.html'
   const u=new URLSearchParams({age,place:selected[0]})
   if(markerMode)u.set('mode','places')
+  if(!auto){u.set('x',view.lon.toFixed(4));u.set('y',view.lat.toFixed(4));u.set('span',view.span.toFixed(4))}
   for(const [k,n] of Object.entries(levelChoice))u.set(k,n)
   if(!on('wet'))u.set('water','off')
   const url='?'+u+location.hash
@@ -165,7 +184,9 @@ function draw(){
 }
 function display(p){
  selected=p;$('pick').value=p[0]
+ $('toNotes').textContent=p[1]+' · Read notes ↓'
  $('detail').innerHTML='<h3>'+p[1]+'</h3><small>'+p[5]+'</small><p>'+p[6]+'</p><a href="'+p[8]+'" target="_blank" rel="noopener">'+p[7]+' →</a>'
+ if(p[8].startsWith('#'))$('detail').querySelector('a').removeAttribute('target')
  if(!arab)extra.show(p)
  refresh()
 }
@@ -238,7 +259,7 @@ function bind(){
     id=Object.keys(basins).find(k=>{const level=k in keys?(on('wet')?keys[k]:-1):on('low')?0:-1;return level>=0&&contains(basins[k].levels[level].rings,lon,lat)})
     if(!id&&on('fan'))id=Object.keys(fans).find(k=>contains(fans[k],lon,lat))
    }
-   if(id){const p=points.find(t=>t[0]===id);if(p){display(p);if(window.innerWidth<=960)notify(p[1]+' · '+p[5])}}
+   if(id){const p=points.find(t=>t[0]===id);if(p)display(p)}
   }
   drag=start=null
  }
@@ -253,7 +274,9 @@ try{
  if(arab)localLake()
  else extra=await (await import('./sahara.js')).setup({$,basins,levelChoice,refresh,go,closeup,group})
  bind();group(markerMode,q.get('place'));fit()
- if(q.has('zoom')||arab&&levelChoice.athelah>=0){view={lon:selected[2],lat:selected[3],span:selected[4]};auto=false}
+ if(['x','y','span'].every(k=>q.has(k)&&Number.isFinite(+q.get(k)))){
+  view={lon:clamp(+q.get('x'),arab?31:-20,arab?63:38),lat:clamp(+q.get('y'),8,39),span:clamp(+q.get('span'),.83,arab?63:94)};auto=false
+ }else if(q.has('zoom')){view={lon:selected[2],lat:selected[3],span:selected[4]};auto=false}
  ready=true;draw()
  $('loading').hidden=true;$('save').disabled=$('animate').disabled=false
  document.fonts.ready.then(refresh)

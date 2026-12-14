@@ -1,0 +1,46 @@
+import {readFileSync} from 'node:fs'
+import assert from 'node:assert/strict'
+import {activeAt,dateFromQuery,events,extent,focus,full,regions,civil} from '../settlement.js'
+assert.equal(regions.length,4)
+assert.equal(events.length,14)
+assert.equal(dateFromQuery(null),5300)
+assert.equal(dateFromQuery(''),5300)
+assert.equal(dateFromQuery('missing'),5300)
+assert.equal(dateFromQuery('18000'),15000)
+assert.equal(dateFromQuery('0'),0)
+assert.equal(dateFromQuery('-500'),0)
+assert.equal(dateFromQuery('6000'),6000)
+assert.equal(civil(5300),'3350 BCE')
+assert.equal(civil(0),'1950 CE')
+for(const e of events){
+ assert.ok(regions[e.region])
+ assert.ok(e.older>e.younger && e.older<=full[0] && e.younger>1950)
+ assert.ok(['water','village','city'].includes(e.type))
+ assert.ok(e.title&&e.note&&e.source&&e.href.startsWith('https://'))
+ assert.ok(activeAt(e.older).includes(e))
+ assert.ok(activeAt(e.younger).includes(e))
+ assert.ok(!activeAt(e.older+1).includes(e))
+ assert.ok(!activeAt(e.younger-1).includes(e))
+ for(const view of [focus,full]){
+  const g=extent(e,view)
+  if(!g){assert.ok(e.older<=view[1]||e.younger>=view[0]);continue}
+  assert.ok(g.left>=0&&g.width>0&&g.left+g.width<=100.000001)
+ }
+}
+const selected=age=>activeAt(age).map(e=>e.label)
+assert.deepEqual(selected(5300),['Hierakonpolis','Uruk','Yangshao growth'])
+assert.ok(selected(4850).includes('Liangzhu dams'))
+assert.ok(selected(4850).includes('Liangzhu city'))
+assert.equal(selected(7000).includes('Uruk'),false)
+assert.equal(selected(15000).length,0)
+assert.equal(selected(0).length,0)
+assert.deepEqual(extent({older:12000,younger:6000},focus),{left:0,width:50})
+const read=name=>readFileSync(new URL('../'+name,import.meta.url),'utf8')
+const html=read('settlement.html')
+const ids=[...html.matchAll(/ id="([^"]+)"/g)].map(x=>x[1])
+assert.equal(ids.length,new Set(ids).size)
+for(const [,key] of read('settlement.js').matchAll(/\$\('([^']+)'\)/g))assert.ok(ids.includes(key),key)
+assert.ok(html.includes('sources.html#sea-level'))
+assert.ok(html.includes('sahara.html'))
+assert.ok(html.includes('arabia.html'))
+console.log('Settlement chronology verified across four regions, both scales and 14 dated evidence bands.')

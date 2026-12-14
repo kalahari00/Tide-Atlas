@@ -80,3 +80,26 @@ footer{justify-content:space-between;padding:32px 0 42px}
 }
 @media(max-width:370px){header .brand img{display:none}.readout button{padding:6px}#heightSea{font-size:12px}.brand{font-size:19px}}
 .ages button{display:block}
+#testBasin{display:block;margin-top:6px;width:100%;font-size:14px}
+.lakeStudy>label{display:block;margin-top:9px;font-size:14px;color:var(--sub)}
+#automatic,#sampleYears button,.datesSmall button{font-size:13px;color:var(--gold);padding:5px 8px;border:1px solid #735e3b;border-radius:6px;margin:4px 2px}
+#automatic{margin-top:9px;color:var(--aqua);border-color:#3b757c}
+#automatic:disabled{opacity:.8}
+.lakeStudy .fine,#evidenceNow{font-size:13px;color:var(--sub);margin-bottom:0}
+#evidenceNow{color:var(--gold)}
+.datesSmall{margin-top:8px}
+#rain{margin-top:24px;padding:clamp(15px,2.5vw,32px)}
+#rain p{max-width:925px;font-size:15px}#rain h2{margin-top:7px}
+.curveTop{display:flex;align-items:center;gap:9px 13px;flex-wrap:wrap;font-size:14px}
+#rainValue{color:var(--gold);font-size:15px}#core{font-size:14px}
+#rainChart{display:block;width:100%;height:245px;cursor:crosshair}
+.underCurve{color:var(--sub);font-size:14px}
+@media(max-width:960px){#rainChart{height:210px}}
+.toNotes,.toMap{display:none}
+#detail{scroll-margin-top:14px}
+#core{width:auto;max-width:100%}
+@media(max-width:960px){
+ .toNotes{display:block;font-size:13px;padding:8px 12px;background:#081d2b}
+ .toMap{display:block;font-size:13px;align-self:center;white-space:nowrap;margin:0 4px}
+ #testBasin,#pick,#core{font-size:16px}
+}

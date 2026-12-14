@@ -100,3 +100,13 @@ Keep the [source-specific terms, changes and citations](https://kalahari00.githu
 - Regional estimates from [De Groeve et al. (2022)](https://doi.org/10.21942/uva.20029991.v2), resampled and quantized. This archive and the Creel archive are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - Contains [PB2002](https://github.com/fraxen/tectonicplates), Peter Bird, converted by Hugo Ahlenius/Nordpil and csterling under [ODC-By 1.0](https://opendatacommons.org/licenses/by/1-0/).
 - Font licenses for DM Sans and Source Serif 4 are provided in the fonts directory.
+
+## Desert landscapes and settlement history
+
+- [All Arabia](https://kalahari00.github.io/Tide-Atlas/arabia.html) groups Rose’s numbered places into regions. It shows seven alluvial study areas and five basins. Three lake tests at Umm Athelah use independent 15″ terrain.
+- [Green Sahara](https://kalahari00.github.io/Tide-Atlas/sahara.html) compares four basins and 229 dated rainfall estimates from four cores off western Africa. A blank interval means no automatic lake test. It does not establish dry conditions.
+- [Water, migration and the first cities](https://kalahari00.github.io/Tide-Atlas/settlement.html) compares dates in the Nile, Persian Gulf, lower Yangtze and middle Yellow River regions. The bands show study intervals. They cannot quantify migration or population growth.
+
+Run the six regional build scripts from the repository root with the input folders documented at the top of each script. The two network builders use GEBCO one-minute GMT JP2 files and the atlas land mask. The North African network also uses the Natural Earth 1:10m river dataset. For the western African core files see NOAA/WDS study 21091, Tierney, Pausata and deMenocal (2017), https://doi.org/10.25921/fk1z-zv66. [Regional methods, data citations and terms](https://kalahari00.github.io/Tide-Atlas/sources.html#drylands).
+
+Run all tests with Node.js 24 or later from the repository root using `for test in tests/*.mjs; do node "$test" || exit 1; done`.

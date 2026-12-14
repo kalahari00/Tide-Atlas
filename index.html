@@ -208,11 +208,11 @@ footer .together{flex-wrap:wrap;row-gap:14px}footer{gap:22px;flex-wrap:wrap}
 .story .jump,.notes .jump{margin-top:16px;color:var(--aqua)}
 .story .sub{font-size:.96rem}
 #blackSea .jump{margin-top:20px}
-#gulfSample{width:100%;height:auto;border-radius:12px;display:block;border:1px solid var(--line);background:var(--night)}
+#gulfSample,#chadSample{width:100%;height:auto;border-radius:12px;display:block;border:1px solid var(--line);background:var(--night)}
 .dates{display:flex;margin:10px 0;gap:6px}
 .dates button{flex:1;background:#102635;color:var(--mute);border:1px solid #355462;padding:10px 0;border-radius:7px;font:500 15px DM,sans-serif;cursor:pointer}
 .dates button[aria-pressed=true]{color:var(--gold);border-color:var(--gold);background:#24373d}
-#gulfNote{color:var(--mute);font-size:.91rem;line-height:1.55}
+#gulfNote,#chadNote{color:var(--mute);font-size:.91rem;line-height:1.55}
 .finalLink{border-top:1px solid var(--line);padding:34px 0;display:flex;flex-wrap:wrap;gap:5px 32px;align-items:center;justify-content:space-between}
 .finalLink p{margin-top:9px}
 @media(max-width:725px){nav .how{display:none}.tour ol{display:grid;grid-template-columns:1fr 1fr;gap:13px;font-size:.92rem}.hero h1 br{display:none}.hero .eyebrow{font-size:.67rem;letter-spacing:.12em}.hero .button{display:flex}.stages{margin-top:16px;text-align:center}.dates button{font-size:13px}.openAtlas{padding:8px 11px}.hero{padding:27px 0;gap:22px}.hero-copy p{margin:14px 0 18px}.hero h1{font-size:clamp(30px,8.9vw,49px)}.interlude{padding-block:28px}}
@@ -227,7 +227,7 @@ footer .together{flex-wrap:wrap;row-gap:14px}footer{gap:22px;flex-wrap:wrap}
 <div class="wrap">
 <nav aria-label="Main navigation">
 <a href="index.html" class="brand"><img src="logo.svg" alt="">Tide Atlas</a>
-<div><a href="#guide" class="how">Start here</a><a href="rose.html" class="how">Gulf Oasis</a><a href="sources.html" class="how">Sources</a><a class="openAtlas" href="atlas.html">Global atlas →</a></div>
+<div><a href="#guide" class="how">Start here</a><a href="#deserts" class="how">Sahara &amp; Arabia</a><a href="sources.html" class="how">Sources</a><a class="openAtlas" href="atlas.html">Global atlas →</a></div>
 </nav>
 <main>
 <section class="hero">
@@ -262,7 +262,7 @@ footer .together{flex-wrap:wrap;row-gap:14px}footer{gap:22px;flex-wrap:wrap}
 </section>
 <section class="tour" id="guide"><div class="eyebrow">The guided tour</div><h2>From a shoreline to a settlement</h2>
 <p>Start with a change you can see, then explore what it might have meant for rivers, lakes and people. Each stop includes a map you can explore.</p>
-<ol><li><a href="#shelves">Exposed shelves</a></li><li><a href="#valley">Rivers and people</a></li><li><a href="#flood">Sea-level pulses</a></li><li><a href="#blackSea">Lake levels</a></li><li><a href="#eastAsia">Closed seas</a></li><li><a href="#aral">Changing lakes</a></li></ol></section>
+<ol><li><a href="#shelves">Exposed shelves</a></li><li><a href="#valley">Rivers and people</a></li><li><a href="#deserts">Deserts and cities</a></li><li><a href="#flood">Sea-level pulses</a></li><li><a href="#blackSea">Lake levels</a></li><li><a href="#eastAsia">Closed seas</a></li><li><a href="#aral">Changing lakes</a></li></ol></section>
 <section class="interlude" id="shelves" aria-label="How to use Tide Atlas">
 <div class="eyebrow shelfTitle">1 &nbsp; / &nbsp; Exposed shelves</div>
 <article>
@@ -292,9 +292,23 @@ footer .together{flex-wrap:wrap;row-gap:14px}footer{gap:22px;flex-wrap:wrap}
 <div class="dates" role="group" aria-label="Compare the Gulf at three dates"><button data-view="18000" aria-pressed="true">18,000 BP</button><button data-view="11000" aria-pressed="false">11,000 BP</button><button data-view="7500" aria-pressed="false">7,500 BP</button></div>
 <figcaption id="gulfNote">Explore possible lakes, marshes and a river route on modern terrain.</figcaption></figure>
 </section>
+<section class="story" id="deserts">
+<div><div class="eyebrow">3 &nbsp; / &nbsp; Deserts and cities</div>
+<h2>Where did people go when the lakes shrank?</h2>
+<p>At its highstand, Lake Mega-Chad spread far into the Sahara. Compare three outlines, then explore rainfall and settlement records from the Atlantic to the Nile.</p>
+<a class="button" href="sahara.html">Explore the Green Sahara →</a>
+<p>In Arabia, dry valleys and gravel fans point to old waterways. Follow them on the <a href="arabia.html">full Arabia map</a>, from the Zagros to Yemen.</p>
+<p>Did people gather along rivers as water sources changed? Compare the Nile, southern Mesopotamia and China on one timeline.</p>
+<a class="jump" href="settlement.html?age=5300">Water, migration and the first cities →</a></div>
+<figure id="chadPreview"><div class="chart-title">Lake Mega-Chad · Three terrain tests</div>
+<a id="chadLink" href="sahara.html?age=9000&amp;place=chad&amp;zoom=1"><canvas id="chadSample" width="864" height="630" role="img" aria-label="Lake Mega-Chad terrain model"></canvas></a>
+<div class="dates" role="group" aria-label="Lake levels above sea level">
+<button data-lake="2" aria-pressed="true">325 m · High</button><button data-lake="1" aria-pressed="false">290 m</button><button data-lake="0" aria-pressed="false">285 m · Low</button></div>
+<figcaption id="chadNote">Compare lake heights above present sea level on the same terrain.</figcaption></figure>
+</section>
 <section class="story" id="flood">
 <div>
-<div class="eyebrow">3 &nbsp; / &nbsp; Sea-level pulses</div>
+<div class="eyebrow">4 &nbsp; / &nbsp; Sea-level pulses</div>
 <h2>How did the sea enter the Persian Gulf?</h2>
 <p>A basin can lie below sea level and still be cut off from the ocean. The water has to reach the lowest pass in the surrounding ridge. Geologists call this a sill.</p>
 <p>In the atlas, seawater reaches a depression in the eastern Gulf at about −83 m. A second depression farther west opens to the sea at about −65 m. Replay each crossing to see the change in ocean access.</p>
@@ -316,12 +330,12 @@ footer .together{flex-wrap:wrap;row-gap:14px}footer{gap:22px;flex-wrap:wrap}
 <p><strong>How do the dates compare?</strong> <a href="https://doi.org/10.1016/0012-821X(96)00069-6">Kurt Lambeck’s regional reconstruction</a> places an opening at Hormuz near 14,000 radiocarbon years BP and marine entry into the central basin near 12,500 radiocarbon years BP. Those ages need calibration before comparison with the atlas timeline in calendar years.</p>
 </div>
 <section class="notes" id="blackSea" aria-labelledby="bosporusTitle">
-<div><div class="eyebrow">4 &nbsp; / &nbsp; The Black Sea</div><h2 id="bosporusTitle">How big was the lake?</h2></div>
+<div><div class="eyebrow">5 &nbsp; / &nbsp; The Black Sea</div><h2 id="bosporusTitle">How big was the lake?</h2></div>
 <div><p>The Persian Gulf began flooding first. At the Bosporus, evidence of outward flow, marine inflow and a change in lake life points to different moments in the story. How much land disappeared depends on how low the lake stood before seawater arrived.</p><p>Compare <a href="gateways.html?scenario=barrier&amp;bed=-107&amp;view=shelf">three lake levels on the northwest shelf</a> and follow the possible paths of the Danube, Dniester and Dnieper. Then <a href="gateways.html?scenario=gradual&amp;sill=-37">change the sill height</a> to see when water could flow out.</p>
 <a class="jump" href="gateways.html">Explore the Black Sea</a> &nbsp; <a class="jump" href="gateways.html?scenario=gulf">Test a barrier at Hormuz</a></div>
 </section>
 <section class="story" id="eastAsia">
-<div><div class="eyebrow">5 &nbsp; / &nbsp; East Asia</div>
+<div><div class="eyebrow">6 &nbsp; / &nbsp; East Asia</div>
 <h2>Was the Sea of Japan a lake?</h2>
 <p>Four shallow straits connect a deep basin to the surrounding seas. Lower the ocean until the last passage closes, then decide how much water the rivers bring back each year.</p>
 <a class="button" href="east-asia.html">Explore the closed basin</a></div>
@@ -330,7 +344,7 @@ footer .together{flex-wrap:wrap;row-gap:14px}footer{gap:22px;flex-wrap:wrap}
 </section>
 <section class="story" id="aral">
 <div>
-<div class="eyebrow">6 &nbsp; / &nbsp; Changing lakes</div>
+<div class="eyebrow">7 &nbsp; / &nbsp; Changing lakes</div>
 <h2>Where did the Aral Sea go?</h2>
 <p>In 1960 the Aral Sea covered about 68,900 km². By 2018 only a tenth remained. Follow the retreat, then zoom in on the northern lake that recovered behind the Kok-Aral Dam.</p>
 <a class="button" href="lakes.html#aral">Play the 1960–2018 record</a>
@@ -481,6 +495,6 @@ async function chart(){
 }
 chart().catch(()=>{byId('chart').style.display='none';document.querySelector('.chart-title').textContent='Replay the two modelled crossings'})
 </script>
-<script type="module" src="home.js"></script>
+<script type="module" src="home.js?lakes=1"></script>
 </body>
 </html>

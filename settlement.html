@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#081a26">
+<meta name="author" content="Salman Akhtar">
+<title>Water, migration and the first cities · Tide Atlas</title>
+<meta name="description" content="Compare 15,000 years of changing water, settlement and city growth in the Nile Valley, Mesopotamia, the Yangtze delta and the middle Yellow River.">
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="style.css?atlas=3">
+<link rel="stylesheet" href="settlement.css">
+</head>
+<body class="history">
+<header>
+<a class="brand" href="index.html"><img src="logo.svg" alt="">Tide Atlas</a><div class="spacer"></div>
+<a class="intro" href="sahara.html">Sahara</a><a class="intro" href="arabia.html">Arabia</a><a class="intro wide" href="atlas.html?region=china">East China</a><a class="intro shade" href="atlas.html">World map</a>
+</header>
+<main>
+<div class="lead">
+<div class="eyebrow">Settlement history &nbsp; / &nbsp; Four river regions</div>
+<h1>Water, migration and the first cities</h1>
+<p>Did people gather along rivers as lakes shrank and seas covered coastal plains? Compare the dates when water changed, villages shifted and cities grew. At 5,300 BP, homes were clustering beside the Nile at Hierakonpolis while Uruk expanded in Mesopotamia. What was happening in China?</p>
+</div>
+<section id="compare" aria-label="Interactive timeline of environmental and archaeological evidence" hidden>
+<div class="timeline">
+<div class="toolbar">
+<div class="dateReadout"><strong id="bp"></strong><span id="civil"></span></div>
+<div class="period" role="group" aria-label="Time span"><button id="whole" aria-pressed="true">15,000–0 BP</button><button id="narrow" aria-pressed="false">9,000–3,000 BP</button></div>
+</div>
+<div class="key"><span class="water">Water &amp; climate</span><span class="village">Settlement</span><span class="city">Cities &amp; public works</span></div>
+<div class="tracks">
+<div class="scale"><strong>Years BP</strong><div class="rail"><div id="ticks" aria-hidden="true"></div><input type="range" id="cursor" min="0" max="15000" step="5" value="9700" aria-label="Comparison date, older to more recent" aria-describedby="instructions"></div></div>
+<div class="sea" hidden><div>Global sea level<strong id="metres"></strong></div>
+<div class="strip"><svg id="curve" viewBox="0 0 1000 60" preserveAspectRatio="none" role="img" aria-label="Global mean sea level relative to present, reconstructed using the Tide Atlas record">
+<path id="fill"/><path id="line"/></svg><i id="seaPoint"></i></div>
+</div>
+<div id="bands"></div>
+<div class="hairline" aria-hidden="true"></div>
+</div>
+<p id="instructions">Move the slider or select a row for its dates and source. Each band shows the approximate time span of a study finding. A blank space means no interval is shown here.</p>
+</div>
+<aside id="evidence" aria-label="Selected evidence">
+<div class="snapshot">
+<div class="eyebrow" id="atDate"></div>
+<div id="matches" role="group" aria-label="Evidence at this date"></div>
+</div>
+<div class="note" aria-live="polite" aria-atomic="true">
+<div id="where"></div>
+<h2 id="title"></h2>
+<p id="interval"></p>
+<p id="explanation"></p>
+<a id="publication" target="_blank" rel="noopener"></a>
+</div>
+<div class="mapLinks">
+<p id="linksTitle"></p>
+<div><a id="africa" href="sahara.html">Sahara &amp; Nile →</a><a id="gulf" href="arabia.html">Arabia &amp; Gulf →</a><a id="china" href="atlas.html?region=china">East China →</a></div>
+</div>
+</aside>
+</section>
+<noscript><p>Enable JavaScript to use the timeline. The evidence and links below can be read without it.</p></noscript>
+<section class="ideas" id="test">
+<div><div class="eyebrow">Testing the hypothesis</div><h2>Did the population grow, or did people move closer together?</h2></div>
+<div>
+<p>Imagine ten villages with a hundred people each, spread around a lake. When the lake dries, the families move to a single town by a river. A town of a thousand people has appeared. The population of the region is unchanged.</p>
+<p>To test a migration, look for camps falling out of use in one place as new homes appear in another. Were the two places connected by a passable route? Do <a href="sahara.html#people">childhood diet, tooth chemistry or ancient DNA</a> suggest people came from elsewhere? To test regional growth, estimate how many homes were occupied at the same time on both sides of the move.</p>
+<p>There is also a problem of visibility. An older camp can disappear beneath the Gulf or a layer of river silt. A stone wall on higher ground might survive for thousands of years. An apparent jump in settlement counts can reflect that difference.</p>
+</div>
+</section>
+<section id="read">
+<h2>What do the local records show?</h2>
+<div class="stories">
+<article><div class="eyebrow">Upper Egypt</div>
+<h3>Who moved closer to the Nile?</h3>
+<p>Between about 5300 and 3500 BCE, many communities left the drying Egyptian Sahara. <a href="https://doi.org/10.1126/science.1130989">Kuper and Kröpelin</a> suggest that some moved toward the Nile. Others found water in the highlands or farther south in Sudan.</p>
+<p>In Upper Egypt, <a href="https://doi.org/10.1007/s10814-016-9094-7">early Naqada communities</a> developed local centers between roughly 3800 and 3450 BCE. At <a href="https://doi.org/10.1017/CBO9781139942119.006">Hierakonpolis</a>, archaeologists can follow the shift from scattered homes along the desert edge to a denser town beside the floodplain around 3500–3200 BCE. The town could grow denser even if the same families simply moved closer together. How many newcomers joined them?</p>
+<p>Political power also took time to consolidate. A <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3780825/">radiocarbon study</a> puts the accession of Aha, an early First Dynasty king, around 3085 BCE. That date marks one step in the formation of the Egyptian state.</p>
+<a class="map" href="sahara.html?age=5300">See the Sahara at 5,300 BP →</a></article>
+<article><div class="eyebrow">Southern Mesopotamia</div>
+<h3>How long after the Gulf flooded did Uruk grow?</h3>
+<p>Between about 5550 and 4550 BCE, the number of known sites around the Persian Gulf rose from roughly ten to more than sixty. <a href="https://www.academia.edu/386944/New_Light_on_Human_Prehistory_in_the_Arabo_Persian_Gulf_Oasis">Jeffrey Rose</a> asks whether some families came from the valley now under the Gulf. Rising water also hid older camps, making the scale of any population increase difficult to measure.</p>
+<p>In southern Mesopotamia between about 5500 and 4000 BCE, <a href="https://www.metmuseum.org/essays/the-ubaid-period-5500-4000-b-c">Ubaid villagers</a> fished and irrigated crops. <a href="https://doi.org/10.1080/15564890600586283">Kennett and Kennett</a> suggest that as sea-level rise slowed, expanding marshes gave communities food and waterways for trade.</p>
+<p><a href="https://www.cambridge.org/core/books/worlds-of-the-indian-ocean/birth-of-the-state/B1C0C980A44DFF3EC38C4FFBBA0F7D12">Uruk expanded</a> from about 3600 BCE. By <a href="https://www.metmuseum.org/essays/uruk-the-first-city">3200 BCE</a>, people there recorded workers’ rations on clay tablets. That urban growth overlapped the concentration of homes at Hierakonpolis, more than a millennium after the earlier surge in Gulf sites.</p>
+<a class="map" href="rose.html?age=7500&amp;place=h3">Explore the Gulf at 7,500 BP →</a></article>
+<article><div class="eyebrow">Lower Yangtze</div>
+<h3>Did the rising sea push everyone inland?</h3>
+<p>Along the East China Sea, some families moved toward the water. A <a href="https://doi.org/10.1016/j.earscirev.2018.08.012">study of 344 sediment cores</a> found that rapid sea-level rise eroded tidal flats at the Yangtze mouth around 10,000–8,000 BP. As the delta grew, <a href="https://doi.org/10.1016/j.yqres.2008.03.011">new settlements appeared behind shell ridges</a> that stood just a metre above the surrounding plain. That small difference could shelter a village.</p>
+<p>South of Lake Taihu, salt marshes developed around 7,000–6,500 BP. <a href="https://doi.org/10.1016/j.palaeo.2018.03.012">Freshwater wetlands persisted after about 5,600 BP</a>, providing opportunities for rice farming. At Liangzhu, archaeologists dated grasses packed into dam walls. Most <a href="https://doi.org/10.1073/pnas.1710516114">high dam dates</a> fall between 5,200 and 4,800 BP, overlapping the start of major city construction around 4,900–4,600 BP.</p>
+<a class="map" href="atlas.html?region=china&amp;age=8000">See the East China coast at 8,000 BP →</a></article>
+<article><div class="eyebrow">Middle Yellow River</div>
+<h3>How did people move between river basins?</h3>
+<p><a href="https://doi.org/10.1016/j.xgen.2025.100976">Ancient DNA</a> shows movement in both directions between Yellow River and Yangtze farming populations. Far inland, a <a href="https://doi.org/10.1016/j.quaint.2019.05.025">survey of the Yiluo region</a> identified 61 early Longshan sites and 156 late Longshan sites. Later, the urban center at Erlitou grew to roughly 300 hectares. The survey periods differ in length. Site counts alone cannot tell us how many people arrived, how many were born locally, or whether coastal flooding prompted a particular move.</p>
+<a class="map" href="atlas.html?region=china&amp;age=4100">Compare the coast at 4,100 BP →</a></article>
+</div>
+</section>
+<section class="method">
+<h2>How to read the dates</h2>
+<p>BP counts back from 1950 CE. On the full timeline, the right edge at 0 BP is 1950. Each “k” on the scale means a thousand years. A date of 5,300 BP corresponds to about 3350 BCE. Where a study gives dates in BCE, we add 1,950 to give approximate calendar years BP. Most boundaries are rounded. Radiocarbon ranges and archaeological phases can overlap, and neither fixes a precise year for a move.</p>
+<p>The <a href="sources.html#sea-level">global sea-level curve</a> gives a common reference in metres relative to present. Local land movement, river sediment, rainfall and lake outlets can change water levels independently. The map links carry the selected date to a physical landscape. Select any band for a short explanation and its published source. For the dates of the Gulf advance, see <a href="sources.html#oasis">the Gulf Oasis evidence</a>.</p>
+</section>
+<footer><a href="index.html#author">Salman Akhtar · Tide Atlas</a><a href="sources.html#drylands">Data and methods</a><a href="sources.html#credit">Credits and reuse</a></footer>
+</main>
+<script type="module" src="settlement.js"></script>
+</body>
+</html>

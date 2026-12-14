@@ -123,8 +123,11 @@ function describe(o){
   const info=[s.flow?'Potential drainage':'',s.fan?'Alluvial study areas':'',s.low?'Depressions':'',s.modern?'Modern rivers':''].filter(Boolean)
   if(info.length)lines.push(info.join(' · '))
   if(arab)lines.push('Regional context · Rose (2010), Fig. 2 · doi:10.1086/657397')
-  const tests=s.wet?Object.entries(s.levels).filter(([k,n])=>n>=0).map(([k,n])=>k+' '+s.heights[k][n]+' m'):[]
-  if(tests.length)lines.push('Lake tests, above sea datum · '+tests.join(' · '))
+  const lakeNames={athelah:'Umm Athelah',chad:'Chad',shati:'Shati',nubia:'West Nubia',faiyum:'Faiyum'}
+  const tests=s.wet?Object.entries(s.levels).filter(([k,n])=>n>=0).map(([k,n])=>lakeNames[k]+' '+s.heights[k][n]+' m'):[]
+  if(tests.length)lines.push('Lake tests relative to sea level · '+tests.join(' · '))
+  if(!arab&&tests.length)notes.push('Terrain scenarios and dated windows · '+site+'sources.html#sahara-water · Chad, Armitage et al. (2015), doi:10.1073/pnas.1417655112 · Faiyum, Marks et al. (2018), doi:10.1111/bor.12251 · West Nubia, Hoelzmann et al. (2001), doi:10.1016/S0031-0182(01)00211-5 · Wadi ash Shati, Drake et al. (2018), doi:10.1016/j.quascirev.2018.09.042')
+  if(!arab&&s.mode)notes.push('Regional archaeological intervals · '+site+'sahara.html#people · Population size and migration routes are not inferred from these marks.')
   if(arab&&s.wet&&s.levels.athelah>=0)lines.push('Umm Athelah · Zaki et al. (2025) · doi:10.1038/s43247-025-02224-1')
   notes.push('Terrain-derived drainage and regional reference areas are illustrative. Inland lake levels are scenarios. The ocean date does not establish the date of a deposit, lake or settlement. '+site+'sources.html#drylands')
  }else if(o.oasis){

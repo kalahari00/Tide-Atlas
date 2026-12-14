@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When the Sahara was green · Tide Atlas</title><meta name="description" content="Watch the coast change as the ice melts. Compare lake highstands, rainfall estimates and the dates of settlements across North Africa."><meta name="author" content="Salman Akhtar">
+<link rel="canonical" href="https://kalahari00.github.io/Tide-Atlas/sahara.html"><link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="style.css?atlas=3"><link rel="stylesheet" href="drylands.css?v=2">
+</head>
+<body data-map="sahara"><header><a class="brand" href="index.html"><img src="logo.svg" alt="">Tide Atlas</a>
+<div class="spacer"></div><a href="atlas.html">World map</a><button id="save" class="gold" disabled>Export map</button></header>
+<main>
+<div class="lead"><div class="cap">From the Atlantic to the Nile</div><h1>When the Sahara was green</h1><p>Watch the coast change as the ice melts. Compare lake highstands, rainfall estimates and the dates of settlements across North Africa.</p>
+<nav><a href="#rain">Rainfall records</a><a href="#people">Migration evidence</a><a href="arabia.html" id="otherMap">All Arabia</a><a href="settlement.html" id="compareCities">Compare early cities</a><a href="#methods">Reading the map</a></nav></div>
+<section id="explore" aria-label="Regional atlas">
+<div class="ages" aria-label="Jump to a date"><button data-age="21000">Ice maximum<small>21,000 BP</small></button><button data-age="14500">Rains return<small>14,500 BP</small></button><button data-age="12300">Dry reversal<small>12,300 BP</small></button><button data-age="9000">Green Sahara<small>9,000 BP</small></button><button data-age="5300">Retreat<small>5,300 BP</small></button><button data-age="0">Today<small>0 BP</small></button></div>
+<div class="layout">
+<div class="mapWrap">
+<div class="bar"><button id="geo" aria-pressed="true">Landscapes</button><button id="places" aria-pressed="false">Settlement evidence</button><button id="names" aria-pressed="true">Hide names</button></div>
+<div id="viewport"><canvas id="surface" aria-label="Terrain with interactive drainage and basin overlays" role="img"></canvas>
+<div class="zoom"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="reset">Fit</button></div>
+<div id="loading" role="status">Loading terrain and drainage…</div>
+</div>
+<a class="toNotes" id="toNotes" href="#detail"></a>
+<div class="readout"><button id="animate" disabled class="gold">Play</button><strong id="stamp"></strong><span id="heightSea"></span></div>
+<div class="scrub"><input type="range" id="dateSlide" aria-label="Calendar years from glacial maximum toward present" min="0" max="21000" step="1" value="12000"><div><span>21,000 BP</span><span>14,000</span><span>7,000</span><span>Today</span></div></div>
+<div class="layers"><label><input type="checkbox" id="flow" checked><i class="flow"></i>Possible drainage</label><label><input type="checkbox" id="modern" checked><i class="modern"></i>Modern rivers</label>
+<label><input type="checkbox" id="wet" checked><i class="wet"></i>Lake tests</label><label><input type="checkbox" id="coast" checked>Modern coast</label><span><i class="shelf"></i>Exposed shelf</span></div>
+<p class="notice"><b>Across North Africa</b> · Lake tests appear in selected evidence windows. A gap means no outline is assigned. The ocean follows a separate global curve.</p>
+</div>
+<aside>
+<div id="epoch"></div>
+<label class="pickLabel" for="pick" id="placeLabel">Explore a feature</label><select id="pick"></select>
+<div id="detail" tabindex="-1" aria-live="polite"></div>
+<p id="evidenceNow" hidden></p><div class="actions"><button id="zoomHere">Zoom here</button><button id="showAll">Whole region</button><a class="toMap" href="#explore">Map ↑</a></div>
+<div class="lakeStudy"><div class="cap">Local water levels</div><label for="testBasin">Compare a basin</label><select id="testBasin"></select><div id="lakePanel"></div>
+<button id="automatic">Following dates</button>
+<p class="fine">Heights are metres relative to today’s sea. Manual settings stay fixed as time moves. The buttons marked BP return this basin to its dated examples.</p></div></aside></div>
+</section>
+<section id="rain" class="plotWrap">
+<div class="cap">Four Atlantic sediment cores · 21,000 years to present</div>
+<h2>How much rain fell in the western Sahara?</h2>
+<p>As plants grow, their leaf wax preserves a chemical signature of the water they take up. Wind and rivers carry some of that wax to the Atlantic. Researchers measure hydrogen isotopes in the buried wax to estimate past rainfall on land. Pick a core to compare latitudes, then tap a sample or use the arrow keys on the graph to change the map date.</p>
+<div class="curveTop"><label for="core">Core latitude</label><select id="core"></select><output id="rainValue"></output></div>
+<canvas id="rainChart" tabindex="0" role="img" aria-label="Inferred annual precipitation in millimetres by years BP. Use the left and right arrows to select samples."></canvas>
+<div class="underCurve">Years before 1950 · White dots show annual rainfall estimates in mm/year. The shaded band gives the one-sigma range. The gold line follows the map.</div>
+<p>One core represents a broad source region. Its rainfall estimate cannot be assigned to a particular campsite or extended across the whole desert. The most recent samples predate the present. <a href="https://doi.org/10.1126/sciadv.1601503">Tierney, Pausata &amp; deMenocal (2017)</a> · <a href="sources.html#rainfall">Download and sources</a></p>
+<a href="#explore">Return to the map ↑</a>
+</section>
+<div class="story"><section id="people">
+<h2>Where did people go when the lakes shrank?</h2>
+<p>Imagine returning to a lakeshore each year to fish. One season the water is farther away. A few decades later, the next reliable water may lie beyond the hills. If many families faced that choice, where would we find evidence of their next camps?</p>
+<article>
+<h3>When did the water return?</h3>
+<p>As the last ice age ended, stronger summer monsoons brought rain farther north. Off Cap Blanc, Mauritania, <a href="https://doi.org/10.1016/S0277-3791(99)00081-5">deMenocal and colleagues</a> found less desert dust in ocean sediments from about 14,800 to 5,500 calendar years before 1950 (BP), with a dry interruption during the Younger Dryas. The end of this African Humid Period <a href="https://doi.org/10.1038/ngeo2329">generally came later farther south</a>.</p>
+<p>Even the wettest millennia included droughts. Annual sediment layers in <a href="https://doi.org/10.1038/s41586-026-10336-7">Lake Yoa, Chad</a>, record dry spells lasting decades around 9,300 and 8,200 BP. At <a href="https://doi.org/10.1371/journal.pone.0002995">Gobero, Niger</a>, people fished and buried their dead beside a lake. A gap in the occupation record between about 8,150 and 7,150 BP separates two periods of settlement. The timing is close enough to ask whether drought played a part. The two records cover different places and lengths of time.</p>
+</article>
+<article>
+<h3>Did families move toward the Nile or the Sahel?</h3>
+<p>Across the Egyptian Sahara, many camps fell out of use around 7,250 BP. Some communities stayed longer in the Gilf Kebir highlands. <a href="https://doi.org/10.1126/science.1130989">Kuper and Kröpelin</a> found distinctive grinding tools there and later in Laqiya, Sudan. Their survey suggests that some groups moved south toward the Sahel and others toward the Nile. People continued living along Wadi Howar in Sudan after 5,450 BP.</p>
+<p>Across a much wider area, <a href="https://doi.org/10.1016/j.quascirev.2014.07.003">Manning and Timpson</a> analyzed 3,287 calibrated radiocarbon dates from 1,011 sites. A subset of regions showed rapid population growth soon after 11,000 BP and a steep decline between 6,300 and 5,200 BP. Those dates alone cannot tell us how many people moved or where they settled.</p>
+</article>
+<article>
+<h3>How could we test a large migration?</h3>
+<p>At Takarkori in Libya, <a href="https://doi.org/10.1038/s41586-025-08793-7">Salem and colleagues</a> studied DNA from two women buried around 7,000 and 6,400 BP. Most of their ancestry came from a deeply rooted North African lineage. Local communities could have learned herding through contact with neighbors. Two burials tell us little about later movements across the desert. To trace families leaving the desert, look for matching dates at both ends of a proposed route, then compare ancient DNA and <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12982679/">chemical clues to childhood origins preserved in teeth</a>.</p>
+</article>
+</section>
+</div>
+<section id="methods"><h2>Reading the evidence</h2>
+<p>BP counts years before 1950. Drag the linear time control or press Play. The coastline follows the <a href="sources.html#sea-level">Tide Atlas global sea-level series</a> on fixed modern terrain. Gold shows exposed shelf. Drag the map to pan and use Fit to return to the overview.</p>
+<p>Blue branches follow the slope of modern terrain. The model lets small hollows fill by up to 15 m and allows larger basins to trap runoff. It cannot tell us whether a channel carried water at the selected date. Dunes can redirect paths. Narrow valleys can disappear in the roughly 2 km grid.</p>
+<p><strong>What changes with time?</strong> The coastline moves continuously. Lake outlines switch between separate terrain tests at the dates described in the <a href="sources.html#sahara-water">evidence guide</a>. A disappearing outline can mean a gap in the record. Switch each lake on independently to test different levels.</p>
+<p><strong>Settlement evidence.</strong> The markers locate places discussed in the studies. Select a time interval to jump to its middle. Bright orange markers indicate the highlighted period, and muted markers give the other locations for comparison. People may have lived there at other times.</p>
+<p>White lines mark selected modern rivers. Background colors show modern terrain, including some present-day lakes and reservoirs. Bright blue lake tests and blue slope paths are distinct layers. Information about rainfall and lake levels comes from different records and regions. A wet phase in the west need not coincide with one in the east.</p>
+<a href="sources.html#drylands">Research, map data and reuse terms</a></section>
+<footer><a href="index.html">Tide Atlas home</a><a href="sources.html#credit">Cartography by Salman Akhtar · CC BY 4.0</a></footer>
+</main>
+<dialog id="modal"><div id="dialogBody"></div></dialog><div id="toast" hidden role="status"></div>
+<script type="module" src="drylands.js?v=2"></script></body></html>
