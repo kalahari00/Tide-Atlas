@@ -77,7 +77,7 @@
    54.12,
    10865,
    2.6,
-   "At point 17, the researchers estimate local sea level at about 49.6 m below present. Select a different core in the dated collection to compare its age and vertical uncertainty.",
+   "Peat buried beneath the North Sea lets us stand, in imagination, on a vanished shore. At sample 17, the water lay about 49.6 metres below its present level.",
    2
   ],
   [
@@ -86,7 +86,7 @@
    55.74,
    10190,
    3.5,
-   "The elevated bank became surrounded by rising water. Sample 1 records a local level about 42 m below present. The end of human use cannot be read from a single core.",
+   "As the low ground flooded, a broad rise in the plain became an island. A sample from the bank records the sea about 42 metres below its modern level.",
    2
   ],
   [
@@ -104,7 +104,7 @@
    53.06,
    9500,
    1,
-   "The coral polygon marks where material was recovered by dredging between 2019 and 2024. The date button sets a landscape for comparison. It does not date a find or locate a settlement.",
+   "Between 2019 and 2024, dredgers brought up archaeological material from the British survey area marked in coral. They also posed a puzzle. Where had those objects originally lain?",
    4
   ],
   [
@@ -131,7 +131,7 @@
    54.05,
    11000,
    1.6,
-   "Compare the branching channel polygons and wetland deposits. Because the features can have different ages, overlapping shapes alone do not establish a single connected river.",
+   "Blue channels wind past green patches where marsh plants grew. The map brings together traces from different times. Look for places where people might have followed a river through the wetlands.",
    0
   ],
   [
@@ -191,6 +191,110 @@
    "Missiaen et al. (2021) · Brown Bank",
    "https://doi.org/10.1016/j.quaint.2020.05.004",
    "Field evidence from buried channels and peat."
+  ],
+  [
+   "Van der Plicht et al. (2016) · What people ate in Doggerland",
+   "https://doi.org/10.1016/j.jasrep.2016.09.008",
+   "Isotopes in human remains from the southern North Sea indicate the importance of freshwater fish."
+  ],
+  [
+   "Walker et al. (2020) · A great wave and the end of Doggerland?",
+   "https://doi.org/10.15184/aqy.2020.49",
+   "Four stages of coastal change and the likely local effects of the Storegga tsunami."
+  ],
+  [
+   "Journal of Quaternary Science (2020) · Buried tunnel valleys in the North Sea",
+   "https://doi.org/10.1002/jqs.3244",
+   "Seismic profiles reveal how meltwater carved valleys and how sediment filled them."
+  ],
+  [
+   "Niekus et al. (2019) · A Neanderthal tool from the Dutch North Sea",
+   "https://doi.org/10.1073/pnas.1907828116",
+   "Analysis of a flint flake set in birch tar. This comparison comes from Dutch waters, far from the western recovery area."
+  ],
+  [
+   "Maarleveld (2020) · Beam trawls and bones",
+   "https://doi.org/10.1007/978-3-030-37367-2_27",
+   "Figure 27.10 shows the antler from the Second Deep Pit. The age of the antler remains uncertain."
+  ],
+  [
+   "Earth Surface Processes and Landforms (2024) · Changing North Sea wetlands",
+   "https://doi.org/10.1002/esp.5880",
+   "Southern North Sea cores record a shift from freshwater peat to salt marsh."
+  ],
+  [
+   "Journal of Quaternary Science (2019) · How a river submerges into the sea",
+   "https://doi.org/10.1002/jqs.3147",
+   "Sediments from the former Ems, a tributary of the ancient Elbe system."
   ]
- ]
+ ],
+ "guide": {
+  "Oyster Grounds": {
+   "detail": "Imagine pulling a narrow tube out of the seabed. In many North Sea samples, a dark band of peat just ten to thirty centimetres thick lies between sand and mud. Plants grew on wet ground until brackish water reached them. The mud above sealed the remains of the marsh.",
+   "story": "For someone fishing these waters, the first sign of change might have been salt creeping into a familiar freshwater pool. Follow the map north to see how much longer high ground stood above the sea.",
+   "sources": [
+    3,
+    6
+   ],
+   "image": "doggerland1"
+  },
+  "Dogger Bank": {
+   "detail": "About 8,150 years ago an underwater landslide off Norway sent a tsunami across the North Sea. By then the sea had already divided the plain into islands in the reconstruction shown here. Higher ground and sheltered inlets could have made the wave’s impact very different from one shore to the next.",
+   "story": "Follow the green land through the four panels. Imagine a route to a favourite hunting ground becoming a boat journey. That change could have shaped daily life for generations before the wave arrived.",
+   "sources": [
+    7
+   ],
+   "image": "doggerland2"
+  },
+  "Tunnel valley": {
+   "detail": "The ice shaped the routes people would find long after it melted. Water running under pressure beneath an ice sheet gouged deep cuts in the ground. Sand and mud gradually filled many of them. Today sound waves reflected from buried layers let researchers see these valleys through a nearly level seabed.",
+   "story": "Imagine reaching a chain of pools on a journey across the plain. Following the valley might lead to fresh water and fish. Crossing it could mean a long detour. Look for places where the valley narrows.",
+   "sources": [
+    8,
+    6
+   ],
+   "image": "doggerland3"
+  },
+  "Western recovery area": {
+   "detail": "Across the North Sea, dredged sand spread on the Dutch coast at the Zandmotor turned up a flint flake with a dark lump attached. Tests identified birch tar wrapped around a third of the flint. A Neanderthal made this tool about 50,000 years ago, long before the first date on this map.",
+   "story": "The beach where someone spotted the flint and the ground where its maker dropped it are two different places. The find also tells us how much technical knowledge a small, mobile group could carry.",
+   "sources": [
+    9
+   ],
+   "image": "doggerland4"
+  },
+  "Brown Bank": {
+   "detail": "In one core, a block of peat lay inside the sand that filled the channel. A river had eaten into its bank and carried a piece away. Elsewhere around Brown Bank, fishing crews brought up pieces of worked antler, including the deeply grooved fragment shown here.",
+   "story": "The groove is a trace of someone cutting a long splinter from the antler, perhaps to shape a point or an awl. The buried riverbank gives archaeologists a place to look for the ground where people sat and worked.",
+   "sources": [
+    10
+   ],
+   "image": "doggerland5"
+  },
+  "Frisian Front": {
+   "detail": "The researchers combined 88 observations and accounted for the way land shifted as the ice sheets melted. They found two times when distant melting added about eight to nine millimetres a year to sea level. That is roughly the height of a door in just over two centuries if the pace holds.",
+   "story": "Imagine a stretch of flat marsh where high tide once stopped short of a footpath. A few centimetres can decide whether a family walks home that way or waits for the water to fall.",
+   "sources": [
+    3
+   ],
+   "image": "doggerland6"
+  },
+  "Marsh and channels": {
+   "detail": "We know something about the catch in these rivers from the people who ate it. Researchers measured forms of carbon and nitrogen preserved in human bones recovered from the southern North Sea. The results suggest that freshwater fish supplied a substantial part of the diet of the Mesolithic people they studied.",
+   "story": "Follow a blue channel to the edge of a green marsh. Where salt water entered a river, families looking for freshwater fish might have followed the channel inland. The old river paths suggest where to look for their camps.",
+   "sources": [
+    6,
+    11
+   ],
+   "image": "doggerland7"
+  },
+  "Elbe palaeovalley": {
+   "detail": "The Elbe once flowed far beyond its present mouth. The ancient Ems joined the same drainage system on ground now beneath the North Sea. Researchers drilled through the sediments that filled its valley, tracing how a river that once carried water out to sea became a way for the sea to reach inland.",
+   "story": "Look closely at the channels winding through the modern mudflats. For a traveller on foot, the shore changes twice a day. Over generations the whole stretch of ground that flooded with each tide moved inland.",
+   "sources": [
+    12
+   ],
+   "image": "doggerland8"
+  }
+ }
 }

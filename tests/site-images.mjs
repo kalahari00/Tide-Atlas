@@ -10,16 +10,25 @@ for(const p of [...pictures,...Object.values(external)]){
  const url=new URL(p.page,'https://kalahari00.github.io/Tide-Atlas/')
  const section=url.pathname.split('/').pop().replace('.html','')
  const id=url.searchParams.get('place')
- assert.ok(id&&url.hash==='#reader'&&read(section+'.html').includes('id="reader"'))
- if(section==='arabia'){
-  assert.match(id,/^ref([1-9]|[1-3][0-9]|40)$/)
-  assert.equal(url.searchParams.get('mode'),'places')
- }else if(section==='sahara'){
-  const parts=read('sahara.js').split('const people=')
-  assert.ok(parts[url.searchParams.has('mode')?1:0].includes("['"+id+"'"))
+ if(url.hash==='#places'){
+  const d=JSON.parse(read('landscapes/'+section+'.json'))
+  assert(read(section+'.html').includes('id="places"'))
+  assert.equal(d.places[+id-1][0],p.name)
+  assert.equal(d.guide[p.name].image,p.id)
+  assert.ok(read('sitemap.xml').includes('/'+p.src+'</image:loc>'))
+  assert.equal(d.places[+id-1][3],url.searchParams.has('age')?+url.searchParams.get('age'):null)
  }else{
-  const sites=JSON.parse(read(section+'-places.json')).flat()
-  assert.ok(sites.some(v=>v.id===id),p.name)
+  assert.ok(id&&url.hash==='#reader'&&read(section+'.html').includes('id="reader"'))
+  if(section==='arabia'){
+   assert.match(id,/^ref([1-9]|[1-3][0-9]|40)$/)
+   assert.equal(url.searchParams.get('mode'),'places')
+  }else if(section==='sahara'){
+   const parts=read('sahara.js').split('const people=')
+   assert.ok(parts[url.searchParams.has('mode')?1:0].includes("['"+id+"'"))
+  }else{
+   const sites=JSON.parse(read(section+'-places.json')).flat()
+   assert.ok(sites.some(v=>v.id===id),p.name)
+  }
  }
  assert.equal(new URL(p.file).protocol,'https:')
  if(!p.src)continue

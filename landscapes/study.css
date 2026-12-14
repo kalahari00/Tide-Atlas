@@ -118,3 +118,51 @@ aside .cap{margin-bottom:9px}
 #move i{border-top:3px dashed #ff75bb}#move i:after{border-left-color:#ff75bb}
 .survey .arrowKey button{padding:4px 9px;font-size:13px}
 @media(max-width:600px){#storyBox{padding:10px}#chapterText p{font-size:14px}#chapterText h2{font-size:22px}.turn .cap{font-size:11px}.survey .arrowKey button{font-size:12px}.arrowKey i{width:15px}}
+/* The place guide and its map links share a single selected site. */
+#openPlace{background:#142f3d}
+#readPlace{font-size:18px;font-weight:600}
+#pinLink{position:absolute;top:10px;left:10px;color:#ffdc97;background:#081d2eee;padding:10px 14px;border-radius:9px;font-size:15px;max-width:94%}
+#places{margin-top:26px;padding:clamp(16px,2.6vw,36px);border:1px solid var(--line);background:linear-gradient(120deg,#102c3c,#0b2230);border-radius:17px;scroll-margin-top:15px}
+.guideHead{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;padding-bottom:18px;border-bottom:1px solid #3c5865}
+.guideHead .selector{width:min(390px,100%)}
+.guideHead .photosLink{margin-left:auto;font-size:15px}
+.guideHead .selector button{height:43px;width:45px}
+.guideHead .selector select{height:43px}
+.guideLayout{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);gap:0 clamp(25px,4vw,65px);align-items:start;margin-top:24px;grid-template-rows:auto 1fr}
+.guideLayout article{grid-column:1;grid-row:1}
+.guideLayout #placeTitle{font-size:clamp(30px,3vw,46px);color:#fff0d2}
+#places p{font-size:17px;line-height:1.55;margin:14px 0}
+#places #description{color:#ecf6f7}
+#illustration{grid-column:2;grid-row:1 / span 2}
+#illustration figure{margin:0}
+.survey #illustration .picButton{padding:0;aspect-ratio:auto;height:clamp(260px,28vw,430px);background:#071b28}
+#illustration figcaption{font-size:15px;line-height:1.45;margin:12px 0}
+#illustration .picCredit{font-size:13px}
+#places .thread{border-left:3px solid var(--gold);padding-left:18px;margin:10px 0 18px}
+#places .thread h3{font-size:22px!important;color:var(--gold)}
+#places #meaning{margin:6px 0 0;color:#dbefee}
+.takeaway{grid-column:1}
+.guideLayout:has(#illustration[hidden]) .takeaway{grid-column:2}
+#places .actions{gap:8px 14px;font-size:14px}
+#places .actions button{color:#a1eee5}
+.guideSources{font-size:14px;margin:20px 0 0}
+.guideSources summary{cursor:pointer;color:#c1d6e1}
+#guideRefs a{display:block;margin-top:10px;overflow-wrap:anywhere}
+#scenePlace{font-size:14px}
+@media(max-width:780px){
+ #places{margin-top:16px;padding:16px}
+ .guideHead{gap:10px;justify-content:space-between;padding-bottom:14px}
+ .guideHead .selector{order:3;width:100%}
+ .guideHead .photosLink{font-size:13px}
+ .guideHead .cap{letter-spacing:.05em}
+ .guideLayout{display:block;margin-top:15px}
+ #places p{font-size:16px;margin:12px 0}
+ .survey #illustration .picButton{height:auto;max-height:none;min-height:0}
+ #illustration .picButton img{max-height:360px;height:auto}
+ #illustration figcaption{font-size:14px}
+ #places .thread{margin-top:20px}
+}
+
+#places #continueGuide{color:var(--gold);margin-top:17px;font-size:15px;white-space:normal;min-height:42px}
+#illustration .picIcon{font-size:0}
+#illustration .picIcon:after{content:'+';font:22px/1 DM,sans-serif}

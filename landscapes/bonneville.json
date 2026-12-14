@@ -241,7 +241,7 @@
    42.35,
    18000,
    1.65,
-   "At the divide in southern Idaho, outflow cut a lower path through unconsolidated material. The modern pass preserves the result of erosion. Compare the two breach dates at a regional scale.",
+   "For centuries the lake rose against a low divide in southern Idaho. Then water poured over the rim and cut through the loose sediment beneath it. As the outlet deepened, even more water escaped.",
    0
   ],
   [
@@ -356,6 +356,46 @@
    "Churchill County Museum · Hidden Cave",
    "https://www.ccmuseum.org/visit/hidden-cave/",
    "Landform and archaeological use."
+  ],
+  [
+   "H. E. Malde · The catastrophic late Pleistocene Bonneville Flood",
+   "https://pubs.usgs.gov/pp/0596/report.pdf#page=19",
+   "USGS Professional Paper 596 describes the flood route and the boulders in Melon Gravel."
+  ],
+  [
+   "Todd Cromar (2016) · Excavations on the Utah Test and Training Range",
+   "https://www.dvidshub.net/news/printable/204768",
+   "The excavation team describes waterfowl bones, stone flakes and a point found beside the hearth."
+  ],
+  [
+   "Natural History Museum of Utah · Danger Cave",
+   "https://nhmu.utah.edu/explorer-corps/marker/tooele",
+   "Differences in seed remains between older and younger occupation layers."
+  ],
+  [
+   "Utah Historical Society · Tooele County",
+   "https://ilovehistory.utah.gov/post/tooele-county/",
+   "Perishable materials preserved in the cave deposits."
+  ],
+  [
+   "Pyramid Lake Paiute Tribe · Pyramid Lake economic development plan, volume 2",
+   "https://plpt.nsn.us/wp-content/uploads/2021/11/171229-Amended-EDP-Volume-2.pdf#page=7",
+   "The importance of fish to Paiute food, livelihood and identity."
+  ],
+  [
+   "U.S. Fish and Wildlife Service · Cui-ui recovery plan",
+   "https://ecos.fws.gov/docs/recovery_plan/920515a.pdf#page=17",
+   "Lake elevation and passage into the lower Truckee River."
+  ],
+  [
+   "U.S. Fish and Wildlife Service · Lahontan Fish and Wildlife Conservation Office",
+   "https://www.fws.gov/locations/lahontan-fish-and-wildlife-conservation-office",
+   "Cui-ui range, habitat and spawning needs."
+  ],
+  [
+   "Bureau of Land Management · Grimes Point and Hidden Cave",
+   "https://www.blm.gov/visit/grimes-pointhidden-cave-archaeological-site",
+   "Groups of intact objects in the cave and carvings on nearby boulders."
   ]
  ],
  "stopBasins": [
@@ -375,5 +415,70 @@
   1,
   1,
   1
- ]
+ ],
+ "guide": {
+  "Great Salt Lake": {
+   "detail": "Along the eastern shore, rivers feed fresh and brackish marshes beside water several times saltier than the ocean. The lakebed is so flat that a rise of just one foot can cover about 70 square miles. In dry years, some islands become accessible on foot.",
+   "story": "Imagine looking for fresh water on this shore. The mouth of a river would matter as much as the edge of the lake. Keep that distinction in mind when you reach the Old River Bed delta.",
+   "sources": [],
+   "image": "bonneville1"
+  },
+  "Red Rock Pass": {
+   "detail": "Water rushing down Marsh Creek Valley reached the Snake River Plain near present-day Pocatello. Farther downstream, the flood left banks of rounded basalt boulders. Geologists call these deposits Melon Gravel. They mark the path of water that escaped from a lake hundreds of kilometers away.",
+   "story": "Switch from Before overflow to After overflow. Land appears around the lake just as a torrent sweeps down the valley beyond the pass. The same event had opposite effects on the two sides.",
+   "sources": [
+    8
+   ],
+   "image": "bonneville2"
+  },
+  "Provo shoreline": {
+   "detail": "When streams rushed out of the Wasatch canyons into the lake, the current slowed and dropped sand and gravel. For more than a thousand years, sediment accumulated along the lower shore. The broad, flat deltas that grew out into the water still project from the mountain front.",
+   "story": "Look for two steps in the photograph. The upper terrace marks the high lake. The lower terrace tells you that after the flood, the lake stayed deep enough for waves and rivers to reshape its shores.",
+   "sources": [
+    0
+   ],
+   "image": "bonneville3"
+  },
+  "Old River Bed delta": {
+   "detail": "People left broken duck and goose bones, flakes from shaping stone tools and a large stone point beside the fire. Imagine arriving here when water birds filled the marsh. A place that looks almost bare on a modern map once offered a meal and a place to work.",
+   "story": "A retreating lake could open new hunting grounds wherever river channels kept the ground wet. Compare this single fireside scene with the layers of food remains in Danger Cave, farther west.",
+   "sources": [
+    9
+   ],
+   "image": "bonneville4"
+  },
+  "Wendover caves": {
+   "detail": "At Danger Cave, excavators found pieces of baskets, twine nets and scraps of leather. The most revealing discovery was a change in the cave floor. Thick layers of seeds appear in younger deposits. People had already been using the shelter for thousands of years before those seeds accumulated in quantity.",
+   "story": "The same cave served different needs over time. Look across the basin to Wishbone and picture the work each place records, from preparing waterfowl beside a fire to processing seeds under shelter.",
+   "sources": [
+    10,
+    11
+   ],
+   "image": "bonneville5"
+  },
+  "Pyramid Lake": {
+   "detail": "The Pyramid Lake Paiute Tribe tells its history through a fish, the cui-ui. These fish live only in Pyramid Lake and must reach fresh running water to spawn. In spring, the height of the lake helps determine whether they can swim across the delta into the Truckee River.",
+   "story": "For generations the fish fed Paiute families. A small shift in the shoreline at the river mouth can interrupt an entire spawning run. Follow the southern shore to see where river and lake meet.",
+   "sources": [
+    12,
+    13,
+    14
+   ],
+   "image": "bonneville6"
+  },
+  "Winnemucca Lake": {
+   "detail": "Someone cut deep lines and small cup-shaped hollows into boulders of tufa, a rock that forms in water. On the lowest panels, a later layer of mineral crust covers the marks. The water that once kept people from reaching those rocks eventually helped preserve the order of events.",
+   "story": "Try the 1,200 m and 1,230 m settings. The lower carvings lie around 1,202–1,206 m. At which level could someone stand beside the rock and work on it?",
+   "sources": [],
+   "image": "bonneville7"
+  },
+  "Grimes Point": {
+   "detail": "Archaeologists found clusters of intact objects in Hidden Cave. Around 3,800 years ago, ancestors of the Toi-Ticutta, the Cattail Eaters, dug pits and put tools and supplies away for future use. Outside, people also left carvings on the dark surfaces of basalt boulders.",
+   "story": "Think of what it meant to leave a useful tool behind. Someone expected to come back for it. The stored objects give us a glimpse of how people could travel light and still plan for a return.",
+   "sources": [
+    15
+   ],
+   "image": "bonneville8"
+  }
+ }
 }

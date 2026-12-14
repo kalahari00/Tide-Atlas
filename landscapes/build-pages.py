@@ -30,17 +30,17 @@ def page(key,i,d):
 <link rel="canonical" href="{base}{key}.html"><link rel="icon" href="logo.svg">
 <link rel="preload" href="fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/source-serif-4-500.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?atlas=3"><link rel="stylesheet" href="landscapes/study.css?v=3"></head>
+<link rel="stylesheet" href="style.css?atlas=3"><link rel="stylesheet" href="site-photos.css"><link rel="stylesheet" href="landscapes/study.css?v=4"></head>
 <body class="survey" data-key="{key}">
 <header><a class="brand" href="index.html"><img src="logo.svg" alt="">Tide Atlas™</a>
 <div class="spacer"></div><a href="index.html#landscapes" class="allRegions">All regions</a>
 <a id="atlasLink" href="atlas.html">World map</a><button id="save" class="gold" disabled>Export map</button></header>
 <main><div class="lead"><div class="cap">Landscape {ordinal} &nbsp; / &nbsp; {region}</div>
-<h1>{heading}</h1><p>{intro}</p><nav><a href="#explore">Map</a><a href="#records">Evidence</a><a href="#reading">Field notes</a><a href="#sources">Sources &amp; data</a></nav></div>
+<h1>{heading}</h1><p>{intro}</p><nav><a href="#explore">Map</a><a href="#places">Place guide</a><a href="#records">Evidence</a><a href="#reading">Field notes</a><a href="#sources">Sources &amp; data</a></nav></div>
 <section id="explore" aria-label="Interactive map"><div class="moments" aria-label="Dated stops">{stops}</div>
 <div class="layout"><div class="mapPanel"><div class="toolbar"><button id="fit">Region</button><button id="home">Opening view</button><button id="locate">Selected place</button><span class="spacer"></span><button id="out" aria-label="Zoom out">−</button><button id="in" aria-label="Zoom in">+</button></div>
 {counts}<div id="viewport"><canvas id="surface" tabindex="0" aria-label="{title} map. Drag to pan, use arrow keys or zoom controls. Choose places from the guide below."></canvas><div id="loading" role="status">Loading terrain and evidence…</div>
-{popup}<div class="scale" id="distance"></div><span id="tag"></span></div>
+{popup}<a href="#places" id="pinLink" hidden></a><div class="scale" id="distance"></div><span id="tag"></span></div>
 <div class="clock"><button class="gold" disabled id="play">Play</button><output id="year"></output><span class="spacer"></span><span id="sea"></span></div>
 <div class="plotTitle" id="plotTitle"></div><div class="series"><canvas id="graph" aria-label="{chart}"></canvas>
 <input id="clock" type="range" min="0" step="1" max="{start}" value="{pos}" aria-label="Years from past to present"></div>
@@ -52,19 +52,31 @@ def page(key,i,d):
 <section id="basin" {bh}><div class="cap">Local water experiment</div><label for="lake" id="lakeName">Lake surface</label><select id="lake" aria-label="Lake basin" {lh}>{lakes}</select>
 <div class="waterLine"><strong id="height"></strong><span id="area"></span></div><input type="range" id="water" aria-label="Local water surface in metres above sea level" step="1">
 <div id="heights"></div><button id="auto">Follow timeline</button><p class="minor" id="status"></p></section>
-<section id="places"><div class="cap">Place guide <span id="num"></span></div><div class="selector"><button id="prev" aria-label="Previous place">←</button><select id="pick" aria-label="Choose a place">{opts}</select><button id="next" aria-label="Next place">→</button></div>
-<p id="description"></p><a id="placeRef" href="#sources">Source →</a>
-<div class="actions"><button id="view">Zoom here</button><button id="dateHere"></button></div></section></aside></div></section>
+<section id="openPlace"><div class="cap">On the map</div><a href="#places" id="readPlace"></a><p id="previewText"></p></section></aside></div></section>
+<section id="places" aria-labelledby="placeTitle">
+<div class="guideHead"><div class="cap">Place guide <span id="num"></span></div>
+<div class="selector"><button id="prev" aria-label="Previous place">←</button><select id="pick" aria-label="Choose a place">{opts}</select><button id="next" aria-label="Next place">→</button></div>
+<a class="photosLink" href="photos.html?region={key}">Regional gallery ↗</a></div>
+<div class="guideLayout">
+<article><h2 id="placeTitle" aria-live="polite"></h2>
+<p id="description"></p><p id="detail"></p></article>
+<div id="illustration"></div>
+<div class="takeaway"><div class="thread"><h3>Why this place matters</h3><p id="meaning"></p></div>
+<div class="actions"><button id="view">Zoom here</button><button id="dateHere"></button><a href="#viewport">Back to map ↑</a></div>
+<details class="guideSources"><summary>Research for this stop</summary><div id="guideRefs"></div></details>
+<button id="continueGuide"></button>
+</div></div></section>
 <section class="section" id="records"><div class="cap">From the field</div><h2>{chart}</h2><p>{method}</p>
 <div id="samples"></div><p class="minor" id="sampleNote"></p></section>
 <section class="section" id="reading"><h2>Reading the landscape</h2><div class="columns">{read}</div></section>
 <section class="section" id="compare"><div class="cap">Compare regions</div><h2 id="compareTitle">Visit another landscape</h2><nav>{related}<a href="sahara.html" data-other="sahara">Green Sahara</a><a href="arabia.html" data-other="arabia">Arabia</a></nav>
 <p class="minor" id="limits"></p></section>
 <section class="section" id="sources"><h2>Sources and methods</h2><p>{methods} Map pins mark general locations across different periods. Choosing a place leaves the year unchanged.</p>
+<p class="minor"><a href="photos.html?region={key}">Photographs and figures</a> include individual credits and licenses. They remain separate from map exports. <a href="sources.html#pictures">Image reuse</a></p>
 <ol class="bibliography">{sources}</ol><p class="minor">Elevation and relief from GEBCO Compilation Group (2025), via GMT. Modern rivers and shores from Natural Earth 1:10m. <a href="sources.html#terrain">Terrain credits</a> · <a href="sources.html#sea-level">Sea-level curve</a> · <a href="landscapes/{key}.json" download>Study settings</a> · <a href="landscapes/{key}-water.json" download>Map data</a>{extra}</p></section>
 <footer><a href="index.html#author">Tide Atlas™ · Salman Akhtar</a> <a href="sources.html#credit">Original maps and text · CC BY 4.0</a><a href="index.html#landscapes">All landscapes ↑</a></footer></main>
 <div id="toast" hidden role="status"></div><dialog id="modal"><div id="dialogBody"></div></dialog>
-<script type="module" src="landscapes/study.js?v=7"></script></body></html>
+<script type="module" src="landscapes/study.js?v=8"></script></body></html>
 '''
     options=counts=popup=''
     featureControl='<label'+('' if d.get('feature') else ' hidden')+'><input type="checkbox" id="features" checked> '+escape(d.get('feature',''))+'</label>'
@@ -72,7 +84,7 @@ def page(key,i,d):
         featureControl=''
         counts='''<div id="storyBox">
 <div class="turn"><button id="storyBack" aria-label="Previous scene">←</button><span id="part" class="cap"></span><button id="storyNext">Next →</button></div>
-<div id="chapterText"><h2 id="scene"></h2><p id="sceneBody"></p><a id="sceneRef" href="#sources">Research →</a></div>
+<div id="chapterText"><h2 id="scene"></h2><p id="sceneBody"></p><a id="sceneRef" href="#sources">Research →</a> &nbsp; <a href="#places" id="scenePlace"></a></div>
 </div>
 <div class="recordBox"><div class="arrowKey">
 <button id="jade" aria-pressed="false"><i></i>Jade from Liaoning</button>
@@ -102,8 +114,11 @@ def insert(file,point,block,tag='series'):
 insert('index.html','<a href="sahara.html">Green Sahara</a>','<a href="#landscapes">Changing landscapes</a>','series-menu')
 insert('index.html','</head>','<link rel="stylesheet" href="landscapes/collection.css">','series-style')
 cards=''.join(f'<a href="{k}.html"><img loading="lazy" alt="" width="480" height="222" src="landscapes/{k}.svg"><span><small>{i:02d} &nbsp; / &nbsp; {escape(d["region"])}</small><b>{escape(d["title"])} →</b>{escape(d["tag"])}</span></a>' for i,(k,d) in enumerate(data.items(),1))
-insert('index.html','<section class="story dryasStory"',f'<section id="landscapes"><div class="eyebrow">Regional studies</div><h2>Changing landscapes of human prehistory</h2><p>Trace former shorelines, visit archaeological sites and carry the same year from one map to another.</p><div class="landscapeCards">{cards}</div></section>')
+insert('index.html','<section class="story dryasStory"',f'<section id="landscapes"><div class="eyebrow">Regional studies</div><h2>Changing landscapes of human prehistory</h2><p>Follow changing shores through 52 illustrated stops. Choose a place to see what people left behind, or carry the same year from one map to another.</p><div class="landscapeCards">{cards}</div></section>')
 insert('sources.html','<li><a href="#submerged">','<li><a href="#landscapes">Changing landscapes</a></li>','series-nav')
 entries=''.join(f'<article id="study-{k}"><h3><a href="{k}.html#sources">{escape(d["title"])} · sources and methods</a></h3><p>{escape(d["credit"])}</p><p>{escape(d["method"])}</p></article>\n' for k,d in data.items())
 insert('sources.html','<section id="submerged">','<section id="landscapes"><h2>Changing landscapes</h2><p>Each chapter lists its publications, data transformations and credits. GEBCO 2025 terrain tests use 15 arc-second tiles. Natural Earth 5.0.0 supplies simplified rivers and lake edges. The local water experiments are independent of the global sea-level curve. Source licences apply to the individual data layers.</p>'+entries+'</section>')
-insert('sitemap.xml','</urlset>','\n'.join(f'  <url><loc>{base}{k}.html</loc><priority>0.8</priority></url>' for k in keys))
+def sitemap_row(k):
+    pictures=''.join(f'<image:image><image:loc>{base}photos/{g["image"]}.webp</image:loc></image:image>' for g in data[k]['guide'].values() if g.get('image'))
+    return f'  <url><loc>{base}{k}.html</loc><priority>0.8</priority>{pictures}</url>'
+insert('sitemap.xml','</urlset>','\n'.join(map(sitemap_row,keys)))

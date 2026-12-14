@@ -1,6 +1,7 @@
 import {init,paint,frame,focus,clamp,rad,json} from '../terrain.js?atlas=3'
 import {sea,startSeries,fmt,val} from '../time.js?pulses=1'
 import {openExport} from '../print.js?regional=1'
+import {placePhoto} from '../site-photos.js?guides=1'
 import {heightAt,closest,cells} from './model.js'
 const $=id=>document.getElementById(id),key=document.body.dataset.key
 const q=new URLSearchParams(location.search),vp=$('viewport'),canvas=$('surface'),clock=$('clock')
@@ -16,11 +17,11 @@ function render(){if(ready&&!job)job=requestAnimationFrame(draw)}
 function preview(){quick=true;clearTimeout(idle);idle=setTimeout(()=>{quick=false;render()},145);render()}
 function stop(){playing=false;cancelAnimationFrame(anim);render()}
 function clearArrows(){if(d.tour)for(const id of ['jade','move'])$(id).setAttribute('aria-pressed',false)}
-function go(t){stop();clearArrows();age=clamp(Math.round(t),0,d.start);manual=null;sample=null;render()}
+function go(t){stop();clearArrows();age=clamp(Math.round(t),0,d.start);manual=null;sample=null;$('sampleNote').textContent='';render()}
 function play(){
  if(playing)return stop()
  if(!age)age=d.start
- manual=null;sample=null;playing=true;last=performance.now();render()
+ manual=null;sample=null;$('sampleNote').textContent='';playing=true;last=performance.now();render()
  function tick(now){
   if(!playing)return
   if(now-last>=45){
@@ -178,11 +179,12 @@ function storyStep(index){
  cell=null;render()
 }
 function narrative(){
- const [t,,,mode,title,note,ref]=d.tour[scene],same=age===t&&manual==null
+ const [t,,site,,title,note,ref]=d.tour[scene],same=age===t&&manual==null&&p===site
  $('part').textContent=same?'Story '+(scene+1)+' / '+d.tour.length+' · '+bp(t):'Explore freely'
  $('storyBack').disabled=same&&scene===0
  $('storyNext').textContent=!same?'Follow the story →':scene===d.tour.length-1?'Start again':'Next →'
  $('chapterText').hidden=!same
+ $('scenePlace').textContent='Visit '+d.places[site][0]+' ↓'
  $('scene').textContent=title;$('sceneBody').textContent=note;$('sceneRef').href=d.refs[ref][1]
  $('arrowText').textContent=arrowKeys().length?
  'Solid teal · jade from Liaoning found in Hebei, 5,300–4,800 BP. Dashed magenta · possible movement south during drying around 4,200–3,800 BP. Both arrows connect regions schematically.':
@@ -285,7 +287,6 @@ function draw(){
  const km=f.w*.16*111.195*Math.cos(view.lat*rad)/f.sx
  const unit=10**Math.floor(Math.log10(km)),n=unit*([5,2,1].find(r=>r*unit<=km)||1)
  $('distance').textContent=fmt(n,1)+' km';$('distance').style.width=f.w*.16*n/km+'px'
- if(d.tour&&view.lon<110)$('tag').textContent='Steppe and desert · '+bp(age)
  const stop=key==='bonneville'&&age<=17999&&age>16750?d.stops[2]:closest(d.stops,age)
  $('period').textContent='Nearest stop · '+bp(stop[0])
  $('phaseTitle').textContent=stop[1];$('explanation').textContent=stop[2];$('reference').href=d.refs[stop[3]][1]
@@ -311,6 +312,7 @@ function draw(){
  if(extra?.grid)showCell(summary)
  $('count').textContent=extra?.grid&&$('features').checked?(summary?fmt(summary.count)+' overlapping records across the region.':'Outside the site catalogue’s date range.'):''
  $('tag').textContent=lake?(z==null?'No lake level assigned':lake.name+' · '+fmt(z,1)+' m'+(manual!=null?' · manual':' · model')):'Ocean · '+val(o.level,1)+' m'
+ if(d.tour&&view.lon<110)$('tag').textContent='Steppe and desert · '+bp(age)
  if(extra?.slips){
   $('count').textContent=sample==null?'Orange dots mark dated peat. Select a dot or choose below. Grey circles are boreholes.':
     'Peat #'+extra.slips[sample][2]+' · local '+val(extra.slips[sample][7],2)+' m at '+bp(age)
@@ -330,6 +332,7 @@ function draw(){
 }
 function sync(){
  const u=new URLSearchParams({age,place:p+1})
+ if(d.tour&&scene&&age===d.tour[scene][0]&&manual==null&&p===d.tour[scene][2])u.set('story',scene+1)
  if(b)u.set('basin',b)
  if(manual!=null)u.set('level',manual)
  const path='?'+u+location.hash
@@ -364,11 +367,27 @@ function select(i){
  if(ready&&d.placeBasins&&b!==d.placeBasins[i])chooseLake(d.placeBasins[i])
  const [name,lon,lat,t,zoom,note,ref]=d.places[i]
  $('pick').value=String(p);$('num').textContent=' · '+(p+1)+' / '+d.places.length
- $('description').textContent=note;$('placeRef').href=d.refs[ref][1]
+ $('description').textContent=note
+ const g=d.guide[name]
+ $('placeTitle').textContent=name
+ $('previewText').textContent=note
+ $('readPlace').textContent=name+' · Read the story ↓'
+ $('pinLink').hidden=true;$('pinLink').textContent='Read about '+name+' ↓'
+ $('continueGuide').textContent=(p===d.places.length-1?'Return to ':'Next stop · ')+d.places[(p+1)%d.places.length][0]+' →'
+ $('detail').textContent=g.detail;$('meaning').textContent=g.story
+ const box=$('illustration')
+ box.replaceChildren();box.hidden=!g.image
+ if(g.image)placePhoto(box,g.image)
+ $('guideRefs').replaceChildren(...[...new Set([ref,...g.sources])].map(n=>{
+  const link=document.createElement('a')
+  link.textContent=d.refs[n][0]+' ↗';link.href=d.refs[n][1]
+  return link
+ }))
+ $('guideRefs').parentElement.open=false
  $('dateHere').hidden=t==null;$('dateHere').textContent='View '+bp(t)
- $('dateHere').onclick=()=>go(t)
+ $('dateHere').onclick=()=>{go(t);$('view').click()}
  $('locate').onclick=$('view').onclick=()=>{stop();fit([lon,lat,zoom,zoom*.54]);vp.scrollIntoView({block:'nearest'})}
- if(ready){clearArrows();cell=null;stop();$('pins').checked=true;view.lon=lon;view.lat=lat;render()}
+ if(ready){clearArrows();cell=null;stop();$('pins').checked=true;view.lon=lon;view.lat=lat;sync();render()}
 }
 function jump(i){
  go(d.stops[i][0])
@@ -428,7 +447,7 @@ function wire(){
   go(+btn.dataset.sample);chooseLake(1);p=5;select(5);fit(d.basins[1].view)
  }
  if(d.tour){
-  const inScene=()=>age===d.tour[scene][0]&&manual==null
+  const inScene=()=>age===d.tour[scene][0]&&manual==null&&p===d.tour[scene][2]
   $('storyBack').onclick=()=>storyStep(inScene()?Math.max(0,scene-1):0)
   $('storyNext').onclick=()=>storyStep(inScene()?(scene+1)%d.tour.length:0)
   for(const id of ['jade','move'])$(id).onclick=()=>{
@@ -448,6 +467,11 @@ function wire(){
  $('pick').onchange=()=>select(+$('pick').value)
  $('prev').onclick=()=>select((p+d.places.length-1)%d.places.length)
  $('next').onclick=()=>select((p+1)%d.places.length)
+ $('continueGuide').onclick=()=>{
+  $('next').click()
+  $('pick').focus({preventScroll:true})
+  $('places').scrollIntoView({block:'start'})
+ }
  $('fit').onclick=()=>fit(d.overview);$('home').onclick=()=>{clearArrows();fit(d.view)}
  $('in').onclick=()=>zoom(.65);$('out').onclick=()=>zoom(1.54)
  canvas.onwheel=e=>{e.preventDefault();zoom(Math.exp(clamp(e.deltaY*.002,-.5,.5)),e.offsetX,e.offsetY)}
@@ -478,7 +502,7 @@ function wire(){
   if(!drag&&pointers.has(e.pointerId)){
    const hit=marks.find(({x,y,label})=>Math.hypot(x-e.offsetX,y-e.offsetY)<12||label&&Math.abs(e.offsetY-y)<13&&e.offsetX>=label[0]&&e.offsetX<=label[0]+label[1])
    if(hit?.row!=null)$('samples').children[hit.row].click()
-   else if(hit)select(hit.i)
+   else if(hit){select(hit.i);$('pinLink').hidden=false}
    else if(extra?.grid&&$('features').checked){stop();cell=cellAt(e.offsetX,e.offsetY);render()}
   }
   pointers.delete(e.pointerId)
@@ -490,7 +514,7 @@ function wire(){
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
 }
 try{
- const [cfg,map,rec]=await Promise.all([json('landscapes/'+key+'.json'),json('landscapes/'+key+'-water.json'),json('record.json'),init(render,notice)])
+ const [cfg,map,rec]=await Promise.all([json('landscapes/'+key+'.json?guides=1'),json('landscapes/'+key+'-water.json'),json('record.json'),init(render,notice)])
  d=cfg;water=map;startSeries(rec)
  map.basins.forEach((layer,i)=>layer.reference=d.basins[i].reference)
  await Promise.all([Promise.all(map.basins.map(unpack)),d.extra?json('landscapes/'+d.extra).then(v=>extra=v):null])
@@ -498,7 +522,16 @@ try{
  chooseLake(Object.hasOwn(d.basins,q.get('basin'))&&Number.isInteger(+q.get('basin'))?+q.get('basin'):0)
  if(d.basins[b]&&q.has('level')&&Number.isFinite(+q.get('level')))manual=clamp(+q.get('level'),...d.basins[b].range)
  fit(d.view);select(clamp(Math.round(+q.get('place')||1)-1,0,d.places.length-1))
- samples();wire();ready=true;draw()
+ samples();wire();ready=true
+ const index=Number(q.get('story'))-1,step=d.tour?.[index]
+ if(step&&(!q.has('age')||age===step[0])&&manual==null&&(!q.has('place')||p===step[2]))storyStep(index)
+ else if(q.has('place')&&+q.get('place')===p+1){
+  const [,lon,lat,,width]=d.places[p]
+  if(!q.has('basin')&&d.placeBasins)chooseLake(d.placeBasins[p])
+  if(p||location.hash==='#places')fit([lon,lat,width,width*.54])
+ }
+ draw()
+ if(['#places','#storyBox'].includes(location.hash))document.fonts.ready.then(()=>$(location.hash.slice(1))?.scrollIntoView({block:'start'}))
  $('save').disabled=$('play').disabled=false;$('loading').hidden=true
  document.fonts.ready.then(render)
 }catch(err){console.error(err);$('loading').textContent='Map unavailable. Reload this page to retry. Field notes and sources are below.'}

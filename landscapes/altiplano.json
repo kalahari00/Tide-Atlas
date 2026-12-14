@@ -563,7 +563,7 @@
    -18.85,
    15500,
    2.3,
-   "The northern basin supplied a link in the chain. A lake high enough to cross a shallow divide could join it to Coipasa and Uyuni.",
+   "The low basin of Poopó once linked lakes across the northern and southern plateau. A few metres of water on this shallow ground can transform the lives of people on its shores.",
    0
   ],
   [
@@ -608,7 +608,7 @@
    -15.99,
    1100,
    0.7,
-   "People placed offerings in the water off the Island of the Sun. Their presence underwater tells a story of ritual activity. Here, people deliberately took objects into the lake.",
+   "At a reef off the Island of the Sun, divers found a group of objects that people had deliberately lowered into the water.",
    7
   ]
  ],
@@ -679,6 +679,89 @@
    "Blard et al. (2011) · Late Quaternary lake highstands",
    "https://doi.org/10.1016/j.quascirev.2011.11.001",
    "Alternative maximum of at least 3,770 m at Lake Tauca."
+  ],
+  [
+   "Chemical Geology (2000) · Salt and mud beneath Uyuni",
+   "https://doi.org/10.1016/S0009-2541(99)00251-X",
+   "A 121 m borehole records repeated periods of inundation and evaporation."
+  ],
+  [
+   "Nicholas Casey (2016) · A vanishing lake, and identity",
+   "https://www.business-standard.com/article/specials/a-vanishing-lake-and-identity-116070801173_1.html",
+   "Interviews with fishing families in Llapallapani after the loss of the lake."
+  ],
+  [
+   "Delaere, Guédron & Fritz (2023) · Archaeology beneath Lake Titicaca",
+   "https://doi.org/10.22498/pages.31.1.18",
+   "Figure 1 shows a stoneworker’s tools at Ok’e Supu and navigation equipment at Puncu."
+  ],
+  [
+   "Delaere, Capriles & Stanish (2019) · The offerings at Khoa Reef",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC6486741/",
+   "Figures 2 and 3 show the submerged site and the objects recovered."
   ]
- ]
+ ],
+ "guide": {
+  "Uyuni salt flat": {
+   "detail": "A drill team went 121 metres down through the centre of the salt flat. The drill passed through twelve separate crusts of salt, with eleven layers of mud between them. The mud grew thicker toward the top, a clue that later lakes held water for longer.",
+   "story": "Watch a low hill turn into an island as the water rises. Anyone planning a journey across this plain would face a different choice with each return of the lake. Where could they cross on foot?",
+   "sources": [
+    10
+   ],
+   "image": "altiplano1"
+  },
+  "Coipasa": {
+   "detail": "Select 12,260 BP to travel back to an earlier lake. At the proposed 3,700 m water level, the shelter floor would have been roughly 40 m underwater. Thousands of years later, someone made a fire on that same ground, just above the salt flat.",
+   "story": "Try dropping the lake below 3,660 m. Suddenly the charcoal tells us something a beach alone cannot. By the time people lit that fire, a place to stop for the night had emerged from the lake.",
+   "sources": [
+    0
+   ],
+   "image": "altiplano2"
+  },
+  "Lake Poopó": {
+   "detail": "For a glimpse of what a moving shoreline means to a family, consider what happened in 2015. At Llapallapani, Uru-Murato fishing families once followed schools of fish for days, cooking aboard their boats. When Poopó dried almost completely, the fish died and many families left.",
+   "story": "Here we know why people moved because fishers told their own stories. At Tiwanaku, the challenge is to recover a much older movement from the changing positions of fields, settlements and water.",
+   "sources": [
+    11
+   ],
+   "image": "altiplano3"
+  },
+  "Southern terraces": {
+   "detail": "Geologists saw as many as three steps cut across a single southern hillside. Elsewhere in the basin, shells lie in rippled sand, and a mineral crust called tufa coats old shorelines. Dating one of those crusts put water near 3,735 m roughly 14,440 years ago.",
+   "story": "Lower the water from 3,760 to 3,735 m. These marks help trace the ground that became available as the lake shrank. The charcoal at Coipasa takes the story a step further by placing people on exposed ground.",
+   "sources": [],
+   "image": "altiplano4"
+  },
+  "Strait of Tiquina": {
+   "detail": "The two sides respond very differently to falling water. Lago Mayor averages 125 metres deep, Lago Menor just nine. As the lake refilled about 4,000 years ago, water from the deep basin spread across the low ground to the south. In sediment cores, soil gives way to layers of lake mud.",
+   "story": "Millennia later, people worked stone on the shore at Ok’e Supu, north of the strait. Divers have since found their tools underwater. At Khoa Reef, the objects on the lakebed tell a very different story.",
+   "sources": [
+    12
+   ],
+   "image": "altiplano5"
+  },
+  "Tiwanaku": {
+   "detail": "Think of two households as the lake rose. One farmed low ground near Lukurmata, where a few metres of water could swallow a field. The other lived farther inland at Tiwanaku. Its buildings stood clear of the water, and the growing community developed raised fields for crops.",
+   "story": "Guédron and colleagues propose that families looking for new ground helped the inland city grow. Llama caravans may have shifted course too. Compare the shores around 450 and 550 CE to see what might have drawn people uphill.",
+   "sources": [
+    4
+   ],
+   "image": "altiplano6"
+  },
+  "Isla del Sol": {
+   "detail": "On the hill of Ch’uxuqullu, excavators found flakes of obsidian throughout two metres of deposits. The island has no natural source of this volcanic glass. Some pieces came from as far away as Chivay in Peru. New dates place the first visitors here around 3500 BCE, long before the scene on this map.",
+   "story": "Every flake records a journey. People kept returning to the hill with stone from the mainland. Archaeologists see the beginnings of regular boat traffic in those repeated visits, millennia before the rise of Tiwanaku.",
+   "sources": [],
+   "image": "altiplano7"
+  },
+  "Khoa Reef": {
+   "detail": "Divers recovered puma-shaped incense burners, gold ornaments and a tiny animal carved from shell. Stone anchors suggest that people held ceremonies from boats. Radiocarbon dates place the main group of offerings roughly between 800 and 960 CE, when Tiwanaku’s influence extended across the region.",
+   "story": "Think back to the stoneworker’s tools at Ok’e Supu. Water eventually covered that workplace. At Khoa, people travelled across the lake because the water itself was part of the ceremony.",
+   "sources": [
+    13,
+    12
+   ],
+   "image": "altiplano8"
+  }
+ }
 }

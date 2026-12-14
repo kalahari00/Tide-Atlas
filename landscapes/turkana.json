@@ -195,16 +195,16 @@
    3.63,
    5000,
    1.25,
-   "A platform, human burials, beads and pottery on the eastern shore invite comparison with Lothagam North across the lake. Changing burial practices complicate the idea of one uniform tradition.",
+   "On the eastern shore, people buried their dead beneath a stone platform. For years archaeologists wondered whether families had brought the bones here from graves somewhere else.",
    5
   ],
   [
    "Koobi Fora shore",
    36.21,
    3.95,
-   4300,
+   4800,
    1.35,
-   "Near Dongodien, campsite evidence includes livestock and use of aquatic resources. This region helps explore how herding and fishing could coexist on a retreating shore.",
+   "Near Koobi Fora, families camped at Dongodien on Turkana’s eastern shore. How much food came from the lake, and how much came from their herds?",
    7
   ],
   [
@@ -283,6 +283,85 @@
    "Dongodien · Dating a lakeshore occupation",
    "https://doi.org/10.1007/s10437-017-9260-4",
    "Late Holocene environmental history."
+  ],
+  [
+   "Hildebrand et al. (2018) · Lothagam North",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC6130363/",
+   "Burial estimates, beadwork and the headpiece in Figure 3."
+  ],
+  [
+   "Hildebrand & Grillo (2012) · Pillar sites around Turkana",
+   "https://in-africa.org/wp-content/uploads/2012/12/Hildebrand-Grillo-Antiq-2012.pdf#page=8",
+   "Tables 2 and 3 compare the monuments and dates. The authors consider several possible uses for smaller sites."
+  ],
+  [
+   "Hildebrand & Grillo (2012) · Comparing the two shores",
+   "https://in-africa.org/wp-content/uploads/2012/12/Hildebrand-Grillo-Antiq-2012.pdf#page=14",
+   "Distance by water and the overlapping dates of the pillar sites."
+  ],
+  [
+   "Grillo et al. (2020) · What survived inside the pots",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC7211989/",
+   "Table 1 and Figure 4 describe Dongodien, its fish bones and the fats preserved in five pots."
+  ],
+  [
+   "NASA Earth Science (2012) · Omo Delta growth",
+   "https://science.nasa.gov/earth/omo-delta-growth-kenya/",
+   "Satellite comparisons from 1973 and 2005–06 and the impact of the 2006 flood."
   ]
- ]
+ ],
+ "guide": {
+  "Lothagam cove": {
+   "detail": "Look for the old beach high above today’s water. Archaeologists found hundreds of barbed bone points at Lothagam Lokam. The barbs helped hold a catch as it struggled. Layers of gravel and sand tell us that the water’s edge moved back and forth many times.",
+   "story": "Lower the lake from 459 to 380 metres. Imagine returning to a familiar fishing spot and finding a long walk to the water. Thousands of years later, herders chose this same ridge country to bury their dead.",
+   "sources": [],
+   "image": "turkana1"
+  },
+  "Lothagam North": {
+   "detail": "The excavators estimate that at least 580 people were buried beneath the platform, from newborns to elders. Many wore beads around their necks, hips or ankles. One person wore an extraordinary headpiece. Someone had arranged 405 tiny gerbil teeth into an intricate lattice.",
+   "story": "A family might follow its animals to new pasture every season and still return here for generations. A cemetery gave scattered households a place to meet again and remember where they belonged.",
+   "sources": [
+    8
+   ],
+   "image": "turkana2"
+  },
+  "Kalokol": {
+   "detail": "Near Kalokol, builders set up 19 basalt pillars on a small platform. A piece of ostrich eggshell from deep inside it dates to roughly 4,400–4,250 years ago. The excavators also describe a local custom of leaving a small stone beside a pillar when passing by.",
+   "story": "Compare the 19 pillars here with the 48 recorded at Lothagam North. The same idea took different forms around the lake. Could some of these smaller places have brought herding families together to arrange exchanges or renew friendships?",
+   "sources": [
+    9
+   ],
+   "image": "turkana3"
+  },
+  "Jarigole": {
+   "detail": "In 2019, archaeologists dug deeper into the mound and found people buried where their bones still lay in position. More than a hundred stone beads clustered around one person’s neck and chest. Over 300 tiny ostrich eggshell beads encircled another person’s forearm, probably once a bracelet.",
+   "story": "Jarigole and Lothagam stand on opposite sides of the lake. Yet families on both shores built stone platforms and buried loved ones wearing carefully made ornaments. How did people so far apart come to share these customs?",
+   "sources": [
+    10
+   ],
+   "image": "turkana4"
+  },
+  "Koobi Fora shore": {
+   "detail": "At Dongodien, a broken pot held a clue to what people ate about 5,000 years ago. Of five vessels with surviving fats, one carried the chemical signature of dairy products. Two others held fats from the bodies of grazing animals. Fish bones were plentiful at the campsite too.",
+   "story": "Fishing tied a household to the water’s edge. Milk could travel with the herd. A family able to draw on both had more choices when the lake retreated or the best grazing shifted inland.",
+   "sources": [
+    11
+   ],
+   "image": "turkana5"
+  },
+  "Omo delta": {
+   "detail": "In 1973, the entire delta lay in Ethiopia. By 2005–06 its tip had advanced about 12 kilometres south into Kenya. Lower lake levels and sediment from the river exposed new land for Daasanach families. In 2006, a flood destroyed homes and crops on the delta.",
+   "story": "Raise the water here and follow the shoreline up the valley. The modern delta shows how quickly a family can gain a field and lose it again within one lifetime.",
+   "sources": [
+    12
+   ],
+   "image": "turkana6"
+  },
+  "Northwest outlet": {
+   "detail": "At about 459 metres above sea level, water could spill from Turkana toward the White Nile. Fish could travel against the current. Fossils of Nile perch in Lakes Suguta and Baringo, farther south along the ancient river system, help trace a connection that has since disappeared.",
+   "story": "Compare 6,800 with 4,500 years ago. As the water fell, the passage for fish closed. Now return to Lothagam cove and consider how a river connection far away could change what a fisher caught here.",
+   "sources": [],
+   "image": "turkana7"
+  }
+ }
 }

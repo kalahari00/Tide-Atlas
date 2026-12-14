@@ -266,6 +266,67 @@
    "Daggett, Wood & Dussubieux (2016) · Glass trade beads at Thabadimasego",
    "https://www.cambridge.org/core/books/abs/african-archaeology-without-frontiers/learning-from-glass-trade-beads-at-thabadimasego-botswana/8397470CDC40895B3F18E6D0081E6094",
    "Bead chemistry and Early Iron Age exchange networks."
+  ],
+  [
+   "Nash et al. (2022) · Tracing the stone people carried",
+   "https://doi.org/10.1016/j.quascirev.2022.107811",
+   "Chemical signatures and refitting link the worked stones to sources within Ntwetwe Pan."
   ]
- ]
+ ],
+ "guide": {
+  "Ntwetwe Pan": {
+   "detail": "At one spot, known as MAK33, the team recovered 3,426 pieces. They fitted about one in five back together. Lay the flakes beside the blocks they came from and you can begin to follow a stoneworker across the site, from one cluster of debris to the next.",
+   "story": "Who brought the stone here? Chemical tests across five sites traced some pieces to outcrops as far as 55 kilometres away. People knew where to find good stone and carried it across the exposed basin.",
+   "sources": [
+    5
+   ],
+   "image": "kalahari1"
+  },
+  "Sowa Pan": {
+   "detail": "Near the bottom of the core, the sediment tells of shallow water. Higher up, traces of organic matter suggest a fuller lake fed by rivers reaching from distant highlands. The scientists also found chemical traces left by plant-eating animals.",
+   "story": "The stoneworkers in the west and the mud in the east tell two parts of the same story. Watch the water reach the western pan between 906 and 907 m in this terrain test. Workplaces could disappear beneath a few metres of water.",
+   "sources": [],
+   "image": "kalahari2"
+  },
+  "Boteti River": {
+   "detail": "A river slows as it enters a lake. Sand and silt fall out, building a fan of sediment. Researchers identified an old fan in Ntwetwe between roughly 908 and 912 metres above sea level. It marks where an earlier Boteti once reached the water.",
+   "story": "Stand at the mouth of a river and you can watch fresh water enter a salty basin. For a group crossing the pans, finding the channel could matter more than seeing the lake on the horizon.",
+   "sources": [
+    2
+   ],
+   "image": "kalahari3"
+  },
+  "Nata River mouth": {
+   "detail": "In one arm of the delta, water evaporates from brine pools and leaves blocks of salt. Animals came for the salt. Hunters could wait for them nearby. Nineteenth-century accounts also describe people collecting salt for their households and for trade.",
+   "story": "A drying pool could bring people together. Compare the salt at Nata with glass beads on the Mosu Escarpment. At different times, people valued these shores for things they could carry away.",
+   "sources": [],
+   "image": "kalahari4"
+  },
+  "Lekubu Island": {
+   "detail": "Look for the granite rise and its baobabs. A person crossing the open pan could pick out that silhouette from a distance. A rise that is easy to walk to when the pan is dry can become an island after water spreads across the flats.",
+   "story": "People kept returning to this landmark over thousands of years. As you raise the water, imagine approaching from the west. How would you reach the rocks when water covered the path? The narrowest ridges are smaller than a map cell.",
+   "sources": [
+    2
+   ],
+   "image": "kalahari5"
+  },
+  "Kedia Hill": {
+   "detail": "Think of the work behind a single bead. Someone had to turn a curved fragment of shell into a small disc, smooth its edge and make a hole without splitting it. A long strand would have required the same patient work many times.",
+   "story": "One tiny object can change our picture of a place. A scatter of flakes records toolmaking. The beads leave us wondering who wore them, who made them and how far they travelled.",
+   "sources": [],
+   "image": "kalahari6"
+  },
+  "Tlapane": {
+   "detail": "Slag is the waste that hot metalworking leaves behind. At Tlapane, the survey also recorded the remains of domestic animals and beads of ostrich eggshell. Compare the different tasks that left their traces here, from tending stock to working iron.",
+   "story": "A shoreline offers room for workshops as well as grazing. Now follow the rim west to Mosu. There, an object small enough to lose in the dust connects another inland community with distant ports.",
+   "sources": [],
+   "image": "kalahari7"
+  },
+  "Mosu Escarpment": {
+   "detail": "A laser removed minute samples from the beads. Researchers measured the chemical elements in the glass and compared them with samples from other sites. A bead that looks ordinary to the eye can carry a distinctive trace of the ingredients and techniques used to make it.",
+   "story": "Picture the last leg of that journey, from one inland household to another. People living above a salt pan, far from a seaport, could take part in a trading network that reached across the Indian Ocean.",
+   "sources": [],
+   "image": "kalahari8"
+  }
+ }
 }

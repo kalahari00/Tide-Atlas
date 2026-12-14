@@ -12,7 +12,7 @@ assert.equal(cells(china,12000),null)
 assert.equal(heightAt([[1000,123],[500,null],[0,120]],250),null)
 const cards=read('index.html').split('class="landscapeCards">')[1].split('</div>')[0]
 const keys=[...cards.matchAll(/href="([a-z]+).html"/g)].map(m=>m[1])
-assert.ok(keys.length)
+assert.deepEqual(keys,['mongolia','turkana','doggerland','bonneville','altiplano','kalahari'])
 for(const k of keys){
  const data=src(k),water=src(k+'-water'),page=read(k+'.html')
  assert.ok(read('sitemap.xml').includes('/'+k+'.html</loc>')&&read('sources.html').includes(k+'.html#sources'))
@@ -26,6 +26,11 @@ for(const k of keys){
   const [w,s,e,n]=data.bounds
   assert(x>=w&&x<=e&&y>=s&&y<=n&&zoom>0&&data.refs[ref]&&note&&label,label)
   assert(t==null||t>=0&&t<=data.start)
+  const guide=data.guide[label]
+  assert.ok(guide.detail.length>80&&guide.story.length>80,label)
+  assert.ok(guide.sources.every(n=>data.refs[n]))
+  if(guide.image)assert.ok(read('site-images.js').includes('"id": "'+guide.image+'"'))
+  assert.ok(page.includes('href="#places"'))
  }
  for(const [,url] of data.refs)assert.equal(new URL(url).protocol,'https:')
  for(const [i,b] of data.basins.entries()){

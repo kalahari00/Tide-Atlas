@@ -157,7 +157,7 @@
    43.3,
    5900,
    1.5,
-   "The highest surveyed ridge in this series stands more than 50 m above the reference lake. The dated points below let you compare the study’s reconstructed areas with a separate terrain test.",
+   "A ridge of sand marks a beach more than 50 metres above the modern lake. How can we tell when waves last washed over it?",
    0
   ],
   [
@@ -193,7 +193,7 @@
    41.27,
    5200,
    2.1,
-   "Raised platforms, burial mounds and jade objects reveal ceremonial activity in the hills. Its chronology matters when comparing religious centres with later environmental changes.",
+   "Villages left houses behind. On the hills of Niuheliang, people built a very different gathering place, with raised platforms and burial mounds.",
    4
   ],
   [
@@ -202,7 +202,7 @@
    38.57,
    4000,
    4,
-   "Stone walls and monumental construction on the Loess Plateau tell a different regional story, roughly 2300–1800 BCE. Compare this setting with the northern lakes.",
+   "Around 2300–1800 BCE, a walled city rose on the Loess Plateau. What would a traveller approaching Shimao have seen?",
    5
   ],
   [
@@ -211,7 +211,7 @@
    35.2,
    3800,
    7,
-   "Turn on archaeological site counts and choose Region. Each rectangle groups records by location and date range. Compare the spread of records across the river plain at several dates.",
+   "The Yellow River plain is one destination proposed for families leaving the north. Try turning on site counts and comparing the river valleys with the grasslands around Dali Lake.",
    1
   ],
   [
@@ -220,7 +220,7 @@
    40.62,
    5100,
    2.8,
-   "A jade dragon turned up in a burial far southwest of the Hongshan heartland. Much of the jade came from Liaoning. A study of the people buried here also found a strong genetic link with people at Banlashan in Liaoning.",
+   "A carved jade dragon turned up in a burial far southwest of the Hongshan heartland. Ancient DNA links people buried here to a community at Banlashan in Liaoning.",
    6
   ],
   [
@@ -247,7 +247,7 @@
    46.4,
    4950,
    7,
-   "A crust of mineralised plaque on ancient teeth preserved milk proteins at Shatar Chuluu. Across central and western Mongolia, the earliest samples place dairying on the steppe by about 3000 BCE. This is a regional marker.",
+   "About 5,000 years ago on the Mongolian steppe, someone drank milk. A trace of it survived in the hard plaque on their teeth.",
    10
   ],
   [
@@ -256,7 +256,7 @@
    40.34,
    3500,
    5.5,
-   "In the dry Tarim Basin, pieces of cheese survived alongside people buried at Xiaohe. Ancient DNA identified evidence of kefir fermentation. This is where a sample survived, and the technique could be much older.",
+   "At Xiaohe in the Tarim Basin, the desert preserved 3,500-year-old cheese. DNA from the microbes in it tells us that the people who made it knew how to ferment milk using a kefir culture.",
    12
   ],
   [
@@ -265,7 +265,7 @@
    47.6,
    3150,
    11,
-   "Herders today churn mare’s milk into airag in a hide vessel. Research on ancient teeth dates horse milk consumption in Mongolia to around 1200 BCE. Those proteins tell us the animal that gave the milk. The recipe is another question.",
+   "Traces of proteins in ancient dental plaque show that people in Mongolia were drinking horse milk by about 1200 BCE. Today, herders ferment mare’s milk to make a drink called airag.",
    13
   ]
  ],
@@ -371,6 +371,16 @@
    "UNESCO · Airag in Mongolia",
    "https://ich.unesco.org/en/RL/traditional-technique-of-making-airag-in-khokhuur-and-its-associated-customs-01172",
    "A living tradition of fermenting mare’s milk, distinct from kefir."
+  ],
+  [
+   "Sun et al. (2018) · The rise and fall of Shimao",
+   "https://doi.org/10.1016/j.ara.2017.02.004",
+   "Walled enclosures, gate towers, murals and embedded jades."
+  ],
+  [
+   "Science News (2024) · What the cheese at Xiaohe preserved",
+   "https://www.sciencenews.org/article/oldest-ancient-cheese-origins",
+   "Burial placement and the three milk samples."
   ]
  ],
  "tour": [
@@ -486,5 +496,97 @@
    "By about 1200 BCE, herders in Mongolia were milking horses too. Imagine a household packing up as summer pasture faded. The animals that fed them could walk to the next grazing ground. A river valley could draw families together. A dairy herd gave others the freedom to keep moving.",
    10
   ]
- ]
+ ],
+ "guide": {
+  "Dali Lake": {
+   "detail": "A grain of sand keeps time in the dark. Once waves bury it, natural radiation slowly builds a signal inside the grain. In the laboratory, light releases that signal. By dating the sand and surveying each ridge, researchers could put a height and an age to the water’s edge.",
+   "story": "Compare 5,900 and 4,200 years ago. The estimated lake area falls from about 1,320 to 637 square kilometres. Imagine returning to a familiar stretch of beach and having to walk across the old lakebed to reach water.",
+   "sources": [],
+   "image": "mongolia1"
+  },
+  "Hunshandake": {
+   "detail": "In the south, a dark band of old grassland soil lies above sand that once sat under water. In the east, archaeologists found Hongshan objects in and beneath an old soil layer. Later Bronze Age objects turn up on top. The ground itself puts those visits in order.",
+   "story": "The long gap between finds raises a human question. When familiar watering places disappeared, where could families go? Follow the changing drainage east toward the Xar Moron.",
+   "sources": [],
+   "image": "mongolia2"
+  },
+  "Xar Moron headwaters": {
+   "detail": "Picture a stream cutting a channel deep enough to tap the water beneath a neighbouring valley. Water that once fed a lake can now escape through the channel. Researchers think this happened here as the river diverted water that had flowed north toward Dali Lake.",
+   "story": "The same change could leave one community with less water and another with more downstream. Look across to the old shores in eastern Hunshandake, where people later chose exposed ground for a burial.",
+   "sources": [
+    2
+   ],
+   "image": "mongolia3"
+  },
+  "Hongshanhou": {
+   "detail": "On a slope above the Yingjin River, people dug part of each house into the earth. Excavators found ash pits, pottery and implements made of bone and stone. A short distance away at Weijiawopu, they uncovered the remains of 103 houses with floors below ground level.",
+   "story": "Imagine the work of cutting a floor, raising walls and repairing a roof. Families already had good reasons to return to this valley more than a thousand years before the grasslands dried.",
+   "sources": [],
+   "image": "mongolia4"
+  },
+  "Niuheliang": {
+   "detail": "In a building known as the Goddess Temple, excavators recovered pieces of six clay figures, including a life-size head. Nearby, builders set stones upright in three rings around a circular altar. Some of the largest graves held elaborate jades. The smallest contained no offerings that survived.",
+   "story": "Someone had to gather the stones, shape the clay and bring people together. Compare these hills with the buried house floors at Hongshanhou. Ceremony gave people living in separate villages a reason to meet.",
+   "sources": [],
+   "image": "mongolia5"
+  },
+  "Shimao": {
+   "detail": "Walk in through the eastern gate in your imagination. Two towers overlook the approach. Paintings once brightened the entrance, and carved figures watched from stone walls. Builders even tucked pieces of jade into the masonry. Beyond the gate, two great enclosures ringed a central terrace.",
+   "story": "While water was receding farther north, people here gathered stone, organised builders and enclosed more than four square kilometres. Shimao shows how much labour one community could invest in staying together in a single place.",
+   "sources": [
+    14
+   ],
+   "image": "mongolia6"
+  },
+  "Yellow River plain": {
+   "detail": "A single burial can tell a story hidden inside a crowded map. Farther upstream at Lushanmao, researchers compared ancient DNA from eight people across three sites. One person at Lushanmao had unusually strong genetic ties to Hongshan communities in the northeast.",
+   "story": "The genetic connection gives us a reason to look along this river for contact between communities. The dashed arrow asks whether families used those connections when the northern grasslands dried.",
+   "sources": [
+    9,
+    2
+   ],
+   "image": "mongolia7"
+  },
+  "Zhengjiagou": {
+   "detail": "The pottery offers another clue. On vessels from Zhengjiagou, local Qilihe designs appeared alongside Hongshan patterns. The excavation also yielded a jade ring and axe. About four fifths of the jade material came from Liaoning, hundreds of kilometres to the northeast.",
+   "story": "An ornament can travel through many hands. A potter can learn a new pattern from a neighbour. Add the genetic evidence and people themselves become part of the story, well before the later drought.",
+   "sources": [],
+   "image": "mongolia8"
+  },
+  "Liaoning": {
+   "detail": "At Banlashan, three people buried in Liaoning provided a rare point of comparison for researchers studying Zhengjiagou. One of them shared a branch of the maternal family tree with two people buried in Hebei. The broader DNA comparison also tied these communities together.",
+   "story": "Now follow the jade southwest. A journey of nearly 500 kilometres separates the two burial sites. Even across that distance, families shared ancestry and a taste for finely carved stone.",
+   "sources": [],
+   "image": "mongolia9"
+  },
+  "Chifeng valley": {
+   "detail": "One of the best clues to how long people stayed is underfoot. At Fengxia, in the wider region, a household floor was renewed six times. Builders mixed straw into mud and smoothed the surface with lime. At Kalaqin Hedong, archaeologists found five houses built successively on the same ground.",
+   "story": "Each new floor records a decision to stay. Compare those repairs with the work of a herding family in central Mongolia, whose animals could carry the household’s food supply to fresh pasture.",
+   "sources": [],
+   "image": "mongolia10"
+  },
+  "Central Mongolia": {
+   "detail": "At Shatar Chuluu, researchers identified a milk protein from a person who lived between about 3300 and 2900 BCE. It could have come from cattle or sheep. An animal bone at a campsite tells us which animals were there. Here we can follow the milk all the way to someone’s mouth.",
+   "story": "An animal could feed a household repeatedly while still raising its young. That made fresh pasture a source of human food. Now travel west to Xiaohe, where the food itself survived.",
+   "sources": [],
+   "image": "mongolia11"
+  },
+  "Xiaohe": {
+   "detail": "Mourners left small pieces of cheese near the necks of some of the dead. Two of three samples probably came from cows and the third from a goat. The same crumbs preserved DNA from the bacteria that transformed the milk. The desert saved both a meal and part of its recipe.",
+   "story": "Imagine carrying a little of the living culture to the next camp. The microbes consumed some of the milk sugar, making dairy easier for many adults to digest. A family travelling with its herd could keep making food along the way.",
+   "sources": [
+    11,
+    15
+   ],
+   "image": "mongolia12"
+  },
+  "Mongolian steppe": {
+   "detail": "A little starter from an earlier batch stays in the cowhide bag, called a khokhuur. The family cools the fresh milk and works it with a paddle more than 500 times. The finished drink has a place at everyday meals and at celebrations, where people share it with guests.",
+   "story": "Think of what a household could take to its next campsite. The herd could walk, the bag could be packed and the knowledge of how to start another batch went with the people.",
+   "sources": [
+    10
+   ],
+   "image": "mongolia13"
+  }
+ }
 }

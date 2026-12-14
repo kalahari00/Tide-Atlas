@@ -1,5 +1,5 @@
-import {pictures,external} from './site-images.js'
-const groups={anatolia:'Anatolia & Syria',indus:'South Asia',arabia:'Arabia & the Gulf',sahara:'Green Sahara',submerged:'Submerged places'}
+import {pictures,external} from './site-images.js?guides=1'
+const groups={anatolia:'Anatolia & Syria',indus:'South Asia',arabia:'Arabia & the Gulf',sahara:'Green Sahara',submerged:'Submerged places',mongolia:'Green Mongolia',turkana:'Lake Turkana',doggerland:'Doggerland',bonneville:'Great Basin',altiplano:'Altiplano',kalahari:'Kalahari'}
 const find=id=>pictures.find(p=>p.id===id)
 const node=(tag,cls='',text='')=>{
  const el=document.createElement(tag)
@@ -15,7 +15,7 @@ function link(text,href,external=false){
 }
 function provenance(p){
  const author=node('span','picCredit',p.credit+' · ')
- const source=link(p.file.includes('commons.wikimedia.org')?'Wikimedia Commons':'Published figure',p.file,true)
+ const source=link(p.file.includes('commons.wikimedia.org')?'Wikimedia Commons':p.file.includes('nasa.gov')?'NASA':'Published figure',p.file,true)
  source.title=p.title
  author.append(source,' · ',link(p.license,p.terms,true))
  if(p.study)author.append(' · ',link('Study',p.study,true))
@@ -77,7 +77,8 @@ function enlarge(start,items){
   txt.append(title,node('p','',p.caption),provenance(p),src)
   if(p.detail)txt.append(node('div','picExtra',p.detail))
   const controls=node('div','picActions')
-  const review=link(document.body.classList.contains('photoPage')?'Open on map →':'All site images →',document.body.classList.contains('photoPage')?p.page:'photos.html#'+p.id)
+  const showMap=document.body.matches('.photoPage,.survey')
+  const review=link(showMap?'Open on map →':'All site images →',showMap?p.page:'photos.html#'+p.id)
   const copy=node('button','','Copy credit')
   const manual=node('textarea')
   manual.readOnly=true;manual.hidden=true;manual.value=attribution(p)
@@ -124,7 +125,7 @@ export function placePhoto(box,id,before=null){
  if(p.h>p.w*1.12)fig.classList.add('portrait')
  const cap=node('figcaption','',p.caption+' ')
  cap.append(provenance(p))
- fig.append(preview(p,()=>[p]),cap)
+ fig.append(preview(p,()=>box.id==='illustration'?pictures.filter(v=>v.region===p.region):[p]),cap)
  box.insertBefore(fig,before)
 }
 
@@ -150,7 +151,8 @@ export function startPhotos(){
  const query=document.getElementById('picSearch')
  const info=document.getElementById('picCount')
  const clean=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('ı','i')
- let chosen='',list=pictures
+ const region=new URLSearchParams(location.search).get('region')
+ let chosen=Object.hasOwn(groups,region)?region:'',list=pictures
  const choices=Object.entries({'':'All regions',...groups})
  for(const [key,label] of choices){
   const btn=node('button','',label)
