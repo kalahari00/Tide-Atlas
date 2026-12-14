@@ -3,7 +3,7 @@ import {init,frame,paint,focus,clamp,json,rad} from './terrain.js?atlas=3'
 import {startSeries,sea,fmt,val} from './time.js?pulses=1'
 import {openExport} from './print.js?zones=1'
 import {regions,themes,stageIndex,regionAt,landscapes,feeders,regionNames} from './rose-landscapes.js'
-import {figureNumber,wireIndex} from './rose-compare.js?paper=3&photos=1'
+import {figureNumber,wireIndex} from './rose-compare.js?paper=3&photos=1&timeline=1'
 import {addArrows} from './place-pages.js'
 import {gulfWater,habitat} from './gulf-water.js'
 const $=id=>document.getElementById(id)
@@ -60,7 +60,7 @@ let group=Object.keys(places).find(k=>places[k].includes(selected))
 let age=q.has('age')&&Number.isFinite(+q.get('age'))?clamp(Math.round(+q.get('age')),6000,74000):18000
 if(q.has('drop')&&Number.isFinite(+q.get('drop')))$('drop').value=clamp(+q.get('drop'),0,34)
 let labelBoxes=[],updatePicker
-let view,ready=false,data,zones,routes,paperIndex,req,timer,play=false,last,quick=false,idle,fit=true
+let view,ready=false,data,zones,routes,paperIndex,req,timer,play=false,last,animation,quick=false,idle,fit=true
 function message(s){
  $('toast').hidden=false;$('toast').textContent=s
  clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,4400)
@@ -107,7 +107,7 @@ function draw(){
  $('ink').disabled=!o.study.areas&&!o.study.belt
  $('beltNote').hidden=!o.study.belt
  $('beltNote').textContent=themes[idx][1]
- $('theme').textContent=o.study.belt?themes[idx][0]+' · '+fmt(o.study.year)+' BP':o.study.areas?'Five reference areas':'Atlas terrain'
+ $('theme').textContent=o.study.belt?'Stage shading · '+themes[idx][0]:o.study.areas?'Five reference areas':'Atlas terrain'
  if(o.study.belt)$('theme').dataset.style=idx
  else delete $('theme').dataset.style
  $('mapStatus').textContent=group==='land'&&o.study.areas&&o.study.opacity?'Tap a region or its name':group==='sites'?'Seven localities · Figure 5':group==='earlier'?'Selected finds · Figure 2':'Reference locations'
@@ -124,8 +124,19 @@ function draw(){
  const total=Math.round((area.lake+area.margin)/100)*100
  $('poolArea').textContent=total?'Across all layers, pools could cover about '+fmt(total)+' km², including '+fmt(Math.round(area.margin/100)*100)+' km² of shallow margins.':'No substantial pools remain at this setting.'
  $('poolArea').title='All modeled depressions, including hidden layers. Fixed modern terrain.'
- const href='gateways.html?scenario=oasis'
- $('full').href=age<=15000&&age>=6500?href+'&age='+age:href
+ if(!play)$('start').textContent=age<=6000?'Replay':'Play'
+ $('atlasLink').href='atlas.html?region=gulf&age='+age+(age<=21000?'&pulse=all':'')
+ const floodAge=clamp(age,6500,15000)
+ $('full').href=$('footerTimeline').href='gateways.html?scenario=oasis&age='+floodAge
+ const boundary=age===floodAge?'':' at '+fmt(floodAge)+' BP'
+ $('full').textContent='Explore the flooding timeline'+boundary+' →'
+ $('footerTimeline').textContent='Gulf timeline'+boundary
+ const arabiaAge=Math.min(21000,age)
+ $('arabiaMap').href='arabia.html?age='+arabiaAge
+ $('paperWide').href='arabia.html?mode=places&place=ref'+$('paperNumber').value+'&age='+arabiaAge+'#explore'
+ const note=$('point').querySelector('.fullNote')
+ if(note)note.href='arabia.html?mode=places&place=ref'+figureNumber[selected[0]]+'&age='+arabiaAge+'#reader'
+ $('arabiaMap').textContent='Explore all Arabia · Figure 2'+(age>21000?' at 21,000 BP':'')+' →'
  position(f)
  if(!play&&!quick){
   const url='?age='+age+'&place='+selected[0]+'&drop='+o.water.drop+location.hash
@@ -191,7 +202,7 @@ function showPlace(p,recenter=false){
  if(group==='earlier'){
   placePhoto($('point'),'rose'+figureNumber[p[0]],$('point').querySelector('p'))
   const link=document.createElement('a')
-  link.href='arabia.html?mode=places&place=ref'+figureNumber[p[0]]+'#reader'
+  link.href='arabia.html?mode=places&place=ref'+figureNumber[p[0]]+'&age='+Math.min(21000,age)+'#reader'
   link.textContent='Read the full place note →'
   link.className='fullNote'
   $('point').append(link)
@@ -226,7 +237,7 @@ function showGroup(k,p=places[k][0],keepView=false){
  if(!keepView&&(change||!fit))fitView()
  showPlace(p)
 }
-function stop(){play=false;$('start').textContent='Play';render()}
+function stop(){play=false;cancelAnimationFrame(animation);render()}
 function setAge(t){stop();age=t;render()}
 function tick(now){
  if(!play)return
@@ -235,7 +246,7 @@ function tick(now){
   last=now;age=Math.max(6000,age-Math.round(elapsed*(age>24000?2.6:.58)));render()
   if(age<=6000)return stop()
  }
- requestAnimationFrame(tick)
+ animation=requestAnimationFrame(tick)
 }
 function zoom(k){
  view.span=clamp(view.span*k,3,45);fit=false;flash()
@@ -274,11 +285,12 @@ function wire(){
   showGroup(Object.keys(places).find(k=>places[k].includes(v)),v)
   setAge(v[4]);fitView();$('explore').scrollIntoView()
  }
+ $('date').onpointerdown=()=>{if(play)stop()}
  $('date').oninput=()=>{setAge(74000-Number($('date').value));flash()}
  $('start').onclick=()=>{
   if(play)return stop()
   if(age<=6000)age=18000
-  play=true;$('start').textContent='Pause';last=performance.now();requestAnimationFrame(tick)
+  play=true;$('start').textContent='Pause';last=performance.now();animation=requestAnimationFrame(tick)
  }
  for(const k of ['coast','rivers','lakes','marsh','areas','belt','streams'])$(k).onchange=render
  $('ink').oninput=flash

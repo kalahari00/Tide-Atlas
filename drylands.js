@@ -15,7 +15,7 @@ const key=document.body.dataset.map,arab=key==='arabia',canvas=$('surface'),vp=$
 const q=new URLSearchParams(location.search)
 const whole=arab?[47.3,24.9,30.3,26.6]:[8.9,23.5,59.5,30]
 let age=q.has('age')&&Number.isFinite(+q.get('age'))?clamp(Math.round(+q.get('age')),0,21000):arab?18000:9000
-let view,auto=true,playing=false,ready=false,moving=false,task,finish,timer,points=[],hits=[],markerMode=q.get('mode')==='places',names=true
+let view,auto=true,playing=false,animation,ready=false,moving=false,task,finish,timer,points=[],hits=[],markerMode=q.get('mode')==='places',names=true
 let updatePicker,selected,network,basins,fans,gulf,levelChoice={},extra
 const index=keyEntries.map(({number,name,reference,country})=>{
  const [ids,x,y,area]=clusters.find(g=>g[0].includes(number))
@@ -166,6 +166,13 @@ function draw(){
  paint(canvas,f,o,playing||moving?Math.min(1,800/f.w):Math.min(2,Math.max(devicePixelRatio,1.5),Math.sqrt(3000000/f.w/f.h)))
  focus(f);hits=o.landscape.boxes||[]
  $('stamp').textContent=age?fmt(age)+' BP':'Today'
+ if(!playing)$('animate').textContent=age?'Play':'Replay'
+ if(arab){
+  $('atlasLink').href='atlas.html?region=gulf&pulse=all&age='+age
+  $('gulfMap').href='rose.html?age='+Math.max(6000,age)
+  $('gulfMap').textContent=age<6000?'Gulf detail at 6,000 BP':'Gulf detail'
+  if($('gulfDetail'))$('gulfDetail').href=$('gulfMap').href
+ }
  $('heightSea').textContent='Sea '+val(o.level,1)+' m'
  $('dateSlide').value=21000-age
  const cold=inDryas(age)
@@ -206,6 +213,7 @@ function display(p){
  placePhoto(box,arab&&markerMode?'rose'+p[9].number:p[0])
  line('p',p[6])
  const link=line('a',p[7]+' →')
+ if(arab&&p[0]==='gulf')link.id='gulfDetail'
  link.href=p[8]
  if(!p[8].startsWith('#')){link.target='_blank';link.rel='noopener'}
  if(arab&&markerMode){
@@ -236,7 +244,7 @@ function localLake(){
   else refresh()
  }
 }
-function stop(){playing=false;$('animate').textContent='Play';refresh()}
+function stop(){playing=false;cancelAnimationFrame(animation);refresh()}
 function go(t){stop();age=clamp(Math.round(t),0,21000);refresh()}
 function bind(){
  const [startPct,widthPct]=dryasBand({left:0,right:100,past:+$('dateSlide').max,recent:0})
@@ -257,6 +265,7 @@ function bind(){
  $('zoomHere').onclick=()=>closeup(selected);$('showAll').onclick=()=>{fit();vp.scrollIntoView({block:'nearest'})}
  $('reset').onclick=fit;$('plus').onclick=()=>scale(.69);$('minus').onclick=()=>scale(1/.69)
  for(const b of document.querySelectorAll('[data-age]'))b.onclick=()=>go(+b.dataset.age)
+ $('dateSlide').onpointerdown=()=>{if(playing)stop()}
  $('dateSlide').oninput=e=>{go(21000- +e.target.value);quick()}
  let last=0
  function tick(now){
@@ -265,12 +274,12 @@ function bind(){
    age=Math.max(0,age-Math.round(Math.min(now-last,500)*.59));last=now;refresh()
    if(!age)return stop()
   }
-  requestAnimationFrame(tick)
+  animation=requestAnimationFrame(tick)
  }
  $('animate').onclick=()=>{
   if(playing)return stop()
   if(age===0)age=21000
-  last=performance.now();playing=true;$('animate').textContent='Pause';requestAnimationFrame(tick)
+  last=performance.now();playing=true;$('animate').textContent='Pause';animation=requestAnimationFrame(tick)
  }
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
  document.querySelectorAll('.layers input').forEach(el=>el.onchange=refresh)

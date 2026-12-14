@@ -75,8 +75,9 @@ function reflect(){
  if(id==='gradual'){q.set('sill',sill);q.set('head',$('head').value)}
  if(pulse)q.set('pulse',pulse.id)
  if(view.focus==='shelf')q.set('view','shelf')
- if(requested.has('age')&&age===+requested.get('age'))q.set('age',age)
- const next='?'+q
+ if(near)q.set('zoom','near')
+ q.set('age',+age.toFixed(3))
+ const next='?'+q+location.hash
  if(previousURL!==next){history.replaceState(null,'',next);previousURL=next}
 }
 const geo=()=>frame(view,vp.clientWidth,vp.clientHeight)
@@ -130,7 +131,8 @@ function draw(){
  $('year').textContent=fmt(age)+' BP'
  $('phase').textContent=s.phase
  $('oasisColors').hidden=!o.water
- if(o.oasis)$('roseGuide').href='rose.html?age='+Math.round(age)
+ if(o.oasis)$('roseMap').href=$('roseGuide').href='rose.html?age='+Math.round(age)
+ $('atlasLink').href=isGulf(id)?'atlas.html?region=gulf&pulse=all&age='+Math.round(age):'atlas.html'
  $('lkKey').hidden=s.marine||isGulf(id)
  $('localKey').hidden=o.oasis
  $('before').disabled=o.oasis&&age>=records.oasis.points[0][0]
@@ -144,17 +146,20 @@ function draw(){
  if(!isGulf(id))compare(s)
  pulseBar(pulseMode(),pulse,age)
  chart(plot,from,to,age,run.stateAt,pulseMode(),pulse)
- reflect()
+ if(!playing&&!quick)reflect()
  clock.max=from-to;clock.value=from-age;clock.setAttribute('aria-valuetext',fmt(age)+' calendar years before present')
  clock.style.left=plot.axis.left+'px';clock.style.width=(plot.axis.right-plot.axis.left)+'px'
  plot.setAttribute('aria-label','Calendar timeline, '+fmt(from)+' to '+fmt(to)+' BP. Ocean '+display(s.ocean)+(o.oasis?'':', basin '+display(s.local)))
  if(!playing)$('play').textContent=age<=to?'Restart':'Play'
 }
-function scaleTime(close){
+function scaleTime(close,keepDate=false){
  pulse=null;replayTo=null;near=close
  const margin=run.years?Math.max(3,run.years*.5):450
  from=near?(id==='oasis'?8500:id==='gradual'?11500:Math.ceil(run.start+margin)):15000
  to=near?(id==='oasis'?6500:id==='gradual'?7200:id==='soulet'?7750:Math.floor(run.end-margin)):6500
+ // Changing a barrier can move the crossing away from the chosen year.
+ // Return to the full chart instead of moving the date to follow the crest.
+ if(keepDate&&near&&(age<to||age>from))return scaleTime(false)
  age=clamp(age,to,from)
  pressed('all',!near);pressed('near',near);render()
 }
@@ -196,9 +201,9 @@ function recalc(){
   for(const b of document.querySelectorAll('[data-sill]'))b.setAttribute('aria-pressed',+b.dataset.sill===sill)
  }
  if(isTest(id))$('testNote').textContent='Modeled overtopping at ≈ '+fmt(Math.round(run.start/10)*10)+' calendar years BP. '+(gulf?'A higher Hormuz barrier is hypothetical.':'Former crest estimates are hypotheses. The date comes from the atlas curve.')
- if(id==='gradual'&&pulse)render();else scaleTime(near)
+ if(pulse)render();else scaleTime(near,id==='gulf')
 }
-function choose(next,keepAge=false){
+function choose(next,keepAge=isGulf(id)&&isGulf(next)){
  stop()
  const changed=!view||isGulf(id)!==isGulf(next)
  id=next;pulse=null
@@ -233,7 +238,7 @@ function choose(next,keepAge=false){
  const saved=settings[id]||settings.barrier
  $('crest').value=saved.crest;$('bed').max=saved.crest-1
  $('bed').value=saved.bed;$('duration').value=saved.duration
- for(const b of $('presets').children)b.onclick=()=>{stop();$('crest').value=b.dataset.height;recalc();go(run.start+1)}
+ for(const b of $('presets').children)b.onclick=()=>{stop();$('crest').value=b.dataset.height;recalc();if(!gulf)go(run.start+1)}
  near=false
  if(!keepAge)age=rec.view
  recalc()
@@ -259,13 +264,19 @@ function wire(){
  $('after').onclick=()=>go(id==='oasis'?dates.find(t=>t<age):run.end-(run.years?1:100))
  $('replay').onclick=()=>{stop();scaleTime(id!=='oasis');age=from;play()}
  $('all').onclick=()=>{stop();scaleTime(false)}
- $('near').onclick=()=>{stop();scaleTime(true);age=from}
+ $('near').onclick=()=>{
+  stop()
+  const previous=age
+  scaleTime(true)
+  if(age!==previous)notice('Showing '+fmt(from)+'–'+fmt(to)+' BP. Your date was outside this interval.')
+ }
  $('shelfView').onclick=()=>center('shelf')
  for(const b of document.querySelectorAll('[data-sill]'))b.onclick=()=>{stop();sill=+b.dataset.sill;recalc()}
  $('head').oninput=()=>{stop();recalc();fast()}
  $('whole').onclick=()=>center();$('strait').onclick=()=>center(true)
  $('streams').onchange=$('oasisWater').onchange=$('coast').onchange=render
  $('play').onclick=play
+ clock.onpointerdown=()=>{if(playing)stop()}
  clock.oninput=()=>{go(from-Number(clock.value));fast()}
  for(const k of ['bed','crest','duration'])$(k).oninput=()=>{stop();recalc();fast()}
  $('save').onclick=()=>{stop();openExport($('modal'),$('dialogBody'),view,options(),notice)}
@@ -312,6 +323,7 @@ try{
  if(!isGulf(id)&&requested.get('view')==='shelf')center('shelf')
  const initialPulse=pulsesFor(pulseMode()).find(p=>p.id===requested.get('pulse'))
  if(initialPulse)focusPulse(initialPulse)
+ else if(requested.get('zoom')==='near')scaleTime(true)
  if(requested.has('age')&&Number.isFinite(+requested.get('age')))go(+requested.get('age'))
  ready=true;$('loading').hidden=true;$('play').disabled=$('save').disabled=false;render()
  document.fonts.ready.then(render)

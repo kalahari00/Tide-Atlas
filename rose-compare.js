@@ -68,7 +68,10 @@ export function wireIndex($,locate){
   $('paperMore').textContent=credit+' →'
   $('paperMore').href=link
   $('paperRef').textContent='Rose’s reference · '+item.reference
-  $('paperWide').href='arabia.html?mode=places&place=ref'+number+'#explore'
+  const url=new URL($('paperWide').href)
+  url.searchParams.set('place','ref'+number)
+  url.hash='explore'
+  $('paperWide').href=url.href
   updateIndex()
   $('locateNumber').hidden=!item.id
  }

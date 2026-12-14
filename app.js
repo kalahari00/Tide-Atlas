@@ -6,7 +6,7 @@ import {pulsesFor,extent,pulseControls} from './pulses.js'
 import {dryas,inDryas,shadeDryas} from './younger-dryas.js'
 import {openExport} from './print.js?pulses=1'
 import {openRegionalLevel} from './coast_rsl.mjs'
-import {sources} from './sources.js?pulses=1'
+import {sources} from './sources.js?pulses=1&timeline=1'
 // Keep the original event URL usable from older bookmarks.
 if(new URLSearchParams(location.search).get('event')==='black'){
  const route=new URL('gateways.html',location.href)
@@ -79,7 +79,7 @@ function regionView(id){
  draw()
 }
 function era(t){
- if(opt.custom)return 'Outside historical range'
+ if(opt.custom)return 'Undated coastline'
  if(t<1)return 'Modern coastline'
  if(inDryas(t))return 'Younger Dryas'
  if(t<dryas.younger)return 'Holocene'
@@ -114,13 +114,25 @@ function setTime(t){
  draw()
 }
 function setLevel(h){
- stop();const choices=matches(h),near=choices.map(([a,b])=>clamp(opt.age,a,b)).sort((a,b)=>Math.abs(a-opt.age)-Math.abs(b-opt.age))
- if(near.length)setTime(near[0])
- else {if(pulse)range(presets[0]);opt.custom=true}
+ stop()
+ // Keep the lever within the displayed span and on the last deglaciation
+ // when following it. A few centimetres above present otherwise jumps to MIS 5.
+ const oldest=opt.age<=21000?Math.min(21000,stage[0]):stage[0]
+ const nearest=matches(h)
+  .filter(([a,b])=>a<=oldest&&b>=stage[1])
+  .map(([a,b])=>clamp(opt.age,a,b))
+  .sort((a,b)=>Math.abs(a-opt.age)-Math.abs(b-opt.age))[0]
+ if(nearest!==undefined)setTime(nearest)
+ else opt.custom=true
  opt.level=h;flashDraw()
 }
 function refreshReadouts(){
  const {level:h,age:t,custom}=opt
+ if(!playing){
+  const restart=backward?t>=stage[0]:t<=stage[1]
+  $('play').setAttribute('aria-label',restart?'Restart':'Play')
+  $('play').title=restart?'Restart timeline':backward?'Play toward the past':'Play toward the present'
+ }
  $('year').textContent=custom?'Custom':t<.5?'Present':fmt(t)
  $('ago').textContent=custom?'level':t<.5?'':'years ago'
  $('era').textContent=era(t)
@@ -154,10 +166,22 @@ function draw(){
    $('inlandKey').hidden=!showInland
    if(!fast||f.span<32)focus(f)
    refreshReadouts();storyUI(f);inspectUI(f)
+   if(region==='gulf'&&!playing&&!fast&&!opt.custom)saveGulfDate()
    const km=111.195*Math.cos(view.lat*rad)/f.sx,limit=km*(innerWidth<620?64:111)
    const length=[.5,1,2,5,10,20,25,50,100,200,250,500,1000,2000,2500,5000,10000].filter(i=>i<=limit).at(-1)||.5
    $('scale').style.width=length/km+'px';$('scale').textContent=fmt(length,1)+' km'
  })
+}
+function saveGulfDate(){
+ const u=new URL(location.href),q=u.searchParams
+ q.set('region','gulf')
+ if(story)q.set('event',story.id)
+ else q.delete('event')
+ if(pulse)q.set('pulse',pulse.id)
+ else if(stage[0]===21000&&stage[1]===0)q.set('pulse','all')
+ else q.delete('pulse')
+ q.set('age',+opt.age.toFixed(3))
+ if(location.href!==u.href)history.replaceState(null,'',u)
 }
 function flashDraw(){fast=true;clearTimeout(settle);settle=setTimeout(()=>{fast=false;draw()},135);draw()}
 let backward=false
@@ -169,7 +193,7 @@ function play(restart=false){
  closePop()
  if(playing&&!restart){stop();return}
  if(restart)backward=false
- if(restart||(backward?opt.age>=stage[0]-.5:opt.age<=stage[1]+.5))setTime(stage[backward?1:0])
+ if(restart||(backward?opt.age>=stage[0]:opt.age<=stage[1]))setTime(stage[backward?1:0])
  else if(opt.custom)setTime(opt.age)
  playing=true;cancelAnimationFrame(anim);lastFrame=performance.now()
  $('play').innerHTML=icon('pause');$('play').setAttribute('aria-label','Pause');$('play').title='Pause'
@@ -187,6 +211,7 @@ function play(restart=false){
  anim=requestAnimationFrame(tick)
 }
 $('play').onclick=()=>play()
+clock.onpointerdown=meter.onpointerdown=()=>{if(playing)stop()}
 clock.oninput=()=>{stop();setTime(stage[0]-Number(clock.value));flashDraw()}
 clock.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();stop();const dt=(stage[0]-stage[1])>50000?1000:stage[0]-stage[1]>5000?100:10
  setTime(clamp(opt.age+(['ArrowLeft','ArrowDown'].includes(e.key)?dt:-dt),stage[1],stage[0]))}}
@@ -198,7 +223,12 @@ clock.onpointermove=e=>{
 }
 clock.onpointerleave=()=>{$('tip').hidden=true}
 meter.oninput=()=>setLevel(Number(meter.value))
-meter.onchange=()=>{if(opt.custom)notice('Hypothetical level. No date on this curve.');else if(matches(opt.level).length>1)notice('Showing the nearest date. Tap the sea level to see all matches.')}
+function levelNotice(){
+ const n=matches(opt.level).length
+ if(opt.custom)notice(n?'Custom level. Tap the sea level to choose a date from another interval.':'Hypothetical level. No date on this curve.')
+ else if(n>1)notice('Showing the nearest date. Tap the sea level to see all matches.')
+}
+meter.onchange=levelNotice
 function beacon(f,x,y,wet){
  const el=$('beacon'),px=f.x(x),py=f.y(y)
  el.hidden=px<0||px>f.w||py<0||py>f.h;el.style.left=px+'px';el.style.top=py+'px'
@@ -242,7 +272,12 @@ function storyUI(f){
  const idx=opt.level<-96?0:opt.level<-60?1:opt.level<-54?2:opt.level<-45?3:opt.level<-34?4:opt.level<-30?5:opt.level<-.01?6:7
  const count=opt.rivers&&['sunda','china'].includes(id)?riverCount(opt.level,id):0
  const tag=[id,idx,wet,id==='black'&&opt.level>=-35,opt.custom,opt.rivers,count,opt.level>=-137].join('/')
- if(card.dataset.rendered===tag)return
+ const gulf=id==='gulf'||id==='central'
+ const gateway='gateways.html?scenario=gulf'+(opt.custom?'':'&age='+clamp(Math.round(opt.age),6500,15000))
+ if(card.dataset.rendered===tag){
+  if(gulf)card.querySelector('.guideJump').href=gateway
+  return
+ }
  card.dataset.rendered=tag
  let content=''
  if(id==='black'){
@@ -260,7 +295,7 @@ function storyUI(f){
  }else{
   content='<div class="status '+(wet?'wet':'')+'">'+(wet?'Ocean connected':'Sea held back')+'</div><h3>'+story.name+'</h3><p>'+story.text+'</p><dl><dt>Modeled sill</dt><dd>'+val(h)+' m</dd><dt>Last rising crossing</dt><dd>~'+fmt(Math.round(t/100)*100)+' yr BP</dd></dl><div class="actions"><button class="shade" data-go="'+(t+100)+'">Before</button><button class="gold" id="replay">Replay</button><button class="shade" data-go="'+(t-100)+'">After</button></div><p><small>This shows when water can enter. Filling speed is unknown.</small></p>'
  }
- if(id==='gulf'||id==='central')content+='<a class="guideJump" href="gateways.html?scenario=gulf">Test a higher Hormuz barrier</a>'
+ if(gulf)content+='<a class="guideJump" href="'+gateway+'">Test a higher Hormuz barrier</a>'
  card.innerHTML=closeButton+content
  card.querySelector('.close').onclick=()=>{stop();endStory()}
  card.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{stop();setTime(+b.dataset.go)})
@@ -371,7 +406,7 @@ const menus={
  ages:()=>'<h3>Jump to a date</h3><p>Years before present (BP)</p><form id="dateForm"><input id="ageInput" aria-label="Years before present" type="number" min="0" max="330000" required value="'+Math.round(opt.age)+'"><button class="gold">Go</button></form><hr>'+[[0,'Present'],[8500,'Early Holocene'],[dryas.jump,'Younger Dryas'],[14500,'Meltwater pulse 1A'],[21000,'Last Glacial Maximum'],[125000,'Last interglacial'],[136000,'Glacial low · MIS 6'],[270000,'Glacial low · MIS 8'],[330000,'Start of timeline']].map(([y,l])=>row(y===14500?'pulse':y===dryas.jump?'dryas':'date',y,l,fmt(y)+' BP')).join(''),
  levels:()=>{
    const found=matches(opt.level)
-   return '<h3>Sea level</h3><p>Relative to present. Enter a value between −170 m and +30 m.</p><form id="levelForm"><input aria-label="Sea level value" type="number" id="num" required step="any" value="'+Number(opt.level.toFixed(2))+'"><select aria-label="Unit" id="unit"><option>m</option><option>ft</option></select><button class="gold">Set</button></form>'+row('level',-152.4,'Try −500 ft','Hypothetical')+'<hr>'+(found.length?'<p>'+found.length+' matching '+(found.length===1?'date or interval':'dates or intervals')+' on the curve. The slider follows the nearest match.</p>'+found.map(([a,b])=>row('date',a,a===b?date(a):fmt(a)+'–'+fmt(b)+' BP',val(opt.level,1)+' m',!opt.custom&&opt.age>=a-.01&&opt.age<=b+.01)).join(''):'<p>No matching date. This scenario uses present plate positions.</p>'+row('date',21000,'Return to dated map','21k BP'))
+   return '<h3>Sea level</h3><p>Relative to present. Enter a value between −170 m and +30 m.</p><form id="levelForm"><input aria-label="Sea level value" type="number" id="num" required step="any" value="'+Number(opt.level.toFixed(2))+'"><select aria-label="Unit" id="unit"><option>m</option><option>ft</option></select><button class="gold">Set</button></form>'+row('level',-152.4,'Try −500 ft','Hypothetical')+'<hr>'+(found.length?'<p>'+found.length+' matching '+(found.length===1?'date or interval':'dates or intervals')+' on the curve. Select a date to switch intervals.</p>'+found.map(([a,b])=>row('date',a,a===b?date(a):fmt(a)+'–'+fmt(b)+' BP',val(opt.level,1)+' m',!opt.custom&&opt.age>=a-.01&&opt.age<=b+.01)).join(''):'<p>No matching date. This scenario uses present plate positions.</p>'+row('date',21000,'Return to dated map','21k BP'))
  }
 }
 function row(act,v,label,meta='',sel=false){return '<button class="row '+(sel?'selected':'')+'" data-act="'+act+'" data-key="'+v+'"><span>'+label+'</span><em>'+meta+'</em></button>'}
@@ -386,6 +421,11 @@ function showMenu(button){
  if(!['speeds','layerList'].includes(menu))stop()
  button.setAttribute('aria-expanded','true')
  pop.innerHTML=menus[menu]();pop.hidden=false;pop.scrollTop=0
+ if(menu==='eventsList'&&region==='gulf'&&!opt.custom){
+  const year=Math.round(opt.age)
+  pop.querySelector('a[href="rose.html"]').href='rose.html?age='+clamp(year,6000,74000)
+  pop.querySelector('a[href="gateways.html?scenario=gulf"]').href+='&age='+clamp(year,6500,15000)
+ }
  const r=button.getBoundingClientRect(),bottom=!!button.closest('#deck')
  pop.style.width=menu==='speeds'?'220px':''
  pop.style.maxHeight=Math.max(165,(bottom?r.top:innerHeight-r.bottom)-18)+'px'
@@ -414,7 +454,7 @@ function select(act,v){
  if(act==='pulse')focusPulse(pulsesFor('world').find(p=>p.id==='1a'))
  if(act==='dryas')focusDryas()
  if(act==='date'){stop();setTime(+v)}
- if(act==='level'){setLevel(+v);if(opt.custom)notice('No matching date. Showing a hypothetical coastline.')}
+ if(act==='level'){setLevel(+v);if(opt.custom)levelNotice()}
  if(act==='direction'){replayTo=null;backward=v==='back';if(!playing)stop();else if(backward?opt.age>=stage[0]:opt.age<=stage[1])setTime(stage[backward?1:0]);notice(backward?'Playing toward older dates':'Playing toward the present')}
  if(act==='speed'){speed=+v;$('speed').querySelector('span').textContent=v+'×'}
  if(act==='range'){

@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="pulses.css"><link rel="stylesheet" href="black-levels.css">
 </head>
 <body class="gatePage">
-<header><a class="brand" href="index.html"><img src="logo.svg" alt="">Tide Atlas™</a><div class="spacer"></div><a href="atlas.html" class="intro">World map</a><button class="gold" disabled id="save">Export map</button></header>
+<header><a class="brand" href="index.html"><img src="logo.svg" alt="">Tide Atlas™</a><div class="spacer"></div><a id="atlasLink" href="atlas.html" class="intro">World map</a><button class="gold" disabled id="save">Export map</button></header>
 <main>
 <div class="topline"><div><div class="eyebrow">The last deglaciation</div><h1 id="pageTitle">When did the sea break through?</h1></div>
 <nav aria-label="Choose basin"><button id="black" aria-pressed="true">Black Sea</button><button id="gulf" aria-pressed="false">Persian Gulf</button></nav></div>
@@ -23,7 +23,7 @@
 <div id="phase"></div>
 </div>
 <div class="mapKey"><span><b></b>Exposed shelf</span><span id="lkKey"><b></b>Lake</span><span><b></b>Marine water</span><span id="areaNow"></span><label id="streamBox"><input type="checkbox" id="streams" checked>River routes</label><label><input type="checkbox" id="coast" checked>Modern coast</label></div>
-<div id="oasisKey" hidden><label><input type="checkbox" id="oasisWater" checked>Test lakes, marshes &amp; rivers</label> <a href="rose.html">Rose’s paper &amp; site map →</a><span id="oasisColors">Blue pools · green shallow margins · dashed river hypothesis</span></div>
+<div id="oasisKey" hidden><label><input type="checkbox" id="oasisWater" checked>Test lakes, marshes &amp; rivers</label> <a id="roseMap" href="rose.html">Rose’s paper &amp; site map →</a><span id="oasisColors">Blue pools · green shallow margins · dashed river hypothesis</span></div>
 <div id="comparison">
 <div class="compareTitle"><strong>Compare starting lake levels</strong><a href="sources.html#lake-area">How large was it?</a></div>
 <div id="levels" role="group" aria-label="Test a starting lake level"></div>
@@ -79,5 +79,5 @@
 <footer><a href="index.html#author">Atlas maps © Salman Akhtar · CC BY 4.0</a><a href="sources.html">Data sources and papers</a><a href="lakes.html">Changing lakes</a></footer>
 </main>
 <dialog id="modal"><div id="dialogBody"></div></dialog><div id="toast" role="status" hidden></div>
-<script type="module" src="gateways.js?pulses=1"></script>
+<script type="module" src="gateways.js?pulses=1&amp;timeline=1"></script>
 </body></html>

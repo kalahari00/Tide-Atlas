@@ -11,14 +11,14 @@
 </head>
 <body class="rose">
 <header><a class="brand" href="index.html"><img src="logo.svg" alt="">Tide Atlas™</a><div class="spacer"></div>
-<a href="atlas.html" class="intro">World map</a><a href="#reading" class="intro reading">Read the paper guide</a><button id="save" class="gold" disabled>Export map</button></header>
+<a id="atlasLink" href="atlas.html" class="intro">World map</a><a href="#reading" class="intro reading">Read the paper guide</a><button id="save" class="gold" disabled>Export map</button></header>
 <main>
 <div class="lead">
 <div class="kicker">Jeffrey I. Rose &nbsp; / &nbsp; The Gulf Oasis hypothesis &nbsp; / &nbsp; 2010</div>
 <h1>Before the Gulf flooded</h1>
 <p>Where did people find fresh water when Arabia’s interior dried out? Archaeologist Jeffrey Rose looked to a valley now beneath the Persian Gulf. Choose a stage and tap a shaded landscape. Follow the rivers toward the sea, then explore the sites along the new coast.</p>
 </div>
-<p style="margin:0 0 18px"><a style="display:inline-block;padding:10px 16px;background:#153746;border:1px solid #407379;border-radius:8px;text-decoration:none" href="arabia.html">Explore all Arabia · Figure 2 →</a> &nbsp; <a href="photos.html">Image gallery →</a></p>
+<p style="margin:0 0 18px"><a style="display:inline-block;padding:10px 16px;background:#153746;border:1px solid #407379;border-radius:8px;text-decoration:none" id="arabiaMap" href="arabia.html">Explore all Arabia · Figure 2 →</a> &nbsp; <a href="photos.html">Image gallery →</a></p>
 <div class="stageRow" role="group" aria-label="Rose’s four landscape stages">
 <button data-age="50000"><b>I &nbsp; Open shelf</b><small>74,000–24,000 BP</small></button>
 <button data-age="18000" aria-pressed="true"><b>II &nbsp; Glacial low</b><small>24,000–14,000 BP</small></button>
@@ -122,8 +122,8 @@
 <p><strong>Past climate.</strong> <a href="https://doi.org/10.1016/0037-0738(95)00011-V">Al-Sulaimi and Pitty (1995)</a> on the Al-Batin fan, <a href="https://doi.org/10.1016/j.geomorph.2016.07.013">Matter et al. (2016)</a> on Wadi ad Dawasir and Sahba, and <a href="https://doi.org/10.1371/journal.pone.0069665">Crassard et al. (2013)</a> on Mundafan. These regional examples supplement Rose’s paper. Dates on the point buttons are comparison views. They are not precise occupation or flow dates.</p>
 <p><strong>Location references.</strong> Rounded points identify general areas. See <a href="https://www.iranicaonline.org/articles/shatt-al-arab/">Encyclopaedia Iranica</a> for the river junction, <a href="https://markbeech.com/pdf/Beech-2002-JOS12.pdf">Beech (2002)</a> for H3 and Dalma, <a href="https://doi.org/10.1111/aae.12148">Beech et al. (2020)</a> for Marawah, <a href="https://www.wikidata.org/wiki/Q22688967">Ain Qannas</a> and <a href="https://whc.unesco.org/en/tentativelists/6643">Mleiha near Jebel Faya</a>. Later excavation evidence is identified separately.</p>
 </section>
-<footer><a href="index.html#author">Cartography and text © Salman Akhtar · CC BY 4.0</a><a href="sources.html">Data sources and papers</a><a href="gateways.html?scenario=oasis">Gulf timeline</a></footer>
+<footer><a href="index.html#author">Cartography and text © Salman Akhtar · CC BY 4.0</a><a href="sources.html">Data sources and papers</a><a id="footerTimeline" href="gateways.html?scenario=oasis">Gulf timeline</a></footer>
 </main>
 <dialog id="modal"><div id="dialogBody"></div></dialog><div id="toast" role="status" hidden></div>
-<script type="module" src="rose.js?paper=3&amp;photos=1"></script>
+<script type="module" src="rose.js?paper=3&amp;photos=1&amp;timeline=1"></script>
 </body></html>

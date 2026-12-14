@@ -115,7 +115,7 @@ export function launch(){
   const [start,end]=range
   $('whole').setAttribute('aria-pressed',range===full)
   $('narrow').setAttribute('aria-pressed',range===focus)
-  if(age>start||age<end)age=5300
+  age=Math.min(start,Math.max(end,age))
   cursor.max=start-end
   $('ticks').replaceChildren()
   for(let i=0;i<=5;i++){
