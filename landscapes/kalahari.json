@@ -1,0 +1,271 @@
+{
+ "title": "The Kalahari lakes",
+ "region": "Makgadikgadi · Botswana",
+ "heading": "The lake that buried a campsite",
+ "intro": "People once shaped stone tools on a floor of salt and sand. Then water rose over the ground they had walked on. Follow the shore from the two great pans of Botswana to a village where glass beads tell a story of trade across an ocean.",
+ "tag": "Flood the salt pans and find the ground where people made tools.",
+ "bounds": [
+  20.1,
+  -23.8,
+  29,
+  -16.7
+ ],
+ "start": 82000,
+ "initial": 21000,
+ "view": [
+  25.5,
+  -20.55,
+  4.9,
+  2.8
+ ],
+ "overview": [
+  24.6,
+  -20,
+  8.9,
+  7.3
+ ],
+ "legend": "Blue shows water connected to Sowa Pan. Thin lines trace modern rivers. Gaps in the graph mean the height is unknown.",
+ "chart": "When two pans become one lake",
+ "method": "Choose 906, 907 and 912 m to test how water could spread west from Sowa toward Ntwetwe. On this modern grid, water reaches the Ntwetwe marker at 907 m. The sediment study puts the ancient connection above roughly 908 m. A single metre matters on such flat ground. The graph samples four proposed water levels, each displayed for a short interval to make it visible during playback. The width of each interval is a viewing aid. Gaps carry no water estimate. A 920 m Holocene lake is available as a manual test because the cores tell different stories.",
+ "credit": "Burrough et al. (2022), Franchi et al. (2022), Lattaud et al. (2026), Hitchcock & Kelly (2021) and Daggett, Wood & Dussubieux (2016). General locations and independent tests on modern terrain.",
+ "basins": [
+  {
+   "name": "Makgadikgadi",
+   "bounds": [
+    22.1,
+    -22.5,
+    28,
+    -18.1
+   ],
+   "seeds": [
+    [
+     26,
+     -20.5
+    ]
+   ],
+   "range": [
+    905,
+    936
+   ],
+   "levels": [
+    905,
+    906,
+    907,
+    908,
+    912,
+    920,
+    936
+   ],
+   "curve": [
+    [
+     82000,
+     null
+    ],
+    [
+     47000,
+     912
+    ],
+    [
+     45000,
+     912
+    ],
+    [
+     44000,
+     null
+    ],
+    [
+     38000,
+     908
+    ],
+    [
+     36000,
+     908
+    ],
+    [
+     35000,
+     null
+    ],
+    [
+     22000,
+     936
+    ],
+    [
+     20000,
+     936
+    ],
+    [
+     19000,
+     null
+    ],
+    [
+     1000,
+     908
+    ],
+    [
+     500,
+     908
+    ],
+    [
+     0,
+     null
+    ]
+   ]
+  }
+ ],
+ "stops": [
+  [
+   77000,
+   "A walkable lakebed",
+   "In the west, Middle Stone Age visitors left stone points on the floor of a shallow or seasonally dry basin. In the east, sediments record low water. No precise shoreline survives for this stop.",
+   1
+  ],
+  [
+   65000,
+   "Under the silt",
+   "Water returned. Fine sediment settled over the tools, sealing a patch of ground just as people had left it. The surrounding deposits date this high lake to roughly 72,000–57,000 BP.",
+   0
+  ],
+  [
+   46000,
+   "Rivers converge",
+   "The Boteti from the west and the Nata from the northeast helped feed the same basin. Try the 912 m shoreline, then lower it to 906 m. Where could someone have walked between the pans?",
+   2
+  ],
+  [
+   37000,
+   "A narrow crossing",
+   "At about 908 m, just a few metres of water separate the floor of the basin from a possible connection across it. Raise the surface one metre at a time. Watch the passages near Lekubu.",
+   2
+  ],
+  [
+   21000,
+   "One great lake",
+   "During the last glacial maximum the sea was far below today’s coasts. Here in the Kalahari, one reconstruction puts a lake as high as 936 m. The Okwa River fed the basin from the west.",
+   2
+  ],
+  [
+   1100,
+   "Beads from afar",
+   "By the ninth century CE a small community above Sowa Pan had access to glass beads that reached southern Africa through Indian Ocean trade. Look for the Mosu Escarpment on the southern rim.",
+   4
+  ]
+ ],
+ "places": [
+  [
+   "Ntwetwe Pan",
+   25.4,
+   -20.65,
+   77000,
+   1.85,
+   "On the western pan, people worked silcrete, a hard stone that breaks with a sharp edge. Some of the points they left behind were shaped on one face, others on both.",
+   0
+  ],
+  [
+   "Sowa Pan",
+   26,
+   -20.5,
+   37000,
+   1.65,
+   "Sua and Sowa are two names for the eastern pan. Scientists sampled a column of sediment here to read a history stretching from about 82,000 to 21,000 years ago.",
+   1
+  ],
+  [
+   "Boteti River",
+   25.24,
+   -21.02,
+   46000,
+   2.5,
+   "Follow the river in from the west. Surveys along the southern Boteti have recorded stone artifacts from both the Middle and Later Stone Age.",
+   3
+  ],
+  [
+   "Nata River mouth",
+   26.23,
+   -20.35,
+   46000,
+   1.5,
+   "At the northeast edge of the pans, a river divides into smaller channels as it spreads across flat ground. Water can reach this delta even when much of the basin stays dry.",
+   3
+  ],
+  [
+   "Lekubu Island",
+   25.83,
+   -20.89,
+   37000,
+   1.35,
+   "This rocky rise, also called Kubu Island, stands between the great pans. Stone tools, ostrich eggshell beads and pottery record visits in widely separated periods.",
+   3
+  ],
+  [
+   "Kedia Hill",
+   24.73,
+   -21.36,
+   null,
+   1.4,
+   "Surveyors found stone artifacts and beads made from ostrich eggshell around Kedia Hill. Both Middle and Later Stone Age material occurs here.",
+   3
+  ],
+  [
+   "Tlapane",
+   26.26,
+   -21.11,
+   null,
+   1.2,
+   "On the southern margin of Sowa Pan, the remains of an Iron Age settlement include pottery fragments, iron tools, slag, beads and animal bones.",
+   3
+  ],
+  [
+   "Mosu Escarpment",
+   26.02,
+   -21.21,
+   1100,
+   1.4,
+   "At Thabadimasego on the escarpment, excavators recovered about forty glass beads. The settlement dates to the ninth century CE.",
+   4
+  ]
+ ],
+ "reading": [
+  [
+   "The tools waited under water",
+   "To walk across a pan today is to cross several landscapes stacked on top of one another. A stone point rested on dry ground. A lake covered it. Fine mud settled above it. Much later the wind swept that cover away. Archaeologists found traces of people on either side of a long spell of high water.",
+   0
+  ],
+  [
+   "Where could a family cross?",
+   "Start at 906 m in Sowa, the eastern basin. Raise the water a metre at a time and watch for the moment blue spills west. The two shores draw together and ground between them disappears. A route across the pans in one season could become a long walk around the edge in another.",
+   1
+  ],
+  [
+   "Follow a bead beyond the map",
+   "A bead fits in the palm of a hand. Its ingredients can lead us far beyond the village where someone wore it. At Thabadimasego, the chemistry of glass connects people on a dry inland escarpment to African trade routes reaching the Indian Ocean.",
+   4
+  ]
+ ],
+ "refs": [
+  [
+   "Burrough et al. (2022) · Lessons from a lakebed",
+   "https://doi.org/10.1016/j.quascirev.2022.107662",
+   "Dated sediments bracket visits to the exposed floor and burial of Middle Stone Age material."
+  ],
+  [
+   "Lattaud et al. (2026) · A sediment core from Sowa Pan",
+   "https://doi.org/10.1038/s41598-026-50559-2",
+   "Lake phases, inflow sources and the proposed connection above about 908 m."
+  ],
+  [
+   "Franchi et al. (2022) · The Makgadikgadi Basin",
+   "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2022.818417/full",
+   "Synthesis of Riedel et al. (2014) and sediment evidence. Heights are scenarios on modern relief."
+  ],
+  [
+   "Hitchcock & Kelly (2021) · People of the northeastern Kalahari",
+   "https://journals.ub.bw/index.php/bnr/article/download/1998/1269#page=4",
+   "Table 1 and the Nata delta account. Map markers indicate general localities. Viewing dates for rivers and islands illustrate water levels, not dates of individual finds."
+  ],
+  [
+   "Daggett, Wood & Dussubieux (2016) · Glass trade beads at Thabadimasego",
+   "https://www.cambridge.org/core/books/abs/african-archaeology-without-frontiers/learning-from-glass-trade-beads-at-thabadimasego-botswana/8397470CDC40895B3F18E6D0081E6094",
+   "Bead chemistry and Early Iron Age exchange networks."
+  ]
+ ]
+}

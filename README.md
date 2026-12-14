@@ -2,6 +2,12 @@
 
 Explore world coastlines and exposed continental shelves over the last 330,000 years. The [introduction](https://kalahari00.github.io/Tide-Atlas/index.html) has a movable comparison of the Sunda Shelf then and now. [Open the global atlas](https://kalahari00.github.io/Tide-Atlas/atlas.html).
 
+## Changing landscapes
+
+Visit [Green Mongolia, Lake Turkana, Doggerland, the Great Basin, the Andean Altiplano and the Kalahari](https://kalahari00.github.io/Tide-Atlas/#landscapes). Each map pairs dated evidence with place guides. The timeline can carry a year between regions. The water slider tests local lake heights independently of the global ocean.
+
+Run `cd landscapes && python build-pages.py` with Python 3.12 to regenerate the six HTML pages and their navigation, source and sitemap entries. The chapter JSON files supply dates, research links, guide text and view settings. The data preparation scripts in that directory list their inputs and dependencies. To rebuild a lake layer, run `python build-water.py kalahari /path/to/tiles` from that directory with the GEBCO tiles and Natural Earth layers described in the script. Run `node tests/landscapes.mjs` from the project root to check the study data and links.
+
 ## Photographs and figures
 
 Browse the [site image gallery](https://kalahari00.github.io/Tide-Atlas/photos.html) or [individual credits and licenses](photos/README.md). Each image retains its own terms. Map exports omit gallery images.

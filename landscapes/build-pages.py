@@ -21,7 +21,7 @@ def page(key,i,d):
     sources=''.join(map(ref,d['refs']))
     opts=''.join(f'<option value="{j}">{escape(p[0])}</option>' for j,p in enumerate(d['places']))
     lakes=''.join(f'<option value="{j}">{escape(b["name"])}</option>' for j,b in enumerate(d['basins']))
-    related=''.join(f'<a data-other="{k}" data-max="{data[k]['start']}" href="{k}.html">{escape(c["title"])}</a>' for k,c in data.items() if k!=key)
+    related=''.join(f'<a data-other="{k}" data-max="{c["start"]}" href="{k}.html">{escape(c["title"])}</a>' for k,c in data.items() if k!=key)
     methods=('Blue shows cells connected to a basin seed at the chosen height on a modern 15 arc-second elevation grid. Areas are approximate. Modern lake surfaces hide their beds and the grid can miss narrow outlets. Lake tests are independent of the ocean.' if lakes else 'The shoreline follows the global curve on modern relief. Regional uplift, subsidence and sediment change can shift the real coastline.')
     sheet='''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
