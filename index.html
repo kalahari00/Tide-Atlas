@@ -8,6 +8,42 @@
 <title>Tide Atlas · Explore changing coastlines over 330,000 years</title>
 <link rel="canonical" href="https://kalahari00.github.io/Tide-Atlas/">
 <link rel="sitemap" type="application/xml" title="Tide Atlas sitemap" href="https://kalahari00.github.io/Tide-Atlas/sitemap.xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://kalahari00.github.io/Tide-Atlas/#app",
+      "name": "Tide Atlas",
+      "url": "https://kalahari00.github.io/Tide-Atlas/",
+      "description": "Free interactive paleogeography maps for exploring changing coastlines, sea levels and exposed continental shelves over the last 330,000 years.",
+      "applicationCategory": "EducationalApplication",
+      "applicationSubCategory": "Scientific visualization",
+      "operatingSystem": "Any operating system with a modern web browser",
+      "isAccessibleForFree": true,
+      "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD", "url": "https://kalahari00.github.io/Tide-Atlas/atlas.html"},
+      "author": {"@type": "Person", "@id": "https://kalahari00.github.io/Tide-Atlas/#author", "name": "Salman Akhtar", "sameAs": "https://orcid.org/0009-0000-8105-9597"},
+      "keywords": ["paleogeography", "sea-level change", "Ice Age coastlines", "bathymetry"],
+      "isBasedOn": {"@id": "https://kalahari00.github.io/Tide-Atlas/#sea-level-record"}
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://kalahari00.github.io/Tide-Atlas/#sea-level-record",
+      "name": "Tide Atlas global sea-level record",
+      "description": "A compilation of 501 estimates of global sea level in metres relative to present, from 330,000 years before present to 0 BP. Ages are in years before 1950. The older series includes one-standard-deviation uncertainties.",
+      "url": "https://kalahari00.github.io/Tide-Atlas/sources.html#sea-level",
+      "creator": {"@id": "https://kalahari00.github.io/Tide-Atlas/#author"},
+      "isAccessibleForFree": true,
+      "spatialCoverage": "Global",
+      "variableMeasured": ["Age (years BP)", "Sea level relative to present (m)", "Uncertainty for 24,000–330,000 BP (m)"],
+      "isBasedOn": ["https://doi.org/10.5281/zenodo.7986160", "https://doi.org/10.1073/pnas.1411762111", "https://doi.org/10.25921/rd66-5820"],
+      "usageInfo": "https://kalahari00.github.io/Tide-Atlas/sources.html#sea-level",
+      "distribution": {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://kalahari00.github.io/Tide-Atlas/record.json"}
+    }
+  ]
+}
+</script>
 <script>
 // Earlier editions opened the map directly at the project root.
 if(['region','event','age','info','pulse'].some(k=>new URLSearchParams(location.search).has(k)))location.replace('atlas.html'+location.search+location.hash)
@@ -313,7 +349,8 @@ footer .together{flex-wrap:wrap;row-gap:14px}footer{gap:22px;flex-wrap:wrap}
 <div class="eyebrow">About the author</div>
 <h2 id="authorName">Salman Akhtar</h2>
 <p class="role">Independent researcher</p>
-<p>I built Tide Atlas to make it easier to create maps for research. You can choose a date or sea level, compare coastlines and export a map for a paper, book or presentation.</p>
+<p>I built Tide Atlas as a free web application for creating paleogeography maps and exploring sea-level change. You can choose a date or sea level, compare coastlines and export a map for a paper, book or presentation.</p>
+<p id="sea-level-record">The <a href="record.json" download>Tide Atlas global sea-level record (JSON)</a> combines 501 estimates over 330,000 years. Each row gives the age in years before 1950 and sea level in metres relative to today. Rows from 24,000 BP back also include uncertainty. <a href="sources.html#sea-level">Sources and reuse terms</a></p>
 <p>My work on the Conformal Emergent Reality Model (CERM) explores the relationships between geometry, time and matter.</p>
 <p class="profiles"><a href="mailto:kalahari00@gmail.com">kalahari00@gmail.com</a><a rel="me" href="https://kalahari00.github.io/Conformal-Emergent-Reality-Model-CERM/">CERM research homepage</a></p>
 <div class="profiles" role="group" aria-label="Research profiles">
