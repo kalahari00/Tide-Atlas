@@ -1,0 +1,196 @@
+{
+ "title": "Doggerland",
+ "region": "Southern North Sea · Britain to Denmark",
+ "heading": "A river plain beneath the North Sea",
+ "intro": "Trace buried channels across the former plain, then follow the water inland. Choose a peat sample to compare its local sea-level estimate with the global curve on the same date.",
+ "tag": "Find old riverbanks and drowned peat beneath the North Sea.",
+ "start": 15000,
+ "initial": 10865,
+ "bounds": [
+  -3,
+  50,
+  11,
+  58
+ ],
+ "simplify": 0.18,
+ "view": [
+  3.25,
+  53.9,
+  8.5,
+  4.6
+ ],
+ "overview": [
+  4.05,
+  53.8,
+  12,
+  6.5
+ ],
+ "basins": [],
+ "extra": "north-sea.json",
+ "feature": "Buried landscape",
+ "legend": "Blue channels and lakes · green marshes · ochre deltas · purple peat · coral recovery area. Outlines span multiple periods.",
+ "chart": "59 local sea-level observations",
+ "method": "Select a sample below to visit the site and set its modelled age. Gold points give local relative sea level, with age bounds and vertical uncertainty in the cards. The turquoise line and shoreline use the global atlas estimate. Subsidence and the land’s response to ice loss help explain differences. The peat layers and the boreholes are separate surveys.",
+ "credit": "© University of Bradford (2024), Unpath’d Waters via ADS · CC BY 4.0. Hijma et al. (2025) · North Sea peats · CC BY 4.0. Simplified GIS and selected sea-level points.",
+ "stops": [
+  [
+   15000,
+   "Exposed plain",
+   "Much of the present seabed is exposed in this test. Switch on buried features to compare the sea with channels of different ages.",
+   0
+  ],
+  [
+   11000,
+   "River routes",
+   "The reconstructed drainage layer follows a proposal for roughly 11,000 BP. It is a separate interpretation from the mapped buried channels.",
+   1
+  ],
+  [
+   10300,
+   "Faster rise",
+   "The peat record indicates a peak in the rate of sea-level rise around this date, after accounting for regional changes in land height.",
+   3
+  ],
+  [
+   8300,
+   "Second peak",
+   "Compare the Frisian Front peat sample with Dogger Bank. A second acceleration in the ice-melt contribution does not give a single date for loss of the plain.",
+   3
+  ],
+  [
+   6220,
+   "Drowned peat",
+   "The youngest accepted index points here come from about this time. Peat preserved under marine sediment can still mark a former wetland.",
+   2
+  ],
+  [
+   0,
+   "North Sea",
+   "The coastline is modern. The seabed overlay is a compilation of features buried at different times. Turn off modern shores and compare the shapes.",
+   0
+  ]
+ ],
+ "places": [
+  [
+   "Oyster Grounds",
+   4.09,
+   54.12,
+   10865,
+   2.6,
+   "At point 17, the researchers estimate local sea level at about 49.6 m below present. Select a different core in the dated collection to compare its age and vertical uncertainty.",
+   2
+  ],
+  [
+   "Dogger Bank",
+   3.77,
+   55.74,
+   10190,
+   3.5,
+   "The elevated bank became surrounded by rising water. Sample 1 records a local level about 42 m below present. The end of human use cannot be read from a single core.",
+   2
+  ],
+  [
+   "Tunnel valley",
+   0.73,
+   53.53,
+   11000,
+   1.6,
+   "Buried valleys cut by meltwater could later hold lakes. Zoom here and switch off the proposed routes to inspect the independently mapped forms.",
+   0
+  ],
+  [
+   "Western recovery area",
+   1.44,
+   53.06,
+   9500,
+   1,
+   "The coral polygon marks where material was recovered by dredging between 2019 and 2024. The date button sets a landscape for comparison. It does not date a find or locate a settlement.",
+   4
+  ],
+  [
+   "Brown Bank",
+   3.4,
+   52.54,
+   10000,
+   0.9,
+   "Cores sampled peat and channel sands close together. Their contrast helps identify a buried riverbank. Turn on the grey borehole locations and inspect the compact survey footprint.",
+   5
+  ],
+  [
+   "Frisian Front",
+   4.86,
+   53.34,
+   8300,
+   1.8,
+   "Point 7 has a modelled age of 8,300 BP and a local level about 21.5 m below present. That combination makes it especially useful for exploring the second acceleration.",
+   2
+  ],
+  [
+   "Marsh and channels",
+   2.95,
+   54.05,
+   11000,
+   1.6,
+   "Compare the branching channel polygons and wetland deposits. Because the features can have different ages, overlapping shapes alone do not establish a single connected river.",
+   0
+  ],
+  [
+   "Elbe palaeovalley",
+   8.05,
+   53.56,
+   7790,
+   3,
+   "Point 55 records a local relative sea level near −12.4 m. Use the overview to compare the eastern valley with the shallower banks to the west.",
+   2
+  ]
+ ],
+ "reading": [
+  [
+   "A river in cross-section",
+   "At Brown Bank, geophysical surveys guided researchers to a buried channel. Different material on its banks and in its bed helps reconstruct the landscape. A seismic profile can reveal a valley even where modern seabed relief gives little away.",
+   5
+  ],
+  [
+   "The meaning of an orange dot",
+   "The full research study drew on 88 sea-level data points. This map selects 59 accepted index points with a local elevation estimate. Limiting observations constrain only one side of a level and are omitted from this layer.",
+   3
+  ],
+  [
+   "Where was the settlement?",
+   "An object recovered by dredging has a collection area. Currents, erosion and dredging itself may have moved it. The map preserves the area as a polygon, leaving the original location and date of use open.",
+   4
+  ]
+ ],
+ "refs": [
+  [
+   "University of Bradford (2024) · Unpath’d Waters, distributed by Archaeology Data Service (2025)",
+   "https://doi.org/10.5284/1126107",
+   "© University of Bradford. CC BY 4.0. Selected and simplified palaeolandscape, borehole and peat layers. Objects 3022159, 3022155 and 3022161. Repaired geometry and reprojected to WGS84."
+  ],
+  [
+   "Odé et al. (2022) · Hypothesised drainage around 11,000 BP",
+   "https://archaeologydataservice.ac.uk/archives/collections/view/object.cfm?object_id=3022152",
+   "University of Bradford compilation after Odé, Amkreutz, Cohen and Hijma. CC BY 4.0. Simplified and reprojected."
+  ],
+  [
+   "Hijma et al. (2025) · North Sea peat archive",
+   "https://doi.org/10.5281/zenodo.10801302",
+   "CC BY 4.0. Selected accepted index points, rounded coordinates and preserved age and height bounds. Records can share a location."
+  ],
+  [
+   "Hijma et al. (2025) · Global sea-level rise from North Sea peats",
+   "https://doi.org/10.1038/s41586-025-08769-7",
+   "Global interpretation of two early Holocene accelerations."
+  ],
+  [
+   "University of Bradford · Archaeological recovery area",
+   "https://archaeologydataservice.ac.uk/archives/collections/view/object.cfm?object_id=3022154",
+   "CC BY 4.0. Generalised dredging polygon, reprojected."
+  ],
+  [
+   "Missiaen et al. (2021) · Brown Bank",
+   "https://doi.org/10.1016/j.quaint.2020.05.004",
+   "Field evidence from buried channels and peat."
+  ]
+ ]
+}

@@ -41,3 +41,11 @@ for(const k of keys){
  }
  console.log(k,data.places.length,'places,',data.stops.length,'stops,',water.basins.length,'lake grids')
 }
+const north=src('north-sea')
+assert.equal(north.cores.length,102)
+assert.equal(north.slips.length,59)
+assert.equal(north.finds.length,1)
+for(const [x,y,id,region,t,older,younger,z] of north.slips){
+ assert(older>=t&&t>=younger&&z<0&&region&&id)
+ assert(x>-3&&x<11&&y>50&&y<58)
+}

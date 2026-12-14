@@ -21,7 +21,7 @@ def page(key,i,d):
     sources=''.join(map(ref,d['refs']))
     opts=''.join(f'<option value="{j}">{escape(p[0])}</option>' for j,p in enumerate(d['places']))
     lakes=''.join(f'<option value="{j}">{escape(b["name"])}</option>' for j,b in enumerate(d['basins']))
-    related=''.join(f'<a data-other="{k}" data-max="{c['start']}" href="{k}.html">{escape(c["title"])}</a>' for k,c in data.items() if k!=key)
+    related=''.join(f'<a data-other="{k}" data-max="{data[k]['start']}" href="{k}.html">{escape(c["title"])}</a>' for k,c in data.items() if k!=key)
     methods=('Blue shows cells connected to a basin seed at the chosen height on a modern 15 arc-second elevation grid. Areas are approximate. Modern lake surfaces hide their beds and the grid can miss narrow outlets. Lake tests are independent of the ocean.' if lakes else 'The shoreline follows the global curve on modern relief. Regional uplift, subsidence and sediment change can shift the real coastline.')
     sheet='''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -47,7 +47,7 @@ def page(key,i,d):
 <div class="ticks"><span>{start:,} BP</span><span>Years before 1950</span><span>Today</span></div>
 <div class="layers"><label><input type="checkbox" id="paths" checked> Rivers</label><label><input type="checkbox" id="shores" checked> Modern shores</label>
 <label><input type="checkbox" id="pins" checked> Places</label><label {featureHide}><input type="checkbox" id="features" checked> {feature}</label></div>
-<div id="legend"><span>{legend}</span> <span id="count"></span></div></div>
+{options}<div id="legend"><span>{legend}</span> <span id="count"></span></div></div>
 <aside><section id="phase"><div class="cap" id="period"></div><h2 id="phaseTitle"></h2><p id="explanation"></p><a id="reference" href="#sources">Read source →</a></section>
 <section id="basin" {bh}><div class="cap">Local water experiment</div><label for="lake" id="lakeName">Lake surface</label><select id="lake" aria-label="Lake basin" {lh}>{lakes}</select>
 <div class="waterLine"><strong id="height"></strong><span id="area"></span></div><input type="range" id="water" aria-label="Local water surface in metres above sea level" step="1">
@@ -64,9 +64,12 @@ def page(key,i,d):
 <ol class="bibliography">{sources}</ol><p class="minor">Elevation and relief from GEBCO Compilation Group (2025), via GMT. Modern rivers and shores from Natural Earth 1:10m. <a href="sources.html#terrain">Terrain credits</a> · <a href="sources.html#sea-level">Sea-level curve</a> · <a href="landscapes/{key}.json" download>Study settings</a> · <a href="landscapes/{key}-water.json" download>Map data</a>{extra}</p></section>
 <footer><a href="index.html#author">Tide Atlas™ · Salman Akhtar</a> <a href="sources.html#credit">Original maps and text · CC BY 4.0</a><a href="index.html#landscapes">All landscapes ↑</a></footer></main>
 <div id="toast" hidden role="status"></div><dialog id="modal"><div id="dialogBody"></div></dialog>
-<script type="module" src="landscapes/study.js?v=1"></script></body></html>
+<script type="module" src="landscapes/study.js?v=2"></script></body></html>
 '''
-    html=sheet.format(**{k:escape(d.get(k,'')) for k in ['title','intro','region','heading','feature','legend','chart','method']},key=key,ordinal=f'{i:02d}',base=base,stops=stops,start=d['start'],pos=d['start']-d['initial'],opts=opts,lakes=lakes,read=read,related=related,sources=sources,methods=methods,bh='' if lakes else 'hidden',lh='hidden' if len(d['basins'])<2 else '',featureHide='' if d.get('feature') else 'hidden',extra=' · <a href="landscapes/'+d['extra']+'" download>Research layers</a>' if d.get('extra') else '')
+    options=''
+    if key=='doggerland':
+        options='<div class="layers"><label><input type="checkbox" id="routes"> 11,000 BP routes</label><label><input type="checkbox" checked id="points"> Peat samples</label><label><input type="checkbox" id="cores"> 102 boreholes</label></div>'
+    html=sheet.format(options=options,**{k:escape(d.get(k,'')) for k in ['title','intro','region','heading','feature','legend','chart','method']},key=key,ordinal=f'{i:02d}',base=base,stops=stops,start=d['start'],pos=d['start']-d['initial'],opts=opts,lakes=lakes,read=read,related=related,sources=sources,methods=methods,bh='' if lakes else 'hidden',lh='hidden' if len(d['basins'])<2 else '',featureHide='' if d.get('feature') else 'hidden',extra=' · <a href="landscapes/'+d['extra']+'" download>Research layers</a>' if d.get('extra') else '')
     (root/(key+'.html')).write_text(html)
 for i,(k,d) in enumerate(data.items(),1):page(k,i,d)
 

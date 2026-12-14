@@ -98,12 +98,46 @@ function sites(c,f,selected){
  }
  return hit
 }
+function seabed(c,f,features,hit){
+ function polygons(name,fill,edge,width){
+  c.fillStyle=fill;c.strokeStyle=edge;c.lineWidth=width
+  for(const polygon of extra[name]){
+   c.beginPath()
+   for(const ring of polygon){
+    ring.forEach(([lon,lat],i)=>i?c.lineTo(f.x(lon),f.y(lat)):c.moveTo(f.x(lon),f.y(lat)))
+    c.closePath()
+   }
+   c.fill('evenodd');c.stroke()
+  }
+ }
+ if(features){
+  polygons('deltas','#f2a34180','#9a541c',.65)
+  polygons('marshes','#7ec382b5','#237354',.85)
+  polygons('lakes','#2089a5cc','#0f607c',1)
+  polygons('channels','#298bacaa','#156484',.85)
+  polygons('peat','#b888dfaa','#8652aa',1)
+  polygons('finds','#ff796991','#98251d',1.7)
+ }
+ if($('routes').checked)polygons('routes','#326f8cd9','#063f5d',1.3)
+ function dot(lon,lat,r,fill,stroke){
+  const x=f.x(lon),y=f.y(lat)
+  if(x<0||x>f.w||y<0||y>f.h)return
+  c.beginPath();c.arc(x,y,r,0,7);c.fillStyle=fill;c.fill();c.strokeStyle=stroke;c.lineWidth=1.3;c.stroke()
+ }
+ if($('cores').checked)for(const [lon,lat] of extra.cores)dot(lon,lat,3,'#c8ccd4','#243b50')
+ if($('points').checked)for(const [i,row] of extra.slips.entries()){
+  const [lon,lat,id,region,t,old,recent]=row
+  const active=sample===i||age<=old&&age>=recent
+  dot(lon,lat,active?6:3.5,active?'#fff8be':'#f59851','#38302f')
+  hit.push({x:f.x(lon),y:f.y(lat),row:i})
+ }
+}
 function model(){
  const h=d.basins.map((basin,i)=>i===b&&manual!=null?manual:heightAt(basin.curve,age))
  const paths=$('paths').checked,shores=$('shores').checked,pins=$('pins').checked,features=$('features').checked
  const summary=extra?.grid&&features?cells(extra,age):null
  const levels=h.map((z,i)=>d.basins[i].name+' '+(z==null?'unassigned':fmt(z,1)+' m')).join(' · ')
- const symbol=[paths?'Modern rivers':'',shores?'Modern shores':'',features?d.feature:'',pins?'Place guide':''].filter(Boolean).join(' · ')
+ const symbol=[$('points')?.checked?'Peat samples':'',$('routes')?.checked?'Proposed routes':'',$('cores')?.checked?'Boreholes':'',paths?'Modern rivers':'',shores?'Modern shores':'',features?d.feature:'',pins?'Place guide':''].filter(Boolean).join(' · ')
  return {age,level:sea(age),terrain:true,motion:false,coast:shores,shelf:true,labels:false,grid:false,
   regional:{title:d.title,levels,manual:manual!=null,symbol,summary,h,credit:d.credit,refs:d.refs,key},
   annotate(c,f,o){
@@ -115,10 +149,11 @@ function model(){
    }
    for(const [i,layer] of water.basins.entries())waterMask(c,f,layer,h[i])
    if(shores)lines(c,f,water.shores,'#f6f5e6',1.1,[4,3])
-   if(features&&extra?.channels)seabed(c,f,extra)
+   const evidence=[]
+   if(extra?.channels)seabed(c,f,features,evidence)
    if(features&&d.traces)for(const [older,younger,points] of d.traces)if(age<=older&&age>=younger)lines(c,f,[points],'#582f52',2.2,[6,4])
    const hit=pins?sites(c,f,p):[]
-   if(c.canvas===canvas)marks=hit
+   if(c.canvas===canvas)marks=hit.concat(evidence)
    c.restore()
   }}
 }
@@ -174,6 +209,11 @@ function draw(){
  graph(lake?z:o.level)
  $('count').textContent=extra?.grid&&$('features').checked?(summary?fmt(summary.count)+' overlapping records across the region.':'Outside the site catalogue’s date range.'):''
  $('tag').textContent=lake?(z==null?'No lake level assigned':lake.name+' · '+fmt(z,1)+' m'+(manual!=null?' · manual':' · model')):'Ocean · '+val(o.level,1)+' m'
+ if(extra?.slips){
+  $('count').textContent=sample==null?'Orange dots mark dated peat. Select a dot or choose below. Grey circles are boreholes.':
+    'Peat #'+extra.slips[sample][2]+' · local '+val(extra.slips[sample][7],2)+' m at '+bp(age)
+  if(sample!=null)$('tag').textContent=$('count').textContent
+ }
  if(lake){
   const layer=water.basins[b],area=z==null?null:layer.area[Math.round(z)-lake.range[0]]
   $('height').textContent=z==null?'Unassigned':fmt(z,1)+' m'
@@ -240,6 +280,11 @@ function samples(){
  }
 }
 function sampleRows(){
+ if(extra?.slips)return extra.slips.map(([lon,lat,id,region,t,older,younger,z,plus,minus],i)=>[t,
+  '#'+id+' · '+region+' · '+bp(t),
+  fmt(older)+'–'+fmt(younger)+' BP · '+val(z,2)+' m (+'+fmt(plus,2)+' / −'+fmt(minus,2)+')',()=>{
+   sample=i;$('points').checked=true;fit([lon,lat,2.8,1.5])
+  }])
  if(extra?.dali)return extra.dali.map(r=>[r.age,r.id+' · '+bp(r.age)+(r.error?' ± '+fmt(r.error):''),fmt(r.elevation,1)+' m · '+fmt(r.area,1)+' ± '+fmt(r.areaError,1)+' km²',()=>{
   manual=r.elevation;fit(d.view)
  }])
@@ -260,7 +305,7 @@ function wire(){
  $('auto').onclick=()=>go(age)
  $('lake').onchange=e=>{stop();chooseLake(+e.target.value);fit(d.basins[b].view||d.view)}
  for(const btn of document.querySelectorAll('[data-stop]'))btn.onclick=()=>go(d.stops[btn.dataset.stop][0])
- for(const id of ['paths','pins','shores','features'])$(id).onchange=render
+ for(const el of document.querySelectorAll('.layers input'))el.onchange=render
  $('pick').onchange=()=>select(+$('pick').value)
  $('prev').onclick=()=>select((p+d.places.length-1)%d.places.length)
  $('next').onclick=()=>select((p+1)%d.places.length)
@@ -293,7 +338,8 @@ function wire(){
  canvas.onpointerup=e=>{
   if(!drag&&pointers.has(e.pointerId)){
    const hit=marks.find(({x,y,label})=>Math.hypot(x-e.offsetX,y-e.offsetY)<12||label&&Math.abs(e.offsetY-y)<13&&e.offsetX>=label[0]&&e.offsetX<=label[0]+label[1])
-   if(hit)select(hit.i)
+   if(hit?.row!=null)$('samples').children[hit.row].click()
+   else if(hit)select(hit.i)
   }
   pointers.delete(e.pointerId)
  }
