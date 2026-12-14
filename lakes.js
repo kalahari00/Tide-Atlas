@@ -1,6 +1,6 @@
 import {valley,evolve} from './divide.js'
 import {cases,message,ridgeCases,bayHistory} from './lake-cases.js?lakes=2'
-import {loadAral,photo,drawAral,drawDivide,loadBay,drawBay} from './lake-maps.js?lakes=2'
+import {loadAral,photo,drawAral,drawDivide,loadBay,drawBay} from './lake-maps.js?atlas=3'
 import {fmt,val} from './time.js'
 
 const $=id=>document.getElementById(id)
@@ -215,7 +215,7 @@ function mount(key,year){
  (isValley?'<div class="lkMarks"><button data-index="0">Start</button><button id="lkSplit"></button><button data-index="200">Year 200</button></div>':'')+
  '<p id="lkCaption"></p>'+(isValley?'':'<small id="lkSource"></small>')+
  '</div></div><details class="lkNotes"><summary>How to read this map and graph · Sources</summary>'+config.notes+'</details>'+
- '<div class="lkMore"><a href="'+(embedded?'lakes.html#'+id:'east-asia.html?view=lake')+'">'+(embedded?'Open the full lake explorer':'Explore the Sea of Japan')+'</a><a href="index.html">Return to world map</a></div>'
+ '<div class="lkMore"><a href="'+(embedded?'lakes.html#'+id:'east-asia.html?view=lake')+'">'+(embedded?'Open the full lake explorer':'Explore the Sea of Japan')+'</a><a href="index.html">Return to world map</a>'+(embedded?'':'<a href="intro.html#author">Salman Akhtar · CC BY 4.0</a><a href="sources.html">Data sources and papers</a>')+'</div>'
  if(isValley)reference=true
  settings=exp?[...root.querySelectorAll('[data-parameter]')]:null
  settings?.forEach((el,i)=>el.oninput=()=>{values[i]=+el.value;idx=0;update()})

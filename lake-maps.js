@@ -92,6 +92,7 @@ export function drawAral(canvas,data,img,s,region,reference,trace){
  matte.addColorStop(0,'#152f3d');matte.addColorStop(1,'#0b1c29')
  g.fillStyle=matte;g.fillRect(0,0,w,h)
  g.translate(x,y);g.scale(k,k)
+ g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high'
  g.drawImage(img,0,0)
  if(historic){
    g.fillStyle='#142d3b35';g.fillRect(0,0,720,720)
@@ -142,52 +143,171 @@ function dataLayer(g,nx,ny,key,build){
    cache={nx,ny,key,im:g.createImageData(nx,ny),...build()}
  return cache
 }
+function mix(a,b,t){
+ if(t<=0)return a
+ if(t>=1)return b
+ const v=1-t
+ return rgba((a&255)*v+(b&255)*t+.5,((a>>8)&255)*v+((b>>8)&255)*t+.5,((a>>16)&255)*v+((b>>16)&255)*t+.5)
+}
+// Replace the coarse blue imprint of the Caspian before resampling relief.
+// Only the separate 30″ masks define the extent of the water here.
+function ground(data,x,y){
+ x=Math.max(0,Math.min(2699,x));y=Math.max(0,Math.min(899,y))
+ const tile=x<900?data.west:x<1800?data.earth:data.east
+ const p=4*(y*900+x%900),r=tile[p],v=tile[p+1],b=tile[p+2]
+ return b>r+24&&x>=1350&&x<1710&&y>=339&&y<750?rgba(184,158,111):rgba(r,v,b)
+}
+function relief(data,x,y){
+ const i=Math.floor(x),j=Math.floor(y)
+ return mix(mix(ground(data,i,j),ground(data,i+1,j),x-i),
+            mix(ground(data,i,j+1),ground(data,i+1,j+1),x-i),y-j)
+}
+// Test each source cell first. Interpolate coverage, never the rank codes.
+function cover(mask,m,x,y,stage,edge){
+ const a=mask[m]>=stage,b=mask[m+1]>=stage,c=mask[m+1440]>=stage,d=mask[m+1441]>=stage
+ if(a===b&&b===c&&c===d)return +a
+ const v=((1-x)*a+x*b)*(1-y)+((1-x)*c+x*d)*y
+ const t=Math.max(0,Math.min(1,(v-.5)*edge+.5))
+ return t*t*(3-2*t)
+}
+// Trace the 1980 threshold once at the midpoints between cell centers.
+let referencePath
+function bayReference(mask){
+ if(referencePath)return referencePath
+ const path=new Path2D(),links=new Map(),level=256-Math.round(255*9500/18428)
+ const connect=(a,b)=>{
+  for(const [u,v] of [[a,b],[b,a]]){
+   if(!links.has(u))links.set(u,[])
+   links.get(u).push(v)
+  }
+ }
+ for(let m=0;m<mask.length-1441;m++){
+  const a=mask[m]>=level,b=mask[m+1]>=level,c=mask[m+1441]>=level,d=mask[m+1440]>=level
+  if(a===b&&a===c&&a===d||m%1440===1439)continue
+  const e=[]
+  if(a!==b)e.push(2*m)
+  if(b!==c)e.push(2*m+3)
+  if(c!==d)e.push(2*m+2880)
+  if(d!==a)e.push(2*m+1)
+  connect(e[0],e[1])
+  if(e.length===4)connect(e[2],e[3])
+ }
+ for(const start of links.keys()){
+  let k=start
+  while(k!==undefined){
+   const i=k>>1
+   path[k===start?'moveTo':'lineTo'](i%1440+((k&1) ? .5 : 1),Math.floor(i/1440)+((k&1) ? 1 : .5))
+   const row=links.get(k)
+   links.delete(k)
+   k=links.has(row[0])?row[0]:links.has(row[1])?row[1]:undefined
+  }
+  path.closePath()
+ }
+ referencePath=path
+ return path
+}
+// Show the base map immediately. Refine only the latest still-visible bay
+// after the optional local hill shading arrives, even during playback.
+let shade,shadeTask
+function refineBay(layer,canvas,data,s,reference){
+ if(shade)return
+ shadeTask??=import('./detail.js').then(async ({detailKeys,loadDetail,hill})=>{
+   await loadDetail(detailKeys(51.3,42.8,55.7,39.7))
+   return hill
+ }).catch(()=>()=>0)
+ const request=layer.request={}
+ shadeTask.then(hill=>{
+   shade=hill
+   if(cache===layer&&layer.request===request&&canvas.isConnected&&canvas.clientWidth&&canvas.clientHeight)
+    drawBay(canvas,data,s,true,reference)
+ })
+}
 export function drawBay(canvas,data,s,near,reference){
- const {g,w,h,nx,ny}=setup(canvas,1.65)
+ const {g,w,h,nx,ny}=setup(canvas)
  // Local equirectangular view. Images are georeferenced by outer pixel edges.
  const [lon,lat,spanX,spanY]=near?[53.48,41.25,4.3,2.95]:[51.1,42.05,10.5,13.9]
  const cos=Math.cos(lat*Math.PI/180),sy=Math.min(h/spanY,w/(spanX*cos)),sx=sy*cos
  const X=v=>w/2+(v-lon)*sx,Y=v=>h/2+(lat-v)*sy
- const stage=128,lag=256-Math.round(255*s.share)
+ const lag=256-Math.round(255*s.share)
+ const edge=Math.max(1,Math.min(5,sx*nx/w/120))
  const cacheKey=['bay',near,w,h].join(':')
- const {im,land,depth,base,mask,wet,pale}=dataLayer(g,nx,ny,cacheKey,()=>{
-   const count=nx*ny,land=new Uint32Array(count),depth=new Uint32Array(count),base=new Uint8Array(count),mask=new Uint8Array(count),wet=new Uint8Array(count),pale=new Uint32Array(count)
-   const L=new Float32Array(nx)
-   for(let i=0;i<nx;i++)L[i]=lon+((i+.5)/nx-.5)*w/sx
+ const layer=dataLayer(g,nx,ny,cacheKey,()=>{
+   const dry=new Uint32Array(nx*ny),flood=new Uint32Array(nx*ny),extent=new Uint8ClampedArray(nx*ny)
+   const U=new Float64Array(nx),V=new Float64Array(ny),groundAlpha=near?new Uint8ClampedArray(nx*ny):null
+   const radius=Math.min(31,Math.round(31*120/sy*h/ny))
+   const steps=[1,3,7,15].map(k=>Math.max(1,Math.round(radius*k*.1)))
+   let left=nx,right=0,top=ny,bottom=0
+   for(let i=0;i<nx;i++)U[i]=(lon+((i+.5)/nx-.5)*w/sx-45)*120-.5
    for(let j=0;j<ny;j++){
-    const phi=lat-( (j+.5)/ny-.5)*h/sy
+    const phi=lat-((j+.5)/ny-.5)*h/sy
+    const v=V[j]=(49-phi)*120-.5,y=Math.floor(v)
     for(let i=0;i<nx;i++){
-      const k=j*nx+i,x=Math.floor((L[i]-45)*120),y=Math.floor((49-phi)*120)
-      const m=x>=0&&x<1440&&y>=0&&y<1680?y*1440+x:-1
-      const tile=L[i]>=60?data.east:L[i]<30?data.west:data.earth
-      const p=4*(Math.min(899,Math.max(0,Math.floor((60-phi)*30)))*900+Math.floor((L[i]%30)*30))
-      let r=tile[p],v=tile[p+1],b=tile[p+2]
-      const a=mask[k]=data.main[m]||0,t=wet[k]=data.lagoon[m]||0
-      const light=5*Math.sin(i*12.548+j*8.23)+3*Math.sin(i*.71-j*1.31)+3*Math.sin(i*.32+j*.23)
-      if(b>r+24&&L[i]>45&&L[i]<57&&phi>35&&phi<48.7){
-        r=184+light;v=158+light;b=111+light
+      const k=j*nx+i,u=U[i],x=Math.floor(u),m=y*1440+x
+      const longitude=45+(u+.5)/120
+      const c=relief(data,longitude*30-.5,(60-phi)*30-.5)
+      let color=rgba((c&255)*.86+6,((c>>8)&255)*.87+10,((c>>16)&255)*.83+13)
+      if(near)groundAlpha[k]=255
+      if(x>=0&&x<1439&&y>=0&&y<1679){
+       const main=cover(data.main,m,u-x,v-y,128,edge)
+       const bay=cover(data.lagoon,m,u-x,v-y,1,edge)
+       if(near)groundAlpha[k]=255*(1-bay)*(1-main)
+       const light=main||bay?4*random[k&65535]+3*noise(u*.3,v*.3):0
+       if(main){
+        let rim=0
+        for(const e of steps)rim+=4-cover(data.main,m-e,u-x,v-y,1,edge)-cover(data.main,m+e,u-x,v-y,1,edge)
+          -cover(data.main,m-e*1440,u-x,v-y,1,edge)-cover(data.main,m+e*1440,u-x,v-y,1,edge)
+        color=mix(color,water(73+Math.min(115,Math.max(-34,(phi-40)*16))+rim*9+light*.55),main)
+       }
+       if(bay){
+        extent[k]=255*bay
+        flood[k]=mix(color,rgba(46+light,147+light,151+light),bay)
+        color=mix(color,rgba(218+light,193+light,149+light),bay)
+        left=Math.min(left,i);right=Math.max(right,i);top=Math.min(top,j);bottom=Math.max(bottom,j)
+       }
       }
-      land[k]=rgba(r*.86+6,v*.87+10,b*.83+13)
-      pale[k]=rgba(218+light,193+light,149+light)
-      if(a||t){
-       const d=Math.min(31,Math.round(31*120/sy*h/ny))
-       const edge=([1,3,7,15].reduce((sum,k)=>{
-          const e=Math.max(1,Math.round(d*k*.1))
-          return sum+[e,-e,1440*e,-1440*e].filter(z=>!data.main[m+z]).length
-       },0))
-       depth[k]=t?rgba(46+light,147+light,151+light):water(73+Math.min(115,Math.max(-34,(phi-40)*16))+edge*9+light*.55)
-       base[k]=+(t>=256-Math.round(255*9500/18428))
-      }
+      dry[k]=color
     }
    }
-   return {land,depth,base,mask,wet,pale}
+   return {dry,flood,extent,U,V,left,right,top,bottom,groundAlpha}
  })
+ const {im,dry,flood,extent,U,V,left,right,top,bottom,groundAlpha}=layer
+ // Apply fine relief once, only to the land fraction. Reuse the already
+ // classified coastline, flooded bay and salt flats while scrubbing.
+ if(near&&shade&&!layer.refined){
+   const base=new Uint8ClampedArray(dry.buffer),wet=new Uint8ClampedArray(flood.buffer)
+   for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){
+     const k=j*nx+i
+     if(!groundAlpha[k])continue
+     const light=shade(225*60+(U[i]+.5)/2,41*60+(V[j]+.5)/2)*groundAlpha[k]/255
+     for(let p=k*4;p<k*4+3;p++){
+       base[p]+=light
+       if(extent[k])wet[p]+=light
+     }
+   }
+   layer.refined=true
+ }
  const pixels=new Uint32Array(im.data.buffer)
- for(let k=0;k<pixels.length;k++){
-    pixels[k]=wet[k]?(wet[k]>=lag?depth[k]:pale[k]):mask[k]>=stage?depth[k]:land[k]
-    if(reference&&base[k]&&(!base[k-1]||!base[k+1]||!base[k-nx]||!base[k+nx])&&k%8<5&&k>nx&&k<pixels.length-nx&&k%nx>0&&k%nx<nx-1)pixels[k]=0xfffef7ff
+ pixels.set(dry)
+ for(let j=top;j<=bottom;j++){
+  const v=V[j],y=Math.floor(v)
+  for(let i=left;i<=right;i++){
+   const k=j*nx+i
+   if(!extent[k])continue
+   const u=U[i],x=Math.floor(u),wet=cover(data.lagoon,y*1440+x,u-x,v-y,lag,edge)
+   pixels[k]=mix(dry[k],flood[k],wet*255/extent[k])
+  }
  }
  g.putImageData(im,0,0)
+ if(reference){
+   g.save()
+   g.translate(X(45),Y(49));g.scale(sx/120,sy/120)
+   const unit=120/Math.sqrt(sx*sy)
+   g.setLineDash([4*unit,3*unit]);g.lineJoin='round'
+   g.strokeStyle='#061f2977';g.lineWidth=2.4*unit;g.stroke(bayReference(data.lagoon))
+   g.strokeStyle='#fff7fe';g.lineWidth=1.15*unit;g.stroke(referencePath)
+   g.restore()
+ }
+ if(near)refineBay(layer,canvas,data,s,reference)
  const text=(x,y,t,size=14,isWater=false)=>{if(X(x)>24&&X(x)<w-24&&Y(y)>13&&Y(y)<h-16)title(g,X(x),Y(y),t,size,isWater)}
  if(near){
     text(52.24,41.91,'Caspian|Sea',16,true);text(53.75,41.41,'Kara-Bogaz-Gol',w<380?14:17,true)

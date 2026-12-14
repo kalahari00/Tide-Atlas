@@ -2,6 +2,14 @@
 
 Explore world coastlines and exposed continental shelves over the last 330,000 years. The [introduction](https://kalahari00.github.io/Tide-Atlas/intro.html) has a movable comparison of the Sunda Shelf then and now. [Open the explorer](https://kalahari00.github.io/Tide-Atlas/).
 
+## Author and reuse
+
+Salman Akhtar built Tide Atlas to make it easier to generate maps for research. [Author, ORCID and contact](https://kalahari00.github.io/Tide-Atlas/intro.html#author) · [Data sources and papers](https://kalahari00.github.io/Tide-Atlas/sources.html)
+
+Original Tide Atlas cartography and text are available under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). For a figure, include the following credit, identify any changes and retain the relevant third-party credits. Datasets, third-party imagery, fonts and cited works keep their respective terms.
+
+> Tide Atlas © Salman Akhtar · https://kalahari00.github.io/Tide-Atlas/ · CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+
 ## Views
 
 - [Eight stages of Sundaland](https://kalahari00.github.io/Tide-Atlas/?region=sunda)
@@ -11,6 +19,16 @@ Explore world coastlines and exposed continental shelves over the last 330,000 y
 - Persian Gulf [eastern](https://kalahari00.github.io/Tide-Atlas/?event=gulf) and [central](https://kalahari00.github.io/Tide-Atlas/?event=central) basins
 
 Use the linear time graph to follow the global sea-level record or set sea level directly to find matching dates. Use the speed menu to switch direction. The map supports zoom, drag, touch, keyboard controls, point inspection and PNG export.
+
+## Black Sea and Persian Gulf
+
+[Compare the published reconstructions](https://kalahari00.github.io/Tide-Atlas/gateways.html) or try the [higher Bosporus barrier](https://kalahari00.github.io/Tide-Atlas/gateways.html?scenario=barrier) and the [Hormuz experiment](https://kalahari00.github.io/Tide-Atlas/gateways.html?scenario=gulf). Compare maps on a common calendar timeline. A dated shell signal, a shoreline change and the onset of inflow are distinct events. See [the evidence](https://kalahari00.github.io/Tide-Atlas/sources.html#black-sea).
+
+The comparison uses a separate level for the lake. The experiments approximate the outside water level with the global curve, then lower a hypothetical barrier and raise the basin water over a user-selected duration. They do not simulate hydraulic flow or determine whether a barrier existed. Run `python build-gateways.py` to rebuild the connected lake and Gulf masks from the atlas depth tiles. The mouth cuts are modeling choices.
+
+## Zoom detail
+
+The renderer classifies water and land before smoothing displayed edges. The unsimplified Natural Earth 1:10m coastline loads below a 25° view. For selected regions below 15°, up to 45 available GEBCO 2025 hillshade tiles at 15 arc seconds can add relief, with only nearby tiles loaded. They never control flooding or the point readout. See [build-detail.py](build-detail.py) and [build-shore.py](build-shore.py) for inputs and reproduction.
 
 ## East Asia and closed basins
 
@@ -45,7 +63,7 @@ Source: EC JRC/Google. The Caspian and bay layers use [Global Surface Water v1.5
 
 Serve the repository root over HTTP, for example with `python -m http.server 8000`, and open the local server in a browser. No build, API key, or remote map provider is required. All assets are local. The site is configured for GitHub Pages at the root of main.
 
-With Node.js 24 or later, run `node tests/lakes.mjs` to check the water balance, example outcomes and dated image coverage.
+With Node.js 24 or later, run `node tests/gateways.mjs` to check reconnection scenarios, barrier settings and terrain detail. Run `node tests/lakes.mjs` to check the water balance, example outcomes and dated image coverage.
 
 ## What is modeled
 

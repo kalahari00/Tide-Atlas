@@ -1,7 +1,7 @@
-import {init,paint,focus,frame,clamp,rad,json,shift} from './terrain.js'
+import {init,paint,focus,frame,clamp,rad,json,shift} from './terrain.js?atlas=3'
 import {simulate,gates,openCount} from './lake-model.js'
 import {startSeries,sea,fmt,val,plot,matches} from './time.js'
-import {openExport} from './print.js'
+import {openExport} from './print.js?atlas=3'
 import {setupPapers} from './paper-settings.js?aral=1'
 import {tributaries} from './japan-rivers.js'
 const $=id=>document.getElementById(id),vp=$('viewport'),map=$('map'),cursor=$('cursor'),graph=$('graph')
@@ -59,7 +59,7 @@ function draw(){
  if(!f.w||!f.h)return
  const ratio=(playing||lowRes)?Math.min(1.25,1030/f.w):Math.min(2,Math.max(1.5,devicePixelRatio),Math.sqrt(3400000/(f.w*f.h)))
  paint(map,f,o,ratio)
- if(!lowRes)focus(f)
+ if(!lowRes||f.span<32)focus(f)
  $('retreat').hidden=!budget||s.level>=-136
  $('waterKey').hidden=gateCount>0;$('modern').hidden=!layers.coast
  $('markers').hidden=!layers.pins

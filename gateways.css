@@ -1,0 +1,70 @@
+.gatePage{overflow:auto;line-height:1.52;--violet:#c1abff;--line:#28424f}
+.gatePage main{height:auto;width:min(95%,1460px);margin:auto;background:none}
+.gatePage header{padding:0 max(2.5%,(100% - 1460px)/2)}
+.gatePage .intro{display:inline-flex}
+.topline,nav,.controls,.mapKey,.chartKey,.points,#presets,.gatePage footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.topline{justify-content:space-between;padding:24px 0 20px}
+.eyebrow{font-size:12px;font-weight:600;color:var(--gold);text-transform:uppercase;letter-spacing:1.75px}
+.gatePage h1,.gatePage h2{font:500 clamp(30px,3vw,44px)/1.12 Source,Georgia,serif;letter-spacing:-1px;margin:4px 0 0}
+.gatePage h2{font-size:25px;margin:18px 0 12px;letter-spacing:-.55px}
+.gatePage p{font-size:15px;color:#c6d9e0;margin:12px 0;line-height:1.6}
+.gatePage main a{color:var(--aqua);text-underline-offset:4px}
+.gatePage nav,#focus{gap:3px;border:1px solid var(--line);padding:3px;border-radius:11px;background:#0a1d2bef}
+.gatePage button[aria-pressed=true]{background:#224253;color:#fcda94}
+.board{display:grid;grid-template-columns:minmax(0,1fr) clamp(336px,30%,417px);align-items:start;gap:18px}
+.board>*,.gatePage details{border:1px solid var(--line);border-radius:16px;background:#0e2534;min-width:0;overflow:hidden}
+.gatePage #viewport{position:relative;inset:auto;height:clamp(320px,47vh,610px);background:#0a2639}
+.gatePage #map{width:100%;height:100%}
+#focus{position:absolute;left:12px;top:12px;display:flex}
+#focus button,.controls button{font-size:14px;padding:8px 12px}
+#phase{position:absolute;left:12px;bottom:12px;max-width:92%;color:white;background:#051d2adb;font-size:14px;font-weight:500;padding:6px 12px;border-radius:7px;pointer-events:none}
+.gatePage .mapControls{top:12px;right:12px}
+.gatePage .mapControls button{font-size:22px}
+.mapKey,.chartKey{gap:6px 18px;padding:10px 17px;color:#c4dce5;font-size:13px}
+.mapKey label{display:flex;align-items:center;gap:5px;margin-left:auto}
+.mapKey b,.chartKey span:not(:last-child):before{content:'';display:inline-block;width:12px;height:10px;margin-right:6px;border-radius:2px;background:#e5b367}
+#lkKey b{background:#36a39e}.mapKey span:nth-child(3) b{background:#3481a6}
+.chartKey{padding:5px 16px 14px}
+.chartKey span:not(:last-child):before{width:16px;height:3px;background:var(--aqua);vertical-align:middle}
+.chartKey #localKey:before{background:var(--violet)}.chartKey #crestKey:before{height:0;border-top:2px dashed var(--gold);background:none}.chartKey span:last-child{margin-left:auto}
+.controls{border-top:1px solid var(--line);margin:0 15px;padding:12px 0 0;gap:6px}
+.controls #play{width:74px;height:39px;border-radius:9px;font-size:15px}
+#year{margin-left:7px;font:500 24px/1.2 Source,Georgia,serif;font-variant-numeric:tabular-nums}
+.chartBox{position:relative;margin:0 8px}
+#plot{display:block;width:100%;height:150px}#clock{position:absolute;inset:0 auto 0 0;opacity:0;height:100%;margin:0;cursor:ew-resize;touch-action:none;background:none;appearance:none}
+#clock::-webkit-slider-thumb{appearance:none;width:1px;height:100px}
+#clock::-moz-range-thumb{width:1px;height:100px}
+.chartBox:focus-within{outline:2px solid var(--gold)}
+.gatePage aside{padding:20px 22px}
+.gatePage select{font-size:15px;margin-top:7px;padding-block:12px}
+.points,#presets{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.points button,#presets button,.actions button:not(.gold){border:1px solid #45616d;color:#d2e6eb}
+.points button{display:block;text-align:left;white-space:normal;font-size:13px;padding:7px 11px;line-height:1.35}
+.points strong{display:block;font-size:16px;color:var(--aqua)}
+.gatePage fieldset{border:0;padding:0;margin:0}
+#presets button{font-size:13px;padding:9px 5px;white-space:normal}
+#experiments label,#experiments legend{display:block;color:#d9e7eb;font-size:14px;margin-top:12px}
+#experiments legend{margin-bottom:6px}
+#experiments output{color:var(--gold);float:right;font-weight:600}
+#experiments input{width:100%;height:24px;margin:0}
+.gatePage input{accent-color:var(--aqua)}
+#testNote{color:var(--gold);font-size:14px}
+.gatePage .actions{padding:0;gap:7px;margin-top:15px}
+.evidence{display:grid;grid-template-columns:1fr 1fr;gap:7%;padding:20px 2% 32px}
+.gatePage details{padding:16px 22px}.gatePage summary{color:var(--aqua);cursor:pointer}
+.gatePage footer{margin-top:36px;border-top:1px solid var(--line);padding:24px 0 50px;font-size:15px;gap:10px 24px}
+@media(max-width:940px){
+ .board{grid-template-columns:minmax(0,1fr) 304px;gap:12px}.gatePage aside{padding:16px}.topline{padding-top:18px}.controls{gap:4px}.controls button{padding:8px}.mapKey,.chartKey{gap:8px 13px}
+}
+@media(max-width:790px){
+ .board,.evidence{grid-template-columns:1fr;gap:12px}.gatePage main{width:min(94%,680px)}
+ .topline{padding:15px 0;gap:12px}.gatePage nav{flex:auto}.gatePage nav button{flex:1;padding:7px}
+ .gatePage #viewport{height:clamp(255px,38vh,440px)}
+ .mapKey,.chartKey{font-size:12px;padding:8px 11px;gap:6px 10px}.mapKey label{margin-left:0}
+ .controls{margin:0 9px}.controls button{font-size:12px;padding:7px 5px}.controls #play{width:55px;height:34px;font-size:14px}
+ #year{font-size:19px;margin-left:3px}#plot{height:125px}.gatePage aside{padding:18px}
+ .gatePage .brand{font-size:21px}.gatePage .intro{font-size:13px;padding:7px}.gatePage header{gap:2px}
+ #save{font-size:13px;padding:9px}.gatePage .brand img{width:27px;height:27px}.gatePage h1{font-size:clamp(24px,6.6vw,34px)}
+ .gatePage p{font-size:14px}#phase{font-size:12px}.evidence{padding-top:6px}
+}
+@media(max-width:380px){.gatePage .brand img{display:none}#year{font-size:16px}.controls{margin:0 4px}.chartKey span:last-child{flex-basis:100%}}

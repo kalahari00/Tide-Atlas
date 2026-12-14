@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#081923">
 <title>Introducing Tide Atlas · Changing coastlines through time</title>
+<meta name="author" content="Salman Akhtar">
 <meta name="description" content="Compare the Sunda Shelf today and at the last glacial maximum, then explore rising seas, land bridges and the flooding of the Persian Gulf over three glacial cycles.">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/source-serif-4-500.woff2" as="font" type="font/woff2" crossorigin>
@@ -21,7 +22,7 @@ body,h1,h2,h3,p,figure{margin:0}
 body{background:radial-gradient(ellipse at 85% 15%,#103446 0,transparent 38%)}
 a{color:inherit;text-decoration:none}
 a:hover{color:var(--gold)}
-a:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:5px}
+a:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:5px}
 svg{display:block}
 .wrap{width:min(91%,1320px);margin:auto}
 nav,.brand,nav div,.button,.together,.credit,footer,.jump,.legend{display:flex;align-items:center}
@@ -80,6 +81,24 @@ p{font-size:1.06rem;color:var(--mute);line-height:1.65;max-width:64ch}
 .notes{padding:2.4rem 0 3rem;border-top:1px solid var(--line);display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(36px,5vw,86px)}
 .notes p{font-size:.94rem}
 .notes strong{color:var(--cream);font-weight:600}
+#author{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(36px,5vw,86px);border-top:1px solid var(--line);padding:clamp(2.5rem,5vw,4.5rem) 0}
+#author>div{min-width:0}
+#author h2{font-size:clamp(2rem,3vw,2.75rem)}
+#author .eyebrow{margin-bottom:.9rem}
+#author p{font-size:1rem;margin-top:1rem}
+#author .role{margin-top:.4rem;color:var(--aqua)}
+#author a{color:var(--cream);text-decoration:underline;text-underline-offset:4px;text-decoration-color:#78919c}
+#author a:hover{color:var(--gold)}
+.profiles{display:flex;gap:6px 18px;flex-wrap:wrap;margin-top:1.15rem;font-size:.94rem;line-height:1.9}
+div.profiles a:first-child{flex-basis:100%}
+.citation{border-left:3px solid var(--gold);background:#102b39;padding:.85rem 1rem;border-radius:0 8px 8px 0;margin-top:1.25rem}
+#author #creditLine{margin:0;color:var(--cream);font-size:.94rem;overflow-wrap:anywhere;user-select:all}
+#creditLine span{display:block}
+#creditLine span+span{margin-top:.3rem}
+.copyRow{display:flex;align-items:center;gap:.75rem;margin-top:.85rem;font-size:.9rem;color:var(--aqua)}
+#copyCredit{flex:none;display:inline-flex;align-items:center;gap:7px;padding:.65rem .85rem;min-height:44px;font:600 .93rem DM,Arial,sans-serif;border:1px solid #6995a1;border-radius:7px;color:var(--cream);background:transparent;cursor:pointer}
+#copyCredit:hover{background:#194153;border-color:var(--aqua)}
+#copyCredit[hidden]{display:none}
 footer{padding:1.8rem 0 2rem;border-top:1px solid var(--line);gap:1.3rem;flex-wrap:wrap}
 footer .brand{font-size:1.45rem}
 footer .brand img{width:30px;height:30px}
@@ -106,6 +125,7 @@ nav{height:68px}
 .interlude p{grid-column:2;margin:0}
 .interlude svg{margin:0}
 .notes{grid-template-columns:1fr;gap:18px}
+#author{grid-template-columns:1fr;gap:2.25rem}
 .credit{font-size:.88rem}
 }
 @media(max-width:560px){
@@ -230,14 +250,62 @@ footer .together{flex-wrap:wrap;row-gap:14px}footer{gap:22px;flex-wrap:wrap}</st
 </section>
 <div class="notes">
 <p><strong>How fast did it flood?</strong> A sudden change on the map marks the moment a path opens. The atlas does not calculate the speed of water flowing through that path or how long the basin took to fill.</p>
-<p><strong>How do the dates compare?</strong> <a href="https://doi.org/10.1016/0012-821X(96)00069-6">Kurt Lambeck’s regional reconstruction</a> places a narrow opening at Hormuz by about 14,000 years ago and marine entry into the central basin around 12,500 years ago. Local land motion and changing sediments can shift these estimates.</p>
+<p><strong>How do the dates compare?</strong> <a href="https://doi.org/10.1016/0012-821X(96)00069-6">Kurt Lambeck’s regional reconstruction</a> places an opening at Hormuz near 14,000 radiocarbon years BP and marine entry into the central basin near 12,500 radiocarbon years BP. Those ages need calibration before comparison with the atlas timeline in calendar years.</p>
 </div>
+<section class="notes" aria-labelledby="bosporusTitle">
+<div><div class="eyebrow">The Bosporus</div><h2 id="bosporusTitle">How high was the barrier at the Black Sea?</h2></div>
+<div><p>The Persian Gulf began flooding first. At the Bosporus, evidence of outward flow, marine inflow and a change in lake life points to different moments in the story. How much land disappeared depends on how low the lake stood before seawater arrived.</p><p>Compare the published interpretations, then try the <a href="gateways.html?scenario=barrier">higher barrier experiment</a> to see how a raised sill changes the timing of a breach.</p>
+<a class="jump" href="gateways.html">Explore the Black Sea</a> &nbsp; <a class="jump" href="gateways.html?scenario=gulf">Test a barrier at Hormuz</a></div>
+</section>
+<section id="author" aria-labelledby="authorName">
+<div>
+<div class="eyebrow">About the author</div>
+<h2 id="authorName">Salman Akhtar</h2>
+<p class="role">Independent researcher</p>
+<p>I built Tide Atlas to make it easier to create maps for research. You can choose a date or sea level, compare coastlines and export a map for a paper, book or presentation.</p>
+<p>My work on the Conformal Emergent Reality Model (CERM) explores the relationships between geometry, time and matter.</p>
+<p class="profiles"><a href="mailto:kalahari00@gmail.com">kalahari00@gmail.com</a><a rel="me" href="https://kalahari00.github.io/Conformal-Emergent-Reality-Model-CERM/">CERM research homepage</a></p>
+<div class="profiles" role="group" aria-label="Research profiles">
+<a href="https://orcid.org/0009-0000-8105-9597" rel="me">ORCID 0009-0000-8105-9597</a>
+<a href="https://scholar.google.com/citations?user=90R6n4YAAAAJ">Google Scholar</a>
+<a href="https://independent.academia.edu/SalmanAkhtar61">Academia.edu</a>
+<a href="https://www.wikidata.org/wiki/Q142293532">Wikidata</a>
+<a href="https://scholia.toolforge.org/author/Q142293532">Scholia</a>
+</div>
+</div>
+<div>
+<div class="eyebrow">Research and publication</div>
+<h2>How to credit a map</h2>
+<p>You can share and adapt the original Tide Atlas maps and text under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">Creative Commons Attribution 4.0 International</a>. Include the credit below and describe any changes you make.</p>
+<div class="citation">
+<p id="creditLine"><span>Tide Atlas © Salman Akhtar · https://kalahari00.github.io/Tide-Atlas/</span><span>CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/</span></p>
+<div class="copyRow"><button id="copyCredit" type="button" hidden><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2"/></svg>Copy credit</button><span id="copyStatus" role="status"></span></div>
+</div>
+<p>Keep the source credits with your map. Third-party data and images retain their own terms. See <a href="sources.html">Data sources and papers</a>.</p>
+</div>
+</section>
 </main>
 <footer><a class="brand" href="index.html"><img src="logo.svg" alt="">Tide Atlas</a>
-<div class="together"><a href="index.html?region=sunda">Sundaland</a><a href="index.html?region=china">East China Sea</a><a href="index.html?region=indus">Indus delta</a><a href="index.html?region=hanish">Red Sea</a><a href="index.html?region=beringia">Beringia</a><a href="index.html?info=1">Sources</a></div></footer>
+<div class="together"><a href="index.html?region=sunda">Sundaland</a><a href="index.html?region=china">East China Sea</a><a href="index.html?region=indus">Indus delta</a><a href="index.html?region=hanish">Red Sea</a><a href="index.html?region=beringia">Beringia</a><a href="sources.html">Data sources and papers</a></div></footer>
 </div>
 <script>
 const byId=id=>document.getElementById(id)
+const copyCredit=byId('copyCredit')
+copyCredit.hidden=false
+copyCredit.addEventListener('click',async()=>{
+ const line=byId('creditLine'),status=byId('copyStatus')
+ status.textContent=''
+ try{
+  await navigator.clipboard.writeText(Array.from(line.children,part=>part.textContent).join(' · '))
+  status.textContent='Credit copied.'
+ }catch{
+  const range=document.createRange(),selection=window.getSelection()
+  range.selectNodeContents(line)
+  selection.removeAllRanges()
+  selection.addRange(range)
+  status.textContent='Use Copy to copy the selected credit.'
+ }
+})
 function compare(){
  const cut=Number(byId('compare').value)
  byId('slide').style.setProperty('--cut',cut+'%')

@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0a1a26">
 <title>Tide Atlas • Ice Age coastline explorer</title>
 <meta name="description" content="Travel through 330,000 years of changing seas. Explore former shorelines, compare them with today's coast and replay the flooding of the Persian Gulf.">
-<link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css">
+<link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css?atlas=3">
 <link rel="preload" href="maps/earth.webp" as="image"><link rel="preload" href="maps/earthd.webp" as="image">
 </head>
 <body>
@@ -60,10 +60,11 @@
 <input type="range" aria-label="Time from past to present" id="time" min="0" max="330000" step="1" value="309000">
 <div id="tip" hidden></div></div>
 </section>
+<footer class="mapByline"><a href="intro.html#author">© Salman Akhtar</a><span>·</span><a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a><span>·</span><a href="sources.html">Data sources and papers</a></footer>
 </main>
 <div id="pop" class="glass" hidden></div>
 <dialog id="modal"><div id="dialogBody"></div></dialog>
 <div id="toast" hidden role="status"></div>
-<script type="module" src="app.js?lakes=2"></script>
+<script type="module" src="app.js?atlas=3"></script>
 </body>
 </html>

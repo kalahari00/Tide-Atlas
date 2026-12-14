@@ -1,3 +1,5 @@
+import {detailKeys,loadDetail,hasDetail,hill} from './detail.js'
+import {closeCoast} from './shore.js'
 import {drawRivers} from './rivers.js'
 // Tide Atlas. 1 arc minute marine access thresholds, with a 6' overview.
 export const rad=Math.PI/180, clamp=(n,a,b)=>Math.min(b,Math.max(a,n)), wrap=x=>x-360*Math.floor((x+180)/360)
@@ -51,14 +53,29 @@ export function frame(view,w,h){
  const lon=px=>wrap(view.lon+(px-cx)/sx),lat=py=>view.lat+(cy-py)/sy
  return {x,y,lat,lon,sx,sy,cx,cy,w,h,span:view.span}
 }
+let shore,shoreJob
+function shadedRegion(f){
+ const left=f.lon(0)
+ return f.span>=15?[]:detailKeys(left-.45,f.lat(0)+.45,left+f.span+.45,f.lat(f.h)-.45)
+}
 export async function focus(f,wait=false){
+ if(f.span>107)return
+ const jobs=[loadRegional(f,wait)]
+ if(f.span<25){
+  if(!shoreJob)shoreJob=closeCoast().then(data=>{shore=data;refresh()}).catch(()=>{})
+  jobs.push(shoreJob)
+ }
+ if(f.span<15)jobs.push(loadDetail(shadedRegion(f),refresh))
+ await Promise.all(jobs)
+}
+async function loadRegional(f,wait){
  if(f.span>107)return
  const keys=[],margin=.65
  for(let y=Math.max(0,Math.floor((90-f.lat(0)-margin)/30));y<=Math.min(5,Math.floor((90-f.lat(f.h)+margin)/30));y++){
   for(let x=Math.floor((180+f.lon(0)-margin)/30);x<=Math.floor((180+f.lon(0)+f.span+margin)/30);x++)keys.push(y*12+(x+12)%12)
  }
  if(keys.length>16)return
- const need=keys.some(k=>!cache[k])
+ const need=keys.some(k=>!cache[k]&&(wait||!inflight.has(k)))
  if(!need)return
  try{await Promise.all(keys.map(want));refresh()}catch(e){if(wait)throw e;errorNotice('Regional detail unavailable. Showing the world grid.')}
 }
@@ -96,17 +113,149 @@ function offsets(f,w,h,dpr){
  }
  fieldKey=key;field={dx,dy,n};return field
 }
+// Classify the original cell BEFORE interpolation. The upper byte holds
+// a surface ID until the very last step. We never filter encoded elevations,
+// sill values, lake sentinel codes, or the closed-basin mask.
+function classify(d,c,ix,iy,opt,lim){
+ const {level,shelf,gray,terrain,lakeGrid}=opt,independent=Number.isFinite(opt.lakeHeight)
+ const z=d&255,sill=d>>8,lake=z===233,gate=opt.gate
+ let water=lim>=sill,basin=0,localWet=false
+ if(gate&&ix>=gate.x&&ix<gate.x+gate.width&&iy>=gate.y&&iy<gate.y+480){
+   basin=gate.depth[(iy-gate.y)*gate.width+ix-gate.x]
+   if(basin){
+    localWet=gate.local!=null&&gate.local>=-basin
+    water=gate.marine&&localWet
+    lim=gate.local==null?0:181+gate.local
+   }
+ }
+ let r=c&255,green=(c>>8)&255,blue=(c>>16)&255
+ // Keep land colors out of the turquoise sea and prevent blue halos on
+ // magnified peninsulas where an RGB cell straddles the modern shoreline.
+ if(terrain&&opt.closeColor&&!lake){
+  if(z>181&&blue>r+12){r=green+19;blue=green-20}
+  if(z<181&&water&&blue<r+22){r=53;green=133;blue=151}
+ }
+ if(!terrain){
+  if(water||lake){r=22;green=59;blue=82}
+  else{r=143;green=156;blue=126}
+ }
+ // Closed Japan Sea. Use the connected basin mask, not a hand-drawn polygon.
+ // The main atlas can detect the same deep basin from the marine spill code.
+ const inside=ix>=18420&&ix<19320&&iy>=2340&&iy<3360
+ const code=inside&&lakeGrid?lakeGrid[(iy-2340)*900+ix-18420]:0
+ const pocket=inside&&sill===46&&z<=lim&&lim<46
+ const black=ix>=12360&&ix<13380&&iy>=2520&&iy<3000&&sill===146&&z<=lim&&lim<146
+ const inland=basin?localWet&&!water:black?true:independent?code>0&&code>=-135-opt.lakeHeight:
+    level< -135&&(lakeGrid?code>0&&code>=-135-level:pocket)
+ const retreat=independent&&code>0&&!inland
+ if(inland){
+   const detail=(green-72)*.48
+   r=37+detail*.55;green=170+detail;blue=167+detail*.84
+ }else if(retreat){
+   r=193;green=113;blue=65
+ }else if(!lake&&!water&&z<181){
+  const isolated=lim>=z
+  if(!basin&&isolated&&z===0){r=49;green=157;blue=164;}
+  else if(shelf){
+   const light=.5*(green-115)+(z-115)*.12
+   r=Math.min(255,231+light*.5);green=176+light*.72;blue=89+light*.74
+   if(isolated){r-=36;green-=22;blue+=12}
+  }else{r=145+green*.22;green=117+green*.25;blue=90}
+ }else if(water&&z>181){r=68;green=181;blue=193}
+ else if(water&&z>0&&lim-z<35){r+=13;green+=16;blue+=13}
+ if(gray){
+  const t=inland?194:retreat?146:water?232:lake?202:z<181?169:Math.min(143,40+.42*green)
+  r=t;green=t;blue=t
+ }
+ const tag=inland||(!basin&&!lake&&!water&&z===0&&lim>=z)?6:retreat?7:lake?5:water?(z>181?4:1):z<181?(lim>=z?3:2):0
+ return (tag<<24)|(blue<<16)|(green<<8)|r
+}
+
+// At high zoom each 2′ color cell spans four 1′ cells. Reconstruct color
+// from neighboring centers across tile edges, including the date line.
+function rgbAt(x,y){
+ x=(x+10800)%10800;y=clamp(y,0,5399)
+ const t=cache[((y/900)|0)*12+((x/900)|0)]
+ return t?t.color[(y%900)*900+x%900]:base.color[((y/3)|0)*3600+((x/3)|0)]
+}
+function reliefColor(x,y,t){
+ const i=x>>1,j=y>>1,di=x&1?1:-1,dj=y&1?1:-1
+ const a=t.color[(j%900)*900+i%900],b=rgbAt(i+di,j),c=rgbAt(i,j+dj),d=rgbAt(i+di,j+dj)
+ // Bilinear weights 9:3:3:1. Red/blue fit into independent 16-bit lanes.
+ return ((((a&0xff00ff)*9+((b&0xff00ff)+(c&0xff00ff))*3+(d&0xff00ff))>>>4)&0xff00ff)|
+        ((((a&0xff00)*9+((b&0xff00)+(c&0xff00))*3+(d&0xff00))>>>4)&0xff00)
+}
+function classifiedWindow(x0,y0,sx,sy,w,h,opt,lim,offset,age){
+ let mx=0,my=0
+ if(age){
+  for(let i=0;i<offset.dx.length;i++){
+   mx=Math.max(mx,Math.abs(offset.dx[i]*age))
+   my=Math.max(my,Math.abs(offset.dy[i]*age))
+  }
+ }
+ const left=Math.floor(x0-mx)-2,top=Math.floor(y0-my)-2
+ const stride=Math.ceil(w*sx+2*mx)+6,rows=Math.ceil(h*sy+2*my)+6
+ if(stride*rows>5100000)return null
+ const cells=new Uint32Array(stride*rows)
+ opt={...opt,closeColor:true}
+ for(let j=0,k=0;j<rows;j++){
+  const iy=clamp(j+top,0,10799)
+  for(let i=0;i<stride;i++,k++){
+   const ix=(i+left+21600)%21600
+   const tile=cache[((iy/1800)|0)*12+((ix/1800)|0)]
+   if(tile){
+    cells[k]=classify(tile.a[(iy%1800)*1800+ix%1800],reliefColor(ix,iy,tile),ix,iy,opt,lim)
+   }else{
+    const p=((iy/6)|0)*3600+((ix/6)|0)
+    cells[k]=classify(base.a[p],base.color[p],ix,iy,opt,lim)
+   }
+  }
+ }
+ return {cells,stride,left:left+.5,top:top+.5,edge:Math.max(.055,Math.min(.49,.63*Math.max(sx,sy)))}
+}
+function coverage(v,width){
+ const t=Math.max(0,Math.min(1,(v-.5)/width*.5+.5))
+ return t*t*(3-2*t)
+}
+// Interpolate color continuously inside each surface. At a shoreline use
+// the fractional coverage of each surface to make a narrow antialiased edge.
+export function magnify(patch,x,y,light){
+ const {cells,stride,left,top,edge}=patch
+ const u=x-left,v=y-top,i=u|0,j=v|0,k=j*stride+i
+ const a=cells[k],b=cells[k+1],c=cells[k+stride],d=cells[k+stride+1]
+ const rx=u-i,ry=v-j
+ let wa=(1-rx)*(1-ry),wb=rx*(1-ry),wc=(1-rx)*ry,wd=rx*ry
+ if(((a^b)|(a^c)|(a^d))>>>24){
+  const A=a>>>24,B=b>>>24,C=c>>>24,D=d>>>24
+  // A given class can occupy several corners of this cell. Preserve the
+  // local proportions if three or more classes meet at a point.
+  const sa=wa+(A===B?wb:0)+(A===C?wc:0)+(A===D?wd:0)
+  const sb=wb+(B===A?wa:0)+(B===C?wc:0)+(B===D?wd:0)
+  const sc=wc+(C===A?wa:0)+(C===B?wb:0)+(C===D?wd:0)
+  const sd=wd+(D===A?wa:0)+(D===B?wb:0)+(D===C?wc:0)
+  const na=wa*coverage(sa,edge)/(sa||1),nb=wb*coverage(sb,edge)/(sb||1)
+  const nc=wc*coverage(sc,edge)/(sc||1),nd=wd*coverage(sd,edge)/(sd||1)
+  const sum=na+nb+nc+nd
+  if(sum>.001){wa=na/sum;wb=nb/sum;wc=nc/sum;wd=nd/sum}
+ }
+ const r=(a&255)*wa+(b&255)*wb+(c&255)*wc+(d&255)*wd+light
+ const g=((a>>8)&255)*wa+((b>>8)&255)*wb+((c>>8)&255)*wc+((d>>8)&255)*wd+light
+ const blue=((a>>16)&255)*wa+((b>>16)&255)*wb+((c>>16)&255)*wc+((d>>16)&255)*wd+light
+ const tag=(ry<.5?(rx<.5?a:b):(rx<.5?c:d))&0xff000000
+ return tag|(clamp(blue,0,255)<<16)|(clamp(g,0,255)<<8)|clamp(r,0,255)
+}
 export function paint(canvas,f,opt,dpr=1,extra=0){
  if(!base)return
  const w=Math.round(f.w*dpr),h=Math.round((f.h+extra)*dpr)
  if(canvas.width!==w)canvas.width=w;if(canvas.height!==h)canvas.height=h
  const ctx=canvas.getContext('2d',{alpha:false}),img=ctx.createImageData(w,h),out=new Uint32Array(img.data.buffer)
  const level=opt.level,lim=181+level,age=opt.motion?opt.age/330000:0
- const {dx,dy,n}=offsets(f,w,h,dpr)
+ const offset=offsets(f,w,h,dpr),{dx,dy,n}=offset
  const full=f.span<=107,st=60/(dpr*f.sx),ys=60/(dpr*f.sy),x0=(f.lon(0)+180)*60+st/2,y0=(90-f.lat(0))*60+ys/2
- const shelf=opt.shelf,gray=opt.gray,terrain=opt.terrain
+ const gray=opt.gray
+ const patch=full&&f.span<=35&&(st<.86||ys<.72&&st<1.26)?classifiedWindow(x0,y0,st,ys,w,h,opt,lim,offset,age):null
+ const gain=patch&&opt.terrain&&hasDetail(shadedRegion(f))?clamp((15-f.span)/5,0,1)*(gray?.45:1):0
  const sea=base.color,bz=base.a
- const lakeGrid=opt.lakeGrid,independent=Number.isFinite(opt.lakeHeight)
  let enclosedVisible=false
  for(let j=0;j<h;j++){
   let v=y0+j*ys,q=j*w
@@ -118,6 +267,14 @@ export function paint(canvas,f,opt,dpr=1,extra=0){
    let x=x0+i*st+a,y=v+b
    const inc=st+(ax-a)/8,incy=(bx-b)/8,end=Math.min(w,i+8)
    a=ax;b=bx
+   if(patch){
+    for(let u=i;u<end;u++,x+=inc,y+=incy,q++){
+     const rgba=magnify(patch,x,y,gain?gain*hill(x,y):0)
+     if(rgba>>>24===6&&j<f.h*dpr)enclosedVisible=true
+     out[q]=0xff000000|rgba
+    }
+    continue
+   }
    for(let u=i;u<end;u++,x+=inc,y+=incy,q++){
     let ix=Math.floor(x),iy=y|0
     if(ix<0)ix+=21600;else if(ix>=21600)ix-=21600
@@ -130,41 +287,9 @@ export function paint(canvas,f,opt,dpr=1,extra=0){
      const idx=((iy/6)|0)*3600+((ix/6)|0)
      d=bz[idx];c=sea[idx]
     }
-    const z=d&255,sill=d>>8,water=lim>=sill,lake=z===233
-    let r=c&255,green=(c>>8)&255,blue=(c>>16)&255
-    if(!terrain){
-     if(water||lake){r=22;green=59;blue=82}
-     else{r=143;green=156;blue=126}
-    }
-    // Closed Japan Sea. Use the connected basin mask, not a hand-drawn polygon.
-    // The main atlas can detect the same deep basin from the marine spill code.
-    const inside=ix>=18420&&ix<19320&&iy>=2340&&iy<3360
-    const code=inside&&lakeGrid?lakeGrid[(iy-2340)*900+ix-18420]:0
-    const pocket=inside&&sill===46&&z<=lim&&lim<46
-    const inland=independent?code>0&&code>=-135-opt.lakeHeight:
-       level< -135&&(lakeGrid?code>0&&code>=-135-level:pocket)
-    const retreat=independent&&code>0&&!inland
-    if(inland){
-      const detail=(green-72)*.48
-      r=37+detail*.55;green=170+detail;blue=167+detail*.84
-      if(j<f.h*dpr)enclosedVisible=true
-    }else if(retreat){
-      r=193;green=113;blue=65
-    }else if(!lake&&!water&&z<181){
-     const isolated=lim>=z
-     if(isolated&&z===0){r=49;green=157;blue=164;if(j<f.h*dpr)enclosedVisible=true}
-     else if(shelf){
-      const light=.5*(green-115)+(z-115)*.12
-      r=Math.min(255,231+light*.5);green=176+light*.72;blue=89+light*.74
-      if(isolated){r-=36;green-=22;blue+=12}
-     }else{r=145+green*.22;green=117+green*.25;blue=90}
-    }else if(water&&z>181){r=68;green=181;blue=193}
-    else if(water&&z>0&&lim-z<35){r+=13;green+=16;blue+=13}
-    if(gray){
-     const t=inland?194:retreat?146:water?232:lake?202:z<181?169:Math.min(143,40+.42*green)
-     r=t;green=t;blue=t
-    }
-    out[q]=0xff000000|(blue<<16)|(green<<8)|r
+    const rgba=classify(d,c,ix,iy,opt,lim)
+    if(rgba>>>24===6&&j<f.h*dpr)enclosedVisible=true
+    out[q]=0xff000000|rgba
    }
   }
  }
@@ -196,7 +321,7 @@ function overlays(c,f,o,extra){
  }
  if(o.coast){
   c.beginPath()
-  const left=f.lon(0),right=left+span,top=f.lat(0),bottom=f.lat(h),lines=(span<135&&fine)?fine:coarse
+  const left=f.lon(0),right=left+span,top=f.lat(0),bottom=f.lat(h),lines=span<25&&shore?shore:(span<135&&fine)?fine:coarse
   for(const {p,x1,x2,y1,y2} of lines){
    if(y2<bottom||y1>top)continue
    for(let off=0;off<=360;off+=360){
@@ -206,7 +331,7 @@ function overlays(c,f,o,extra){
     for(let i=2;i<p.length;i+=2)c.lineTo(p[i]*sx+start,(top-p[i+1])*sy)
    }
   }
-  c.setLineDash(span>130?[2.5,2.3]:[5,3.7]);c.strokeStyle='#00000048';c.lineWidth=span>130?1.3:2.2;c.stroke()
+  c.lineJoin='round';c.setLineDash(span>130?[2.5,2.3]:[5,3.7]);c.strokeStyle='#00000048';c.lineWidth=span>130?1.3:2.2;c.stroke()
   c.strokeStyle=o.gray?'#1a1a1a':span>130?'rgba(255,251,230,.8)':'#fff7df';c.lineWidth=span>130?.8:1.25;c.stroke();c.setLineDash([])
  }
  if(o.rivers)drawRivers(c,f,o)

@@ -1,4 +1,4 @@
-import {paint,focus,frame} from './terrain.js'
+import {paint,focus,frame} from './terrain.js?atlas=3'
 
 // Canvas encoders typically mark a PNG as 96 dpi. Replace that chunk with a
 // single, CRC-checked physical pixel density before the first IDAT chunk.
@@ -37,6 +37,7 @@ async function tagPNG(blob,dpi,source){
 }
 
 const credit=[
+ 'Tide Atlas © Salman Akhtar · https://kalahari00.github.io/Tide-Atlas/ · CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/',
  'GEBCO Compilation Group (2025), GEBCO 2025 Grid • doi:10.5285/37c52e96-24ea-67ce-e063-7086abc05f29',
  'Natural Earth • PB2002, Peter Bird (2003), H. Ahlenius/Nordpil and csterling, under ODC-By 1.0',
  'https://github.com/fraxen/tectonicplates  •  https://opendatacommons.org/licenses/by/1-0/'
@@ -47,6 +48,13 @@ function describe(o){
  const source=o.custom?'User-selected water level':o.age>=24000?'Spratt & Lisiecki (2016), NOAA/WDS':o.age>23000?'Lambeck et al. (2014) and Spratt & Lisiecki (2016)':'Lambeck et al. (2014) via Creel et al. and Fig. 4B'
  const label=when+'   ·   '+sea+' relative to present'
  const method='Tide Atlas  •  '+source+'  •  '+(o.motion&&o.age>0?'Horizontal plate motion':'Fixed terrain')+'  •  Modeled coastlines'
+ if(o.gate){
+  const g=o.gate
+  const height=v=>v==null?'dry':Number(v.toFixed(1)).toLocaleString('en-US').replace('-','−')+' m'
+  const label=g.name+' · '+when+' · Ocean '+sea+' · Basin '+height(g.local)
+  const setup='Scenario · '+g.setting+(g.initial!=null?' · Crest '+height(g.initial)+(g.bed!=null?' · Start '+height(g.bed):'')+' · '+g.years+' yr fill':'')+' · '+source
+  return {label,lines:[setup,...credit]}
+ }
  if(Number.isFinite(o.lakeHeight)){
   const model='Closed basin experiment • '+o.elapsed+' yr after isolation  ·  Lake '+o.lakeHeight.toFixed(1).replace('-','−')+' m  ·  Pacific −152.4 m'
   const detail='Tide Atlas  •  '+(o.annual?'Variable climate, means':'Steady inputs')+'  •  Rivers '+o.flux[0]+' km³/yr  •  Rain '+o.flux[1]+' mm/yr  •  Evaporation '+o.flux[2]+' mm/yr'
@@ -73,7 +81,8 @@ function drawCaption(c,g,o,caption){
   if(o.boundaries)items.push('Solid lines show plate boundaries')
   if(o.rivers)items.push('Dashed channels are modeled')
   if(Number.isFinite(o.lakeHeight))items.splice(0,items.length,o.gray?'Medium gray shows shelf, light gray lake, dark rim retreat':'Teal shows lake, rust shows retreat, gold shows exposed shelf', ...(o.rivers?['Dashed channels are modeled']:[]))
-  else if(o.level< -135)items.push(o.gray?'Gray enclosed basin':'Teal enclosed basin')
+  else if(o.gate&&!o.gate.marine&&o.gate.local!=null)items.push(o.gray?'Gray lake':'Teal lake')
+  else if(!o.gate&&o.level< -35)items.push(o.gray?'Gray enclosed basin':'Teal enclosed basin')
   if(!items.length)items.push('Global sea level applied to modern topography')
   ctx.font='500 '+(dpi*.104)+'px DM, sans-serif'
   ctx.fillText(items.join('   ·   '),pad,mapH+dpi*.354,space)
@@ -81,7 +90,7 @@ function drawCaption(c,g,o,caption){
  ctx.fillStyle=o.gray?'#444444':'#364e5b'
  ctx.font='400 '+(dpi*.096)+'px DM, sans-serif'
  lines.forEach((s,i)=>ctx.fillText(s,pad,mapH+dpi*((caption?.548:.13)+.119*i),space))
- return [label,...lines].join('\n')
+ return [label,...lines,'Data sources and papers · https://kalahari00.github.io/Tide-Atlas/sources.html'].join('\n')
 }
 function monochrome(c){
  const ctx=c.getContext('2d')
@@ -107,13 +116,13 @@ export function openExport(dlg,body,view,options,notice){
   <label>Palette<select id="exColor"><option value="color">Atlas color</option><option value="gray">Grayscale for print</option></select></label>
   <label class="choice">Date, sea level and map key<input id="exCaption" type="checkbox" checked></label>
   <hr><div role="status" aria-live="polite" id="exNote" style="color:var(--aqua);margin:10px 0"></div>
-  <small>Source credits stay on the map. Higher print resolution makes labels and lines sharper. It cannot add detail to the terrain data.</small>
+  <small>Maps include the <a href="intro.html#author">author credit</a> and <a href="sources.html">data sources</a>. Higher print resolution makes labels and lines sharper. It cannot add detail to the terrain data.</small>
   <button class="gold" type="button" id="exSave">Download PNG</button>`
  const field=id=>body.querySelector('#ex'+id),save=field('Save'),status=field('Note')
  const dimensions=()=>{
   const dpi=Number(field('DPI').value),inches=Number(field('Width').value),width=inches*dpi
   const ratio=field('Frame').value==='view'?aspect:2
-  const mapH=Math.round(width/ratio),height=mapH+Math.round(dpi*(field('Caption').checked?1.035:.62))
+  const mapH=Math.round(width/ratio),height=mapH+Math.round(dpi*(field('Caption').checked?1.16:.745))
   return {dpi,inches,width,mapH,height}
  }
  function update(){

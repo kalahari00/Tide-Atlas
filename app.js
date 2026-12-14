@@ -1,9 +1,15 @@
 import {riverCount} from './rivers.js'
-import {init,paint,frame,focus,shift,clamp,wrap,inspect,json,rad} from './terrain.js'
+import {init,paint,frame,focus,shift,clamp,wrap,inspect,json,rad} from './terrain.js?atlas=3'
 import {series,sea,fmt,val,short,matches,plot,startSeries} from './time.js'
-import {openExport} from './print.js'
+import {openExport} from './print.js?atlas=3'
 import {openRegionalLevel} from './coast_rsl.mjs'
-import {sources} from './sources.js'
+import {sources} from './sources.js?atlas=3'
+// Keep the original event URL usable from older bookmarks.
+if(new URLSearchParams(location.search).get('event')==='black'){
+ const route=new URL('gateways.html',location.href)
+ route.search=location.search;route.searchParams.delete('event')
+ location.replace(route)
+}
 const $=id=>document.getElementById(id)
 const paths={
  globe:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20',
@@ -39,8 +45,7 @@ const events={
  gulf:{name:'Eastern Persian Gulf',h:-83,x:54.342,y:26.192,r:'gulf',text:'A low passage admits seawater to the depression west of Hormuz.'},
  central:{name:'Central Persian Gulf',h:-65,x:51.308,y:27.175,r:'gulf',text:'The sea reaches a second depression farther west. The eastern basin is already connected.'},
  thailand:{name:'Gulf of Thailand',h:-54,x:102.508,y:7.842,r:'sunda',text:'Water passes a sill on the Sunda Shelf, reaching a deeper interior basin.'},
- north:{name:'Southern North Sea',h:-43,x:4.258,y:54.992,r:'dogger',text:'A shallow North Sea depression gains a marine connection as Doggerland shrinks.'},
- black:{name:'Black Sea',h:-35,x:34,y:44,r:'black',text:'The imposed modern Bosporus sill opens a connection. The ancient lake level and rate of inflow remain uncertain.'}
+ north:{name:'Southern North Sea',h:-43,x:4.258,y:54.992,r:'dogger',text:'A shallow North Sea depression gains a marine connection as Doggerland shrinks.'}
 }
 const steps=[[21000,'One connected shelf'],[14000,'The sea advances'],[11000,'Gulf of Thailand sill approaches'],[10600,'Gulf of Thailand connected'],[10200,'Java separates'],[9450,'Borneo separates'],[9000,'Sumatra separates'],[0,'Modern coastline']]
 const presets=[[330000,0,'330k years'],[330000,243000,'Oldest cycle'],[243000,125000,'Middle cycle'],[125000,0,'Last cycle'],[30000,0,'30k years'],[15000,0,'15k years']]
@@ -115,7 +120,7 @@ function draw(){
    const ratio=fast||playing?Math.min(1,1100/f.w):Math.min(2,Math.max(1.5,devicePixelRatio),Math.sqrt(4600000/(f.w*(f.h+extra))))
    const showInland=paint(map,f,{...opt,age:opt.custom?0:opt.age},ratio,extra)
    $('inlandKey').hidden=!showInland
-   if(!fast)focus(f)
+   if(!fast||f.span<32)focus(f)
    refreshReadouts();storyUI(f);inspectUI(f)
    const km=111.195*Math.cos(view.lat*rad)/f.sx,limit=km*(innerWidth<620?64:111)
    const length=[.5,1,2,5,10,20,25,50,100,200,250,500,1000,2000,2500,5000,10000].filter(i=>i<=limit).at(-1)||.5
@@ -175,14 +180,16 @@ function endStory(reset=true){
 }
 function chooseRegion(id){
  stop();dismissPoint();endStory()
- if(id==='sunda'||id==='china'||id==='hanish'){journey(id);return}
+ if(id==='sunda'||id==='china'||id==='hanish'||id==='black'){journey(id);return}
  if(['south','gujarat','bengal','indus'].includes(id))opt.rivers=true
  regionView(id)
 }
 function journey(id){
  backward=false;stop();dismissPoint();endStory()
  const sunda=id==='sunda',china=id==='china'
- if(id==='hanish'){
+ if(id==='black'){
+  story={id};range([12000,6500,'Reconnection']);setTime(9500);regionView(id)
+ }else if(id==='hanish'){
   story={id};range([21000,0,'21k years']);setTime(21000);regionView(id)
  }else if(sunda||china){
   story={id};range([21000,0,'21k years']);opt.rivers=true
@@ -199,13 +206,16 @@ function storyUI(f){
  if(!story)return
  const {id,h,t}=story,wet=opt.level>=h
  if(h!==undefined)beacon(f,story.x,story.y,wet)
+ if(id==='black')beacon(f,29.05,41.15,opt.level>=-35)
  const idx=opt.level<-96?0:opt.level<-60?1:opt.level<-54?2:opt.level<-45?3:opt.level<-34?4:opt.level<-30?5:opt.level<-.01?6:7
  const count=opt.rivers&&['sunda','china'].includes(id)?riverCount(opt.level,id):0
- const tag=[id,idx,wet,opt.custom,opt.rivers,count,opt.level>=-137].join('/')
+ const tag=[id,idx,wet,id==='black'&&opt.level>=-35,opt.custom,opt.rivers,count,opt.level>=-137].join('/')
  if(card.dataset.rendered===tag)return
  card.dataset.rendered=tag
  let content=''
- if(id==='hanish'){
+ if(id==='black'){
+  content='<div class="status">Black Sea · fixed sill</div><h3>What if the barrier was higher?</h3><p>The −35 m grid threshold is a modern reference. Test different lake levels and a sand barrier that could have eroded.</p><a href="gateways.html" class="guideJump">Compare Black Sea reconstructions</a><div class="actions"><button class="shade" data-go="11100">11,100 BP</button><button class="shade" data-go="9500">9,500 BP</button><button class="shade" data-go="8080">8,080 BP</button></div>'
+ }else if(id==='hanish'){
   const open=opt.level>=-137
   content='<div class="status '+(open?'wet':'')+'">'+(open?'Open sea passage':'Isolated in this scenario')+'</div><h3>Hanish sill</h3><p>North of Bab el-Mandeb, this shallow point controls the Red Sea connection. In this grid, the passage closes below −137 m.</p><div class="actions"><button class="shade" data-go="21000">Ice Age</button><button class="shade" id="deep">−500 ft</button><button class="shade" data-go="0">Present</button></div><p><small>−500 ft is a hypothetical level, beyond the dated curve.</small></p>'
  }else if(id==='sunda'||id==='china'){
@@ -218,6 +228,7 @@ function storyUI(f){
  }else{
   content='<div class="status '+(wet?'wet':'')+'">'+(wet?'Ocean connected':'Sea held back')+'</div><h3>'+story.name+'</h3><p>'+story.text+'</p><dl><dt>Modeled sill</dt><dd>'+val(h)+' m</dd><dt>Last rising crossing</dt><dd>~'+fmt(Math.round(t/100)*100)+' yr BP</dd></dl><div class="actions"><button class="shade" data-go="'+(t+100)+'">Before</button><button class="gold" id="replay">Replay</button><button class="shade" data-go="'+(t-100)+'">After</button></div><p><small>This shows when water can enter. Filling speed is unknown.</small></p>'
  }
+ if(id==='gulf'||id==='central')content+='<a class="guideJump" href="gateways.html?scenario=gulf">Test a higher Hormuz barrier</a>'
  card.innerHTML=closeButton+content
  card.querySelector('.close').onclick=()=>{stop();endStory()}
  card.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{stop();setTime(+b.dataset.go)})
@@ -244,7 +255,8 @@ async function inspectUI(f){
  const age=opt.custom?0:opt.age,{z,sill,km,name}=await inspect(x,y,opt.motion?age:0)
  if(id!==inspectionID||!spot)return
  const lake=z===52,wet=opt.level>=sill&&!lake
- const state=lake?'Inland water reference':wet?z>0?'Flooded land':'Ocean connected':z>0?'Land':z<=opt.level?'Isolated basin':'Exposed shelf'
+ const black=x>26&&x<43&&y>40&&y<48&&sill===-35&&z<=opt.level&&!wet
+ const state=black?'Black Sea lake reference':lake?'Inland water reference':wet?z>0?'Flooded land':'Ocean connected':z>0?'Land':z<=opt.level?'Isolated basin':'Exposed shelf'
  const h=a=>a===-181?'Below −180 m':a===51?'Above +50 m':val(a)+' m'
  const local=!opt.custom&&regional?regional(y,x,age):null
  $('inspect').innerHTML=closeButton+'<div class="status '+(wet?'wet':'')+'">'+state+'</div><h3>'+coords(x,y)+'</h3><dl>'+
@@ -316,7 +328,7 @@ map.onkeydown=e=>{
 }
 const menus={
  regions:()=>'<h3>Explore a region</h3><input type="search" id="find" placeholder="Find a region" aria-label="Filter regions"><a class="row guideLink" href="east-asia.html"><span>Sea of Japan · East Sea</span><em>Lake model</em></a><a class="row guideLink" href="lakes.html#aral"><span>Aral Sea</span><em>1960–2018</em></a><a class="row guideLink" href="lakes.html#north"><span>North Aral Sea</span><em>Kok-Aral Dam</em></a><a class="row guideLink" href="lakes.html#south"><span>South Aral Sea</span><em>Eastern retreat</em></a><a class="row guideLink" href="lakes.html#bay"><span>Caspian bay history</span><em>1978–1993</em></a><a class="row guideLink" href="lakes.html#natural"><span>Natural divide</span><em>Two lakes</em></a>'+Object.entries(regions).map(([id,r])=>row('place',id,r[0],id==='sunda'?'8 stages':['china','south','gujarat','indus','bengal'].includes(id)?'Rivers':id==='hanish'?'Sill':'',!mapTouched&&region===id)).join('')+'<p id="none" hidden>No preset here. Pan and zoom the map to explore any other shore.</p>',
- eventsList:()=>'<h3>Flood events</h3><p>Explore a shelf or replay a crossing. Each date estimates when seawater could reach a basin.</p><a class="row guideLink" href="east-asia.html"><span>Sea of Japan · East Sea</span><em>Lake model</em></a><a class="row guideLink" href="lakes.html#aral"><span>Aral Sea</span><em>1960–2018</em></a><a class="row guideLink" href="lakes.html#north"><span>North Aral Sea</span><em>Kok-Aral Dam</em></a><a class="row guideLink" href="lakes.html#south"><span>South Aral Sea</span><em>Eastern retreat</em></a><a class="row guideLink" href="lakes.html#bay"><span>Caspian bay history</span><em>1978–1993</em></a><a class="row guideLink" href="lakes.html#natural"><span>Natural divide</span><em>Two lakes</em></a>'+row('story','sunda','Sundaland','8 stages')+row('story','china','East China & Yellow seas','River routes')+row('story','hanish','Red Sea passage','−137 m')+'<hr>'+Object.entries(events).map(([k,v])=>row('story',k,v.name,val(v.h)+' m')).join(''),
+ eventsList:()=>'<h3>Flood events</h3><p>Explore a shelf or replay a crossing. Compare published dates with modeled crossings.</p><a class="row guideLink" href="gateways.html"><span>Black Sea</span><em>Flood hypotheses</em></a><a class="row guideLink" href="gateways.html?scenario=gulf"><span>Strait of Hormuz</span><em>Test a barrier</em></a><a class="row guideLink" href="east-asia.html"><span>Sea of Japan · East Sea</span><em>Lake model</em></a><a class="row guideLink" href="lakes.html#aral"><span>Aral Sea</span><em>1960–2018</em></a><a class="row guideLink" href="lakes.html#north"><span>North Aral Sea</span><em>Kok-Aral Dam</em></a><a class="row guideLink" href="lakes.html#south"><span>South Aral Sea</span><em>Eastern retreat</em></a><a class="row guideLink" href="lakes.html#bay"><span>Caspian bay history</span><em>1978–1993</em></a><a class="row guideLink" href="lakes.html#natural"><span>Natural divide</span><em>Two lakes</em></a>'+row('story','sunda','Sundaland','8 stages')+row('story','china','East China & Yellow seas','River routes')+row('story','hanish','Red Sea passage','−137 m')+'<hr>'+Object.entries(events).map(([k,v])=>row('story',k,v.name,val(v.h)+' m')).join(''),
  layerList:()=>'<h3>Map layers</h3>'+Object.entries({shelf:'Highlight exposed land',coast:'Modern coastline',rivers:'Possible river routes',motion:'Tectonic plate motion',boundaries:'Modern plate boundaries',terrain:'Shaded relief',labels:'Place names',grid:'Latitude and longitude'}).map(([id,l])=>'<label>'+l+'<input type="checkbox" data-layer="'+id+'" '+(opt[id]?'checked':'')+'></label>').join('')+'<p>River routes cover selected parts of South Asia, Sundaland and the East China and Yellow seas. Tap the map for local details.</p><hr><a href="intro.html" class="link">Introduction</a><button class="link" data-act="about">Data & methods</button>',
  ranges:()=>'<h3>Timeline span</h3><p>Equal distances always represent equal time. Dates run toward the present.</p>'+presets.map(([a,b,name],i)=>row('range',i,i===0?'All three cycles':name,short(a)+' – '+short(b),stage===presets[i])).join('')+row('range','near','Zoom around this date','5k years'),
  speeds:()=>'<h3>Playback</h3>'+row('direction','forward','Toward the present','',!backward)+row('direction','back','Toward the past','',backward)+'<hr>'+[.1,.25,.5,1,2,4].map(v=>row('speed',v,v+'×',v===1?'Normal':'',speed===v)).join(''),

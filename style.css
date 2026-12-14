@@ -92,3 +92,13 @@ body.expanded{--panel:0px;--gap:18px}body.expanded #deck{display:none}body.expan
 @media(max-width:660px){#legend:has(#inlandKey:not([hidden])){display:grid;grid-template-columns:auto auto;gap:6px 11px}}
 
 @media(max-width:1250px){.lakeNav{display:none}}
+
+/* The research credit sits below the graph with its own touch area. */
+.mapByline{position:absolute;bottom:0;right:var(--gap);display:flex;gap:7px;align-items:center;justify-content:flex-end;height:25px;padding-inline:10px;font-size:12px;color:#cae0e7;background:#061927de;border-radius:7px 7px 0 0}
+.mapByline a{color:inherit;line-height:25px;text-decoration:none}
+.mapByline a:hover,.mapByline a:focus-visible{color:var(--gold);text-decoration:underline}
+body:has(.mapByline):not(.expanded){--gap:27px}
+@media(max-width:735px){body:has(.mapByline):not(.expanded){--gap:25px}#deck{left:10px;right:10px}.mapByline{right:0;left:0;justify-content:center;font-size:clamp(10px,3.12vw,12px);padding:0 2px;gap:5px}#legend{left:12px}.measure,.mapControls{right:12px}}
+@media(max-height:520px){.mapByline{display:none}body:has(.mapByline):not(.expanded){--gap:8px}}
+
+@media(max-width:735px){body:has(.mapByline) .detail{left:12px}}
