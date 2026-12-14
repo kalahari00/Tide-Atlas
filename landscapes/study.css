@@ -101,7 +101,6 @@ aside .cap{margin-bottom:9px}
 .bins,.bins span{display:flex;align-items:center;flex-wrap:wrap;gap:5px}
 .bins{gap:8px 14px;font-variant-numeric:tabular-nums}
 .bins i{display:inline-block;width:18px;height:15px;border-radius:3px}
-#cellInfo{position:absolute;top:10px;left:10px;max-width:min(90%,350px);padding:12px 14px;border-radius:10px;font-size:14px;color:#f7f6ec;background:#061b2bed}
 #cellInfo b{color:#ffdb88}
 #cellText{margin-top:4px;color:#cee1ec;font-size:13px}
 #cellInfo #hideCell{font-size:18px;float:right;padding:0 8px;min-height:30px;margin:0 0 4px 6px}
@@ -166,3 +165,35 @@ aside .cap{margin-bottom:9px}
 #places #continueGuide{color:var(--gold);margin-top:17px;font-size:15px;white-space:normal;min-height:42px}
 #illustration .picIcon{font-size:0}
 #illustration .picIcon:after{content:'+';font:22px/1 DM,sans-serif}
+.fieldKey,.beachKey,.sceneMenu{display:flex;flex-wrap:wrap;align-items:center;gap:7px 16px;padding:9px 14px;font-size:13px}
+.fieldKey{border-top:1px solid var(--line)}
+.fieldKey label,.beachKey label{display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+.fieldKey i,.beachKey i{height:11px;width:11px;border:1px solid #ffe7c2;display:inline-block}
+i.watermark{background:#007573;transform:rotate(45deg);margin:0 2px}
+i.humanmark{background:#ae3945}
+i.landband{width:16px;background:#d0a05e}
+i.runoff{height:3px;width:16px;background:#61d4cf;border:none}
+.beachKey{padding-block:0 5px}
+.beachKey i{background:#643b88;border:2px solid #f5e3ff;border-radius:50%}
+.sceneMenu{flex-wrap:nowrap;padding-top:3px;gap:7px}
+.sceneMenu #featurePick{flex:1;font-size:14px}
+.sceneMenu #featureView,.beachKey button,#exampleTile{font-size:13px;min-height:31px;padding:6px 10px}
+#exampleTile{margin:5px 0 2px 10px;color:#ffda91}
+#mapStory{padding:12px 16px 3px;line-height:1.45;font-size:15px}
+#mapStory strong{color:#ffda99}
+#mapStory p{margin:4px 0}
+#legend{padding-top:6px}
+#featureNote,#cellInfo{position:static;max-width:none;width:auto;padding:14px 16px;border-block:1px solid #386070;background:#081e2c;color:#f4fcfd;font-size:14px;line-height:1.45;max-height:255px;overflow:auto}
+.traceTip{font-size:12px;color:#bad2dc;padding:0 14px 7px}
+#villageTile{padding:5px 8px;font-size:13px;color:#ffda91}
+#featureNote b{color:var(--gold);font-size:16px}
+#featureNote p{margin:6px 0}
+#featureNote a,#cellInfo a{font-size:13px}
+#featureNote button,#cellInfo #hideCell{float:right;padding:1px 10px;min-height:30px;font-size:19px}
+#cellGroups{margin:6px 0;line-height:1.4;font-size:13px}
+#cellGroups div{margin-bottom:6px;border-left:2px solid #e8c684;padding-left:8px}
+#cellGroups small{display:block;font-size:12px;color:#aed1d8}
+#cellCompare{margin:6px 0}
+#cellCompare button{font-size:13px;padding:5px 8px;min-height:32px}
+#cellCompare button[aria-pressed=true]{color:var(--gold)}
+@media(max-width:600px){.fieldKey{display:grid;grid-template-columns:1fr 1fr;gap:6px 2px;padding:8px;font-size:12px}.sceneMenu,.beachKey{padding-inline:8px;gap:5px}.sceneMenu #featureView,.beachKey button{font-size:12px;padding:4px 6px}.sceneMenu #featurePick{font-size:13px}.recordBox #exampleTile{margin-left:0}#featureNote,#cellInfo{font-size:13px;padding:10px 12px;max-height:235px}#cellGroups,#cellText{font-size:12px}}

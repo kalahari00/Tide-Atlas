@@ -2,7 +2,7 @@ import {init,paint,frame,focus,clamp,rad,json} from '../terrain.js?atlas=3'
 import {sea,startSeries,fmt,val} from '../time.js?pulses=1'
 import {openExport} from '../print.js?regional=1'
 import {placePhoto} from '../site-photos.js?guides=1'
-import {heightAt,closest,cells} from './model.js'
+import {heightAt,closest,cells,cellDetails} from './model.js?v=2'
 const $=id=>document.getElementById(id),key=document.body.dataset.key
 const q=new URLSearchParams(location.search),vp=$('viewport'),canvas=$('surface'),clock=$('clock')
 const bp=t=>t===0?'Today':fmt(t)+' BP'
@@ -17,9 +17,10 @@ function render(){if(ready&&!job)job=requestAnimationFrame(draw)}
 function preview(){quick=true;clearTimeout(idle);idle=setTimeout(()=>{quick=false;render()},145);render()}
 function stop(){playing=false;cancelAnimationFrame(anim);render()}
 function clearArrows(){if(d.tour)for(const id of ['jade','move'])$(id).setAttribute('aria-pressed',false)}
-function go(t){stop();clearArrows();age=clamp(Math.round(t),0,d.start);manual=null;sample=null;$('sampleNote').textContent='';render()}
+function go(t){if(beach>=0)closeFeature();stop();clearArrows();age=clamp(Math.round(t),0,d.start);manual=null;sample=null;$('sampleNote').textContent='';render()}
 function play(){
  if(playing)return stop()
+ if(beach>=0)closeFeature()
  if(!age)age=d.start
  manual=null;sample=null;$('sampleNote').textContent='';playing=true;last=performance.now();render()
  function tick(now){
@@ -40,17 +41,17 @@ async function unpack(layer){
  layer.canvas=document.createElement('canvas')
  layer.canvas.width=layer.width;layer.canvas.height=layer.height
 }
-function waterMask(c,f,layer,level){
+function waterMask(c,f,layer,level,comparison){
  if(level==null)return
  const {width:w,height:h,canvas:mask,data:z}=layer
  const m=Math.round(level)
- if(layer.last!==m){
+ if(layer.last!==m||layer.compare!==comparison){
   const cx=mask.getContext('2d'),im=cx.createImageData(w,h),a=im.data
   const dry=i=>!z[i]||z[i]>m
   for(let i=0;i<z.length;i++){
    if(dry(i)){
-    if(layer.reference&&z[i]&&z[i]<=layer.reference){
-     a[i*4]=204;a[i*4+1]=165;a[i*4+2]=94;a[i*4+3]=251
+    if(comparison&&z[i]&&z[i]<=comparison){
+     a[i*4]=204;a[i*4+1]=165;a[i*4+2]=94;a[i*4+3]=158
     }
     continue
    }
@@ -58,7 +59,7 @@ function waterMask(c,f,layer,level){
    const j=i*4,k=Math.max(0,40-(m-z[i])*2)
    a[j]=edge?186:6+k;a[j+1]=edge?251:116+k;a[j+2]=edge?245:142+k;a[j+3]=edge?255:239
   }
-  cx.putImageData(im,0,0);layer.last=m
+  cx.putImageData(im,0,0);layer.last=m;layer.compare=comparison
  }
  c.imageSmoothingEnabled=true
  c.drawImage(mask,f.x(layer.west),f.y(layer.north),w*f.sx/240,h*f.sy/240)
@@ -78,19 +79,130 @@ function cellAt(x,y){
  const i=Math.floor((f.lon(x)-g.west)/g.step),j=Math.floor((f.lat(y)-g.south)/g.step)
  return i>=0&&i<g.cols&&j>=0&&j<g.rows?j*g.cols+i:-1
 }
+let flow,feature=-1,beach=-1
+function reveal(el){requestAnimationFrame(()=>el.scrollIntoView({block:"nearest"}))}
+function closeFeature(){
+ feature=-1;beach=-1;$('featurePick').value='';$('featureNote').hidden=true
+ $('featureView').disabled=true
+ render()
+}
+function focusInfo(name,note,title,href){
+ $('pinLink').hidden=true;cell=null;reveal($('featureNote'))
+ $('featureNote').hidden=false;$('featureTitle').textContent=name
+ $('featureBody').textContent=note;$('featureSource').textContent=title+' ↗';$('featureSource').href=href
+}
+function inspectFeature(i,zoomIn){
+ if(i<0)return closeFeature()
+ const [name,lon,lat,kind,width,note,source,url]=d.context[i]
+ stop();clearArrows()
+ feature=i;beach=-1
+ $(kind==='site'?'human':'geography').checked=true
+ $('featurePick').value=String(i);$('featureView').disabled=false
+ if(key==='bonneville'||key==='altiplano'){
+  const other=key==='bonneville'?Number(lon<-116):Number(lat>-17.1)
+  if(other!==b)chooseLake(other)
+ }
+ if(zoomIn)fit([lon,lat,width,width*.54])
+ else if(fNow().x(lon)<0||fNow().x(lon)>vp.clientWidth||fNow().y(lat)<0||fNow().y(lat)>vp.clientHeight){view.lon=lon;view.lat=lat}
+ focusInfo(name,note,source,url)
+ render()
+}
+function inspectBeach(i,zoomIn){
+ const r=extra.dali[i]
+ if(r.lon==null)return
+ go(r.age);closeFeature();beach=i;manual=r.elevation;$('ridges').checked=true
+ if(zoomIn)fit([116.72,43.43,.25,.16])
+ focusInfo('Beach '+r.id+' · '+bp(r.age),'Sand here dates to '+fmt(r.age)+' ± '+fmt(r.error)+' years ago. Waves reached '+fmt(r.elevation,1)+' m. The reconstructed lake covered '+fmt(r.area,1)+' ± '+fmt(r.areaError,1)+' km². The blue shape tests that height on today’s terrain.','Han (2019) · ridge data',d.refs[0][1])
+ render()
+}
+function geographicMarks(c,f,hit,arrows){
+ if(arrows.length)return
+ const used=hit.filter(m=>m.label).map(m=>[m.label[0],m.y,m.label[1]])
+ c.font='600 12px DM,sans-serif';c.textAlign='left';c.textBaseline='middle'
+ const list=d.context.map((row,i)=>({row,i})).sort((a,b)=>(b.i===feature)-(a.i===feature)||(b.row[3]==='site')-(a.row[3]==='site'))
+ for(const {row:[title,lon,lat,kind],i} of list){
+  const site=kind==='site',x=f.x(lon),y=f.y(lat),active=i===feature
+  if(!$(site?'human':'geography').checked||x<4||x>f.w-4||y<7||y>f.h-32)continue
+  if(!active&&hit.some(m=>Math.hypot(m.x-x,m.y-y)<10||m.label&&Math.abs(m.y-y)<14&&x>m.label[0]-4&&x<m.label[0]+m.label[1]+4))continue
+  const item={x,y,feature:i},color=site?'#9d2e42':'#006562',w=c.measureText(title).width+12
+  const labels=f.sx>23&&!$('features').checked||!extra?.grid||active
+  if(labels)for(const a of [x+10,x-10-w]){
+   if(a<3||a+w>f.w-3||y<13||used.some(([u,v,l])=>Math.abs(v-y)<26&&u<a+w+4&&u+l+4>a))continue
+   if(hit.some(m=>m.x>a-9&&m.x<a+w+9&&Math.abs(m.y-y)<18))continue
+   c.fillStyle=color+'ee';c.beginPath();c.roundRect(a,y-10,w,20,4);c.fill()
+   c.fillStyle='white';c.fillText(title,a+6,y)
+   item.label=[a,w];used.push([a,y,w]);break
+  }
+  c.save();c.translate(x,y);if(!site)c.rotate(Math.PI/4)
+  c.fillStyle=color;c.strokeStyle=active?'#ffda78':'#fff6de';c.lineWidth=active?3:1.6
+  c.fillRect(-5,-5,10,10);c.strokeRect(-5,-5,10,10);c.restore()
+  if(active)hit.unshift(item);else hit.push(item)
+ }
+ if($('ridges')?.checked&&f.sx>100){
+  for(const [i,r] of extra.dali.entries())if(r.lon!=null){
+   const x=f.x(r.lon),y=f.y(r.lat)
+   if(x<0||x>f.w||y<0||y>f.h)continue
+   c.beginPath();c.arc(x,y,i===beach?6:3.6,0,Math.PI*2);c.fillStyle=i===beach?'#ffdf7e':'#622891';c.fill();c.strokeStyle='#fff8ff';c.lineWidth=1.25;c.stroke()
+   hit.push({x,y,beach:i})
+  }
+ }
+}
+function setupGeography(){
+ const pick=$('featurePick')
+ pick.add(new Option('Explore a river, basin or site…',''))
+ const kinds={river:'Rivers and outlets',basin:'Basins and wetlands',site:'Archaeology and people',land:'Landforms and fields'}
+ for(const [kind,label] of Object.entries(kinds)){
+  const group=document.createElement('optgroup');group.label=label
+  d.context.forEach(([n,,,k],i)=>{if(k===kind)group.append(new Option(n,i))})
+  if(group.childElementCount)pick.append(group)
+ }
+ pick.onchange=()=>pick.value===''?closeFeature():inspectFeature(+pick.value,true)
+ $('featureView').disabled=true
+ $('featureView').onclick=()=>{if(feature>=0){inspectFeature(feature,true);zoom(.68)}}
+ $('closeFeature').onclick=closeFeature
+ for(const id of ['shelfBand','drainage','geography','human','ridges']){
+  if($(id))$(id).onchange=()=>{
+   if(id==='geography'||id==='human'||id==='ridges')closeFeature()
+   render()
+  }
+ }
+ if(!extra?.grid)return
+ $('visitRidge').onclick=()=>inspectBeach(extra.dali.findIndex(r=>r.id==='R1'),true)
+ function example(index,t){
+  closeFeature();go(t);cell=index;reveal($('cellInfo'));$('features').checked=true
+  fit(index===1901?[117.03,43.24,1.7,.95]:[120.625,42.375,1.55,.86])
+  render()
+ }
+ $('exampleTile').onclick=()=>example(1901,5900)
+ $('villageTile').onclick=()=>example(1758,5900)
+ for(const btn of document.querySelectorAll('[data-example]'))btn.onclick=()=>example(cell,+btn.dataset.example)
+}
+
 function showCell(summary){
  const grid=extra.grid,on=$('features').checked
  $('gridHelp').hidden=!on
  $('gridDate').textContent=bp(age)
  $('cellInfo').hidden=!on||cell==null
  if(!on||cell==null)return
+ $('cellGroups').replaceChildren()
+ $('cellCompare').hidden=![1758,1901].includes(cell)
+ for(const btn of document.querySelectorAll('[data-example]'))btn.setAttribute('aria-pressed',age===+btn.dataset.example)
  if(cell<0){$('cellTitle').textContent='Outside the survey';$('cellText').textContent='No data beyond 110–123° E and 34–46° N.';return}
  const n=summary?.values[cell]
+ if(n)for(const g of cellDetails(extra,cell,age)){
+  const box=document.createElement('div'),meta=document.createElement('small')
+  const name=g.culture.replace('undistinguished ','').replace(' cultures','')
+  box.textContent=fmt(g.total)+' · '+name+' · '+fmt(g.older)+'–'+fmt(g.younger)+' BP'
+  meta.textContent=g.volume.replace(' Autonomous Region','')+' · atlas p. '+g.pages
+  box.append(meta);$('cellGroups').append(box)
+ }
  const lon=grid.west+cell%grid.cols*grid.step,lat=grid.south+Math.floor(cell/grid.cols)*grid.step
  $('cellTitle').textContent=summary?fmt(n)+' matching site record'+(n===1?'':'s')+' · '+bp(age):'Outside the dated survey'
  $('cellText').textContent=summary?
   fmt(lon,2)+'–'+fmt(lon+grid.step,2)+'° E, '+fmt(lat,2)+'–'+fmt(lat+grid.step,2)+'° N. '+(n?'The published ranges include this year. Each record may span many centuries.':'The catalogue has no match here. People may still have used this area.'):
   'The regional records span 10,000 to 2,221 BP. Choose a year inside that range.'
+ if(summary&&cell===1901)$('cellText').textContent='East of Dali, the same square shows four Neolithic records at 5,900 BP and four different Bronze Age records at 4,200 BP. The count stays the same. The evidence changes.'
+ if(summary&&cell===1758)$('cellText').textContent='Around Xinglonggou, 47 Neolithic records give way to 334 Bronze Age records. They share broad dates, so hundreds light up at once. The change appears sharper than the dating can resolve.'
 }
 function gridLayer(c,f,grid,summary){
  if(!summary)return
@@ -172,7 +284,7 @@ function arrowKeys(){
  return d.tour?['jade','move'].filter(id=>$(id).getAttribute('aria-pressed')==='true'):[]
 }
 function storyStep(index){
- scene=index
+ scene=index;closeFeature()
  const [t,camera,place,mode]=d.tour[scene]
  go(t);select(place);fit(camera)
  for(const id of ['jade','move'])$(id).setAttribute('aria-pressed',id===mode)
@@ -213,29 +325,37 @@ function journeyArrows(c,f,ids){
  }
 }
 
+const band=i=>$('shelfBand')?.checked?(d.basins[i].comparison||d.basins[i].reference||d.basins[i].range[1]):null
 function model(){
  const arrows=arrowKeys()
  const h=d.basins.map((basin,i)=>i===b&&manual!=null?manual:heightAt(basin.curve,age))
  const paths=$('paths').checked,shores=$('shores').checked,pins=$('pins').checked,features=$('features').checked
  const summary=extra?.grid&&features?cells(extra,age):null
  const levels=h.map((z,i)=>d.basins[i].name+' '+(z==null?'unassigned':fmt(z,1)+' m')).join(' · ')
- const symbol=[arrows.includes('jade')?'Solid · jade regions 5,300–4,800 BP':'',arrows.includes('move')?'Dashed · migration hypothesis 4,200–3,800 BP':'',$('points')?.checked?'Peat samples':'',$('routes')?.checked?'Proposed routes':'',$('cores')?.checked?'Boreholes':'',paths?'Modern rivers':'',shores?'Modern shores':'',features?d.feature:'',pins?'Place guide':''].filter(Boolean).join(' · ')
+ const runoff=flow&&$('drainage').checked
+ const symbol=[runoff?'Possible drainage from modern relief':'',band(b)?'Ochre · below comparison shore':'',$('human').checked?'Red squares · sites':'',$('geography').checked?'Teal diamonds · landscape':'',$('ridges')?.checked?'Purple · sampled beaches':'',arrows.includes('jade')?'Solid · jade regions 5,300–4,800 BP':'',arrows.includes('move')?'Dashed · migration hypothesis 4,200–3,800 BP':'',$('points')?.checked?'Peat samples':'',$('routes')?.checked?'Proposed routes':'',$('cores')?.checked?'Boreholes':'',paths?'Modern rivers':'',shores?'Modern shores':'',features?d.feature:'',pins?'Place guide':''].filter(Boolean).join(' · ')
  return {age,level:sea(age),terrain:true,motion:false,coast:shores,shelf:true,labels:false,grid:false,
   regional:{title:d.title,levels,manual:manual!=null,symbol,summary,h,credit:d.credit,refs:d.refs,key},
   annotate(c,f,o){
    c.save();c.beginPath();c.rect(0,0,f.w,f.h);c.clip()
-   if(summary)gridLayer(c,f,extra.grid,summary)
+   if(runoff){
+    if(f.sx>44)lines(c,f,flow.minor,'#076778af',1)
+    lines(c,f,flow.major,'#075f68',2)
+    lines(c,f,flow.major,'#62ebe0',.85)
+   }
    if(paths){
     lines(c,f,water.rivers,'#134d6dbe',2.6)
     lines(c,f,water.rivers,'#99e4f6',1.15)
    }
-   for(const [i,layer] of water.basins.entries())waterMask(c,f,layer,h[i])
+   for(const [i,layer] of water.basins.entries())waterMask(c,f,layer,h[i],band(i))
    if(shores)lines(c,f,water.shores,'#f6f5e6',1.1,[4,3])
+   if(summary){c.save();gridLayer(c,f,extra.grid,summary);c.restore()}
    const evidence=[]
    if(extra?.channels)seabed(c,f,features,evidence)
    if(features&&d.traces)for(const [older,younger,points] of d.traces)if(age<=older&&age>=younger)lines(c,f,[points],'#582f52',2.2,[6,4])
    if(arrows.length)journeyArrows(c,f,arrows)
    const hit=pins?sites(c,f,p,arrows):[]
+   geographicMarks(c,f,hit,arrows)
    if(c.canvas===canvas)marks=hit.concat(evidence)
    c.restore()
   }}
@@ -320,6 +440,8 @@ function draw(){
  }
  if(lake){
   const layer=water.basins[b],area=z==null?null:layer.area[Math.round(z)-lake.range[0]]
+  const top=band(b),gap=top&&area!=null?layer.area[top-lake.range[0]]-area:0
+  $('changeText').textContent=gap>0?'Ochre · about '+fmt(gap)+' km² between this lake and the '+fmt(top)+' m shore'+(top>=layer.edge?' inside the study window':''):z==null?'The record has a gap here. Choose a water height to explore.':top?'Lower the water below '+fmt(top)+' m to reveal the former lakebed.':'Look for the rivers entering the basin.'
   $('height').textContent=z==null?'Unassigned':fmt(z,1)+' m'
   $('area').textContent=area==null?'':area?'≈ '+fmt(area)+' km²':'No connected cells'
   $('water').value=Math.round(z??lake.range[0]);$('water').setAttribute('aria-valuetext',$('height').textContent)
@@ -328,11 +450,15 @@ function draw(){
   for(const button of $('heights').children)button.setAttribute('aria-pressed',+button.dataset.z===z)
   $('status').textContent=(z==null?'No test for this date. Choose a height to explore.':manual!=null?'Manual test. Move time to resume the model.':'Test heights in metres above sea level. The map uses the nearest metre.')+(z!=null&&z>=layer.edge?' Estimate clipped to the study window.':'')
  }
+ $('lookFor').textContent=key==='mongolia'&&view.lon<110?'Follow the dry Kongque River past Gumugou toward Lop Nur. The graph tracks distant Dali Lake, farther east.':d.lookFor[b]
+ if(!lake)$('changeText').textContent='Look for a river beneath the North Sea'
  if(!playing&&!quick)sync()
 }
 function sync(){
  const u=new URLSearchParams({age,place:p+1})
  if(d.tour&&scene&&age===d.tour[scene][0]&&manual==null&&p===d.tour[scene][2])u.set('story',scene+1)
+ if(feature>=0)u.set('feature',feature+1)
+ if(cell!=null&&cell>=0&&$('features').checked)u.set('cell',cell)
  if(b)u.set('basin',b)
  if(manual!=null)u.set('level',manual)
  const path='?'+u+location.hash
@@ -363,6 +489,7 @@ function chooseLake(i){
  render()
 }
 function select(i){
+ if(ready)closeFeature()
  p=i
  if(ready&&d.placeBasins&&b!==d.placeBasins[i])chooseLake(d.placeBasins[i])
  const [name,lon,lat,t,zoom,note,ref]=d.places[i]
@@ -438,6 +565,7 @@ function pan(){
  view.lon=clamp(view.lon,west,east);view.lat=clamp(view.lat,south,north);preview()
 }
 function wire(){
+ setupGeography()
  if(extra?.grid){
   $('bins').innerHTML='Records per cell '+bins.map(([,n,color])=>'<span><i style="background:'+color+'"></i>'+n+'</span>').join('')
   $('hideCell').onclick=()=>{cell=null;render()}
@@ -453,7 +581,7 @@ function wire(){
   for(const id of ['jade','move'])$(id).onclick=()=>{
    stop();const enable=!arrowKeys().includes(id)
    $(id).setAttribute('aria-pressed',enable)
-   if(enable){$('pins').checked=true;fit(arrowKeys().length===2?d.overview:d.tour.find(step=>step[3]===id)[1])}
+   if(enable){closeFeature();cell=null;$('pins').checked=true;fit(arrowKeys().length===2?d.overview:d.tour.find(step=>step[3]===id)[1])}
    render()
   }
  }
@@ -472,7 +600,7 @@ function wire(){
   $('pick').focus({preventScroll:true})
   $('places').scrollIntoView({block:'start'})
  }
- $('fit').onclick=()=>fit(d.overview);$('home').onclick=()=>{clearArrows();fit(d.view)}
+ $('fit').onclick=()=>{closeFeature();cell=null;fit(d.overview)};$('home').onclick=()=>{closeFeature();cell=null;clearArrows();fit(d.view)}
  $('in').onclick=()=>zoom(.65);$('out').onclick=()=>zoom(1.54)
  canvas.onwheel=e=>{e.preventDefault();zoom(Math.exp(clamp(e.deltaY*.002,-.5,.5)),e.offsetX,e.offsetY)}
  canvas.onkeydown=e=>{
@@ -500,10 +628,13 @@ function wire(){
  }
  canvas.onpointerup=e=>{
   if(!drag&&pointers.has(e.pointerId)){
-   const hit=marks.find(({x,y,label})=>Math.hypot(x-e.offsetX,y-e.offsetY)<12||label&&Math.abs(e.offsetY-y)<13&&e.offsetX>=label[0]&&e.offsetX<=label[0]+label[1])
-   if(hit?.row!=null)$('samples').children[hit.row].click()
+   const ridge=marks.filter(m=>m.beach!=null&&Math.hypot(m.x-e.offsetX,m.y-e.offsetY)<8).sort((a,b)=>Math.hypot(a.x-e.offsetX,a.y-e.offsetY)-Math.hypot(b.x-e.offsetX,b.y-e.offsetY))[0]
+   const hit=ridge||marks.find(({x,y,label})=>Math.hypot(x-e.offsetX,y-e.offsetY)<12||label&&Math.abs(e.offsetY-y)<13&&e.offsetX>=label[0]&&e.offsetX<=label[0]+label[1])
+   if(hit?.feature!=null)inspectFeature(hit.feature,false)
+   else if(hit?.beach!=null)inspectBeach(hit.beach,false)
+   else if(hit?.row!=null)$('samples').children[hit.row].click()
    else if(hit){select(hit.i);$('pinLink').hidden=false}
-   else if(extra?.grid&&$('features').checked){stop();cell=cellAt(e.offsetX,e.offsetY);render()}
+   else if(extra?.grid&&$('features').checked){stop();closeFeature();cell=cellAt(e.offsetX,e.offsetY);render();reveal($('cellInfo'))}
   }
   pointers.delete(e.pointerId)
  }
@@ -514,10 +645,10 @@ function wire(){
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
 }
 try{
- const [cfg,map,rec]=await Promise.all([json('landscapes/'+key+'.json?guides=1'),json('landscapes/'+key+'-water.json'),json('record.json'),init(render,notice)])
- d=cfg;water=map;startSeries(rec)
+ const [cfg,map,rec,,network]=await Promise.all([json('landscapes/'+key+'.json?layers=2'),json('landscapes/'+key+'-water.json'),json('record.json'),init(render,notice),key==='doggerland'?null:json('landscapes/'+key+'-rivers.json')])
+ flow=network;d=cfg;water=map;startSeries(rec)
  map.basins.forEach((layer,i)=>layer.reference=d.basins[i].reference)
- await Promise.all([Promise.all(map.basins.map(unpack)),d.extra?json('landscapes/'+d.extra).then(v=>extra=v):null])
+ await Promise.all([Promise.all(map.basins.map(unpack)),d.extra?json('landscapes/'+d.extra+'?layers=2').then(v=>extra=v):null])
  age=q.has('age')&&Number.isFinite(+q.get('age'))?clamp(Math.round(+q.get('age')),0,d.start):d.initial
  chooseLake(Object.hasOwn(d.basins,q.get('basin'))&&Number.isInteger(+q.get('basin'))?+q.get('basin'):0)
  if(d.basins[b]&&q.has('level')&&Number.isFinite(+q.get('level')))manual=clamp(+q.get('level'),...d.basins[b].range)
@@ -529,6 +660,13 @@ try{
   const [,lon,lat,,width]=d.places[p]
   if(!q.has('basin')&&d.placeBasins)chooseLake(d.placeBasins[p])
   if(p||location.hash==='#places')fit([lon,lat,width,width*.54])
+ }
+ if(q.has('feature')&&d.context[+q.get('feature')-1])inspectFeature(+q.get('feature')-1,true)
+ const n=+q.get('cell')
+ if(extra?.grid&&q.has('cell')&&Number.isInteger(n)&&n>=0&&n<extra.grid.rows*extra.grid.cols){
+  cell=n;$('features').checked=true
+  const g=extra.grid
+  fit([g.west+(n%g.cols+.5)*g.step,g.south+(Math.floor(n/g.cols)+.5)*g.step,1.7,.95])
  }
  draw()
  if(['#places','#storyBox'].includes(location.hash))document.fonts.ready.then(()=>$(location.hash.slice(1))?.scrollIntoView({block:'start'}))

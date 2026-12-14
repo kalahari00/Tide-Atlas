@@ -363,5 +363,100 @@
    "sources": [],
    "image": "turkana7"
   }
- }
+ },
+ "context": [
+  [
+   "Nataruk lagoon",
+   36.14,
+   2.71,
+   "site",
+   1.25,
+   "Around 10,000 years ago, fishers and foragers knew a lagoon here, sheltered by small dunes. At high water the lakeshore lay about two kilometres away. Lower the lake and picture the walk from this hollow to the water today.",
+   "Journal of Human Evolution (2018) · Who were the Nataruk people?",
+   "https://www.sciencedirect.com/science/article/abs/pii/S0047248417303135"
+  ],
+  [
+   "Turkwel mouth",
+   36.15,
+   3.06,
+   "river",
+   0.94,
+   "The Turkwel approaches from the west, carrying floodwater into the lake. Kenya’s fisheries plan identifies the waters around this mouth and the neighbouring Kerio as breeding grounds. For a fishing household, where the channels met the lake could matter as much as the water level.",
+   "Lake Turkana Fisheries Management Plan (2025) · River mouths and breeding grounds",
+   "https://new.kenyalaw.org/akn/ke/act/ln/2025/49/eng%402025-02-28/source#page=14"
+  ],
+  [
+   "Kerio delta",
+   36.105,
+   3.005,
+   "river",
+   0.85,
+   "The Kerio bends around the north end of the Lothagam hills and divides near the lake. Follow it back from the water. When the floodplain filled, people could reach the rocky ridge from one direction while channels cut off another approach.",
+   "Kanyimangin study (2023) · Map of the two deltas and the hills, figure 1",
+   "https://doi.org/10.15184/aqy.2023.107"
+  ],
+  [
+   "Ferguson’s Gulf",
+   35.92,
+   3.51,
+   "basin",
+   0.65,
+   "In 1988, after a decade of falling water, this productive tilapia fishing ground dried up. The reported threshold is about 362.3 metres. Even with a large lake in sight, a family could lose the shallow bay where it made its living.",
+   "Lake Turkana baseline study (2025) · Figure 3 and the tilapia fishery",
+   "https://www.rvo.nl/sites/default/files/2025-07/Baseline%20Study%20Lake%20Turkana%20Final%20report%202-6-2025%20def.pdf#page=14"
+  ],
+  [
+   "Central Island",
+   36.04,
+   3.5,
+   "land",
+   0.75,
+   "Three small lakes fill volcanic craters on this island. To the southeast, fragments of other crater rims rise just above the surface. Imagine approaching by boat as water rises. Which landmarks would remain visible on the return journey?",
+   "Smithsonian Global Volcanism Program · Central Island",
+   "https://volcano.si.edu/volcano.cfm?vn=222010"
+  ],
+  [
+   "South Island",
+   36.6,
+   2.64,
+   "land",
+   0.93,
+   "In the muddy bays of South Island, beds of underwater plants shelter spawning fish. A change in the lake could move the shallow fringe where those plants grow. A fisher would have good reason to remember the sheltered side of the island.",
+   "UNESCO · Lake Turkana National Parks, habitats of South Island",
+   "https://whc.unesco.org/en/list/801/"
+  ],
+  [
+   "Suguta basin",
+   36.56,
+   2.23,
+   "basin",
+   2.55,
+   "Nile perch fossils turn up in the dry country south of Turkana. Researchers trace a lake here that overflowed north around 11,700–8,600 and 7,600–6,500 years ago. Water linked fishing grounds now separated by miles of dry land.",
+   "PNAS (2022) · Northern river and fish dispersal in the Kenya Rift",
+   "https://doi.org/10.1073/pnas.2121388119"
+  ],
+  [
+   "Chew Bahir outlet",
+   36.66,
+   4.23,
+   "river",
+   2.4,
+   "Look northeast from the lake toward the Chew Bahir basin. Water there had to rise about 45 metres to reach this divide at 543 metres above sea level. Once it spilled, a new channel of fresh water could run toward Turkana.",
+   "Frontiers in Earth Science (2020) · Ethiopian lakes and the Chew Bahir overflow threshold",
+   "https://doi.org/10.3389/feart.2020.00197"
+  ],
+  [
+   "Ileret tracks",
+   36.23,
+   4.31,
+   "site",
+   1.12,
+   "Near Ileret, several trails of footprints run in parallel across ancient mud. The prints may record a group walking together in a single day. That journey took place about 1.5 million years ago, long before the shores on this timeline.",
+   "Hatala et al. (2016) · Footprints and group travel at Ileret",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC4941528/"
+  ]
+ ],
+ "lookFor": [
+  "Look for Nataruk on the west and the Omo in the north. A falling lake can leave a fishing cove high and dry and expose new ground beside a river."
+ ]
 }

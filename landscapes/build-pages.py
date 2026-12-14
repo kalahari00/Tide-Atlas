@@ -30,7 +30,7 @@ def page(key,i,d):
 <link rel="canonical" href="{base}{key}.html"><link rel="icon" href="logo.svg">
 <link rel="preload" href="fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/source-serif-4-500.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?atlas=3"><link rel="stylesheet" href="site-photos.css"><link rel="stylesheet" href="landscapes/study.css?v=4"></head>
+<link rel="stylesheet" href="style.css?atlas=3"><link rel="stylesheet" href="site-photos.css"><link rel="stylesheet" href="landscapes/study.css?v=5"></head>
 <body class="survey" data-key="{key}">
 <header><a class="brand" href="index.html"><img src="logo.svg" alt="">Tide Atlas™</a>
 <div class="spacer"></div><a href="index.html#landscapes" class="allRegions">All regions</a>
@@ -39,15 +39,17 @@ def page(key,i,d):
 <h1>{heading}</h1><p>{intro}</p><nav><a href="#explore">Map</a><a href="#places">Place guide</a><a href="#records">Evidence</a><a href="#reading">Field notes</a><a href="#sources">Sources &amp; data</a></nav></div>
 <section id="explore" aria-label="Interactive map"><div class="moments" aria-label="Dated stops">{stops}</div>
 <div class="layout"><div class="mapPanel"><div class="toolbar"><button id="fit">Region</button><button id="home">Opening view</button><button id="locate">Selected place</button><span class="spacer"></span><button id="out" aria-label="Zoom out">−</button><button id="in" aria-label="Zoom in">+</button></div>
-{counts}<div id="viewport"><canvas id="surface" tabindex="0" aria-label="{title} map. Drag to pan, use arrow keys or zoom controls. Choose places from the guide below."></canvas><div id="loading" role="status">Loading terrain and evidence…</div>
-{popup}<a href="#places" id="pinLink" hidden></a><div class="scale" id="distance"></div><span id="tag"></span></div>
+{counts}{sceneMenu}<div id="viewport"><canvas id="surface" tabindex="0" aria-label="{title} map. Drag to pan, use arrow keys or zoom controls. Choose places from the guide below."></canvas><div id="loading" role="status">Loading terrain and evidence…</div>
+<a href="#places" id="pinLink" hidden></a><div class="scale" id="distance"></div><span id="tag"></span></div>
 <div class="clock"><button class="gold" disabled id="play">Play</button><output id="year"></output><span class="spacer"></span><span id="sea"></span></div>
 <div class="plotTitle" id="plotTitle"></div><div class="series"><canvas id="graph" aria-label="{chart}"></canvas>
 <input id="clock" type="range" min="0" step="1" max="{start}" value="{pos}" aria-label="Years from past to present"></div>
 <div class="ticks"><span>{start:,} BP</span><span>Years before 1950</span><span>Today</span></div>
-<div class="layers"><label><input type="checkbox" id="paths" checked> Rivers</label><label><input type="checkbox" id="shores" checked> Modern shores</label>
-<label><input type="checkbox" id="pins" checked> Places</label>{featureControl}</div>
-{options}<div id="legend"><span>{legend}</span> <span id="count"></span></div></div>
+{popup}<div id="featureNote" hidden aria-live="polite"><button aria-label="Close feature" id="closeFeature">×</button><b id="featureTitle"></b><p id="featureBody"></p><a id="featureSource" target="_blank" rel="noopener">Research ↗</a></div>
+<div class="layers"><label><input type="checkbox" id="paths" checked> Modern rivers</label><label><input type="checkbox" id="shores" checked> Modern shores</label>
+<label><input type="checkbox" id="pins" checked> Gold guide pins</label>{featureControl}</div>
+{options}<div id="mapStory"><strong id="changeText"></strong><p id="lookFor"></p></div>
+<div id="legend"><span>{legend}</span> <span id="count"></span></div></div>
 <aside><section id="phase"><div class="cap" id="period"></div><h2 id="phaseTitle"></h2><p id="explanation"></p><a id="reference" href="#sources">Read source →</a></section>
 <section id="basin" {bh}><div class="cap">Local water experiment</div><label for="lake" id="lakeName">Lake surface</label><select id="lake" aria-label="Lake basin" {lh}>{lakes}</select>
 <div class="waterLine"><strong id="height"></strong><span id="area"></span></div><input type="range" id="water" aria-label="Local water surface in metres above sea level" step="1">
@@ -73,11 +75,20 @@ def page(key,i,d):
 <p class="minor" id="limits"></p></section>
 <section class="section" id="sources"><h2>Sources and methods</h2><p>{methods} Map pins mark general locations across different periods. Choosing a place leaves the year unchanged.</p>
 <p class="minor"><a href="photos.html?region={key}">Photographs and figures</a> include individual credits and licenses. They remain separate from map exports. <a href="sources.html#pictures">Image reuse</a></p>
-<ol class="bibliography">{sources}</ol><p class="minor">Elevation and relief from GEBCO Compilation Group (2025), via GMT. Modern rivers and shores from Natural Earth 1:10m. <a href="sources.html#terrain">Terrain credits</a> · <a href="sources.html#sea-level">Sea-level curve</a> · <a href="landscapes/{key}.json" download>Study settings</a> · <a href="landscapes/{key}-water.json" download>Map data</a>{extra}</p></section>
+<h3>Reading the layers</h3><p>{methodText}</p><p>Gold circles open illustrated guides. Teal diamonds locate waterways and landforms. Red squares mark additional archaeological or historical places. Each marker has its own time span. Its location is approximate.</p><ol class="bibliography">{contextRefs}</ol><h3>Further reading and datasets</h3><ol class="bibliography">{sources}</ol><p class="minor">Elevation and relief from GEBCO Compilation Group (2025), via GMT. Modern rivers and shores from Natural Earth 1:10m. <a href="sources.html#terrain">Terrain credits</a> · <a href="sources.html#sea-level">Sea-level curve</a> · <a href="landscapes/{key}.json" download>Study settings</a> · <a href="landscapes/{key}-water.json" download>Map data</a>{extra}</p></section>
 <footer><a href="index.html#author">Tide Atlas™ · Salman Akhtar</a> <a href="sources.html#credit">Original maps and text · CC BY 4.0</a><a href="index.html#landscapes">All landscapes ↑</a></footer></main>
 <div id="toast" hidden role="status"></div><dialog id="modal"><div id="dialogBody"></div></dialog>
-<script type="module" src="landscapes/study.js?v=8"></script></body></html>
+<script type="module" src="landscapes/study.js?v=9"></script></body></html>
 '''
+    control='<label><input id="drainage" type="checkbox" checked><i class="runoff"></i> Possible drainage</label><label><input id="shelfBand" type="checkbox" checked><i class="landband"></i> Former lakebed</label>' if lakes else ''
+    sceneMenu='<div class="fieldKey"><label><input type="checkbox" id="geography" checked> <i class="watermark"></i> Water &amp; landforms</label><label><input type="checkbox" id="human" checked><i class="humanmark"></i> Archaeology</label>'+control+'</div>'
+    if lakes:
+        sceneMenu+='<div class="traceTip">Thin blue lines follow possible tributaries. Thicker lines collect runoff from more land. These paths follow modern slopes through every period.</div>'
+    if key=='mongolia':
+        sceneMenu+='<div class="beachKey"><label><input type="checkbox" id="ridges" checked> <i></i> Dated beaches</label> <button id="visitRidge">Inspect the ridges</button></div>'
+    sceneMenu+='<div class="sceneMenu"><select id="featurePick" aria-label="Explore rivers, basins and sites"></select><button id="featureView">Closer view</button></div>'
+    contextRefs=''.join('<li><a href="'+escape(a[7])+'">'+escape(a[0])+' · '+escape(a[6])+' →</a></li>' for a in d['context'])
+    methodText='Turquoise lines follow possible runoff down modern GEBCO slopes. To trace a path across rough ground, the model lets hollows fill by up to 15 m. Thick paths collect at least 2,000 km² of land within the calculation. They show where water could run during a wet spell. The date slider changes the lake, not the ground beneath it. Ochre marks terrain between the selected level and the comparison level. It can include other lakes and marshes.' if lakes else 'The buried channels, deltas and marshes come from different surveys and periods. The route layer is a reconstruction for about 11,000 BP. Select a peat sample to see its own age and estimated local sea level.'
     options=counts=popup=''
     featureControl='<label'+('' if d.get('feature') else ' hidden')+'><input type="checkbox" id="features" checked> '+escape(d.get('feature',''))+'</label>'
     if key=='mongolia':
@@ -89,18 +100,18 @@ def page(key,i,d):
 <div class="recordBox"><div class="arrowKey">
 <button id="jade" aria-pressed="false"><i></i>Jade from Liaoning</button>
 <button id="move" aria-pressed="false"><i></i>Proposed migration</button></div>
-<p id="arrowText">Solid teal shows the source and find region of jade. Dashed magenta shows a possible direction of human movement. Choose either to see it on the map.</p><label><input type="checkbox" id="features" aria-controls="gridHelp"> Show archaeological site counts</label>
-<div id="gridHelp" hidden><p>Each rectangle is about 21 × 28 km near Dali Lake. The number counts site records whose date range includes <b id="gridDate"></b>. Tap a rectangle for details.</p>
+<p id="arrowText">Solid teal shows the source and find region of jade. Dashed magenta shows a possible direction of human movement. Choose either to see it on the map.</p><label><input type="checkbox" id="features" aria-controls="gridHelp"> Show archaeological site counts</label><button id="exampleTile">Why does 4 stay 4?</button> <button id="villageTile">From 47 to 334</button>
+<div id="gridHelp" hidden><p>Each rectangle is about 21 × 28 km near Dali Lake. The number counts site records whose date range includes <b id="gridDate"></b>. Tap a rectangle to see the periods and source maps behind the number.</p>
 <div class="bins" id="bins" aria-label="Matching site records per rectangle"></div>
-<p>Blank means no matches within the survey. These counts cannot tell us how many people lived here or whether the sites were occupied together.</p></div></div>'''
-        popup='<div id="cellInfo" hidden role="status"><button id="hideCell" aria-label="Close site count">×</button><b id="cellTitle"></b><div id="cellText"></div></div>'
+<p>Pale yellow marks one record. Dark red marks 51 or more. Blank means no matches within the survey. These counts cannot tell us how many people lived here or whether the sites were occupied together.</p></div></div>'''
+        popup='<div id="cellInfo" hidden role="status"><button id="hideCell" aria-label="Close site count">×</button><b id="cellTitle"></b><div id="cellText"></div><div id="cellGroups"></div><div id="cellCompare" hidden><button data-example="5900">5,900 BP</button> <button data-example="4200">4,200 BP</button></div><a href="https://doi.org/10.1594/PANGAEA.860072" target="_blank" rel="noopener">Hosner et al. · survey data ↗</a></div>'
     if key=='altiplano':
         options='<div class="layers"><strong>See Tiwanaku</strong><button data-sample="1500">450 CE</button><button data-sample="1450">500 CE</button><button data-sample="1400">550 CE</button></div>'
     if key=='bonneville':
         options='<div class="layers"><button data-stop="1">Before overflow</button><button data-stop="2">After overflow</button><span>1,552 → 1,444 m · threshold test</span></div>'
     if key=='doggerland':
         options='<div class="layers"><label><input type="checkbox" id="routes"> 11,000 BP routes</label><label><input type="checkbox" checked id="points"> Peat samples</label><label><input type="checkbox" id="cores"> 102 boreholes</label></div>'
-    html=sheet.format(counts=counts,popup=popup,featureControl=featureControl,options=options,**{k:escape(d.get(k,'')) for k in ['title','intro','region','heading','feature','legend','chart','method']},key=key,ordinal=f'{i:02d}',base=base,stops=stops,start=d['start'],pos=d['start']-d['initial'],opts=opts,lakes=lakes,read=read,related=related,sources=sources,methods=methods,bh='' if lakes else 'hidden',lh='hidden' if len(d['basins'])<2 else '',featureHide='' if d.get('feature') else 'hidden',extra=' · <a href="landscapes/'+d['extra']+'" download>Research layers</a>' if d.get('extra') else '')
+    html=sheet.format(contextRefs=contextRefs,methodText=escape(methodText),sceneMenu=sceneMenu,counts=counts,popup=popup,featureControl=featureControl,options=options,**{k:escape(d.get(k,'')) for k in ['title','intro','region','heading','feature','legend','chart','method']},key=key,ordinal=f'{i:02d}',base=base,stops=stops,start=d['start'],pos=d['start']-d['initial'],opts=opts,lakes=lakes,read=read,related=related,sources=sources,methods=methods,bh='' if lakes else 'hidden',lh='hidden' if len(d['basins'])<2 else '',featureHide='' if d.get('feature') else 'hidden',extra=' · <a href="landscapes/'+d['extra']+'" download>Research layers</a>' if d.get('extra') else '')
     (root/(key+'.html')).write_text(html)
 for i,(k,d) in enumerate(data.items(),1):page(k,i,d)
 

@@ -328,5 +328,100 @@
    "sources": [],
    "image": "kalahari8"
   }
- }
+ },
+ "context": [
+  [
+   "Middle Nata",
+   26.4,
+   -20.1,
+   "river",
+   1.7,
+   "In the nineteenth century some families lived along the Nata through the dry months. With the rains they travelled out to smaller pans to fish, hunt and gather water lilies. Their seasonal circuit helps explain why one household could leave traces at many places.",
+   "Hitchcock & Kelly (2021) · Seasonal journeys and oral histories, pp. 15–17",
+   "https://journals.ub.bw/index.php/bnr/article/download/1998/1269#page=6"
+  ],
+  [
+   "Northern pans",
+   26.35,
+   -19.7,
+   "basin",
+   2.05,
+   "By the late 1920s herders took cattle to pans north of the Nata for wet-season grazing. They built temporary shelters. At some pans, hearths and piles of firewood survived alongside fish and turtle remains. This marker represents the wider grazing country.",
+   "Hitchcock & Kelly (2021) · Herding and temporary shelters, p. 17",
+   "https://journals.ub.bw/index.php/bnr/article/download/1998/1269#page=7"
+  ],
+  [
+   "Mosetse River",
+   26.63,
+   -20.65,
+   "river",
+   1.7,
+   "A gauge here records water on its way west. Some years, pools gather along the middle shore of Sowa Pan where the Mosetse comes in. A traveller who knew this channel had a reason to look for water well away from the Nata delta.",
+   "Makgadikgadi Framework Management Plan (2010) · Surface flows and seasonal pools, tables 5 and 7",
+   "https://www.car.org.bw/wp-content/uploads/2016/06/MFMP-Vol-2-Chapter-8-Hydrogeology.pdf#page=44"
+  ],
+  [
+   "Tora Nju",
+   26.18,
+   -20.71,
+   "site",
+   1.1,
+   "Iron Age people on this shore left pots, iron tools, slag, eggshell beads and bones of domestic animals. Follow the margin south to Tlapane. The two places preserve similar traces of everyday tasks along the same side of the pan.",
+   "Hitchcock & Kelly (2021) · Regional archaeological survey, table 1",
+   "https://journals.ub.bw/index.php/bnr/article/download/1998/1269#page=4"
+  ],
+  [
+   "Ntwetwe strandline",
+   25.37,
+   -20.44,
+   "land",
+   1.35,
+   "A sediment core from this former beach contains the shells of tiny aquatic crustaceans between layers of sand and silt. Their shells help identify old wet ground. Compare this shore with the stoneworking places farther out on the pan floor.",
+   "Franchi et al. (2022) · Ntwetwe shoreline core and figure 7",
+   "https://doi.org/10.3389/fevo.2022.818417"
+  ],
+  [
+   "Njuca Hills",
+   24.87,
+   -20.43,
+   "site",
+   1.55,
+   "Tools and flakes in the hills record visits in both the Middle and Later Stone Age. Raise the lake to the 936 metre scenario. Look for ground along this margin where a group might have watched animals approaching the shore.",
+   "Hitchcock & Kelly (2021) · Regional archaeological survey, table 1",
+   "https://journals.ub.bw/index.php/bnr/article/download/1998/1269#page=4"
+  ],
+  [
+   "Moreamaoto ridge",
+   24.26,
+   -20.27,
+   "site",
+   1.4,
+   "People left worked stone and ostrich eggshell beads on this sand ridge. Follow the beads in the survey from here to Kedia Hill and Lekubu. What might a traveller carry between camps that would survive long after a shelter vanished?",
+   "Hitchcock & Kelly (2021) · Regional archaeological survey, table 1",
+   "https://journals.ub.bw/index.php/bnr/article/download/1998/1269#page=4"
+  ],
+  [
+   "Lake Xau",
+   24.75,
+   -21.29,
+   "basin",
+   1.3,
+   "The Boteti runs past this shallow basin. In very wet years water can flow into Lake Xau and out again toward Ntwetwe. A place that offered a second fishing ground in a wet year could be dry on the next visit.",
+   "World Bank · Botswana water and drainage assessment, Boteti River",
+   "https://documents1.worldbank.org/curated/en/099500003222260689/pdf/P1609110cb58160a40a92507976904d21c1.pdf#page=34"
+  ],
+  [
+   "Okavango Delta",
+   22.95,
+   -19.32,
+   "land",
+   4.75,
+   "A flood reaches this inland delta in Botswana’s dry season. Water spreads as the river divides, drawing wildlife onto the floodplain. Follow the Boteti southeast toward the pans and consider how rain far upstream could affect people living here months later.",
+   "UNESCO · Seasonal flooding of the Okavango Delta",
+   "https://whc.unesco.org/en/list/1432/"
+  ]
+ ],
+ "lookFor": [
+  "Follow the Boteti from the west and the Nata from the northeast. Look for stoneworking sites on the floor between them. Which places could a traveller reach on foot?"
+ ]
 }

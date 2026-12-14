@@ -54,6 +54,7 @@ def years(ka):
 def sites(records):
     west, south, step, cols, rows = 110, 34, .25, 52, 48
     by_range = defaultdict(Counter)
+    catalog = defaultdict(Counter)
     names, volumes = set(), set()
     for rec in records:
         lon, lat = float(rec['Longitude']), float(rec['Latitude'])
@@ -65,6 +66,7 @@ def sites(records):
         names.add(rec['Site'])
         volumes.add(rec['Volume'])
         by_range[older,younger][j*cols+i] += 1
+        catalog[rec["Cult age"],older,younger,rec["Volume"],rec["Page(s)"]][j*cols+i] += 1
     groups = [[old,young,[n for pair in sorted(counts.items()) for n in pair]]
               for (old,young),counts in sorted(by_range.items(), reverse=True)]
     assert len(groups)==39 and len(names)==26674 and len(volumes)==12
@@ -72,7 +74,9 @@ def sites(records):
     grid = dict(west=west, south=south, step=step, cols=cols, rows=rows, count=len(names),
                 older=max(t[0] for t in groups), younger=min(t[1] for t in groups),
                 volumes=sorted(volumes))
-    return grid,groups
+    details = [[name,old,young,volume,page,[n for pair in sorted(counts.items()) for n in pair]]
+               for (name,old,young,volume,page),counts in sorted(catalog.items())]
+    return grid,groups,details
 
 def lake(levels,dates):
     heights = {rec['Site']:rec for rec in levels}
@@ -87,7 +91,8 @@ def lake(levels,dates):
         age = years(d['Age dated [ka] '+method]) if d else 0
         err = years(d['Age e [±] '+method]) if d else None
         z = float(rec['Elevation [m a.s.l.]'])
-        out.append(dict(id=name if d else 'modern',age=age,error=err,
+        out.append(dict(lon=float(rec['Longitude']) if d else None,lat=float(rec['Latitude']) if d else None,
+                        id=name if d else 'modern',age=age,error=err,
                         elevation=z,rise=round(z-zero,1),
                         area=float(rec['Lake area [km**2]']),areaError=float(rec['Lake area std dev [±]']),
                         volume=float(rec['Lake vol [km**3]']),volumeError=float(rec['Lake vol std dev [±]']),
@@ -99,16 +104,17 @@ def main():
     p.add_argument('--source',type=Path)
     p.add_argument('--out',type=Path,default=Path('china-data.json'))
     args=p.parse_args()
-    grid,groups = sites(table(860072,args.source))
+    grid,groups,details = sites(table(860072,args.source))
     dali = lake(table(905823,args.source),table(905824,args.source))
     notes = {
+        'details':'[published cultural category, older BP, younger BP, atlas volume, pages, [cell, count, ...]]. Aggregated within cells. Source PANGAEA.860072.',
         'groups':'[older BP, younger BP, [cell, count, ...]]. Both limits included. South-west cell 0, eastward then northward. Counts are per cell, whose area varies with latitude.',
         'sites':'Published cultural ranges can span millennia. Counts indicate possible overlap, not simultaneous occupations, dated people, population size or routes. Coverage varies with surveys. Absence of records is inconclusive. Some IDs share mapped locations.',
         'dali':'OSL ages and reported age errors in years. Uses inundation-corrected ages where available, otherwise ages for measured water content. Elevations in metres above sea level, rise in metres above the 1,226 m modern study reference, area in km² and volume in km³ with respective standard deviations. Age 0 marks that reference. R10 and R12 share a central age. Use separate points.'
     }
-    payload = json.dumps(dict(grid=grid,groups=groups,dali=dali,credits=credits,notes=notes),
+    payload = json.dumps(dict(grid=grid,groups=groups,details=details,dali=dali,credits=credits,notes=notes),
                          ensure_ascii=False,separators=(',',':'),allow_nan=False)+'\n'
-    assert len(payload.encode()) < 45000
+    assert len(payload.encode()) < 200000
     args.out.write_text(payload,encoding='utf-8')
     print(grid['count'],'regional records in',len(groups),'age ranges,',len(dali)-1,'dated beach ridges')
 

@@ -28,7 +28,7 @@
  "basins": [],
  "extra": "north-sea.json",
  "feature": "Buried landscape",
- "legend": "Blue channels and lakes · green marshes · ochre deltas · purple peat · coral recovery area. Outlines span multiple periods.",
+ "legend": "Blue channels and lakes · green marshes · ochre deltas · purple peat · coral recovery area. Outlines span multiple periods. Grey dots locate boreholes. Orange dots are peat samples. Pale yellow highlights samples whose age range includes the selected year.",
  "chart": "59 local sea-level observations",
  "method": "Select a sample below to visit the site and set its modelled age. Gold points give local relative sea level, with age bounds and vertical uncertainty in the cards. The turquoise line and shoreline use the global atlas estimate. Subsidence and the land’s response to ice loss help explain differences. The peat layers and the boreholes are separate surveys.",
  "credit": "© University of Bradford (2024), Unpath’d Waters via ADS · CC BY 4.0. Hijma et al. (2025) · North Sea peats · CC BY 4.0. Simplified GIS and selected sea-level points.",
@@ -296,5 +296,110 @@
    ],
    "image": "doggerland8"
   }
- }
+ },
+ "context": [
+  [
+   "Outer Silver Pit",
+   2.0,
+   54.0,
+   "basin",
+   3.6,
+   "Trace the buried channels west from the Oyster Grounds. They emptied into this long hollow before the North Sea reached it about 10,000 years ago. Imagine following a familiar stream and finding the tide coming up it to meet you.",
+   "Fitch et al. (2022) · Europe’s Lost Frontiers, chapter 3",
+   "https://research-repository.st-andrews.ac.uk/bitstream/handle/10023/28500/Fitch_2022_Paleolandscape_North_Sea_CC.pdf?sequence=1#page=29"
+  ],
+  [
+   "Humber mouth",
+   0.09,
+   53.52,
+   "river",
+   1.9,
+   "Between about 9,000 and 7,800 years ago, water flooded a wet woodland near the Humber mouth. Pollen and tiny algae record the arrival of a salty tidal lagoon. Someone walking here could have watched a woodland path turn into a fishing shore.",
+   "Grant et al. (2024) · A tidal lagoon in the outer Humber",
+   "https://doi.org/10.1002/jqs.3585"
+  ],
+  [
+   "Star Carr",
+   -0.42,
+   54.21,
+   "site",
+   1.7,
+   "On the shore of Lake Flixton, Mesolithic families built houses on dry ground and three timber platforms at the water’s edge. People used this place over roughly eight centuries. What would it take to keep returning as the shoreline changed?",
+   "University of York · Excavations at Star Carr",
+   "https://www.york.ac.uk/archaeology/about/news/2018/star-carr-monographs-published/"
+  ],
+  [
+   "Happisburgh",
+   1.54,
+   52.82,
+   "site",
+   1.5,
+   "About 900,000 years ago, long before this timeline, adults and children crossed an estuary mudflat. A storm exposed their footprints in 2013. The team photographed them before the tide erased the tracks. Imagine how many such crossings left no trace.",
+   "Natural History Museum · The Happisburgh footprints",
+   "https://www.nhm.ac.uk/discover/the-oldest-human-footprints-in-europe.html"
+  ],
+  [
+   "Dover Strait",
+   1.53,
+   51.05,
+   "land",
+   2.4,
+   "A chalk ridge linked Britain and France roughly 450,000 years ago. Researchers think water spilling from a lake began to cut through it. On this much later timeline, watch the sea return through the gap. Where else could people still cross on foot?",
+   "Imperial College London · How the Dover Strait opened",
+   "https://www.imperial.ac.uk/news/178512/brexit-10-scientists-find-evidence-britains/"
+  ],
+  [
+   "Maasvlakte",
+   4.02,
+   51.98,
+   "site",
+   1.2,
+   "Hunter-gatherers chose the slopes of a sandy rise beside the Rhine and Meuse. Beneath Rotterdam’s harbour, cores recovered flint chips, burnt bone and charcoal about 20 metres below sea level. A dune offered dry ground in a valley turning into an estuary.",
+   "Moree & Sier · Underwater excavations in Yangtze Harbour",
+   "https://www.vliz.be/projects/sea-arch/sites/sea-arch.be/files/public/BR566_Maasvlakte2_ENGLISH.pdf#page=20"
+  ],
+  [
+   "Zandmotor",
+   4.18,
+   52.05,
+   "site",
+   1.3,
+   "A collector found flint set in birch tar on this beach. Dredgers had brought it ashore with sand from the North Sea. The tool takes us back about 50,000 years, before the timeline begins. Its maker knew how to combine stone and adhesive.",
+   "Niekus et al. (2019) · A Neanderthal tool from the North Sea",
+   "https://doi.org/10.1073/pnas.1907828116"
+  ],
+  [
+   "Old Rhine mouth",
+   4.39,
+   52.21,
+   "river",
+   2.3,
+   "As the sea advanced inland, the Rhine changed course several times. After about 6,500 years ago a northern branch carried the river to the sea near here. A family following freshwater fish might have followed the new channel, leaving familiar camps behind.",
+   "Hijma et al. · From river valley to estuary",
+   "https://doi.org/10.1017/S0016774600000986"
+  ],
+  [
+   "Wadden Sea",
+   6.3,
+   53.45,
+   "basin",
+   3.6,
+   "Today the tide uncovers flats behind a chain of islands. Fish use the channels and birds feed on the flats. Picture a similar shore as Doggerland flooded. A crossing that looked easy in the morning could disappear within a few hours.",
+   "UNESCO World Heritage Centre · The Wadden Sea",
+   "https://whc.unesco.org/en/list/1314/"
+  ],
+  [
+   "Duvensee",
+   10.55,
+   53.69,
+   "site",
+   1.6,
+   "On small islands along the western shore of a vanished lake, people roasted hazelnuts. A camp might last one season, yet families returned to some places over decades or centuries. Changing lake levels may hide parts of that history from archaeologists.",
+   "Kleijne et al. (2025) · Mesolithic activity at Duvensee",
+   "https://doi.org/10.1016/j.quascirev.2025.109230"
+  ]
+ ],
+ "lookFor": [
+  "Follow a blue channel past green marshes. A fishing family could travel along that river until salt water reached its pools. Visit Maasvlakte to find the remains of a camp."
+ ]
 }

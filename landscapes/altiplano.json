@@ -123,7 +123,8 @@
      0,
      null
     ]
-   ]
+   ],
+   "comparison": 3760
   },
   {
    "name": "Titicaca",
@@ -763,5 +764,111 @@
    ],
    "image": "altiplano8"
   }
- }
+ },
+ "context": [
+  [
+   "Huatta fields",
+   -69.96,
+   -15.63,
+   "land",
+   1.45,
+   "In the 1980s, farmers and archaeologists rebuilt raised fields beside the lake. Water lingered in the channels between the beds. Growers could splash it onto potatoes by hand. The same low ground that threatened crops with flooding could help water them.",
+   "C. Erickson · Raised-field experiments at Huatta",
+   "https://anthropology.sas.upenn.edu/sites/default/files/page/EricksonApplicationsPrehistoricAndeanTechnologyExperimentsRaisedFieldsHuatta1985.pdf#page=15"
+  ],
+  [
+   "Jiskairumoko",
+   -69.76,
+   -16.21,
+   "site",
+   1.55,
+   "Between about 3400 and 1600 BCE, villagers used grinding stones here in the Ilave valley. Fifty starch grains on the tools resemble those of cultivated potatoes. Household chores leave clues to how families came to settle and grow more of their food.",
+   "Rumold & Aldenderfer (2016) · Starch on grinding tools",
+   "https://pubmed.ncbi.nlm.nih.gov/27849582/"
+  ],
+  [
+   "Chiripa",
+   -68.83,
+   -16.43,
+   "site",
+   1.15,
+   "By 1500 BCE, farmers on the Taraco Peninsula grew quinoa alongside a weedy relative. The seeds suggest people harvested both. As the lake rose, which parts of this peninsula would have offered families enough ground to tend a garden?",
+   "Bruno & Whitehead (2003) · Gardens at Chiripa",
+   "https://www.cambridge.org/core/journals/latin-american-antiquity/article/abs/chenopodium-cultivation-and-formative-period-agriculture-at-chiripa-bolivia/117E4E40430082AA8FE1A8DE79BF5C44"
+  ],
+  [
+   "Desaguadero outlet",
+   -69.04,
+   -16.56,
+   "river",
+   2.3,
+   "Water leaving Titicaca usually travels south toward Poopó. During a dry spell in the early 1970s, observers recorded water flowing back toward Titicaca. For a household farther downstream, even the direction of this river could change.",
+   "Oruro technical study · Desaguadero hydrology, section 2.2",
+   "https://observatorio.dicyt.uto.edu.bo/wp-content/uploads/2019/04/15-Mestales-y-metaloides-en-el-sistema-h%C3%ADdrico-del-Desaguadero.pdf#page=7"
+  ],
+  [
+   "Lake Uru Uru",
+   -67.07,
+   -18.08,
+   "basin",
+   1.9,
+   "Uru Uru and Poopó form a chain of shallow wetlands where flamingos breed and migrating birds feed. Uru Murato and Chipaya communities live in this wider landscape. As you lower the water, watch where the wetlands could split into separate pools.",
+   "Ramsar · Lakes Poopó and Uru Uru",
+   "https://rsis.ramsar.org/RISapp/files/RISrep/BO1181RIS.pdf"
+  ],
+  [
+   "Molloco corrals",
+   -67.49,
+   -18.4,
+   "site",
+   1.6,
+   "Northwest of Poopó, families turned livestock pens into fields. Animals sheltered behind earthen walls and left manure. One rotation still described today gives a plot two years of potatoes, one of quinoa and a year back under hooves.",
+   "Growing in Scarcity (2024) · Section 3.2.3, northwest of Lake Poopó",
+   "https://doi.org/10.3390/land13050619"
+  ],
+  [
+   "Laka Jahuira",
+   -67.95,
+   -19.3,
+   "river",
+   2.9,
+   "When Poopó fills high enough, water can escape west toward Coipasa. Try the 3,700 m and 3,760 m lake levels. Watch the narrow passages widen and imagine how far someone travelling on foot might have had to detour.",
+   "Nunnery et al. · Figure 1, connections between basins",
+   "https://doi.org/10.1017/qua.2018.108"
+  ],
+  [
+   "Intersalar villages",
+   -67.78,
+   -19.65,
+   "site",
+   1.5,
+   "Between the salt flats, a survey identified 48 pre-Hispanic settlement sites. Rain-fed fields and granaries date to 1200–1450 CE, a cold, dry period. Families found ways to stay here, growing crops and storing part of the harvest.",
+   "Cruz et al. (2017) · Rain-fed farming between the salt flats",
+   "https://doi.org/10.1126/sciadv.1701740"
+  ],
+  [
+   "Tunupa volcano",
+   -67.65,
+   -19.83,
+   "land",
+   2,
+   "This volcanic cone rises about 5,300 metres above sea level on a peninsula between Uyuni and Coipasa. Keep the summit in view as the water spreads. How would you approach a familiar landmark once the flats below it had flooded?",
+   "NASA Earth Observatory · Tunupa volcano",
+   "https://science.nasa.gov/earth/earth-observatory/tunupa-volcano-bolivia-150047/"
+  ],
+  [
+   "Río Grande de Lípez",
+   -67.29,
+   -20.65,
+   "river",
+   2.3,
+   "The river brings water to the southern edge of Uyuni. In the rainy season, a thin sheet of brine can cover the salt. A traveller looking out across that water would have good reason to follow the channel upstream in search of fresher water.",
+   "Geochemical evolution of brines in the Salar of Uyuni",
+   "https://horizon.documentation.ird.fr/exl-doc/pleins_textes/pleins_textes_6/b_fdi_43-44/010005598.pdf#page=4"
+  ]
+ ],
+ "lookFor": [
+  "Look toward the Intersalar villages. At low water two sheets of salt and the land between them replace one great lake. Where might a traveller find fresh water?",
+  "Follow the narrow strait of Tiquina into the shallows. Compare Huatta’s fields with the higher ground where people built at Tiwanaku."
+ ]
 }

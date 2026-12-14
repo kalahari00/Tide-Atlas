@@ -84,7 +84,8 @@
      0,
      1226
     ]
-   ]
+   ],
+   "comparison": 1282
   }
  ],
  "title": "Green Mongolia",
@@ -108,7 +109,7 @@
  ],
  "extra": "china-data.json",
  "feature": "Archaeological site counts",
- "legend": "The dashed line marks the modern lakeshore. Blue shows the lake at the selected height.",
+ "legend": "White dashes trace today’s shore. Purple dots mark sampled beaches. The orange squares count dated site records only when the grid is on.",
  "chart": "Dali beach ridges",
  "method": "The beach ridges constrain separate water levels. Their dating ranges overlap and ridge heights can differ at the same nominal age. The line between selected central ages is an illustration. It cannot resolve how rapidly the lake changed. R10 and R12 are both dated to about 1,600 BP. Their mean height is used only for the line.",
  "credit": "Han 2019 · PANGAEA.905825 · CC BY 4.0. Hosner et al. 2016 · PANGAEA.860072 · CC BY 3.0.",
@@ -588,5 +589,150 @@
    ],
    "image": "mongolia13"
   }
- }
+ },
+ "context": [
+  [
+   "Gongger River",
+   116.77,
+   43.37,
+   "river",
+   0.84,
+   "Begin on the northeast shore. The Gongger brings more surface water to Dali than any other river. Imagine trying to find fresh water beside a brackish lake. A family following this channel upstream would still have a landmark to follow as the lake drew back.",
+   "Tang et al. (2021) · Rivers and lakes of the Dalinor Basin",
+   "https://doi.org/10.3390/microorganisms9020208"
+  ],
+  [
+   "Ganggeng Lake",
+   116.91,
+   43.265,
+   "basin",
+   0.82,
+   "A small freshwater lake lies east of brackish Dali. The Shali River carries water from one to the other. Try 1,282 m and then 1,226 m. Watch the broad blue footprint retreat from the little lake’s basin. The map tests water connected to Dali, so separate pools can remain here.",
+   "Tang et al. (2021) · Rivers and lakes of the Dalinor Basin",
+   "https://doi.org/10.3390/microorganisms9020208"
+  ],
+  [
+   "Shali River",
+   116.79,
+   43.3,
+   "river",
+   0.62,
+   "In late April and early May, a fish called the Amur ide swims up this short river from alkaline Dali to fresh water in Ganggeng Lake to spawn. The fish still support local livelihoods. For a fishing family, the date a channel opens can matter as much as the size of the lake.",
+   "Cui et al. (2015) · The spring spawning migration",
+   "https://doi.org/10.3390/ijms160613959"
+  ],
+  [
+   "Durenor Lake",
+   116.41,
+   43.245,
+   "basin",
+   0.82,
+   "The Haolai River links this smaller western lake to Dali. Follow the chain from west to east and notice how much ground separates the lakes. Someone planning a crossing would need to know where the connecting stream ran, even in a year when the shoreline looked familiar.",
+   "Tang et al. (2021) · Rivers and lakes of the Dalinor Basin",
+   "https://doi.org/10.3390/microorganisms9020208"
+  ],
+  [
+   "Yingchang",
+   116.46,
+   43.255,
+   "site",
+   0.59,
+   "Raise Dali to 1,282 m. Water covers the ground where people would build a walled city thousands of years later. Now return to the modern shore. In 1270 CE a Mongol princess and her husband founded Yingchang here as a summer residence. Seasonal movement and city building could go together.",
+   "Kang Jianguo (2021) · A city on the steppe, Inner Mongolia Daily",
+   "https://inews.nmgnews.com.cn/system/2021/08/22/013178074.shtml"
+  ],
+  [
+   "High beach R1",
+   116.739,
+   43.478,
+   "land",
+   0.84,
+   "Waves once reached this ridge. The study dates its sand to about 5,900 years ago and puts the lake surface near 1,282 m. Lower the water to 1,249 m and look south. How far would someone returning to this fishing spot have to walk to reach the new shore?",
+   "Han (2019) · Dali beach ridges, PANGAEA, CC BY 4.0",
+   "https://doi.org/10.1594/PANGAEA.905825"
+  ],
+  [
+   "Basalt rim",
+   116.42,
+   43.43,
+   "land",
+   1.27,
+   "Ancient lava helped hold the lake in place. Basalt borders Dali to the north and west. Compare this rocky rim with the lower ground to the east as you raise the water. Where could a path stay close to the water through both high and low years?",
+   "Liu et al. (2015) · Dali geology and inflows, Fig. 1",
+   "https://doi.org/10.1038/srep08001"
+  ],
+  [
+   "Eastern lakebeds",
+   116.68,
+   42.76,
+   "basin",
+   1.96,
+   "On the old shores of the eastern Hunshandake, researchers found Hongshan pottery and stone tools among layers of sand. An abandoned channel once carried water north toward Dali. Imagine a fishing party returning after the water began to escape east. Where would they look for a new camp?",
+   "Yang et al. (2015) · Former shores and changing drainage",
+   "https://doi.org/10.1073/pnas.1418090112"
+  ],
+  [
+   "Lake Bayanchagan",
+   115.35,
+   42.08,
+   "basin",
+   2.1,
+   "Pollen in lake mud tells us what grew within reach of the shore. Grassland prevailed for much of the last 11,000 years. Between about 9,200 and 6,700 years ago, patches of woodland were more common. For families on the move, that meant a different choice of shelter and fuel.",
+   "Jiang et al. (2006) · Pollen and vegetation at Bayanchagan",
+   "https://doi.org/10.1016/j.yqres.2005.10.007"
+  ],
+  [
+   "Weijiawopu",
+   118.96,
+   42.14,
+   "site",
+   0.95,
+   "South of Chifeng, excavators uncovered 103 house sites with floors dug into the ground, as well as cellars and trenches. The village dates to about 6,000–5,500 years ago. While Dali was near its highest dated beach, families here were already building homes and places to store food.",
+   "UNESCO tentative list · Hongshan settlements",
+   "https://whc.unesco.org/en/tentativelists/5804/"
+  ],
+  [
+   "Xinglonggou",
+   120.65,
+   42.37,
+   "site",
+   1.65,
+   "Archaeologists washed soil from a village to recover tiny charred seeds. Both broomcorn and foxtail millet survived here from around 8,000–7,500 years ago. Turn on the site counts. Behind one square on the eastern edge of the grasslands lies a record of families planting and harvesting grain.",
+   "Zhao (2011) · Early millet at Xinglonggou",
+   "https://doi.org/10.1086/659308"
+  ],
+  [
+   "Gumugou",
+   88.92,
+   40.68,
+   "site",
+   1.67,
+   "On the bank of the now dry Kongque River, a woven grass basket kept a thin film of food for about 3,800 years. Researchers found milk proteins and traces of bacteria that ferment milk. They think the basket held strained sour milk. Compare the pieces of cheese preserved at nearby Xiaohe.",
+   "Xie et al. (2016) · Dairy residue in a woven basket",
+   "https://doi.org/10.1016/j.quaint.2016.04.015"
+  ],
+  [
+   "Loulan",
+   89.92,
+   40.52,
+   "site",
+   3.7,
+   "Long after the burials at Xiaohe, a walled town rose on the western shore of Lop Nur. People built houses with three rooms and raised pagodas here. Follow the water back toward the mountains. Meltwater fed the rivers on which communities at this desert lake depended.",
+   "Journal of Geographical Sciences · Ancient Loulan City",
+   "https://www.geogsci.com/EN/abstract/article/1009-637X/73519"
+  ],
+  [
+   "Lop Nur",
+   90.53,
+   40.32,
+   "basin",
+   4.3,
+   "From space, pale rings of salt curve across the floor of this former lake. Evaporating water left a line of minerals at one shore after another. Look west toward Loulan. Imagine keeping a household supplied with fresh water as the edge of a salt lake moves farther away.",
+   "NASA Earth from Space · The retreating shores of Lop Nur",
+   "https://eol.jsc.nasa.gov/Collections/EarthFromSpace/printinfo.pl?PHOTO=STS047-153-193"
+  ]
+ ],
+ "lookFor": [
+  "Follow the Shali River from Dali to Ganggeng. A family could find fresh water and spawning fish even beside a salty lake. Watch what happens at Yingchang as the shore moves."
+ ]
 }

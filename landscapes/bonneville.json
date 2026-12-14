@@ -480,5 +480,111 @@
    ],
    "image": "bonneville8"
   }
- }
+ },
+ "context": [
+  [
+   "Bear River delta",
+   -112.25,
+   41.47,
+   "river",
+   1.8,
+   "Where the Bear River enters Great Salt Lake, fresh and brackish marshes spread across the flats. Thousands of tundra swans can stop here on migration. For a family looking for waterfowl, the season could matter as much as the shoreline.",
+   "U.S. Fish & Wildlife Service · Bear River delta",
+   "https://www.fws.gov/locations/bear-river-migratory-bird-refuge/about-us"
+  ],
+  [
+   "Promontory caves",
+   -112.5,
+   41.29,
+   "site",
+   1.6,
+   "Some of the moccasins left in caves on this peninsula were very small. Their sizes suggest that many children and adolescents lived among the bison and antelope hunters here in the 1200s CE. Picture families moving through this landscape together.",
+   "Billinger & Ives (2015) · What moccasin sizes reveal",
+   "https://doi.org/10.1002/ajpa.22629"
+  ],
+  [
+   "Stockton Bar",
+   -112.36,
+   40.46,
+   "land",
+   1.35,
+   "Waves swept gravel along the shore until a great bar separated Rush Valley to the south from the main lake. Lower the water. A ridge built by waves could eventually become a dry way across the valley.",
+   "Utah Geological Survey · Stockton Bar",
+   "https://geology.utah.gov/map-pub/survey-notes/geosights/stockton-bar/"
+  ],
+  [
+   "Sevier basin",
+   -113.1,
+   38.95,
+   "basin",
+   2.8,
+   "At high water, Lake Bonneville reached into this southern desert. Today the Sevier River drains into its own basin here. Look north toward the Old River Bed. Imagine a single shoreline breaking up into separate destinations for anyone following the water.",
+   "USGS · Water in the Sevier Desert",
+   "https://pubs.usgs.gov/wsp/1475n/report.pdf#page=30"
+  ],
+  [
+   "Clear Creek Canyon",
+   -112.34,
+   38.58,
+   "site",
+   1.8,
+   "A trail through this canyon connected hunting grounds on opposite sides of the mountains. Paiute families fished and gathered seeds and pine nuts here. Around 700 to 1,000 years ago, a large Fremont community made its home in these valleys.",
+   "Utah State Parks · Clear Creek Canyon",
+   "https://stateparks.utah.gov/parks/fremont-indian/history-and-culture/"
+  ],
+  [
+   "Tahoe outlet",
+   -120.14,
+   39.17,
+   "river",
+   1.9,
+   "Follow the Truckee River from Lake Tahoe to Pyramid Lake, a journey of roughly 120 miles. Much of its water starts as snow in the Sierra Nevada. A poor winter high in the mountains can reach a fishing community far out in the desert.",
+   "USGS · The Truckee River basin",
+   "https://www.usgs.gov/centers/nevada-water-science-center/science/science-truckee-river-basin"
+  ],
+  [
+   "Truckee delta",
+   -119.44,
+   39.87,
+   "river",
+   1.25,
+   "Cui-ui swim from Pyramid Lake into the river to spawn. When lake water draws back from the delta, shallow channels can block their passage. The shape of this small patch of shore helps explain the fortunes of a fishery.",
+   "U.S. Fish & Wildlife Service · Cui-ui recovery plan",
+   "https://ecos.fws.gov/docs/recovery_plan/920515a.pdf#page=17"
+  ],
+  [
+   "Lovelock Cave",
+   -118.56,
+   40.03,
+   "site",
+   1.8,
+   "Hunters left eleven duck decoys in a cave near the Humboldt Sink. Radiocarbon tests on two placed them roughly 2,000 years in the past. Look down from the dry hills and imagine a marsh busy enough to reward that careful preparation.",
+   "Tuohy & Napton (1986) · Dating the Lovelock duck decoys",
+   "https://doi.org/10.2307/280867"
+  ],
+  [
+   "Stillwater marshes",
+   -118.52,
+   39.61,
+   "basin",
+   1.7,
+   "Shallow wetlands here range from fresh to salty. The Toi-Ticutta, whose name means cattail eaters, have drawn food and materials from the marsh for thousands of years. Compare the open water with the productive shallows near its edge.",
+   "U.S. Fish & Wildlife Service · Stillwater wetlands",
+   "https://www.fws.gov/locations/stillwater-national-wildlife-refuge/about-us"
+  ],
+  [
+   "Walker Lake",
+   -118.71,
+   38.69,
+   "basin",
+   2.4,
+   "Upstream irrigation helped lower Walker Lake nearly 160 feet between 1882 and 2010. Dissolved solids grew ten times more concentrated. The cutthroat trout fishery disappeared while a large lake was still visible. What could a family catch in the water that remained?",
+   "USGS · Hydrology of the Walker River basin",
+   "https://nevada.usgs.gov/walker/"
+  ]
+ ],
+ "lookFor": [
+  "Start at the Bear River delta. A lower lake frees ground for walking, but a marsh beside the river could offer more food than the open flats.",
+  "Look for the Truckee delta. Once the lake divides, the fate of a fishery can depend on a single channel deep enough for spawning fish."
+ ]
 }

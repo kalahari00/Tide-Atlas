@@ -71,3 +71,24 @@ for(const [age,mean,lo,hi,cal] of titicaca){
  assert(mean>=lo&&mean<=hi)
 }
 assert.equal(heightAt(lake,1450),3805.22)
+const {cellDetails}=await import('../landscapes/model.js')
+for(const [index,t,total,label] of [[1901,5900,4,'Neolithic'],[1901,4200,4,'Bronze'],[1758,5900,47,'Neolithic'],[1758,4200,334,'Bronze']]){
+ const groups=cellDetails(china,index,t)
+ assert.equal(groups.reduce((sum,x)=>sum+x.total,0),total)
+ assert.ok(groups.every(x=>x.culture.includes(label)))
+ assert.equal(cells(china,t).values[index],total)
+}
+assert.equal(china.dali.filter(r=>r.lon&&r.lat).length,13)
+for(const k of keys){
+ const d=src(k)
+ assert(d.context.length>=8)
+ for(const [label,x,y,type,w,note,ref,url] of d.context){
+  assert(label&&ref&&note&&w>0&&url.startsWith('https:'))
+  assert(['land','river','basin','site'].includes(type))
+  assert(x>=d.bounds[0]&&x<=d.bounds[2]&&y>=d.bounds[1]&&y<=d.bounds[3])
+ }
+ if(k==='doggerland')continue
+ const network=src(k+'-rivers')
+ assert(network.majorKm2===2000&&network.minor.length>0&&network.major.length>0)
+ for(const path of network.major.concat(network.minor))assert(path.length>1&&path.every(([x,y])=>isFinite(x)&&isFinite(y)))
+}

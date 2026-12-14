@@ -24,3 +24,17 @@ export function cells(data,t){
 export function closest(items,t){
  return items.reduce((best,p)=>Math.abs(p[0]-t)<Math.abs(best[0]-t)?p:best)
 }
+
+// Grouping by published source lets visitors see why the same count can
+// describe very different evidence on two dates.
+export function cellDetails(data,index,age){
+ const out=[]
+ for(const [culture,older,younger,volume,pages,rows] of data.details){
+  if(age>older||age<younger)continue
+  for(let j=0;j<rows.length;j+=2)if(rows[j]===index){
+   out.push({culture,older,younger,volume,pages,total:rows[j+1]})
+   break
+  }
+ }
+ return out.sort((a,b)=>b.total-a.total)
+}
