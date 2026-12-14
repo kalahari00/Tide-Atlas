@@ -143,6 +143,7 @@ div.profiles a:first-child{flex-basis:100%}
 #copyCredit:hover{background:#194153;border-color:var(--aqua)}
 #copyCredit[hidden]{display:none}
 footer{padding:1.8rem 0 2rem;border-top:1px solid var(--line);gap:1.3rem;flex-wrap:wrap}
+.rightsNote{padding:17px 0;border-top:1px solid var(--line);font-size:.88rem;color:#b3ccd2;line-height:1.6}.rightsNote a{color:var(--aqua);text-underline-offset:3px}
 footer .brand{font-size:1.45rem}
 footer .brand img{width:30px;height:30px}
 footer a:not(.brand){font-size:.94rem}
@@ -238,6 +239,7 @@ footer .together{flex-wrap:wrap;row-gap:14px}footer{gap:22px;flex-wrap:wrap}
 @media(max-width:1050px){nav .regionNav{display:none}}
 @media(max-width:450px){.localGuide figcaption span{min-height:4.56em}}
 </style>
+<link rel="stylesheet" href="site-photos.css">
 </head>
 <body>
 <svg aria-hidden="true" style="display:none"><defs>
@@ -246,7 +248,7 @@ footer .together{flex-wrap:wrap;row-gap:14px}footer{gap:22px;flex-wrap:wrap}
 </defs></svg>
 <div class="wrap">
 <nav aria-label="Main navigation">
-<a href="index.html" class="brand"><img src="logo.svg" alt="">Tide Atlas</a>
+<a href="index.html" class="brand"><img src="logo.svg" alt="">Tide Atlas™</a>
 <div><a href="#guide" class="how">Start here</a><a href="#deserts" class="how">Sahara &amp; Arabia</a><a href="#anatolia" class="how regionNav">Anatolia &amp; Syria</a><a href="#indus" class="how regionNav">Indus Valley</a><a href="sources.html" class="how">Sources</a><a class="openAtlas" href="atlas.html">Global atlas →</a></div>
 </nav>
 <main>
@@ -282,7 +284,7 @@ footer .together{flex-wrap:wrap;row-gap:14px}footer{gap:22px;flex-wrap:wrap}
 </section>
 <section class="tour" id="guide"><div class="eyebrow">The guided tour</div><h2>From a shoreline to a settlement</h2>
 <p>Start with a change you can see, then explore what it might have meant for rivers, lakes and people. Each stop includes a map you can explore.</p>
-<ol><li><a href="#shelves">Exposed shelves</a></li><li><a href="#valley">Rivers and people</a></li><li><a href="#deserts">Deserts and cities</a></li><li><a href="#anatolia">Anatolia &amp; Syria</a></li><li><a href="#indus">Indus Valley</a></li><li><a href="#submerged">Submerged places</a></li><li><a href="#flood">Sea-level pulses</a></li><li><a href="#blackSea">Lake levels</a></li><li><a href="#eastAsia">Closed seas</a></li><li><a href="#aral">Changing lakes</a></li></ol></section>
+<ol><li><a href="#shelves">Exposed shelves</a></li><li><a href="#valley">Rivers and people</a></li><li><a href="#deserts">Deserts and cities</a></li><li><a href="#anatolia">Anatolia &amp; Syria</a></li><li><a href="#indus">Indus Valley</a></li><li><a href="#submerged">Submerged places</a></li><li><a href="#pictures">Site photographs</a></li><li><a href="#flood">Sea-level pulses</a></li><li><a href="#blackSea">Lake levels</a></li><li><a href="#eastAsia">Closed seas</a></li><li><a href="#aral">Changing lakes</a></li></ol></section>
 <section class="interlude" id="shelves" aria-label="How to use Tide Atlas">
 <div class="eyebrow shelfTitle">1 &nbsp; / &nbsp; Exposed shelves</div>
 <article>
@@ -358,6 +360,12 @@ footer .together{flex-wrap:wrap;row-gap:14px}footer{gap:22px;flex-wrap:wrap}
 <p>At <a href="submerged.html?place=kalambo&amp;age=0#reader">Kalambo Falls in Zambia</a>, waterlogged sediment preserved two logs fitted together about 476,000 years ago. What would we know about those builders if only their stone tools had survived?</p>
 <p>In the Urals, a bog preserved the faces carved into the <a href="submerged.html?place=shigir&amp;age=12050#reader">Shigir Idol</a>. Compare <a href="submerged.html#wood">three rare finds in wood</a> and see <a href="submerged.html#survival">what flooding can erase or preserve</a>.</p>
 <a class="jump" href="submerged.html#explore">Explore all 33 places →</a> &nbsp; <a class="jump" href="atlas.html?sites=1">Show on the world atlas →</a></div></section>
+<section class="picHome" id="pictures" aria-labelledby="photoHeading">
+<div class="eyebrow">Field guide &nbsp; / &nbsp; In pictures</div>
+<div class="picHomeTop"><h2 id="photoHeading">Look closer at the evidence</h2><a class="photoMore" href="photos.html">Browse all site images →</a></div>
+<div class="picGrid" id="picGrid"></div>
+</section>
+<script type="module">import {startPhotos} from './site-photos.js';startPhotos()</script>
 <section class="story" id="flood">
 <div>
 <div class="eyebrow">6 &nbsp; / &nbsp; Sea-level pulses</div>
@@ -435,12 +443,13 @@ footer .together{flex-wrap:wrap;row-gap:14px}footer{gap:22px;flex-wrap:wrap}
 <p id="creditLine"><span>Tide Atlas cartography © Salman Akhtar · https://kalahari00.github.io/Tide-Atlas/</span><span>CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/</span><span>Data credits and terms · https://kalahari00.github.io/Tide-Atlas/sources.html</span></p>
 <div class="copyRow"><button id="copyCredit" type="button" hidden><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2"/></svg>Copy credit</button><span id="copyStatus" role="status"></span></div>
 </div>
-<p>Keep the source credits with your map. Third-party data and images retain their own terms. See <a href="sources.html">Data sources and papers</a>.</p>
+<p>Keep the source credits with your map. See <a href="sources.html">Data sources and papers</a> and the separate <a href="sources.html#pictures">image credits and licenses</a>.</p>
 </div>
 </section>
 </main>
-<footer><a class="brand" href="index.html"><img src="logo.svg" alt="">Tide Atlas</a>
-<div class="together"><a href="atlas.html?region=sunda">Sundaland</a><a href="atlas.html?region=china">East China Sea</a><a href="atlas.html?region=indus">Indus delta</a><a href="atlas.html?region=hanish">Red Sea</a><a href="atlas.html?region=beringia">Beringia</a><a href="sources.html">Data sources and papers</a><a href="sitemap.xml">Sitemap</a></div></footer>
+<div class="rightsNote"><a href="sources.html#brand">Tide Atlas™ name and logo</a> &nbsp; · &nbsp; Logo artwork © 2026 Salman Akhtar, where protected.</div>
+<footer><a class="brand" href="index.html"><img src="logo.svg" alt="">Tide Atlas™</a>
+<div class="together"><a href="atlas.html?region=sunda">Sundaland</a><a href="atlas.html?region=china">East China Sea</a><a href="atlas.html?region=indus">Indus delta</a><a href="atlas.html?region=hanish">Red Sea</a><a href="atlas.html?region=beringia">Beringia</a><a href="sources.html">Data sources and papers</a><a href="photos.html">Site images</a><a href="sitemap.xml">Sitemap</a></div></footer>
 </div>
 <script>
 const byId=id=>document.getElementById(id)

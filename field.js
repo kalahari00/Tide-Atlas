@@ -1,3 +1,4 @@
+import {placePhoto} from './site-photos.js'
 import {init,json,paint,focus,frame,rad,clamp} from './terrain.js?atlas=3'
 import {startSeries,sea,val} from './time.js?pulses=1'
 import {openExport} from './print.js?fields=1'
@@ -117,6 +118,7 @@ function explain(){
  line('h3',p.name)
  line('div',p.area,'siteRegion')
  line('div',p.period,'period')
+ placePhoto(box,p.id)
  line('strong',p.title,'title')
  line('p',p.note)
  for(const [label,url] of [[p.source,p.url],[p.more,p.moreUrl]])if(label&&url){

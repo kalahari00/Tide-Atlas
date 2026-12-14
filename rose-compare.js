@@ -1,3 +1,4 @@
+import {placePhoto} from './site-photos.js'
 import {addArrows} from './place-pages.js'
 import {placeNotes} from './rose-notes.js'
 // Reading key for J. I. Rose (2010), Figure 2, p. 852, doi:10.1086/657397.
@@ -62,6 +63,7 @@ export function wireIndex($,locate){
   const [title,story,credit,link]=placeNotes[number]
   $('paperStory').textContent=item.name+', '+item.country
   $('paperQuestion').textContent=title
+  placePhoto($('paperDetail'),'rose'+number,$('paperBody'))
   $('paperBody').textContent=story
   $('paperMore').textContent=credit+' →'
   $('paperMore').href=link

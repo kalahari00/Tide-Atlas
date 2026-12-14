@@ -1,3 +1,4 @@
+import {placePhoto} from './site-photos.js'
 import {init,json,frame,focus,paint,clamp,wrap,rad} from './terrain.js?atlas=3'
 import {sea,startSeries,val} from './time.js?pulses=1'
 import {openExport} from './print.js?fields=1'
@@ -76,6 +77,7 @@ function note(){
  add('h3',site.name)
  add('div',site.area,'siteRegion')
  add('div',site.period,'period')
+ placePhoto(box,site.id)
  add('strong',site.title,'title')
  add('p',site.note)
  for(const [text,url] of [[site.source,site.url],[site.more,site.moreUrl]])if(url){

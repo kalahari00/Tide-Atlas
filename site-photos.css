@@ -1,0 +1,99 @@
+/* Full frames, including wide excavation plans and upright museum displays. */
+.picButton,.picViewer button,.picReset,.picFilters button{cursor:pointer;color:inherit;font:500 14px/1.3 DM,Arial,sans-serif;letter-spacing:0}
+button.picButton{position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;width:100%;border:0;padding:0;margin:0;background:#06121c;border-radius:9px;cursor:zoom-in}
+button.picButton img{display:block;width:100%;height:100%;object-fit:contain}
+.picIcon{position:absolute;bottom:8px;right:8px;display:grid;place-items:center;background:#061724de;border:1px solid #fcfeff55;color:white;width:31px;height:31px;border-radius:50%;font:22px/1 Arial,sans-serif}
+.picButton:hover .picIcon,.picButton:focus-visible .picIcon{background:var(--gold);color:#061724}
+.picButton:focus-visible,.picViewer button:focus-visible,.picFilters button:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+figure.placePhoto{margin:13px 0 16px;line-height:1.45}
+.placePhoto .picButton{height:clamp(150px,12.6vw,205px)}
+.placePhoto figcaption{margin:8px 0 0;font:400 13px/1.45 DM,Arial,sans-serif;color:#d8e6e9}
+.picCredit{display:block;margin-top:6px;color:#aec5d1;font:400 12px/1.48 DM,Arial,sans-serif;overflow-wrap:anywhere}
+body .picCredit a,.picViewer a,.picMeta h3 a,.photoMore{font:inherit;color:#91dbda;text-decoration:underline;text-decoration-color:#6baaac8a;text-underline-offset:3px}
+body .picCredit a:hover,.picViewer a:hover,.picMeta a:hover,.photoMore:hover{color:var(--gold)}
+.picGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 21px;align-items:start}
+.picCard{margin:0;padding:0;border:0;scroll-margin:20px;min-width:0}
+.picCard:target{outline:2px solid #ffce78;outline-offset:6px;border-radius:10px}
+.picCard .picButton{aspect-ratio:1.5}
+.picCard .picMeta{margin:14px 0 0}
+.picMeta h3{color:#fff2d7;letter-spacing:-.02em;margin:0 0 5px;font:500 clamp(22px,2vw,27px)/1.18 Source,Georgia,serif}
+.picMeta h3 a{color:inherit;text-decoration:none}
+.picMeta p{color:#d1e2e9;font:400 15px/1.5 DM,Arial,sans-serif;margin:7px 0}
+.picMeta .picCredit{font-size:13px}
+.picHome{margin:0;padding:36px 0 44px;border-top:1px solid var(--line)}
+.picHome .eyebrow{margin-bottom:12px}
+.picHomeTop{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px;margin-bottom:23px}
+.picHomeTop h2{font-size:clamp(31px,3vw,43px)}
+.picHomeTop a{font-size:16px}
+body:has(.picViewer[open]){overflow:hidden}
+dialog.picViewer{position:fixed;margin:auto;padding:0;background:#0b2130;color:#f8f5ee;border:1px solid #375060;border-radius:15px;max-width:95vw;width:min(95vw,1150px);max-height:94dvh;overflow:auto;box-shadow:0 20px 90px #0009}
+.picViewer::backdrop{background:#020b13db;backdrop-filter:blur(4px)}
+.picBar,.picActions{display:flex;align-items:center;gap:10px}
+.picBar{position:sticky;top:0;z-index:2;background:#0b2130;padding:8px 15px;border-bottom:1px solid #2a4757}
+.picPosition{font-size:14px;color:#c1dade;font-variant-numeric:tabular-nums}
+.picViewer button,.picReset,.picFilters button{border-radius:8px;background:none;border:1px solid #416175;padding:8px 13px}
+.picBar button{font-size:19px;padding:5px 11px;min-height:38px}
+.picBar .closePic{margin-left:auto;font-size:15px}
+.picViewer button:hover,.picFilters button:hover{background:#224259}
+.picBody{display:grid;grid-template-columns:minmax(0,1fr) 32%;align-items:center}
+.picFull{display:block;background:#040f18}
+.picFull img{height:min(74dvh,735px);width:100%;display:block;object-fit:contain}
+.picDescription{padding:22px;min-width:0;max-height:74dvh;overflow:auto}
+.picDescription h2{font:500 clamp(26px,2.4vw,33px)/1.15 Source,Georgia,serif;margin:0 0 14px;color:#fff3db}
+.picDescription p{font:400 16px/1.55 DM,Arial,sans-serif;color:#e3ebef;margin:0 0 16px}
+.picDescription .picCredit{font-size:14px}
+.picDescription .picTitleLink,.picExtra{display:block;margin-top:12px;font:400 13px/1.45 DM,Arial,sans-serif;overflow-wrap:anywhere}
+.picExtra{color:#bad0da}
+.picActions{flex-wrap:wrap;margin-top:22px;justify-content:space-between;font-size:14px}
+.picActions a{color:var(--gold)}
+.picViewer textarea{width:100%;height:100px;margin-top:10px}
+.photoPage{overflow:auto;line-height:1.5}
+.photoPage header{padding:0 max(4%,(100% - 1300px)/2)}
+.photoPage header a:not(.brand),.photoPage footer a,.photoPage .picIntro a{color:var(--aqua);text-underline-offset:4px}
+.photoPage header a:not(.brand){font-size:15px;margin-left:14px;text-decoration:none}
+.photoPage main,.photoPage footer{height:auto;width:min(92%,1300px);margin:auto;background:transparent}
+.picIntro{padding:clamp(30px,4vw,56px) 0 22px}
+.picIntro .picKicker{color:var(--gold);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.15em}
+.picIntro h1{font:500 clamp(37px,4.2vw,60px)/1.08 Source,Georgia,serif;letter-spacing:-.035em;margin:11px 0 14px}
+.picIntro p{margin:0;max-width:74ch;font-size:17px;color:#c3d7df}
+.picTools,.picFilters,.picSearchGroup{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.picTools{justify-content:space-between;border-top:1px solid var(--edge);padding:20px 0 25px;gap:15px}
+.picFilters button{color:#c9e9ed;padding:9px 12px;border-radius:22px}
+.picFilters button[aria-pressed=true]{background:#ffce78;border-color:#ffce78;color:#0a1925}
+.picSearchGroup{gap:15px;color:var(--muted);font-size:14px}
+#picSearch{min-width:0;max-width:65vw;border:1px solid #4c6775;background:#0f2939;color:#fff;border-radius:8px;padding:9px 12px;font-size:16px;width:235px}
+#picSearch::placeholder{color:#b0c6d0}
+.photoPage footer{padding:23px 0 38px;border-top:1px solid var(--edge);margin-top:40px;display:flex;gap:10px 26px;flex-wrap:wrap;color:#b4ccd4;font-size:14px}
+@media(max-width:980px){
+ .picGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .picHome .picGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .picBody{grid-template-columns:minmax(0,1fr) 36%}
+ .picDescription{padding:18px}
+ .placePhoto .picButton{height:auto;max-height:none;aspect-ratio:1.8}
+ .placePhoto .picButton img{max-height:330px}
+}
+@media(max-width:750px){
+ .picBody{display:block}.picFull img{height:auto;max-height:50dvh}
+ .picDescription{max-height:none}.picDescription h2{font-size:24px;margin-bottom:8px}
+ .picDescription p{font-size:15px;margin-bottom:10px}.picActions{margin-top:14px}
+ .photoPage header a:not(.brand){margin-left:7px;font-size:14px}
+ .picGrid{gap:24px 15px}
+ .picHome .picGrid{grid-template-columns:1fr}
+ .picBar{padding:6px 10px}.picBar button{min-height:40px}
+}
+@media(max-width:600px){
+ .picGrid{grid-template-columns:1fr}
+ .photoPage header .picHomeLink{display:none}
+ .photoPage .brand{font-size:21px;gap:6px}
+ .picFilters{gap:7px}.picFilters button{font-size:13px;padding:9px 11px}
+ .picIntro p{font-size:16px}.picMeta h3{font-size:25px}
+ .picTools{padding-top:15px}.picBar{gap:8px}
+}
+.externalPhoto{display:block;margin:12px 0;font-size:14px}
+.morePictures{border-top:1px solid var(--edge);margin-top:36px;padding:16px 0 0}
+.morePictures h2{font:500 26px/1.3 Source,Georgia,serif}
+#moreImages{display:flex;flex-wrap:wrap;gap:12px 25px}
+#moreImages a{color:var(--aqua);text-underline-offset:4px}
+.placePhoto.portrait .picButton{aspect-ratio:auto;height:clamp(240px,29dvh,320px)}
+.picMeta h3 a::after{content:' →';font:500 .77em DM,Arial,sans-serif;color:#7fddda}
+.picCredit a[href*="creativecommons.org"]{white-space:nowrap}

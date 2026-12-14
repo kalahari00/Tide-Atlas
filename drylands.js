@@ -1,3 +1,4 @@
+import {placePhoto} from './site-photos.js'
 import {init,json,frame,paint,focus,rad,clamp} from './terrain.js?atlas=3'
 import {sea,startSeries,fmt,val} from './time.js?pulses=1'
 import {openExport} from './print.js?dry=2'
@@ -202,6 +203,7 @@ function display(p){
  line('h3',p[1])
  if(arab&&markerMode)line('div','Approximate area · '+p[9].area+', '+p[9].country,'siteRegion')
  line('small',p[5])
+ placePhoto(box,arab&&markerMode?'rose'+p[9].number:p[0])
  line('p',p[6])
  const link=line('a',p[7]+' →')
  link.href=p[8]

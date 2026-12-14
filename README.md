@@ -2,6 +2,14 @@
 
 Explore world coastlines and exposed continental shelves over the last 330,000 years. The [introduction](https://kalahari00.github.io/Tide-Atlas/index.html) has a movable comparison of the Sunda Shelf then and now. [Open the global atlas](https://kalahari00.github.io/Tide-Atlas/atlas.html).
 
+## Photographs and figures
+
+Browse the [site image gallery](https://kalahari00.github.io/Tide-Atlas/photos.html) or [individual credits and licenses](photos/README.md). Each image retains its own terms. Map exports omit gallery images.
+
+## Name and logo
+
+Salman Akhtar uses the Tide Atlas™ name and wave logo as project marks. Logo artwork © 2026 Salman Akhtar, to the extent protected by copyright. The license for original maps and text excludes the logo and grants no trademark rights. Please use the name Tide Atlas in citations.
+
 ## Author and reuse
 
 Salman Akhtar built Tide Atlas to make it easier to generate maps for research. [Author, ORCID and contact](https://kalahari00.github.io/Tide-Atlas/index.html#author) · [Data sources and papers](https://kalahari00.github.io/Tide-Atlas/sources.html)

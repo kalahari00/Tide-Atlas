@@ -1,8 +1,9 @@
+import {placePhoto} from './site-photos.js'
 import {init,frame,paint,focus,clamp,json,rad} from './terrain.js?atlas=3'
 import {startSeries,sea,fmt,val} from './time.js?pulses=1'
 import {openExport} from './print.js?zones=1'
 import {regions,themes,stageIndex,regionAt,landscapes,feeders,regionNames} from './rose-landscapes.js'
-import {figureNumber,wireIndex} from './rose-compare.js?paper=3'
+import {figureNumber,wireIndex} from './rose-compare.js?paper=3&photos=1'
 import {addArrows} from './place-pages.js'
 import {gulfWater,habitat} from './gulf-water.js'
 const $=id=>document.getElementById(id)
@@ -188,6 +189,7 @@ function showPlace(p,recenter=false){
  }
  $('point').append(closeUp)
  if(group==='earlier'){
+  placePhoto($('point'),'rose'+figureNumber[p[0]],$('point').querySelector('p'))
   const link=document.createElement('a')
   link.href='arabia.html?mode=places&place=ref'+figureNumber[p[0]]+'#reader'
   link.textContent='Read the full place note →'
