@@ -69,8 +69,8 @@ The [landscape guide](https://kalahari00.github.io/Tide-Atlas/rose.html#explore)
 
 - Run `python build-gulf-zones.py` to produce `gulf-zones.json` from the atlas tiles, river and sea-level series. It requires NumPy, SciPy, Pillow and contourpy.
 - Run `python build-gulf-feeders.py GMT_TILE_DIRECTORY` to produce `gulf-feeders.json`. The script lists the GEBCO 2025 inputs and dependencies.
-- The optional **Compare PDF** control reads Figures 2 and 5 from a matching local copy of Rose (2010). Selecting any of the 40 printed numbers on Figure 2 displays its entry from the paper. The number positions refer to the drawing and do not locate excavations. Only the known JPEG streams are decoded. No PDF is bundled, uploaded or included in map exports.
-- Run `node tests/rose.mjs` to check the regional geometry, routes, stage transitions, figure number lookup and separation of the source comparison from map exports.
+- [Rose’s paper on Academia.edu](https://www.academia.edu/386944/New_Light_on_Human_Prehistory_in_the_Arabo_Persian_Gulf_Oasis), [Figure 5](https://www.academia.edu/figures/1648644/figure-5-paleoshoreline-conuration-drainage-systems-and) and [Figure 2](https://www.academia.edu/figures/1648631/figure-2-new-light-on-human-prehistory-in-the-arabo-persian) open in separate tabs. The Sites view includes a 40-place reference index keyed to Figure 2, with links to the seven earlier Gulf localities mapped in the atlas. No source artwork is bundled or exported.
+- Run `node tests/rose.mjs` to check regional geometry, routes, stage transitions, references and paper links.
 
 ## Pulse and shoreline comparisons
 

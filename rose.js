@@ -2,7 +2,7 @@ import {init,frame,paint,focus,clamp,json,rad} from './terrain.js?atlas=3'
 import {startSeries,sea,fmt,val} from './time.js?pulses=1'
 import {openExport} from './print.js?zones=1'
 import {regions,themes,stageIndex,regionAt,landscapes,feeders,regionNames} from './rose-landscapes.js'
-import {comparisonUI} from './rose-compare.js'
+import {figureNumber,wireIndex} from './rose-compare.js?paper=2'
 import {gulfWater,habitat} from './gulf-water.js'
 const $=id=>document.getElementById(id)
 const vp=$('viewport'),canvas=$('gulfMap'),q=new URLSearchParams(location.search)
@@ -51,8 +51,6 @@ const places={
   ['iranwet','Marshes in Khuzestan',49.0,30.55,8750,'Rose · p. 854','A rising water table changed the northern floodplain before marine conditions took over. The peat record gives evidence for local wetlands. Zoom in to compare the flat coastal plain with the mountain catchments farther east.']
  ]
 }
-// Match the numbers printed in Rose's regional map (Figure 2).
-const figureNumber={qatar:19,barakah:20,fili:21,jam:16,wutayya:24,faya:22,iran:9}
 const all=Object.values(places).flat()
 const defaultLand=regions.find(p=>p[0]==='central')
 let selected=all.find(p=>p[0]===q.get('place'))||(Number(q.get('age'))>=6000&&Number(q.get('age'))<=8500?places.sites[0]:defaultLand)
@@ -60,14 +58,13 @@ let group=Object.keys(places).find(k=>places[k].includes(selected))
 let age=q.has('age')&&Number.isFinite(+q.get('age'))?clamp(Math.round(+q.get('age')),6000,74000):18000
 if(q.has('drop')&&Number.isFinite(+q.get('drop')))$('drop').value=clamp(+q.get('drop'),0,34)
 let labelBoxes=[]
-let view,ready=false,data,zones,routes,reference,req,timer,play=false,last,quick=false,idle,fit=true
+let view,ready=false,data,zones,routes,paperIndex,req,timer,play=false,last,quick=false,idle,fit=true
 function message(s){
  $('toast').hidden=false;$('toast').textContent=s
  clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,4400)
 }
 function fitView(){
- const bounds=reference?.mode===2?[46.7,24.9,31,27]:reference?.mode===5?[52.8,27.0,11.5,7.45]:
-  group==='climate'?[50,25.3,18,16]:group==='earlier'?[53.1,27.7,13.4,9.7]:[51.65,27.55,14.7,9.65]
+ const bounds=group==='climate'?[50,25.3,18,16]:group==='earlier'?[53.1,27.7,13.4,9.7]:[51.65,27.55,14.7,9.65]
  const [lon,lat,width,height]=bounds
  const ratio=vp.clientWidth/Math.max(1,vp.clientHeight)
  view={lon,lat,span:Math.max(width,height*ratio/Math.cos(lat*rad))}
@@ -78,7 +75,7 @@ function settings(){
  const index=stageIndex(age)
  const study={areas:$('areas').checked,streams:$('streams').checked,opacity:+$('ink').value/100,
   index,belt:$('belt').checked,active:group==='land'?selected[0]:null,
-  names:group==='land'&&!$('markers').hidden&&!reference?.mode,year:zones.bands[index].age,theme:themes[index][0]}
+  names:group==='land'&&!$('markers').hidden,year:zones.bands[index].age,theme:themes[index][0]}
  return {age,level:sea(age),coast:$('coast').checked,motion:false,terrain:true,shelf:true,labels:false,grid:false,
   oasis:true,water,study,annotate:(c,f,o)=>{
    landscapes(c,f,zones,o)
@@ -102,22 +99,17 @@ function draw(){
  const d=play||quick?Math.min(1,750/f.w):Math.min(2,Math.max(1.5,devicePixelRatio),Math.sqrt(2900000/(f.w*f.h)))
  paint(canvas,f,o,d);focus(f)
  labelBoxes=o.study.labelBoxes||[]
- const idx=o.study.index,mode=reference.mode
- reference.paint(f,d,idx)
- $('pins').hidden=!!mode||group==='land'&&(!o.study.areas||!o.study.opacity)
- $('whichSites').hidden=!!mode||!(group==='sites'||group==='earlier')
- $('markers').style.visibility=mode?'hidden':''
+ const idx=o.study.index
+ $('pins').hidden=group==='land'&&(!o.study.areas||!o.study.opacity)
  $('inkValue').textContent=$('ink').value+'%'
  $('ink').disabled=!o.study.areas&&!o.study.belt
- $('beltNote').hidden=!o.study.belt||!!mode
+ $('beltNote').hidden=!o.study.belt
  $('beltNote').textContent=themes[idx][1]
- $('theme').textContent=mode===2?'Rose · Figure 2 · Regional map':mode===5?'Rose · Figure 5 · Stage '+['I','II','III','IV'][idx]:
-  o.study.belt?themes[idx][0]+' · '+fmt(o.study.year)+' BP':o.study.areas?'Five reference areas':'Atlas terrain'
- if(!mode&&o.study.belt)$('theme').dataset.style=idx
+ $('theme').textContent=o.study.belt?themes[idx][0]+' · '+fmt(o.study.year)+' BP':o.study.areas?'Five reference areas':'Atlas terrain'
+ if(o.study.belt)$('theme').dataset.style=idx
  else delete $('theme').dataset.style
- const symbols=['● Upper Pleistocene','Shaded zone · Proposed refuge','▲ Terminal Pleistocene and early Holocene','Dark dots · Aceramic Neolithic, gray dots · Ubaid 3']
- $('mapStatus').textContent=mode===5?symbols[idx]:mode===2?'Approximate alignment · private view':group==='land'&&o.study.areas&&o.study.opacity?'Tap a region or its name':group==='sites'?'Seven localities · Figure 5':group==='earlier'?'Selected finds · Figure 2':'Reference locations'
- $('notesLink').hidden=!!mode
+ $('mapStatus').textContent=group==='land'&&o.study.areas&&o.study.opacity?'Tap a region or its name':group==='sites'?'Seven localities · Figure 5':group==='earlier'?'Selected finds · Figure 2':'Reference locations'
+ $('notesLink').hidden=false
  $('notesLink').textContent=selected[1]+' · Read notes ↓'
  $('pins').textContent=($('markers').hidden?'Show ':'Hide ')+(group==='land'?'labels':'pins')
  $('stage').textContent=stages[idx][0];$('situation').textContent=stages[idx][1]
@@ -139,7 +131,7 @@ function draw(){
  }
 }
 function position(f){
- if(group==='land'||reference.mode||$('markers').hidden)return
+ if(group==='land'||$('markers').hidden)return
  const boxes=[],pins=[]
  const list=places[group]
  for(const b of [...$('markers').children].sort((a,b)=>Number(b.getAttribute('aria-pressed')==='true')-Number(a.getAttribute('aria-pressed')==='true'))){
@@ -178,6 +170,7 @@ function position(f){
 function showPlace(p,recenter=false){
  if($('markers').hidden)$('pins').click()
  selected=p
+ if(group==='earlier')paperIndex.choose(figureNumber[p[0]])
  $('pick').value=p[0]
  for(const b of $('markers').children)b.setAttribute('aria-pressed',places[group][b.dataset.i]===p)
  $('point').innerHTML='<h3>'+p[1]+'</h3><small>'+p[5]+'</small><p>'+p[6]+'</p><button class="atDate">View at '+fmt(p[4])+' BP</button>'
@@ -189,7 +182,7 @@ function showPlace(p,recenter=false){
  const closeUp=document.createElement('button')
  closeUp.className='atDate zoomTo';closeUp.textContent='Zoom here'
  closeUp.onclick=()=>{
-  stop();reference.close();view={lon:p[2],lat:p[3],span:group==='land'?6.5:4.2};fit=false;render()
+  stop();view={lon:p[2],lat:p[3],span:group==='land'?6.5:4.2};fit=false;render()
   vp.scrollIntoView({block:'nearest'})
  }
  $('point').append(closeUp)
@@ -202,6 +195,7 @@ function showGroup(k,p=places[k][0],keepView=false){
  const site=k==='sites'||k==='earlier'
  for(const key of ['land','water','climate','sites'])$(key).setAttribute('aria-pressed',key==='sites'?site:key===k)
  $('whichSites').hidden=!site
+ if(!site)paperIndex.open(false)
  $('laterSites').setAttribute('aria-pressed',k==='sites')
  $('olderSites').setAttribute('aria-pressed',k==='earlier')
  $('contextNote').textContent=k==='land'?'Five broad study areas drawn from modern terrain. Outlines stay fixed as the water changes. They are not boundaries of ancient settlements.':
@@ -234,15 +228,14 @@ function tick(now){
  requestAnimationFrame(tick)
 }
 function zoom(k){
- view.span=clamp(view.span*k,3,reference.mode===2?86:45);fit=false;flash()
+ view.span=clamp(view.span*k,3,45);fit=false;flash()
 }
 function wire(){
- reference=comparisonUI($,fitView,stop,(lon,lat)=>{
-  if(lon!==undefined){
-   view={lon,lat,span:Math.min(view.span,10)}
-   fit=false
-  }
-  render()
+ paperIndex=wireIndex($,id=>{
+  const p=places.earlier.find(item=>item[0]===id)
+  if(!p)return
+  stop();showGroup('earlier',p);fitView()
+  vp.scrollIntoView({block:'nearest'})
  })
  $('pins').onclick=()=>{
   const m=$('markers')
@@ -251,15 +244,11 @@ function wire(){
  }
  for(const b of document.querySelectorAll('.stageRow button'))b.onclick=()=>{
   setAge(+b.dataset.age)
-  reference.stage()
-  if(!reference.mode){
-   if(age===7500)showGroup('sites')
-   else if(group==='sites'||group==='earlier')showGroup('land',defaultLand)
-   if(!fit)fitView()
-  }
+  if(age===7500)showGroup('sites')
+  else if(group==='sites'||group==='earlier')showGroup('land',defaultLand)
+  if(!fit)fitView()
  }
  for(const k of ['land','water','sites','climate'])$(k).onclick=()=>{
-  reference.close()
   if(k==='land'){
    $('areas').checked=true
    if(+$('ink').value===0)$('ink').value=82
@@ -270,7 +259,6 @@ function wire(){
  $('olderSites').onclick=()=>showGroup('earlier')
  $('pick').onchange=()=>showPlace(places[group].find(p=>p[0]===$('pick').value),true)
  for(const b of document.querySelectorAll('[data-place]'))b.onclick=()=>{
-  reference.close()
   const v=all.find(p=>p[0]===b.dataset.place)
   showGroup(Object.keys(places).find(k=>places[k].includes(v)),v)
   setAge(v[4]);fitView();$('explore').scrollIntoView()
@@ -291,17 +279,15 @@ function wire(){
  canvas.onpointermove=e=>{
   if(!drag||drag===origin&&Math.hypot(e.clientX-origin[0],e.clientY-origin[1])<5)return
   const f=frame(view,vp.clientWidth,vp.clientHeight)
-  const arabia=reference.mode===2
-  view.lon=clamp(view.lon-(e.clientX-drag[0])/f.sx,arabia?32:42,arabia?62:60)
-  view.lat=clamp(view.lat+(e.clientY-drag[1])/f.sy,arabia?12:17,arabia?38:35)
+  view.lon=clamp(view.lon-(e.clientX-drag[0])/f.sx,42,60)
+  view.lat=clamp(view.lat+(e.clientY-drag[1])/f.sy,17,35)
   fit=false;drag=[e.clientX,e.clientY];flash()
  }
  canvas.onpointerup=e=>{
   if(origin===drag&&drag){
    const rect=canvas.getBoundingClientRect(),f=frame(view,vp.clientWidth,vp.clientHeight)
    const x=e.clientX-rect.left,y=e.clientY-rect.top
-   if(reference.mode===2)reference.pick(f,x,y)
-   else if(!reference.mode&&$('areas').checked&&+$('ink').value>0){
+   if($('areas').checked&&+$('ink').value>0){
     const label=labelBoxes.find(([a,b,w])=>Math.abs(a-x)<=w+3&&Math.abs(b-y)<=14)
     const p=label?regions.find(r=>r[0]===label[3]):regionAt(zones,f.lon(x),f.lat(y))
     if(p){stop();showGroup('land',p,true)}

@@ -1,8 +1,7 @@
 import {readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 import {regions,regionAt,stageIndex,contains,dryRoute} from '../rose-landscapes.js'
-import {frame} from '../terrain.js?atlas=3'
-import {keyEntries,numberAt,readPanels,readRegion} from '../rose-compare.js'
+import {keyEntries,figureNumber} from '../rose-compare.js'
 import {startSeries,sea} from '../time.js?pulses=1'
 const read=file=>readFileSync(new URL('../'+file,import.meta.url),'utf8')
 const data=JSON.parse(read('gulf-zones.json')),paths=JSON.parse(read('gulf-feeders.json'))
@@ -39,18 +38,16 @@ for(const {path} of paths){
  }
 }
 assert.equal(keyEntries.length,40)
-for(const [w,h] of [[344,390],[870,460]]){
- const f=frame({lon:46.7,lat:24.9,span:Math.max(31,27*w/h/.907)},w,h)
- for(const {lon,lat,number,x,y,w:width,h:height} of keyEntries){
-  assert.ok(x>=0&&y>=0&&x+width<=1127&&y+height<=556&&height>=40)
-  assert.equal(numberAt(f,f.x(lon),f.y(lat)).number,number)
+assert.deepEqual(keyEntries.map(p=>p.number),Array.from({length:40},(_,i)=>i+1))
+assert.ok(keyEntries.every(item=>item.name&&item.reference))
+assert.deepEqual(figureNumber,{iran:9,jam:16,qatar:19,barakah:20,fili:21,faya:22,wutayya:24})
+for(const id of Object.keys(figureNumber))assert.ok(read('rose.js').includes("['"+id+"',"))
+for(const file of ['rose.html','sources.html']){
+ const html=read(file)
+ for(const path of ['386944/','figures/1648644/','figures/1648631/']){
+  assert.ok(html.includes('https://www.academia.edu/'+path))
  }
- assert.equal(numberAt(f,0,0),undefined)
+ assert.doesNotMatch(html,/type="file"|Compare PDF|Open Rose PDF|Private comparison/i)
 }
-for(const reader of [readPanels,readRegion]){
- await assert.rejects(reader(new Blob(['not a paper'])))
- await assert.rejects(reader(new Blob(['%PDF-',new Uint8Array(300000)])),/not found/i)
-}
-assert.doesNotMatch(read('print.js'),/rose-compare|paperMap|readPanels|readRegion/)
-assert.doesNotMatch(read('rose-compare.js'),/fetch\(|XMLHttpRequest|localStorage|sendBeacon|indexedDB/)
-console.log('Five landscape hits, four reference stages, 19 routes, 40 figure number hits, PDF rejection and export separation passed')
+assert.doesNotMatch(read('rose-compare.js'),/fetch\(|XMLHttpRequest|FileReader|arrayBuffer|readPanels/)
+console.log('Five landscapes, four stages, 19 routes, 40 references and direct Academia.edu links passed')

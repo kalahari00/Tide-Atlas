@@ -79,24 +79,16 @@ body.rose{overflow:auto;--line:#304956;--tint:#bcd2d9;line-height:1.55}
 .rose #load{z-index:5}
 #pins{position:absolute;left:9px;bottom:9px;padding:6px 10px;background:#0a2230eb;color:#f5f6ef;border:1px solid #67828f;font-size:13px;z-index:5}
 
-/* The terrain and paper each have their own drawing surface. */
 .rose .switches{display:flex;flex-wrap:wrap;margin:0;padding:9px;gap:5px;align-items:stretch;background:#0a1e2b}
 .rose .switches button{flex:1 0 auto;padding:7px 10px;border-radius:7px}
-#compare{border-color:#476875;background:none;color:#9fe0df}
-#compare[aria-expanded=true]{background:#254350;border-color:#a5e8e6}
-#paperMap{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#private{padding:0 16px 12px}
-#private p,#beltNote,.rose #private strong{font-size:14px;line-height:1.5}
-#private p{margin:7px 0}
-#chooseFile{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-#chooseFile label{font-size:14px;color:var(--gold)}
-#paper{font-size:14px;max-width:100%}
-#paper::file-selector-button{font:inherit;border:0;border-radius:6px;padding:8px 12px;margin-right:8px;background:var(--gold);color:#112731;cursor:pointer}
-#private #pdfStatus{font-size:13px;color:#bcd1da}
-.pdfActions,#whichSites{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
-.pdfActions button,#whichSites button{font-size:13px;border:1px solid var(--line);padding:7px 9px}
-#whichSites{padding:0 10px 8px;background:#0a1e2b}
-#forget{margin-left:auto}
+.rose .paperLinks{display:flex;justify-content:space-between;gap:4px 16px;align-items:center;flex-wrap:wrap;padding:0 15px 7px;background:#0a1e2b;font-size:14px}
+.rose .paperLinks a{display:inline-flex;gap:5px;align-items:center;min-height:34px;text-decoration:none}
+.rose .paperLinks a:first-child{font-weight:600;color:#ffda90}
+.rose .paperLinks a:hover,.rose .paperLinks a:focus-visible{text-decoration:underline}
+#beltNote{font-size:14px;line-height:1.5}
+#whichSites{display:flex;gap:5px;align-items:center;flex-wrap:wrap;padding:0 10px 8px;background:#0a1e2b}
+#whichSites button{font-size:13px;border:1px solid var(--line);padding:7px 9px}
+#indexToggle[aria-expanded=true]{color:var(--gold);border-color:#d4ae70}
 #drawingKey{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:8px 16px;gap:4px 12px;font-size:13px;background:#0a1f2f;color:var(--tint);border-bottom:1px solid var(--line)}
 #theme{display:flex;gap:8px;color:#e2eef1;align-items:center}
 #theme[data-style]::before{content:'';width:23px;height:13px;background:repeating-linear-gradient(-45deg,#345d47 1px 2px,#abce93 2px 5px);border-radius:3px}
@@ -104,7 +96,6 @@ body.rose{overflow:auto;--line:#304956;--tint:#bcd2d9;line-height:1.55}
 #theme[data-style="3"]::before{background:repeating-linear-gradient(-45deg,#985813 1px 2px,#f8cd71 2px 5px)}
 #beltNote{color:#cbd8e2;border-left:2px solid #a889d8;padding-left:11px;margin:14px 0 20px}
 .opacity{display:flex;gap:11px;align-items:center;font-size:14px;margin:0 18px 9px;color:var(--tint)}
-#paperChoice .opacity{margin:7px 0 0}
 .opacity output{min-width:42px;text-align:right;color:var(--gold)}
 .rose #point p{margin-bottom:10px}
 #point .atDate{margin:3px 5px 0 0}
@@ -118,13 +109,14 @@ body.rose{overflow:auto;--line:#304956;--tint:#bcd2d9;line-height:1.55}
 @media(max-width:640px){
  .rose .switches{padding:6px;gap:4px;display:grid;grid-template-columns:1.24fr .74fr .8fr 1.2fr}
  .rose .switches button{font-size:12px;padding:8px 3px}
- #compare{grid-column:1/-1;padding:5px}
+ .rose .paperLinks{display:grid;grid-template-columns:auto auto;justify-content:space-between;padding:0 10px 5px;gap:0 5px;font-size:13px}
+ .rose .paperLinks a:first-child{grid-column:1/-1;justify-self:center;font-size:14px}
+ #whichSites{justify-content:center}
  #drawingKey{font-size:12px;padding:7px 10px}
  .rose .mapColumn .layers{gap:6px 10px}
  #drawingOptions .layers{grid-template-columns:1fr 1.3fr}
  .opacity{font-size:13px;margin:3px 10px 6px}
  #whichSites button{font-size:12px;padding:6px}
- #private{padding:0 10px 10px}
  .rose #viewport{height:clamp(305px,41svh,420px)}
 }
 #markers button.shifted:after{content:'';position:absolute;background:#faf9df;box-shadow:0 0 0 1px #173748ab;width:1.5px;height:calc(var(--leader) - 11px);bottom:100%;left:50%;pointer-events:none}
@@ -137,7 +129,9 @@ body.rose{overflow:auto;--line:#304956;--tint:#bcd2d9;line-height:1.55}
 #paperKey>div{display:flex;gap:8px;margin-top:5px;align-items:center}
 #paperNumber{min-width:0;max-width:360px;font-size:14px;flex:1}
 #locateNumber{border:1px solid #54777a;color:var(--aqua);font-size:14px;padding:8px}
-#citationRow{max-width:100%;margin-top:9px;display:block;background:white;border:5px solid white;border-radius:5px}
+#paperKey p{margin:7px 0 0;font-size:13px}
+#paperKey>div{flex-wrap:wrap}
+#paperNumber{flex-basis:200px}
 #notesLink{display:none}
 #point{scroll-margin:14px}
 @media(max-width:960px){

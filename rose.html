@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#081a26"><meta name="author" content="Salman Akhtar">
 <title>Before the Gulf flooded · Jeffrey Rose’s Gulf Oasis · Tide Atlas</title>
 <meta name="description" content="Explore the rivers, lake basins and possible wetland margins beneath the Persian Gulf and follow Jeffrey I. Rose’s Gulf Oasis hypothesis through four stages.">
-<link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css?atlas=3"><link rel="stylesheet" href="rose.css?zones=1">
+<link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css?atlas=3"><link rel="stylesheet" href="rose.css?paper=2">
 </head>
 <body class="rose">
 <header><a class="brand" href="index.html"><img src="logo.svg" alt="">Tide Atlas</a><div class="spacer"></div>
@@ -26,30 +26,28 @@
 <div class="mapColumn">
 <div class="switches" role="group" aria-label="Map view">
  <button id="land" aria-pressed="true">Landscapes</button><button id="sites" aria-pressed="false">Sites</button><button id="water" aria-pressed="false">Water</button><button id="climate" aria-pressed="false">Past climate</button>
- <button id="compare" aria-expanded="false" aria-controls="private">Compare PDF</button>
 </div>
-<div id="private" hidden>
-<p><strong>Compare Rose’s original maps</strong> · Choose your 35-page copy of the 2010 paper. Your browser reads it locally. Nothing is uploaded or saved.</p>
-<div id="chooseFile"><label for="paper">Open Rose PDF</label><input id="paper" type="file" accept="application/pdf,.pdf"></div>
-<p id="pdfStatus" role="status">This reader recognizes the edition with the original embedded figures on pages 852 and 859. <a href="https://doi.org/10.1086/657397" target="_blank" rel="noopener">Article</a></p>
-<div id="paperChoice" hidden>
-<div class="pdfActions"><button id="fig5" aria-pressed="false">Fig. 5 · Four stages</button><button id="fig2" aria-pressed="false">Fig. 2 · Arabia</button><button id="forget">Remove PDF</button></div>
-<label class="opacity" for="paperOpacity">Figure opacity <input type="range" min="0" max="100" value="68" id="paperOpacity"><output id="paperPercent">68%</output></label>
-<p>Approximate alignment. Features can differ by tens of kilometres. The PDF overlay stays out of exported maps. Figure © 2010 The Wenner-Gren Foundation for Anthropological Research.</p>
+<div class="paperLinks" role="group" aria-label="Rose’s paper and original maps on Academia.edu">
+ <a href="https://www.academia.edu/386944/New_Light_on_Human_Prehistory_in_the_Arabo_Persian_Gulf_Oasis" target="_blank" rel="noopener noreferrer">Read the paper on Academia.edu <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 10 10 2M3 2h7v7"/></svg></a>
+ <a href="https://www.academia.edu/figures/1648644/figure-5-paleoshoreline-conuration-drainage-systems-and" target="_blank" rel="noopener noreferrer">Fig. 5 · Four stages <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 10 10 2M3 2h7v7"/></svg></a>
+ <a href="https://www.academia.edu/figures/1648631/figure-2-new-light-on-human-prehistory-in-the-arabo-persian" target="_blank" rel="noopener noreferrer">Fig. 2 · Arabia <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 10 10 2M3 2h7v7"/></svg></a>
 </div>
+<div id="whichSites" role="group" aria-label="Archaeology references" hidden>
+ <button id="laterSites" aria-pressed="true">7 named sites · Fig. 5</button>
+ <button id="olderSites" aria-pressed="false">Earlier finds · Fig. 2</button>
+ <button id="indexToggle" aria-expanded="false" aria-controls="paperKey">40-place index</button>
 </div>
-<div id="whichSites" role="group" aria-label="Archaeology references" hidden><button id="laterSites" aria-pressed="true">7 named sites · Fig. 5</button><button id="olderSites" aria-pressed="false">Earlier finds · Fig. 2</button></div>
+<div id="paperKey" hidden>
+ <label for="paperNumber">Figure 2 · Look up a number from Rose’s map</label>
+ <div><select id="paperNumber"></select><button id="locateNumber" hidden>Show on map</button></div>
+ <p><span id="paperRef" aria-live="polite"></span> · <a href="https://www.academia.edu/figures/1648631/figure-2-new-light-on-human-prehistory-in-the-arabo-persian" target="_blank" rel="noopener noreferrer">Original map and key <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 10 10 2M3 2h7v7"/></svg></a></p>
+</div>
 <div id="viewport">
 <canvas id="gulfMap" role="img" aria-label="Gulf basin with possible river routes, lake basins and shallow marsh margins"></canvas>
-<canvas id="paperMap" hidden aria-hidden="true"></canvas><div id="markers"></div><button id="pins" aria-pressed="true">Hide pins</button><div id="load" role="status">Building the pre-flood landscape…</div>
+<div id="markers"></div><button id="pins" aria-pressed="true">Hide pins</button><div id="load" role="status">Building the pre-flood landscape…</div>
 <div class="scaleButtons"><button id="more" aria-label="Zoom in">+</button><button id="less" aria-label="Zoom out">−</button><button id="reset" aria-label="Show whole basin">Fit</button></div>
 </div>
 <div id="drawingKey"><span id="theme"></span><span id="mapStatus"></span><a href="#point" id="notesLink" hidden></a></div>
-<div id="paperKey" hidden>
-<label for="paperNumber">Figure 2 · Tap a number on the map or choose a locality</label>
-<div><select id="paperNumber"></select><button id="locateNumber">Zoom here</button></div>
-<canvas id="citationRow" aria-label="Reference entry from your copy of Figure 2 on page 852" role="img"></canvas>
-</div>
 <div class="dateStrip"><button class="gold" id="start" disabled>Play</button><strong id="age"></strong><span id="ocean"></span></div>
 <div class="slider"><input id="date" type="range" min="0" max="68000" step="1" value="56000" aria-label="Gulf landscape date">
 <div><span>74,000 BP</span><span>6,000 BP</span></div></div>
@@ -83,7 +81,7 @@
 </section>
 <article id="reading">
 <div class="byline"><div class="kicker">A guide to the paper</div><h2>Could a valley beneath the sea have been a refuge?</h2>
-<p>Jeffrey I. Rose, <a href="https://doi.org/10.1086/657397"><cite>New Light on Human Prehistory in the Arabo-Persian Gulf Oasis</cite></a>. <i>Current Anthropology</i> 51(6), 849–883, December 2010.</p></div>
+<p>Jeffrey I. Rose, <a href="https://www.academia.edu/386944/New_Light_on_Human_Prehistory_in_the_Arabo_Persian_Gulf_Oasis" target="_blank" rel="noopener noreferrer"><cite>New Light on Human Prehistory in the Arabo-Persian Gulf Oasis</cite></a>. <i>Current Anthropology</i> 51(6), 849–883, December 2010. <a href="https://doi.org/10.1086/657397" target="_blank" rel="noopener noreferrer">DOI 10.1086/657397</a></p></div>
 <div class="articleText">
 <p>Picture a family following a river downstream during a long dry spell. Today its members would reach the northern Gulf. At the glacial low, they could have kept walking for hundreds of kilometres across the exposed plain. Rose asks whether people followed water into that plain and left much of their evidence there.</p>
 <p>His argument hinges on two changes that could work together. During some cold, dry periods, lower seas exposed new land while rainfall declined inland. In wetter periods, people could range farther into Arabia again. Later, the sea took back the lower valley just as rain made the uplands more inviting. Rose credits Juris Zarins and Serge Cleuziou with earlier versions of the idea. <small>pp. 849–854, 867–868</small></p>
@@ -109,7 +107,7 @@
 </article>
 <section id="methods">
 <h2>Reading the map</h2>
-<p><strong>How to see the paper’s drawings.</strong> Select <b>Compare PDF</b> above the map and open the 35-page PDF on your device. Figure 5 follows the four stage buttons. Figure 2 zooms out to show Arabian drainage, alluvium and 40 numbered localities. Tap a number or choose a locality below the map to see its reference from page 852. Drag the figure opacity down to compare the shore underneath it. The drawings are schematic. The browser fits them approximately to the modern coastline.</p>
+<p><strong>Compare the original maps.</strong> Open <a href="https://www.academia.edu/figures/1648644/figure-5-paleoshoreline-conuration-drainage-systems-and" target="_blank" rel="noopener noreferrer">Figure 5</a> in a new tab and use the four stage buttons to follow the changing shoreline. <a href="https://www.academia.edu/figures/1648631/figure-2-new-light-on-human-prehistory-in-the-arabo-persian" target="_blank" rel="noopener noreferrer">Figure 2</a> shows drainage across Arabia, possible lake basins and 40 numbered places. Choose <b>Sites</b> and then <b>40-place index</b> to look up a number and its references. Seven earlier finds have map notes in Tide Atlas. The full <a href="https://www.academia.edu/386944/New_Light_on_Human_Prehistory_in_the_Arabo_Persian_Gulf_Oasis" target="_blank" rel="noopener noreferrer">paper by Jeffrey I. Rose</a> is available on Academia.edu.</p>
 <p><strong>Five landscapes.</strong> The atlas uses smoothed depth contours and low terrain to distinguish the northern plain, Bahrain shelf, western and central basins and southern banks. These five study areas are an editorial grouping. Their outlines remain visible under rising water for comparison. Tap an area or choose it by name.</p>
 <p><strong>Stage shading.</strong> Each fixed pattern illustrates a question raised by Figure 5. In stages I and III green hatching marks low ground near the river and coast. In stage II violet stippling shows a possible refuge along the valley. Stage IV highlights a narrow coastal zone. The pattern stays at its reference date during each stage, while the shoreline follows the slider. The shaded areas mark places to investigate. They cannot establish where anyone lived. <a href="sources.html#gulf-drawings">Assumptions and references</a></p>
 <p><strong>Four stages.</strong> The date ranges follow Rose’s Figure 5 and pp. 862–864. Each button opens an illustrative year within a stage. BP is measured before 1950. The timeline is linear. The coastline follows the <a href="sources.html#sea-level">Tide Atlas global curve</a> on fixed modern terrain. Local changes in sediment, land height and plate position are outside this view.</p>
@@ -122,5 +120,5 @@
 <footer><a href="index.html#author">Cartography and text © Salman Akhtar · CC BY 4.0</a><a href="sources.html">Data sources and papers</a><a href="gateways.html?scenario=oasis">Gulf timeline</a></footer>
 </main>
 <dialog id="modal"><div id="dialogBody"></div></dialog><div id="toast" role="status" hidden></div>
-<script type="module" src="rose.js?zones=1"></script>
+<script type="module" src="rose.js?paper=2"></script>
 </body></html>
