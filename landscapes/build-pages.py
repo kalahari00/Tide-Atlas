@@ -109,6 +109,11 @@ def page(key,i,d):
 <div class="bins" id="bins" aria-label="Matching site records per rectangle"></div>
 <p>Pale yellow marks one record. Dark red marks 51 or more. Blank means no matches within the survey. These counts cannot tell us how many people lived here or whether the sites were occupied together.</p></div></div>'''
         popup='<div id="cellInfo" hidden role="status"><button id="hideCell" aria-label="Close site count">×</button><b id="cellTitle"></b><div id="cellText"></div><div id="cellGroups"></div><div id="cellCompare" hidden><button data-example="5900">5,900 BP</button> <button data-example="4200">4,200 BP</button></div><a href="https://doi.org/10.1594/PANGAEA.860072" target="_blank" rel="noopener">Hosner et al. · survey data ↗</a></div>'
+    if key=='kalahari':
+        sheet=sheet.replace('</head>','<link rel="stylesheet" href="landscapes/pans.css"></head>').replace('study.js?v=9','study.js?v=11')
+        sheet=sheet.replace('<a href="#records">Evidence', '<a href="#lake-story">Read the lake story</a><a href="#records">Evidence')
+        sheet=sheet.replace('<section id="places"',Path('pans.tpl').read_text()+'<section id="places"')
+        sheet=sheet.replace('Read source →</a>', 'Read source →</a> · <a href="#lake-story">What the shells revealed ↓</a>')
     if key=='altiplano':
         options='<div class="layers"><strong>See Tiwanaku</strong><button data-sample="1500">450 CE</button><button data-sample="1450">500 CE</button><button data-sample="1400">550 CE</button></div>'
     if key=='bonneville':
@@ -137,5 +142,6 @@ entries=''.join(f'<article id="study-{k}"><h3><a href="{k}.html#sources">{escape
 insert('sources.html','<section id="submerged">','<section id="landscapes"><h2>Changing landscapes</h2><p>Each chapter lists its publications, data transformations and credits. GEBCO 2025 terrain tests use 15 arc-second tiles. Natural Earth 5.0.0 supplies simplified rivers and lake edges. The local water experiments are independent of the global sea-level curve. Source licences apply to the individual data layers.</p>'+entries+'</section>')
 def sitemap_row(k):
     pictures=''.join(f'<image:image><image:loc>{base}photos/{g["image"]}.webp</image:loc></image:image>' for g in data[k]['guide'].values() if g.get('image'))
+    pictures+=''.join(f'<image:image><image:loc>{base}photos/{name}.webp</image:loc></image:image>' for name in data[k].get('paperImages',{}).values())
     return f'  <url><loc>{base}{k}.html</loc><priority>0.8</priority>{pictures}</url>'
 insert('sitemap.xml','</urlset>','\n'.join(map(sitemap_row,keys)))

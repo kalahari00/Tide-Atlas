@@ -1,7 +1,7 @@
 import {init,paint,frame,focus,clamp,rad,json} from '../terrain.js?atlas=3'
 import {sea,startSeries,fmt,val} from '../time.js?pulses=1'
 import {openExport} from '../print.js?regional=1'
-import {placePhoto} from '../site-photos.js?guides=1'
+import {placePhoto} from '../site-photos.js?papers=1'
 import {heightAt,closest,cells,cellDetails} from './model.js?v=2'
 const $=id=>document.getElementById(id),key=document.body.dataset.key
 const q=new URLSearchParams(location.search),vp=$('viewport'),canvas=$('surface'),clock=$('clock')
@@ -692,7 +692,7 @@ function wire(){
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
 }
 try{
- const [cfg,map,rec,,network]=await Promise.all([json('landscapes/'+key+'.json?layers=3'),json('landscapes/'+key+'-water.json'),json('record.json'),init(render,notice),key==='doggerland'?null:json('landscapes/'+key+'-rivers.json')])
+ const [cfg,map,rec,,network]=await Promise.all([json('landscapes/'+key+'.json?layers=4'),json('landscapes/'+key+'-water.json'),json('record.json'),init(render,notice),key==='doggerland'?null:json('landscapes/'+key+'-rivers.json')])
  flow=network;d=cfg;water=map;startSeries(rec)
  map.basins.forEach((layer,i)=>layer.reference=d.basins[i].reference)
  await Promise.all([Promise.all(map.basins.map(unpack)),d.extra?json('landscapes/'+d.extra+'?layers=2').then(v=>extra=v):null])
@@ -705,6 +705,7 @@ try{
   shorePlot=makeShoreChart(d,extra.dali,chooseShore);storyMap=locator
   new ResizeObserver(render).observe($('locator'))
  }
+ for(const [anchor,id] of Object.entries(d.paperImages||{}))placePhoto($(anchor),id)
  samples();wire();ready=true
  const index=Number(q.get('story'))-1,step=d.tour?.[index]
  if(step&&(!q.has('age')||age===step[0])&&manual==null&&(!q.has('place')||p===step[2]))storyStep(index)
@@ -725,7 +726,7 @@ try{
   fit([g.west+(n%g.cols+.5)*g.step,g.south+(Math.floor(n/g.cols)+.5)*g.step,1.7,.95])
  }
  draw()
- if(['#places','#storyBox','#records'].includes(location.hash))document.fonts.ready.then(()=>$(location.hash.slice(1))?.scrollIntoView({block:'start'}))
+ if(['#places','#storyBox','#records','#lake-story',...Object.keys(d.paperImages||{}).map(id=>'#'+id)].includes(location.hash))document.fonts.ready.then(()=>$(location.hash.slice(1))?.scrollIntoView({block:'start'}))
  $('save').disabled=$('play').disabled=false;$('loading').hidden=true
  document.fonts.ready.then(render)
 }catch(err){console.error(err);$('loading').textContent='Map unavailable. Reload this page to retry. Field notes and sources are below.'}

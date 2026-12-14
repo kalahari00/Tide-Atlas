@@ -1856,6 +1856,57 @@ export const pictures = [
     "caption": "The platform of the White Temple at Uruk. Long after the first Ubaid villages, people here organised the labour to build above the surrounding plain. The source photograph is a crop from Uruk (3).jpg.",
     "page": "arabia.html?mode=shore&place=uruk&age=5150#reader",
     "detail": "Full frame, resized or converted to WebP for the web. Original terms apply."
+  },
+  {
+    "id": "franchi3",
+    "name": "Ostracods of Makgadikgadi",
+    "region": "kalahari",
+    "src": "photos/franchi3.webp",
+    "w": 950,
+    "h": 1694,
+    "title": "Late Pleistocene–Holocene Palaeoenvironmental Evolution of the Makgadikgadi Basin, Central Kalahari, Botswana: New Evidence From Shallow Sediments and Ostracod Fauna · Figure 3",
+    "credit": "© 2022 Franchi, Cavalazzi, Evans, Filippidou, Mackay, Malaspina, Mosekiemang, Price & Rossi, Frontiers in Ecology and Evolution 10:818417",
+    "file": "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2022.818417/full#F3",
+    "license": "CC BY 4.0",
+    "terms": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "Under an electron microscope, a shell as small as a grain of sand reveals its own pattern of ridges and pits. Each white scale bar spans one tenth of a millimetre.",
+    "page": "kalahari.html#shells",
+    "study": "https://doi.org/10.3389/fevo.2022.818417",
+    "detail": "Full figure, compressed for web display. Select the figure to open it at full size."
+  },
+  {
+    "id": "franchi5",
+    "name": "Kubu Island and the Sua Pan cores",
+    "region": "kalahari",
+    "src": "photos/franchi5.webp",
+    "w": 1772,
+    "h": 1389,
+    "title": "Late Pleistocene–Holocene Palaeoenvironmental Evolution of the Makgadikgadi Basin, Central Kalahari, Botswana: New Evidence From Shallow Sediments and Ostracod Fauna · Figure 5",
+    "credit": "© 2022 Franchi, Cavalazzi, Evans, Filippidou, Mackay, Malaspina, Mosekiemang, Price & Rossi, Frontiers in Ecology and Evolution 10:818417",
+    "file": "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2022.818417/full#F5",
+    "license": "CC BY 4.0",
+    "terms": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "Follow the middle panel, marked B, up from the bottom. Near Kubu Island the deeper samples held few shells. Higher up, long bars of several colours show how many more shells and kinds of ostracods the team found. Each bar counts shell halves.",
+    "page": "kalahari.html#kubu-core",
+    "study": "https://doi.org/10.3389/fevo.2022.818417",
+    "detail": "Full figure, compressed for web display. Select the figure to open it at full size."
+  },
+  {
+    "id": "franchi8",
+    "name": "Four stages at Ntwetwe Pan",
+    "region": "kalahari",
+    "src": "photos/franchi8.webp",
+    "w": 1500,
+    "h": 1264,
+    "title": "Late Pleistocene–Holocene Palaeoenvironmental Evolution of the Makgadikgadi Basin, Central Kalahari, Botswana: New Evidence From Shallow Sediments and Ostracod Fauna · Figure 8",
+    "credit": "© 2022 Franchi, Cavalazzi, Evans, Filippidou, Mackay, Malaspina, Mosekiemang, Price & Rossi, Frontiers in Ecology and Evolution 10:818417",
+    "file": "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2022.818417/full#F8",
+    "license": "CC BY 4.0",
+    "terms": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": "Read from the bottom up. At the NT3 core site the authors reconstruct a fuller lake, a long dry interval, a return of shallow water and finally the seasonal pan. The blue line marks water. The small shell photographs show the evidence behind each stage.",
+    "page": "kalahari.html#four-shores",
+    "study": "https://doi.org/10.3389/fevo.2022.818417",
+    "detail": "Full figure, compressed for web display. Select the figure to open it at full size."
   }
 ]
 

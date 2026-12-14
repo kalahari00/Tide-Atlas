@@ -10,7 +10,12 @@ for(const p of [...pictures,...Object.values(external)]){
  const url=new URL(p.page,'https://kalahari00.github.io/Tide-Atlas/')
  const section=url.pathname.split('/').pop().replace('.html','')
  const id=url.searchParams.get('place')
- if(url.hash==='#places'){
+ if(p.id?.startsWith('franchi')){
+  const anchor=url.hash.slice(1)
+  assert.equal(JSON.parse(read('landscapes/kalahari.json')).paperImages[anchor],p.id)
+  assert.ok(read('kalahari.html').includes('id="'+anchor+'"'))
+  assert.ok(read('sitemap.xml').includes('/'+p.src+'</image:loc>'))
+ }else if(url.hash==='#places'){
   const d=JSON.parse(read('landscapes/'+section+'.json'))
   assert(read(section+'.html').includes('id="places"'))
   assert.equal(d.places[+id-1][0],p.name)

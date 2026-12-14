@@ -1,4 +1,4 @@
-import {pictures,external} from './site-images.js?guides=2'
+import {pictures,external} from './site-images.js?guides=3'
 const groups={anatolia:'Anatolia & Syria',indus:'South Asia',arabia:'Arabia & the Gulf',sahara:'Green Sahara',submerged:'Submerged places',gulf:'Gulf communities',mongolia:'Green Mongolia',turkana:'Lake Turkana',doggerland:'Doggerland',bonneville:'Great Basin',altiplano:'Altiplano',kalahari:'Kalahari'}
 const find=id=>pictures.find(p=>p.id===id)
 const node=(tag,cls='',text='')=>{

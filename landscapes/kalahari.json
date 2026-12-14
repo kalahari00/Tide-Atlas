@@ -419,9 +419,54 @@
    "A flood reaches this inland delta in Botswana’s dry season. Water spreads as the river divides, drawing wildlife onto the floodplain. Follow the Boteti southeast toward the pans and consider how rain far upstream could affect people living here months later.",
    "UNESCO · Seasonal flooding of the Okavango Delta",
    "https://whc.unesco.org/en/list/1432/"
+  ],
+  [
+   "NT3 mound",
+   25.40849,
+   -20.47986,
+   "land",
+   0.94,
+   "At this mound, a core nearly two metres long preserved the history of water returning to an exposed lakebed. Find the four stages in the illustrated story. At 17,000 BP the lake height is uncertain, so the map leaves it open.",
+   "Franchi et al. (2022) · Table 1 and Figure 8",
+   "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2022.818417/full#F8"
+  ],
+  [
+   "Kubu core",
+   25.8289,
+   -20.89717,
+   "land",
+   0.94,
+   "Follow the shell counts in panel B of the study. Higher in the core, many kinds of tiny crustaceans lived here together. The authors interpret this as evidence for renewed flooding near Kubu Island.",
+   "Franchi et al. (2022) · Table 1 and Figure 5",
+   "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2022.818417/full#F5"
+  ],
+  [
+   "Mosu core",
+   26.04583,
+   -21.18837,
+   "land",
+   0.94,
+   "Here the researchers sampled the south of Sua Pan. Compare the record in panel C with the northern core in panel A. A stretch of missing sediment can mean that wind removed layers while this part of the pan stood dry.",
+   "Franchi et al. (2022) · Table 1 and Figure 5",
+   "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2022.818417/full#F5"
+  ],
+  [
+   "Northern Sua core",
+   25.88975,
+   -20.45827,
+   "land",
+   0.94,
+   "Panel A shows the sediment beneath the northern pan. Look for changes in the abundance and variety of shells and compare them with the samples collected near Kubu Island.",
+   "Franchi et al. (2022) · Table 1 and Figure 5",
+   "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2022.818417/full#F5"
   ]
  ],
  "lookFor": [
   "Follow the Boteti from the west and the Nata from the northeast. Look for stoneworking sites on the floor between them. Which places could a traveller reach on foot?"
- ]
+ ],
+ "paperImages": {
+  "shells": "franchi3",
+  "four-shores": "franchi8",
+  "kubu-core": "franchi5"
+ }
 }

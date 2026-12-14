@@ -873,3 +873,31 @@ A painted Ubaid-period bowl from Ur, now in the British Museum. Follow the dark 
 The platform of the White Temple at Uruk. Long after the first Ubaid villages, people here organised the labour to build above the surrounding plain. The source photograph is a crop from Uruk (3).jpg.
 
 [Local image](gulf66.webp) · [Guide](https://kalahari00.github.io/Tide-Atlas/arabia.html?mode=shore&place=uruk&age=5150#reader)
+
+# Reading the Makgadikgadi sediments
+
+Full frames from the article by Franchi et al. (2022). WebP compression for display. The study and its three original figures are licensed under CC BY 4.0.
+
+## Ostracods of Makgadikgadi
+
+[Late Pleistocene–Holocene Palaeoenvironmental Evolution of the Makgadikgadi Basin, Central Kalahari, Botswana: New Evidence From Shallow Sediments and Ostracod Fauna · Figure 3](https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2022.818417/full#F3) · © 2022 Franchi, Cavalazzi, Evans, Filippidou, Mackay, Malaspina, Mosekiemang, Price & Rossi, Frontiers in Ecology and Evolution 10:818417 · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+Under an electron microscope, a shell as small as a grain of sand reveals its own pattern of ridges and pits. Each white scale bar spans one tenth of a millimetre.
+
+[Local image](franchi3.webp) · [Guide](https://kalahari00.github.io/Tide-Atlas/kalahari.html#shells)
+
+## Kubu Island and the Sua Pan cores
+
+[Late Pleistocene–Holocene Palaeoenvironmental Evolution of the Makgadikgadi Basin, Central Kalahari, Botswana: New Evidence From Shallow Sediments and Ostracod Fauna · Figure 5](https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2022.818417/full#F5) · © 2022 Franchi, Cavalazzi, Evans, Filippidou, Mackay, Malaspina, Mosekiemang, Price & Rossi, Frontiers in Ecology and Evolution 10:818417 · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+Follow the middle panel, marked B, up from the bottom. Near Kubu Island the deeper samples held few shells. Higher up, long bars of several colours show how many more shells and kinds of ostracods the team found. Each bar counts shell halves.
+
+[Local image](franchi5.webp) · [Guide](https://kalahari00.github.io/Tide-Atlas/kalahari.html#kubu-core)
+
+## Four stages at Ntwetwe Pan
+
+[Late Pleistocene–Holocene Palaeoenvironmental Evolution of the Makgadikgadi Basin, Central Kalahari, Botswana: New Evidence From Shallow Sediments and Ostracod Fauna · Figure 8](https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2022.818417/full#F8) · © 2022 Franchi, Cavalazzi, Evans, Filippidou, Mackay, Malaspina, Mosekiemang, Price & Rossi, Frontiers in Ecology and Evolution 10:818417 · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+Read from the bottom up. At the NT3 core site the authors reconstruct a fuller lake, a long dry interval, a return of shallow water and finally the seasonal pan. The blue line marks water. The small shell photographs show the evidence behind each stage.
+
+[Local image](franchi8.webp) · [Guide](https://kalahari00.github.io/Tide-Atlas/kalahari.html#four-shores)

@@ -1,0 +1,17 @@
+.pansStory{max-width:1190px;margin:35px auto;padding:24px 0;scroll-margin-top:10px}
+.pansStory h2{margin-top:8px;font-size:clamp(34px,3.3vw,49px)}
+.pansStory .pansLead{font:500 clamp(21px,2vw,26px)/1.45 Source,Georgia,serif;color:#f8dcab;max-width:67ch;margin:18px 0 24px}
+.pansStory section{border-top:1px solid var(--line);display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(22px,4vw,64px);align-items:center;padding:32px 0}
+.pansStory p{font-size:17px;line-height:1.64;margin:14px 0}
+.pansStory h3{font-size:clamp(27px,2.2vw,35px)!important;color:#fff4d8;margin:12px 0}
+.pansStory [data-paper]{scroll-margin-top:12px;min-width:0}
+.pansStory .placePhoto{margin:0}
+.pansStory .placePhoto .picButton{height:auto;background:white;max-height:610px;padding:0;border:0;border-radius:8px;aspect-ratio:auto}
+.pansStory .placePhoto img{max-height:586px;width:100%;height:auto}
+.pansStory .placePhoto .picIcon{font-size:0}
+.pansStory .placePhoto .picIcon:after{content:'+';font-size:22px}
+.pansStory .placePhoto figcaption{font-size:15px;margin-top:13px}
+.pansEnd{background:#102b3c;border-radius:16px;padding:clamp(17px,3vw,35px)}
+.pansEnd p{max-width:87ch}
+.pansEnd .paperLinks{font-size:15px}
+@media(max-width:785px){.pansStory section{display:block;padding:18px 0}.pansStory p{font-size:16px}.pansStory [data-paper]{margin-top:20px}}
