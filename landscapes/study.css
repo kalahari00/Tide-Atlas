@@ -95,3 +95,13 @@ aside .cap{margin-bottom:9px}
  #samples{grid-template-columns:1fr 1fr}#samples button{padding:9px;font-size:13px}
 }
 @media(max-width:400px){.toolbar #locate{display:none}.survey header #atlasLink{display:none}.clock .spacer{display:none}#sea{margin-left:auto}.moments{grid-template-columns:repeat(2,1fr)}}
+.recordBox{padding:10px 15px;border-top:1px solid var(--line);font-size:14px}
+.recordBox label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-weight:600;color:#ffdf9b}
+.recordBox p{font-size:13px}
+.bins,.bins span{display:flex;align-items:center;flex-wrap:wrap;gap:5px}
+.bins{gap:8px 14px;font-variant-numeric:tabular-nums}
+.bins i{display:inline-block;width:18px;height:15px;border-radius:3px}
+#cellInfo{position:absolute;top:10px;left:10px;max-width:min(90%,350px);padding:12px 14px;border-radius:10px;font-size:14px;color:#f7f6ec;background:#061b2bed}
+#cellInfo b{color:#ffdb88}
+#cellText{margin-top:4px;color:#cee1ec;font-size:13px}
+#cellInfo #hideCell{font-size:18px;float:right;padding:0 8px;min-height:30px;margin:0 0 4px 6px}

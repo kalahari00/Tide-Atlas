@@ -107,8 +107,8 @@
   12
  ],
  "extra": "china-data.json",
- "feature": "Dated site ranges",
- "legend": "Amber cells show overlapping site records. Darker cells have more records.",
+ "feature": "Archaeological site counts",
+ "legend": "The dashed line marks the modern lakeshore. Blue shows the lake at the selected height.",
  "chart": "Dali beach ridges",
  "method": "The beach ridges constrain separate water levels. Their dating ranges overlap and ridge heights can differ at the same nominal age. The line between selected central ages is an illustration. It cannot resolve how rapidly the lake changed. R10 and R12 are both dated to about 1,600 BP. Their mean height is used only for the line.",
  "credit": "Han 2019 · PANGAEA.905825 · CC BY 4.0. Hosner et al. 2016 · PANGAEA.860072 · CC BY 3.0.",
@@ -211,7 +211,7 @@
    35.2,
    3800,
    7,
-   "The amber cells group catalogued archaeological records. Compare several dates and watch the geographical spread. The same record may appear across many centuries.",
+   "Turn on archaeological site counts and choose Region. Each rectangle groups records by location and date range. Compare the spread of records across the river plain at several dates.",
    1
   ]
  ],
@@ -228,7 +228,7 @@
   ],
   [
    "What a cell counts",
-   "The regional extract covers 26,674 site records in 12 survey volumes. A record appears if its broad published dates include the selected year. Many ranges span centuries. Surveys differ, places can overlap, and the counts do not measure population. The grid covers 110–123° E and 34–46° N.",
+   "Each rectangle covers a quarter of a degree in both directions, about 21 by 28 km at Dali Lake. A 10 means ten site records in that rectangle include the chosen date. The darker the cell, the more records. A blank within the survey means no matches. The catalogue contains 26,674 regional records, many spanning centuries. Uneven survey coverage and broad dates prevent us from counting people or assuming all sites were occupied together.",
    1
   ]
  ],

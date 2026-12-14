@@ -30,7 +30,7 @@ def page(key,i,d):
 <link rel="canonical" href="{base}{key}.html"><link rel="icon" href="logo.svg">
 <link rel="preload" href="fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/source-serif-4-500.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?atlas=3"><link rel="stylesheet" href="landscapes/study.css?v=1"></head>
+<link rel="stylesheet" href="style.css?atlas=3"><link rel="stylesheet" href="landscapes/study.css?v=2"></head>
 <body class="survey" data-key="{key}">
 <header><a class="brand" href="index.html"><img src="logo.svg" alt="">Tide Atlas™</a>
 <div class="spacer"></div><a href="index.html#landscapes" class="allRegions">All regions</a>
@@ -39,14 +39,14 @@ def page(key,i,d):
 <h1>{heading}</h1><p>{intro}</p><nav><a href="#explore">Map</a><a href="#records">Evidence</a><a href="#reading">Field notes</a><a href="#sources">Sources &amp; data</a></nav></div>
 <section id="explore" aria-label="Interactive map"><div class="moments" aria-label="Dated stops">{stops}</div>
 <div class="layout"><div class="mapPanel"><div class="toolbar"><button id="fit">Region</button><button id="home">Opening view</button><button id="locate">Selected place</button><span class="spacer"></span><button id="out" aria-label="Zoom out">−</button><button id="in" aria-label="Zoom in">+</button></div>
-<div id="viewport"><canvas id="surface" tabindex="0" aria-label="{title} map. Drag to pan, use arrow keys or zoom controls. Choose places from the guide below."></canvas><div id="loading" role="status">Loading terrain and evidence…</div>
-<div class="scale" id="distance"></div><span id="tag"></span></div>
+{counts}<div id="viewport"><canvas id="surface" tabindex="0" aria-label="{title} map. Drag to pan, use arrow keys or zoom controls. Choose places from the guide below."></canvas><div id="loading" role="status">Loading terrain and evidence…</div>
+{popup}<div class="scale" id="distance"></div><span id="tag"></span></div>
 <div class="clock"><button class="gold" disabled id="play">Play</button><output id="year"></output><span class="spacer"></span><span id="sea"></span></div>
 <div class="plotTitle" id="plotTitle"></div><div class="series"><canvas id="graph" aria-label="{chart}"></canvas>
 <input id="clock" type="range" min="0" step="1" max="{start}" value="{pos}" aria-label="Years from past to present"></div>
 <div class="ticks"><span>{start:,} BP</span><span>Years before 1950</span><span>Today</span></div>
 <div class="layers"><label><input type="checkbox" id="paths" checked> Rivers</label><label><input type="checkbox" id="shores" checked> Modern shores</label>
-<label><input type="checkbox" id="pins" checked> Places</label><label {featureHide}><input type="checkbox" id="features" checked> {feature}</label></div>
+<label><input type="checkbox" id="pins" checked> Places</label>{featureControl}</div>
 {options}<div id="legend"><span>{legend}</span> <span id="count"></span></div></div>
 <aside><section id="phase"><div class="cap" id="period"></div><h2 id="phaseTitle"></h2><p id="explanation"></p><a id="reference" href="#sources">Read source →</a></section>
 <section id="basin" {bh}><div class="cap">Local water experiment</div><label for="lake" id="lakeName">Lake surface</label><select id="lake" aria-label="Lake basin" {lh}>{lakes}</select>
@@ -64,14 +64,22 @@ def page(key,i,d):
 <ol class="bibliography">{sources}</ol><p class="minor">Elevation and relief from GEBCO Compilation Group (2025), via GMT. Modern rivers and shores from Natural Earth 1:10m. <a href="sources.html#terrain">Terrain credits</a> · <a href="sources.html#sea-level">Sea-level curve</a> · <a href="landscapes/{key}.json" download>Study settings</a> · <a href="landscapes/{key}-water.json" download>Map data</a>{extra}</p></section>
 <footer><a href="index.html#author">Tide Atlas™ · Salman Akhtar</a> <a href="sources.html#credit">Original maps and text · CC BY 4.0</a><a href="index.html#landscapes">All landscapes ↑</a></footer></main>
 <div id="toast" hidden role="status"></div><dialog id="modal"><div id="dialogBody"></div></dialog>
-<script type="module" src="landscapes/study.js?v=3"></script></body></html>
+<script type="module" src="landscapes/study.js?v=4"></script></body></html>
 '''
-    options=''
+    options=counts=popup=''
+    featureControl='<label'+('' if d.get('feature') else ' hidden')+'><input type="checkbox" id="features" checked> '+escape(d.get('feature',''))+'</label>'
+    if key=='mongolia':
+        featureControl=''
+        counts='''<div class="recordBox"><label><input type="checkbox" id="features" aria-controls="gridHelp"> Show archaeological site counts</label>
+<div id="gridHelp" hidden><p>Each rectangle is about 21 × 28 km near Dali Lake. The number counts site records whose date range includes <b id="gridDate"></b>. Tap a rectangle for details.</p>
+<div class="bins" id="bins" aria-label="Matching site records per rectangle"></div>
+<p>Blank means no matches within the survey. These counts cannot tell us how many people lived here or whether the sites were occupied together.</p></div></div>'''
+        popup='<div id="cellInfo" hidden role="status"><button id="hideCell" aria-label="Close site count">×</button><b id="cellTitle"></b><div id="cellText"></div></div>'
     if key=='bonneville':
         options='<div class="layers"><button data-stop="1">Before overflow</button><button data-stop="2">After overflow</button><span>1,552 → 1,444 m · threshold test</span></div>'
     if key=='doggerland':
         options='<div class="layers"><label><input type="checkbox" id="routes"> 11,000 BP routes</label><label><input type="checkbox" checked id="points"> Peat samples</label><label><input type="checkbox" id="cores"> 102 boreholes</label></div>'
-    html=sheet.format(options=options,**{k:escape(d.get(k,'')) for k in ['title','intro','region','heading','feature','legend','chart','method']},key=key,ordinal=f'{i:02d}',base=base,stops=stops,start=d['start'],pos=d['start']-d['initial'],opts=opts,lakes=lakes,read=read,related=related,sources=sources,methods=methods,bh='' if lakes else 'hidden',lh='hidden' if len(d['basins'])<2 else '',featureHide='' if d.get('feature') else 'hidden',extra=' · <a href="landscapes/'+d['extra']+'" download>Research layers</a>' if d.get('extra') else '')
+    html=sheet.format(counts=counts,popup=popup,featureControl=featureControl,options=options,**{k:escape(d.get(k,'')) for k in ['title','intro','region','heading','feature','legend','chart','method']},key=key,ordinal=f'{i:02d}',base=base,stops=stops,start=d['start'],pos=d['start']-d['initial'],opts=opts,lakes=lakes,read=read,related=related,sources=sources,methods=methods,bh='' if lakes else 'hidden',lh='hidden' if len(d['basins'])<2 else '',featureHide='' if d.get('feature') else 'hidden',extra=' · <a href="landscapes/'+d['extra']+'" download>Research layers</a>' if d.get('extra') else '')
     (root/(key+'.html')).write_text(html)
 for i,(k,d) in enumerate(data.items(),1):page(k,i,d)
 

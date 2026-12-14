@@ -63,16 +63,42 @@ function lines(c,f,paths,color,width,dash=[]){
  }
  c.setLineDash(dash);c.lineWidth=width;c.strokeStyle=color;c.stroke();c.setLineDash([])
 }
+const bins=[[1,'1','#ffe7a1'],[2,'2–5','#ffbd53'],[6,'6–20','#f38437'],[21,'21–50','#bc4124'],[51,'51+','#781633']]
+let cell=null
+function cellAt(x,y){
+ const g=extra.grid,f=fNow()
+ const i=Math.floor((f.lon(x)-g.west)/g.step),j=Math.floor((f.lat(y)-g.south)/g.step)
+ return i>=0&&i<g.cols&&j>=0&&j<g.rows?j*g.cols+i:-1
+}
+function showCell(summary){
+ const grid=extra.grid,on=$('features').checked
+ $('gridHelp').hidden=!on
+ $('gridDate').textContent=bp(age)
+ $('cellInfo').hidden=!on||cell==null
+ if(!on||cell==null)return
+ if(cell<0){$('cellTitle').textContent='Outside the survey';$('cellText').textContent='No data beyond 110–123° E and 34–46° N.';return}
+ const n=summary?.values[cell]
+ const lon=grid.west+cell%grid.cols*grid.step,lat=grid.south+Math.floor(cell/grid.cols)*grid.step
+ $('cellTitle').textContent=summary?fmt(n)+' matching site record'+(n===1?'':'s')+' · '+bp(age):'Outside the dated survey'
+ $('cellText').textContent=summary?
+  fmt(lon,2)+'–'+fmt(lon+grid.step,2)+'° E, '+fmt(lat,2)+'–'+fmt(lat+grid.step,2)+'° N. '+(n?'The published ranges include this year. Each record may span many centuries.':'The catalogue has no match here. People may still have used this area.'):
+  'The regional records span 10,000 to 2,221 BP. Choose a year inside that range.'
+}
 function gridLayer(c,f,grid,summary){
  if(!summary)return
  const {west,south,step,cols}=grid
  for(const [i,n] of summary.values.entries())if(n){
   const x=f.x(west+(i%cols)*step),y=f.y(south+(Math.floor(i/cols)+1)*step),w=f.sx*step,h=f.sy*step
   if(x>f.w||y>f.h||x+w<0||y+h<0)continue
-  const k=Math.min(1,Math.log(n)/Math.log(80))
-  c.fillStyle='rgba('+Math.round(255-94*k)+','+Math.round(197-150*k)+','+Math.round(63-30*k)+','+(.36+.44*k)+')'
+  const k=bins.findLastIndex(([v])=>n>=v)
+  c.fillStyle=bins[k][2];c.globalAlpha=.82
   c.fillRect(x+.4,y+.4,Math.max(w-.8,1),Math.max(h-.8,1))
-  if(w>28){c.font='600 12px DM, sans-serif';c.textAlign='center';c.fillStyle=k>.5?'white':'#281b14';c.fillText(n,x+w/2,y+h/2+4)}
+  c.globalAlpha=1
+  if(w>31){c.font='600 12px DM, sans-serif';c.textAlign='center';c.fillStyle=k>=3?'white':'#281b14';c.fillText(n,x+w/2,y+h/2+4)}
+ }
+ if(cell!=null&&cell>=0){
+  c.strokeStyle='#102339';c.lineWidth=2.5
+  c.strokeRect(f.x(west+(cell%cols)*step),f.y(south+(Math.floor(cell/cols)+1)*step),f.sx*step,f.sy*step)
  }
 }
 function sites(c,f,selected){
@@ -207,6 +233,7 @@ function draw(){
  for(const btn of document.querySelectorAll('[data-stop]'))btn.setAttribute('aria-pressed',d.stops[btn.dataset.stop][0]===age)
  $('plotTitle').textContent=(lake?lake.name+' · illustrative surface (m above sea level)':'Ocean curve · local peat observations in gold (m)')+(d.start>=12900?' · Blue band shows Younger Dryas':'')
  graph(lake?z:o.level)
+ if(extra?.grid)showCell(summary)
  $('count').textContent=extra?.grid&&$('features').checked?(summary?fmt(summary.count)+' overlapping records across the region.':'Outside the site catalogue’s date range.'):''
  $('tag').textContent=lake?(z==null?'No lake level assigned':lake.name+' · '+fmt(z,1)+' m'+(manual!=null?' · manual':' · model')):'Ocean · '+val(o.level,1)+' m'
  if(extra?.slips){
@@ -266,7 +293,7 @@ function select(i){
  $('dateHere').hidden=t==null;$('dateHere').textContent='View '+bp(t)
  $('dateHere').onclick=()=>go(t)
  $('locate').onclick=$('view').onclick=()=>{stop();fit([lon,lat,zoom,zoom*.54]);vp.scrollIntoView({block:'nearest'})}
- if(ready){stop();$('pins').checked=true;view.lon=lon;view.lat=lat;render()}
+ if(ready){cell=null;stop();$('pins').checked=true;view.lon=lon;view.lat=lat;render()}
 }
 function jump(i){
  go(d.stops[i][0])
@@ -308,6 +335,11 @@ function pan(){
  view.lon=clamp(view.lon,west,east);view.lat=clamp(view.lat,south,north);preview()
 }
 function wire(){
+ if(extra?.grid){
+  $('bins').innerHTML='Records per cell '+bins.map(([,n,color])=>'<span><i style="background:'+color+'"></i>'+n+'</span>').join('')
+  $('hideCell').onclick=()=>{cell=null;render()}
+  $('features').addEventListener('change',()=>{cell=null;stop()})
+ }
  $('play').onclick=play
  clock.onpointerdown=stop;clock.oninput=()=>{go(d.start-Number(clock.value));preview()}
  $('water').oninput=e=>{stop();manual=+e.target.value;preview()}
@@ -349,6 +381,7 @@ function wire(){
    const hit=marks.find(({x,y,label})=>Math.hypot(x-e.offsetX,y-e.offsetY)<12||label&&Math.abs(e.offsetY-y)<13&&e.offsetX>=label[0]&&e.offsetX<=label[0]+label[1])
    if(hit?.row!=null)$('samples').children[hit.row].click()
    else if(hit)select(hit.i)
+   else if(extra?.grid&&$('features').checked){stop();cell=cellAt(e.offsetX,e.offsetY);render()}
   }
   pointers.delete(e.pointerId)
  }
