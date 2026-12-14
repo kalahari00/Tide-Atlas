@@ -91,7 +91,7 @@
  "title": "Green Mongolia",
  "region": "Inner Mongolia and northern China",
  "heading": "Where did people go when the lakes shrank?",
- "intro": "An old beach, a jade dragon and a piece of cheese tell the story of a changing steppe. Some families built walled villages. Others found a way to take their food supply with them.",
+ "intro": "Where could a family find fish when the shore moved? Follow eight clues, from a beach above Dali Lake to a piece of cheese preserved in a desert grave.",
  "tag": "Follow a shrinking lake, a trail of jade and the growth of walled villages.",
  "start": 12000,
  "initial": 5900,
@@ -110,8 +110,8 @@
  "extra": "china-data.json",
  "feature": "Archaeological site counts",
  "legend": "White dashes trace today’s shore. Purple dots mark sampled beaches. The orange squares count dated site records only when the grid is on.",
- "chart": "Dali beach ridges",
- "method": "The beach ridges constrain separate water levels. Their dating ranges overlap and ridge heights can differ at the same nominal age. The line between selected central ages is an illustration. It cannot resolve how rapidly the lake changed. R10 and R12 are both dated to about 1,600 BP. Their mean height is used only for the line.",
+ "chart": "Dali Lake through time",
+ "method": "Han dated the sand in 13 old beach ridges. Each gold dot gives a central age and an elevation. Horizontal bars show uncertainty in the age. The line between samples is illustrative. R10 and R12 share the same central age, so the line uses their mean height. The lake area and volume estimates come from Han’s reconstruction. Tide Atlas calculates a separate footprint on modern terrain.",
  "credit": "Han 2019 · PANGAEA.905825 · CC BY 4.0. Hosner et al. 2016 · PANGAEA.860072 · CC BY 3.0.",
  "stops": [
   [
@@ -134,14 +134,14 @@
   ],
   [
    4200,
-   "Drying begins",
+   "A lower shore",
    "Researchers propose that falling rainfall and drainage into the Xar Moron lowered groundwater. Dali’s dated beaches give a separate record nearby.",
    2
   ],
   [
    3800,
    "Valley villages",
-   "In the valleys, people built walls around their homes. Farther west, other households followed their herds. Follow the story to visit the desert cemetery where their world left a trace in a piece of cheese.",
+   "In the valleys near Chifeng, people built walls around their homes. Farther west, other households followed their herds. Both ways of life depended on finding water.",
    7
   ],
   [
@@ -395,9 +395,15 @@
    ],
    0,
    "",
-   "A beach far from the water",
-   "Imagine standing on the highest beach ridge. The lake once covered about 1,320 km². The white line inside the blue water marks its modern shore. Much of the dry ground between you and that line was once lakebed.",
-   0
+   "Choose a place to camp",
+   "Stand on the northern shore of Dali Lake. Waves are piling sand into the ridge researchers call R1. Look for the white dashes inside the blue lake. They trace the shore we know today. About 5,900 years ago, water covered more than five times that area.",
+   0,
+   "Where would you set a net? Today, each spring, fish swim up the Shali River from the brackish lake toward fresh water. For a family returning to fish, the meeting of river and lake would be worth remembering. Keep that river mouth in mind as the shore draws back.",
+   "Look for the Shali River on the east shore.",
+   [
+    "Cui et al. (2015) · The spring spawning migration",
+    "https://doi.org/10.3390/ijms160613959"
+   ]
   ],
   [
    5100,
@@ -409,9 +415,12 @@
    ],
    7,
    "jade",
-   "A trail of jade across the hills",
-   "At Zhengjiagou in Hebei, archaeologists found a carved jade dragon. Much of the jade at this site came from Liaoning. Ancient DNA links the people buried here with a community at Banlashan, 473 km away. People and precious materials were already moving across this landscape.",
-   6
+   "The long journey of a jade dragon",
+   "At Zhengjiagou, south of Dali, someone placed a carved jade dragon in a grave. Much of the jade found at the site came from Liaoning. A piece of stone might pass through many hands before it reached its owner.",
+   6,
+   "Then the people buried there gave researchers another clue. Their DNA links them to a community at Banlashan, some 473 kilometres away. Long before the northern lakes shrank, families across these hills already had ties to distant valleys.",
+   "The solid teal arrow connects the jade source and the burial region. The exact path is unknown.",
+   null
   ],
   [
    4950,
@@ -423,9 +432,12 @@
    ],
    10,
    "",
-   "A herd can feed a family twice",
-   "Farther west on the Mongolian steppe, a trace of milk survived on someone’s teeth. Slaughter a cow and a family eats meat. Keep a cow with a calf and the family can draw milk again and again through the season. Herders were already doing this before Dali’s great retreat.",
-   10
+   "Food that could walk",
+   "Far to the west, a trace of milk survived in hardened plaque on the teeth of a person buried at Shatar Chuluu. The protein could have come from cattle or sheep. It puts milk in someone’s diet on the Mongolian steppe about 5,000 years ago.",
+   10,
+   "Think of the choice that gave a household. Slaughter an animal and it supplies meat once. Keep a nursing animal and it can feed its young and provide milk through the season. When the grass thinned, a family could move its food supply to fresh pasture.",
+   "Find central Mongolia west of Dali. Herding was already an option before the later drought.",
+   null
   ],
   [
    4200,
@@ -437,9 +449,12 @@
    ],
    0,
    "",
-   "The shore draws back",
-   "Stand on the same ridge again. The younger beach now traces a lake of about 637 km², less than half the earlier area. South of here, streams cut into the grasslands. Water that once lingered among the dunes could drain away to the east.",
-   2
+   "A familiar beach, high and dry",
+   "Come back to the north shore. The samples from the high beach R1 and the younger beach R8 lie only about three kilometres apart. The later waterline was 33 metres lower. The ochre band shows ground exposed in the map’s reconstruction.",
+   0,
+   "The estimated surface area fell from about 1,321 to 637 km². The water left in the lake tells an even sharper story. Its volume fell from 43.4 to 11.8 km³. Imagine walking back to the old fishing camp and finding the river mouth far across the flats.",
+   "Compare the first and fourth stops at the same scale. Nearly half the area remained, yet only about a quarter of the water.",
+   null
   ],
   [
    4000,
@@ -451,9 +466,12 @@
    ],
    6,
    "move",
-   "Which way would a family go?",
-   "For a family leaving the drying grasslands, a river offered water and a path to other villages. Some researchers think people travelled south to the Yellow River. Did they follow routes their grandparents already knew? The dashed arrow shows the proposed direction.",
-   3
+   "Which way would you go?",
+   "Just south of Dali, streams cut deeper into the Hunshandake grasslands. Researchers propose that water once held among the dunes began to escape toward the Xar Moron. A watering place could disappear even while a river downstream continued to flow.",
+   3,
+   "For a family deciding where to go next, a river offered drinking water and a way to reach other communities. Did some families head south to the Yellow River, drawing on connections made generations earlier? That is one proposed response to the drying grasslands.",
+   "The dashed pink arrow shows a possible direction of movement. It follows a hypothesis about people, separate from the jade evidence.",
+   2
   ],
   [
    3600,
@@ -465,9 +483,12 @@
    ],
    9,
    "",
-   "The valleys fill with villages",
-   "Look east toward Chifeng. Families built houses behind earthen walls on low ground and raised stone walls above the canyons. Surveys have found more than 2,000 walled sites across the wider region. The drying grasslands and the busy valleys belonged to the same changing world.",
-   7
+   "The work of staying",
+   "East of the drying grasslands, families in the Chifeng region built walls of packed earth on the valley floor. On the heights above the canyons they used stone. A house floor tells us something the walls cannot.",
+   7,
+   "At Fengxia, people renewed a floor six times. Think of the work involved in mixing straw and mud and smoothing the surface each time. Each repair meant someone expected to use that house again. The changing landscape gave people reasons to gather as well as reasons to move.",
+   "Find Chifeng east of Dali. A fortified village and a seasonal camp required different kinds of planning.",
+   null
   ],
   [
    3500,
@@ -479,9 +500,15 @@
    ],
    11,
    "",
-   "Cheese in a desert grave",
-   "At Xiaohe in the Tarim Basin, mourners buried pieces of cheese with their dead. The desert preserved them for 3,500 years. Their DNA tells us the makers used kefir fermentation. As microbes used up milk sugar, they made dairy easier for many adults to digest.",
-   12
+   "What the desert saved",
+   "At Gumugou in the Tarim Basin, a woven basket held traces of what researchers think was strained sour milk. A few centuries later, at nearby Xiaohe, mourners left small pieces of cheese beside the dead. The dry desert preserved both foods.",
+   12,
+   "In the cheese, researchers recovered DNA from microbes used in kefir fermentation. As those microbes consumed milk sugar, the food became easier for many adults to digest. Imagine carrying a little starter to the next camp. A household could make another batch from the milk of its own animals.",
+   "Look west to Xiaohe. These finds show when people here were fermenting milk. The practice may be older.",
+   [
+    "Xie et al. (2016) · Dairy residue in a woven basket",
+    "https://doi.org/10.1016/j.quaint.2016.04.015"
+   ]
   ],
   [
    3150,
@@ -493,9 +520,12 @@
    ],
    12,
    "",
-   "When the grass moved, people could follow",
-   "By about 1200 BCE, herders in Mongolia were milking horses too. Imagine a household packing up as summer pasture faded. The animals that fed them could walk to the next grazing ground. A river valley could draw families together. A dairy herd gave others the freedom to keep moving.",
-   10
+   "What travelled with a household?",
+   "By about 1200 BCE, people on the Mongolian steppe were drinking horse milk too. The evidence comes from teeth. A living tradition offers a glimpse of the work that can turn mare’s milk into a food people share.",
+   10,
+   "Today, families make airag by churning milk in a hide vessel with starter from an earlier batch. A herd can walk. A vessel can be packed. The knowledge travels with the people. Think back to the repaired floors at Chifeng. Both households planned for tomorrow, one by renewing a home and the other by carrying its means of living.",
+   "Airag is a living Mongolian tradition. The ancient proteins identify the milk, while the exact recipe remains unknown.",
+   13
   ]
  ],
  "guide": {

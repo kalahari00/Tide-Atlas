@@ -93,11 +93,15 @@ def page(key,i,d):
     featureControl='<label'+('' if d.get('feature') else ' hidden')+'><input type="checkbox" id="features" checked> '+escape(d.get('feature',''))+'</label>'
     if key=='mongolia':
         featureControl=''
-        counts='''<div id="storyBox">
-<div class="turn"><button id="storyBack" aria-label="Previous scene">←</button><span id="part" class="cap"></span><button id="storyNext">Next →</button></div>
-<div id="chapterText"><h2 id="scene"></h2><p id="sceneBody"></p><a id="sceneRef" href="#sources">Research →</a> &nbsp; <a href="#places" id="scenePlace"></a></div>
-</div>
-<div class="recordBox"><div class="arrowKey">
+        # The guided page keeps its controls and cameras independent of the other studies.
+        start=sheet.index('<section id="explore"')
+        places=sheet.index('<section id="places"')
+        records=sheet.index('<section class="section" id="records"')
+        reading=sheet.index('<section class="section" id="reading"')
+        guide=Path('dali.tpl').read_text()
+        sheet=sheet[:start]+guide+sheet[places:records]+sheet[reading:]
+        sheet=sheet.replace('</head>','<link rel="stylesheet" href="landscapes/dali.css?v=1"></head>').replace('study.js?v=9','study.js?v=10')
+        counts='''<div class="recordBox"><div class="arrowKey">
 <button id="jade" aria-pressed="false"><i></i>Jade from Liaoning</button>
 <button id="move" aria-pressed="false"><i></i>Proposed migration</button></div>
 <p id="arrowText">Solid teal shows the source and find region of jade. Dashed magenta shows a possible direction of human movement. Choose either to see it on the map.</p><label><input type="checkbox" id="features" aria-controls="gridHelp"> Show archaeological site counts</label><button id="exampleTile">Why does 4 stay 4?</button> <button id="villageTile">From 47 to 334</button>
@@ -111,7 +115,9 @@ def page(key,i,d):
         options='<div class="layers"><button data-stop="1">Before overflow</button><button data-stop="2">After overflow</button><span>1,552 → 1,444 m · threshold test</span></div>'
     if key=='doggerland':
         options='<div class="layers"><label><input type="checkbox" id="routes"> 11,000 BP routes</label><label><input type="checkbox" checked id="points"> Peat samples</label><label><input type="checkbox" id="cores"> 102 boreholes</label></div>'
-    html=sheet.format(contextRefs=contextRefs,methodText=escape(methodText),sceneMenu=sceneMenu,counts=counts,popup=popup,featureControl=featureControl,options=options,**{k:escape(d.get(k,'')) for k in ['title','intro','region','heading','feature','legend','chart','method']},key=key,ordinal=f'{i:02d}',base=base,stops=stops,start=d['start'],pos=d['start']-d['initial'],opts=opts,lakes=lakes,read=read,related=related,sources=sources,methods=methods,bh='' if lakes else 'hidden',lh='hidden' if len(d['basins'])<2 else '',featureHide='' if d.get('feature') else 'hidden',extra=' · <a href="landscapes/'+d['extra']+'" download>Research layers</a>' if d.get('extra') else '')
+    sceneOptions=''.join(f'<option value="{i}">{i+1} · {row[0]:,} BP · {escape(d["places"][row[2]][0])}</option>' for i,row in enumerate(d.get('tour',[])))
+    dateOptions=''.join(f'<option value="{i}">{t:,} BP · {escape(label)}</option>' for i,(t,label,*_) in enumerate(d['stops']))
+    html=sheet.format(sceneOptions=sceneOptions,dateOptions=dateOptions,shoreSource=escape(d['refs'][0][1]),contextRefs=contextRefs,methodText=escape(methodText),sceneMenu=sceneMenu,counts=counts,popup=popup,featureControl=featureControl,options=options,**{k:escape(d.get(k,'')) for k in ['title','intro','region','heading','feature','legend','chart','method']},key=key,ordinal=f'{i:02d}',base=base,stops=stops,start=d['start'],pos=d['start']-d['initial'],opts=opts,lakes=lakes,read=read,related=related,sources=sources,methods=methods,bh='' if lakes else 'hidden',lh='hidden' if len(d['basins'])<2 else '',featureHide='' if d.get('feature') else 'hidden',extra=' · <a href="landscapes/'+d['extra']+'" download>Research layers</a>' if d.get('extra') else '')
     (root/(key+'.html')).write_text(html)
 for i,(k,d) in enumerate(data.items(),1):page(k,i,d)
 

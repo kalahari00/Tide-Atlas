@@ -1,0 +1,118 @@
+/* Green Mongolia has two simultaneous views. Keep the map and paging bar
+   independent of the length of the story, including at phone widths. */
+#storyBox.tourLayout{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(345px,1fr);gap:18px;align-items:start;padding:0;background:none;border:0;scroll-margin-top:10px}
+#storyBox .mapPanel{overflow-anchor:none}
+#storyBox #viewport{height:clamp(352px,49svh,574px)}
+#storyBox .toolbar{flex-wrap:nowrap}
+#storyBox .tourNav{display:grid;grid-template-columns:98px 1fr 98px;margin:0;gap:14px;align-items:center;padding:10px 13px;border-bottom:1px solid #345260;background:#112f40}
+#storyBox .tourNav button{width:100%;min-height:43px;font-weight:600}
+.tourPosition{max-width:320px;width:100%;text-align:center;justify-self:center;min-width:0}
+.tourPosition .cap{letter-spacing:.07em;font-variant-numeric:tabular-nums}
+.tourMeter{border-radius:16px;overflow:hidden;height:4px;margin-top:5px;background:#345566}
+.tourMeter i{display:block;background:var(--gold);height:100%}
+#storyText,#records,.controlDrawer{background:#0e2635;border-radius:14px;border:1px solid var(--line);min-width:0}
+#storyText{padding:clamp(16px,1.6vw,24px)}
+#storyText .cap,#ridgeLabel{display:block;color:#ffda99;margin-bottom:5px}
+#storyText select,.ridgeReadout select{display:block;width:100%;font-size:15px;min-height:42px}
+#chapterText h2,#phase h2{font-size:clamp(27px,2.25vw,36px);color:#fff3d9;margin-top:17px}
+#storyText p{font-size:16px;line-height:1.54;margin:11px 0;color:#d9e6eb}
+#storyText #phase{padding:0;border:none;margin-top:17px}
+#storyText #phase h2{margin-top:4px}
+#regionFigure{margin:17px 0}
+#locator{display:block;width:100%;height:auto;aspect-ratio:1.84;background:#193849;border-radius:9px}
+#regionCaption{font-size:13px;color:#bed6df;line-height:1.42;margin-top:7px}
+#storyText .sceneLinks{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding-top:10px;border-top:1px solid var(--line);margin-top:16px;font-size:14px}
+#storyText summary,#records summary,.controlDrawer summary{cursor:pointer;color:#8fe0dc}
+#storyText .sceneLinks a{font-size:14px;display:block;overflow-wrap:anywhere}
+#storyText .sceneLinks details[open]{width:100%}
+#storyText .sceneLinks details a{margin-top:9px}
+#storyText #openPlace{background:none;padding:10px 0 0;border-top:1px solid var(--line)}
+#storyText #readPlace{font-size:16px}
+#storyText #previewText{font-size:14px}
+#storyBox .clock{padding:12px 16px 4px}
+.tourClock{padding:0 12px}
+.tourClock #clock{position:static;display:block;width:100%;height:29px;opacity:1;margin:0;cursor:ew-resize;accent-color:#ffd28a}
+#storyBox .ticks{margin:0 14px 10px}
+.timeChoose{display:flex;justify-content:space-between;gap:10px;align-items:center;color:#cadfe7;border-top:1px solid #2d4956;padding:10px 14px;font-size:14px}
+.timeChoose #timeJump{font-size:14px;max-width:65%}
+#records{margin-top:18px;padding:clamp(16px,2vw,28px);scroll-margin-top:12px}
+.ridgeGrid,#basin,.layerGrid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(305px,1fr);gap:clamp(18px,3vw,42px);align-items:center}
+#ridgeHeading{margin-top:6px}
+.ridgeIntro{font-size:15px}
+#records #graph{position:static;inset:auto;width:100%;height:210px;cursor:crosshair;touch-action:pan-y;display:block}
+.ridgeReadout{border-left:1px solid #335665;padding-left:clamp(16px,2.2vw,32px);min-width:0}
+.ridgeReadout dl{display:block;margin:4px 0 12px}
+.ridgeReadout dl div{display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;border-bottom:1px solid var(--line);gap:3px 8px;padding:7px 0}
+.ridgeReadout dt{color:#c2d9e1;font-size:14px}
+.ridgeReadout dd{margin:0;color:#fff4da;font-size:17px;font-variant-numeric:tabular-nums}
+#sampleNote{font-size:14px;color:#cae2e4;line-height:1.45}
+#shoreRead{display:flex;gap:10px;justify-content:space-between;font-size:14px}
+.interpret{font-size:14px;border-top:1px solid var(--line);padding-top:14px;margin-top:15px}
+.controlDrawer{margin-top:12px}
+.controlDrawer>summary{display:list-item;padding:15px 20px;font-weight:600;color:#f8ebcb}
+.controlDrawer>summary span{float:right;font-weight:400;color:#b8d5dc;font-size:14px}
+.controlDrawer[open]>summary{border-bottom:1px solid var(--line)}
+.controlDrawer #basin{padding:15px 20px}
+.controlDrawer #mapStory{padding:0}
+#layerPanel .layerGrid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:5px;padding:8px}
+#layerPanel .fieldKey,#layerPanel .recordBox{border-top:0}
+#layerPanel .layers{border-top:0}
+#layerPanel .recordBox label{margin-bottom:5px}
+#layerPanel #exampleTile{margin:6px 4px 6px 0}
+#layerPanel .recordBox p{margin:8px 0}
+@media(max-width:960px){
+ #storyBox.tourLayout,.ridgeGrid,#basin,#layerPanel .layerGrid{grid-template-columns:minmax(0,1fr)}
+ #storyBox #viewport{height:clamp(290px,45svh,455px)}
+ #storyText{padding:18px}
+ #regionFigure{max-width:450px}
+ .ridgeReadout{border:0;border-top:1px solid var(--line);padding:14px 0 0}
+ #records #graph{height:184px}
+ #layerPanel .recordBox{border-top:1px solid var(--line)}
+}
+@media(max-width:600px){
+ #storyBox.tourLayout{gap:10px}
+ #storyBox #viewport{height:clamp(255px,37svh,353px)}
+ #storyBox .toolbar{padding:6px;gap:4px}
+ #storyBox #locate{display:inline-flex}
+ #storyBox .toolbar button{padding:6px!important;min-height:36px}
+ #storyBox .toolbar :is(#in,#out){width:33px}
+ #storyBox .tourNav{grid-template-columns:75px 1fr 86px;padding:8px;gap:8px}
+ #storyBox .tourNav button{font-size:14px;padding:6px 4px;min-height:42px}
+ #storyBox .tourPosition .cap{font-size:12px;letter-spacing:.04em}
+ #storyBox .clock{padding:8px 11px 2px}
+ #storyBox .timeChoose{padding:8px 11px;font-size:13px}
+ .timeChoose #timeJump{font-size:13px;max-width:60%}
+ #storyText{padding:14px}
+ #storyText p{font-size:15px}
+ #chapterText h2{margin-top:14px;font-size:27px}
+ #records{margin-top:12px;padding:14px}
+ #records #graph{height:169px}
+ .ridgeGrid{gap:10px}
+ .controlDrawer>summary{padding:13px 10px;font-size:15px}
+ .controlDrawer>summary span{font-size:12px;margin-top:3px}
+ #layerPanel>summary span{display:none}
+ #layerPanel .layerGrid{padding:4px}
+ #layerPanel .recordBox{padding-inline:8px}
+}
+@media(max-width:350px){
+ #storyBox .toolbar button{padding:5px 4px!important;font-size:11px!important}
+ #storyBox .toolbar :is(#in,#out){font-size:19px!important;width:29px}
+ #storyBox .tourNav{grid-template-columns:62px 1fr 78px}
+ .controlDrawer>summary span{display:none}
+}
+
+@media(max-width:960px){
+ #storyBox.tourLayout{gap:0}
+ #storyBox .mapPanel{display:contents}
+ #storyBox .toolbar,#storyBox .clock,#storyBox .tourClock,#storyBox .ticks,#storyBox .timeChoose{background:#0e2635;margin:0}
+ #storyBox .toolbar{order:1;border-radius:14px 14px 0 0}
+ #storyBox #viewport{order:2}
+ #storyBox .tourNav{order:3;border-radius:0 0 14px 14px}
+ #storyText{order:4;margin:10px 0}
+ #storyBox .clock{order:5;border-radius:14px 14px 0 0}
+ #storyBox .tourClock{order:6}
+ #storyBox .ticks{order:7;padding:0 12px 7px}
+ #storyBox .timeChoose{order:8;border-radius:0 0 14px 14px}
+ #storyBox #cellInfo,#storyBox #featureNote{order:9}
+ #storyText .cap[for=scenePick]{display:none}
+}

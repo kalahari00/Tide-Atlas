@@ -92,3 +92,13 @@ for(const k of keys){
  assert(network.majorKm2===2000&&network.minor.length>0&&network.major.length>0)
  for(const path of network.major.concat(network.minor))assert(path.length>1&&path.every(([x,y])=>isFinite(x)&&isFinite(y)))
 }
+const guidePage=read('mongolia.html')
+assert(guidePage.indexOf('id="viewport"')<guidePage.indexOf('id="storyNext"'))
+assert(guidePage.indexOf('id="storyNext"')<guidePage.indexOf('id="layerPanel"'))
+assert(guidePage.includes('id="ridgePick"')&&!guidePage.includes('id="samples"'))
+assert.equal(story.tour.length,8)
+for(const [n,row] of story.tour.entries()){
+ assert(row[7].length>100&&row[8].length>25)
+ if(n)assert(row[0]<story.tour[n-1][0])
+}
+assert.equal(china.dali.filter(r=>r.age===1600).length,2)
