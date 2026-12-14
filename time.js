@@ -1,3 +1,4 @@
+import {markPulses} from './pulses.js'
 // Ages increase into the past in the source data and decrease left to right on screen.
 export let series = []
 export function startSeries(data) {
@@ -55,7 +56,7 @@ function tickStep(range, count) {
   return [1, 1.5, 2, 2.5, 3, 4, 5, 6, 7.5, 10].find(n => n*unit >= ideal) * unit
 }
 
-export function plot(c, stage, age, level, custom, event) {
+export function plot(c, stage, age, level, custom, event, mode='world', pulse=null) {
   const w = c.clientWidth, h = c.clientHeight
   if (!w || !h) return
   const dpr = Math.max(2, devicePixelRatio)
@@ -81,16 +82,18 @@ export function plot(c, stage, age, level, custom, event) {
   let ticks = h <= 75 ? [0, -120] : [0, -60, -120]
   // Keep the horizontal axis linear. Use a tighter, fixed vertical scale
   // during replays so a few metres at the sill are visible.
-  if (event && !custom && range <= 10000) {
+  if ((pulse || event) && !custom && range <= 10000) {
     const levels = points.map(p => p[1])
-    const min = Math.min(...levels, event.h), max = Math.max(...levels, event.h)
-    const step = Math.max(5, tickStep(max-min || 1, 2))
+    if(event)levels.push(event.h)
+    const min = Math.min(...levels), max = Math.max(...levels)
+    const step = Math.max(pulse?1:5, tickStep(max-min || 1, 2))
     const mid = Math.round((max+min)/(2*step)) * step
     hi = Math.max(max+2, mid+1.24*step)
     lo = Math.min(min-2, mid-1.24*step)
     ticks = h <= 75 ? [mid+step, mid-step] : [mid+step, mid, mid-step]
   }
   const y = v => top + (hi-v)/(hi-lo) * (bottom-top)
+  c.coords={left,right,past,recent,y,lo,hi}
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
   ctx.clearRect(0, 0, w, h)
   function line(ax, ay, bx, by, color, sw=1) {
@@ -126,6 +129,7 @@ export function plot(c, stage, age, level, custom, event) {
     ctx.fillText(label, Math.min(px, w-ctx.measureText(label).width/2-1), h-9)
   }
 
+  markPulses(ctx,x,past,recent,top,bottom,mode,pulse)
   const path = new Path2D()
   path.moveTo(left, y(points[0][1]))
   for (let i = 1; i < points.length; i++) path.lineTo(x(points[i][0]), y(points[i][1]))

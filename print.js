@@ -1,4 +1,5 @@
 import {paint,focus,frame} from './terrain.js?atlas=3'
+import {records} from './gate-model.js?pulses=1'
 
 // Canvas encoders typically mark a PNG as 96 dpi. Replace that chunk with a
 // single, CRC-checked physical pixel density before the first IDAT chunk.
@@ -36,37 +37,132 @@ async function tagPNG(blob,dpi,source){
  return new Blob(parts,{type:'image/png'})
 }
 
-const credit=[
- 'Tide Atlas © Salman Akhtar · https://kalahari00.github.io/Tide-Atlas/ · CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/',
- 'GEBCO Compilation Group (2025), GEBCO 2025 Grid • doi:10.5285/37c52e96-24ea-67ce-e063-7086abc05f29',
- 'Natural Earth • PB2002, Peter Bird (2003), H. Ahlenius/Nordpil and csterling, under ODC-By 1.0',
- 'https://github.com/fraxen/tectonicplates  •  https://opendatacommons.org/licenses/by/1-0/'
-]
-function describe(o){
- const sea=(o.level>0?'+':'')+Number(o.level.toFixed(1)).toLocaleString('en-US').replace('-','−')+' m'
- const when=o.custom?'Hypothetical level':o.age<.5?'Present':Math.round(o.age).toLocaleString('en-US')+' years BP'
- const source=o.custom?'User-selected water level':o.age>=24000?'Spratt & Lisiecki (2016), NOAA/WDS':o.age>23000?'Lambeck et al. (2014) and Spratt & Lisiecki (2016)':'Lambeck et al. (2014) via Creel et al. and Fig. 4B'
- const label=when+'   ·   '+sea+' relative to present'
- const method='Tide Atlas  •  '+source+'  •  '+(o.motion&&o.age>0?'Horizontal plate motion':'Fixed terrain')+'  •  Modeled coastlines'
- if(o.oasis)return {label:'Persian Gulf · '+label,lines:['Atlas coastline · Gulf Oasis chronology, Rose (2010), doi:10.1086/657397 · '+source,...credit]}
- if(o.gate){
-  const g=o.gate
-  const height=v=>v==null?'dry':Number(v.toFixed(1)).toLocaleString('en-US').replace('-','−')+' m'
-  const label=g.name+' · '+when+' · Ocean '+sea+' · Basin '+height(g.local)
-  const setup='Scenario · '+g.setting+(g.initial!=null?' · Crest '+height(g.initial)+(g.bed!=null?' · Start '+height(g.bed):'')+' · '+g.years+' yr fill':'')+' · '+source
-  return {label,lines:[setup,...credit]}
+const site='https://kalahari00.github.io/Tide-Atlas/'
+const ccBy='https://creativecommons.org/licenses/by/4.0/'
+const gebco='10.5285/37c52e96-24ea-67ce-e063-7086abc05f29'
+const plateData='https://github.com/fraxen/tectonicplates'
+const odcBy='https://opendatacommons.org/licenses/by/1-0/'
+const height=v=>v==null?'dry':Number(v.toFixed(1)).toLocaleString('en-US').replace('-','−')+' m'
+
+// At a join the interpolation uses a sample from each adjacent record.
+function seaCredits(age,lines,notes){
+ notes.push('BP means years before 1950. Tide Atlas interpolates global mean sea levels between samples.')
+ if(age<24000)notes.push('Lambeck et al. (2014), Sea level and global ice volumes from the Last Glacial Maximum to the Holocene. https://doi.org/10.1073/pnas.1411762111')
+ if(age<14250){
+  lines.push('Lambeck et al. (2014) via Creel et al. (2023) · CC BY 4.0 archive · doi:10.5281/zenodo.7986160')
+  notes.push('Roger Creel, Jacqueline Austermann, Robert Kopp, Nicole Khan, Torsten Albrecht and Jonathan Kingslake (2023). Global mean sea level higher than present in the Holocene, supporting code and data, v1. https://doi.org/10.5281/zenodo.7986160 · CC BY 4.0 · '+ccBy,
+   'Tide Atlas uses the high-viscosity esl column of lambeck2014_holocene.txt for 0–13,979 BP and converts ages from thousands of years to years.')
  }
- if(Number.isFinite(o.lakeHeight)){
-  const model='Closed basin experiment • '+o.elapsed+' yr after isolation  ·  Lake '+o.lakeHeight.toFixed(1).replace('-','−')+' m  ·  Pacific −152.4 m'
-  const detail='Tide Atlas  •  '+(o.annual?'Variable climate, means':'Steady inputs')+'  •  Rivers '+o.flux[0]+' km³/yr  •  Rain '+o.flux[1]+' mm/yr  •  Evaporation '+o.flux[2]+' mm/yr'
-  return {label:model,lines:[detail,...credit]}
+ if(age>13979&&age<24000){
+  lines.push('Sea-level estimates from Lambeck et al. (2014), Figure 4B · doi:10.1073/pnas.1411762111')
+  notes.push('The 14,250–23,000 BP segment uses approximate numerical readings from Figure 4B.')
  }
- return {label,lines:[method,...credit]}
+ if(age>23000){
+  lines.push('Spratt & Lisiecki (2016) · NOAA/WDS study 19982 · doi:10.25921/rd66-5820')
+  notes.push('R. M. Spratt and L. E. Lisiecki (11 April 2016), NOAA/WDS Paleoclimatology – Global Sea Level Reconstruction using Stacked Records from 0–800 ka. NOAA National Centers for Environmental Information, study 19982. https://doi.org/10.25921/rd66-5820',
+   'https://www.ncei.noaa.gov/access/paleo-search/study/19982 · Accessed 13 December 2026. NOAA disclaims warranties. https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/noaa-ocean-19982/html',
+   'Tide Atlas converts ages to years for the 24–330 ka subset. SeaLev_shortPC1 supplies water height. SeaLev_shortPC1_err_sig gives the associated one-standard-deviation uncertainty.',
+   'Spratt and Lisiecki (2016), A Late Pleistocene sea level stack. https://doi.org/10.5194/cp-12-1079-2016 · Article © the authors, CC BY 3.0 · https://creativecommons.org/licenses/by/3.0/ · The dataset has separate NOAA use terms.')
+ }
 }
-function drawCaption(c,g,o,caption){
+
+function lakeCredits(o,lines,notes){
+ const [river,rain,evap]=o.flux
+ lines.push((o.annual?'Variable climate, means':'Steady inputs')+' · Rivers '+river+' km³/yr · Rain '+rain+' mm/yr · Evaporation '+evap+' mm/yr')
+ const lee=rain===521.95&&evap===788.4,zheng=rain===919.8&&evap===693.5,modern=rain===1080.4&&evap===1193.55
+ if(lee||zheng||modern){
+  lines.push('Climate reference · '+(lee?'Lee et al. (2008)':zheng?'Zheng et al. (2023)':'Yanagi via Lee et al. (2008) and Zheng et al. (2023)'))
+  if(lee||modern)notes.push('Lee et al. (2008) · https://doi.org/10.1016/j.quaint.2007.03.021')
+  if(zheng||modern)notes.push('Zheng et al. (2023) · https://doi.org/10.1029/2022PA004486')
+ }
+ notes.push('Tide Atlas models an isolated Sea of Japan / East Sea with a fixed Pacific level. It uses annual water balances with the selected inflow, precipitation and evaporation. Isolation and climate variability are experimental assumptions.')
+}
+
+function gateCredits(g,lines,notes){
+ const id=Object.keys(records).find(k=>records[k].title===g.setting)
+ const doi={gradual:'10.1016/j.earscirev.2022.103960',nicholas:'10.1016/j.quascirev.2011.09.018',rapid:'10.1016/j.margeo.2016.11.001',soulet:'10.1016/j.quascirev.2011.03.001'}[id]
+ let setup='Scenario · '+g.setting
+ if(doi){
+  setup+=' · '+records[id].paper
+  notes.push(records[id].paper+' · https://doi.org/'+doi)
+ }
+ if(g.initial!=null)setup+=' · Crest '+height(g.initial)+(g.bed!=null?' · Start '+height(g.bed):'')+' · '+g.years+' yr fill'
+ else if(id==='gradual'&&g.crest!=null)setup+=' · Sill '+height(g.crest)+' · Head '+height(g.head??0)
+ else if(g.years&&g.bed!=null)setup+=' · Start '+height(g.bed)+' · '+g.years+' yr fill'
+ lines.push(setup)
+ notes.push('Tide Atlas illustrates an assumed basin history. The map cannot establish flood duration or flow speed.')
+ if(id==='gradual'){
+  notes.push('The minimum lake level is the selected sill elevation plus the assumed water depth above it. Tide Atlas raises the level further when the ocean rises above that minimum.')
+  if(g.crest===-40){
+   lines.push('Sill reference · Georgievski & Stanev (2006) and Hiscott et al. (2007)')
+   notes.push('Georgievski & Stanev (2006) · https://doi.org/10.1007/s00382-006-0123-y','Hiscott et al. (2007) · https://doi.org/10.1016/j.quaint.2006.11.007')
+  }else if(g.crest===-30){
+   lines.push('Sill comparison · Ryan et al. (2003) · Approximate boundary')
+   notes.push('Ryan et al. (2003) · https://doi.org/10.1146/annurev.earth.31.100901.141249')
+  }
+ }
+ if(id==='gulf')notes.push('Western Gulf chronology for comparison · Naderi Beni et al. (2024) · https://doi.org/10.1002/jqs.3614')
+}
+
+function describe(o){
+ const sea=(o.level>0?'+':'')+height(o.level)
+ const when=o.custom?'Hypothetical level':o.age<.5?'Present':Math.round(o.age).toLocaleString('en-US')+' years BP'
+ const lake=Number.isFinite(o.lakeHeight),moving=o.motion&&o.age>0
+ const lines=[],notes=[
+  site,
+  'Creative Commons Attribution 4.0 International applies to the original Tide Atlas cartography. Credit Salman Akhtar, link the license and identify changes. Third-party data retain their own terms.',
+  'GEBCO Compilation Group (2025), GEBCO 2025 Grid. https://doi.org/'+gebco+' · Public domain. https://www.gebco.net/data-products/gridded-bathymetry/terms-of-use',
+  'Tide Atlas uses GEBCO via Generic Mapping Tools for terrain, shaded relief and ocean access. The model uses a one-arc-minute grid, a six-arc-minute overview and local 15-arc-second relief where available. GEBCO, IHO and IOC do not endorse this map. Unsuitable for navigation or flood planning.',
+  'Natural Earth · Tom Patterson, Nathaniel Vaughn Kelso and contributors. Public domain. https://www.naturalearthdata.com/about/terms-of-use/ · Tide Atlas resamples land, lakes and Natural Earth II colors and simplifies linework.',
+  'Modeled coastlines · '+(moving?'Horizontal plate motion':'Fixed terrain')+(o.boundaries?' · Modern plate boundaries':'')
+ ]
+ let label=when+'   ·   '+sea+' relative to present'
+ if(o.oasis){
+  label='Persian Gulf · '+label
+  lines.push('Gulf Oasis chronology · Jeffrey I. Rose (2010) · doi:10.1086/657397')
+  notes.push('Rose, Jeffrey I. (2010). New Light on Human Prehistory in the Arabo-Persian Gulf Oasis. https://doi.org/10.1086/657397 · Article © 2010 The Wenner-Gren Foundation for Anthropological Research. Rose provides historical context. Tide Atlas calculates the coastline.')
+ }else if(o.gate){
+  const g=o.gate
+  label=g.name+' · '+when+' · Ocean '+sea+' · Basin '+height(g.local)
+  gateCredits(g,lines,notes)
+ }else if(lake){
+  label='Closed basin test · Year '+o.elapsed+' · Lake '+height(o.lakeHeight)+' · Pacific '+sea
+  lakeCredits(o,lines,notes)
+ }else{
+  lines.push('Modeled coastlines · '+(moving?'Horizontal plate motion':'Fixed terrain')+(o.custom?' · User-selected water level':''))
+ }
+ if(!o.custom&&!lake)seaCredits(o.age,lines,notes)
+ lines.push('Tide Atlas cartography © Salman Akhtar · CC BY 4.0 · '+ccBy,
+  'GEBCO Compilation Group (2025), GEBCO 2025 Grid · doi:'+gebco,
+  'Natural Earth · Third-party terms and references · '+site+'sources.html')
+ if(moving||o.boundaries){
+  lines.push('Contains PB2002 data by Peter Bird (2003), Hugo Ahlenius/Nordpil and csterling · ODC-By 1.0',
+   plateData+' · '+odcBy)
+  notes.push('Contains information from PB2002, available under the Open Data Commons Attribution License 1.0. '+plateData+' · '+odcBy,
+   'Peter Bird (2003), An updated digital model of plate boundaries. https://doi.org/10.1029/2001GC000252 · GIS conversion by Hugo Ahlenius, Nordpil. GeoJSON conversion by csterling.',
+   'Tide Atlas samples 52 plate polygons at 0.1°, simplifies modern boundaries to 0.04° and transforms rotation vectors to a no-net-rotation frame. The derived plate data retain ODC-By 1.0. '+site+'PLATES.txt')
+ }
+ if(o.blackRivers){
+  lines.push('River reference · Natural Earth · Dashed shelf routes modeled by Tide Atlas')
+  notes.push('Possible down-shelf routes to the selected Black Sea lake level on modern depths. '+site+'sources.html#lake-area')
+ }
+ if(o.water){
+  const layers=[o.water.rivers?'dashed channel':'',o.water.lakes?'lake interiors':'',o.water.marsh?'shallow margins':''].filter(Boolean)
+  if(layers.length)lines.push('Hypothetical '+layers.join(', ')+(o.water.lakes||o.water.marsh?' · '+o.water.drop+' m below spill levels':''))
+  notes.push('Possible environments on modern terrain, independent of occupation. Shallow water of up to 2 m is a marsh scenario. '+site+'rose.html#methods')
+ }
+ if(o.rivers)notes.push('Natural Earth supplies modern river data. Tide Atlas models possible shelf channels using terrain slopes. The dashed courses are hypotheses.')
+ return {label,lines,metadata:[label,...lines,'',...notes].join('\n')}
+}
+
+// Use the same baselines for sizing and drawing, even with the key hidden.
+const creditY=(caption,index)=>(caption?.546:.132)+.123*index
+function drawCaption(c,g,o,caption,description){
  const ctx=c.getContext('2d'),{width,mapH,dpi}=g
- const {label,lines}=describe(o)
+ const {label,lines}=description
  ctx.resetTransform()
+ ctx.textAlign='left'
+ ctx.letterSpacing='0px'
  ctx.fillStyle=o.gray?'#ffffff':'#faf8f2'
  ctx.fillRect(0,mapH,c.width,c.height-mapH)
  ctx.fillStyle=o.gray?'#252525':'#102839'
@@ -76,22 +172,25 @@ function drawCaption(c,g,o,caption){
   ctx.font='600 '+(dpi*.172)+'px Source, Georgia, serif'
   ctx.fillText(label,pad,mapH+dpi*.16,space)
   const items=[]
-  if(o.level<0&&o.shelf)items.push((o.gray?'Mid-gray':'Gold')+' shows exposed shelf')
-  if(o.level>0&&!o.gray)items.push('Turquoise shows flooded land')
-  if(o.coast)items.push('Dashed line shows modern coast')
-  if(o.boundaries)items.push('Solid lines show plate boundaries')
-  if(o.rivers)items.push('Dashed channels are modeled')
-  if(Number.isFinite(o.lakeHeight))items.splice(0,items.length,o.gray?'Medium gray shows shelf, light gray lake, dark rim retreat':'Teal shows lake, rust shows retreat, gold shows exposed shelf', ...(o.rivers?['Dashed channels are modeled']:[]))
+  if(o.level<0&&o.shelf)items.push((o.gray?'Mid-gray':'Gold')+' exposed shelf')
+  if(o.level>0&&!o.gray)items.push('Turquoise flooded land')
+  if(o.coast)items.push('Modern coast (dashed)')
+  if(o.boundaries)items.push('Plate edges (solid)')
+  if(o.rivers)items.push('Modeled channels')
+  if(Number.isFinite(o.lakeHeight))items.splice(0,items.length,o.gray?'Mid-gray shelf, light gray lake, dark rim of retreat':'Teal lake, rust rim of retreat, gold exposed shelf', ...(o.rivers?['Dashed channels are modeled']:[]))
   else if(o.gate&&!o.gate.marine&&o.gate.local!=null)items.push(o.gray?'Gray lake':'Teal lake')
-  else if(!o.gate&&o.level< -35)items.push(o.gray?'Gray enclosed basin':'Teal enclosed basin')
+  else if(o.water){
+   if(o.water.lakes)items.push(o.gray?'Dark pools':'Blue pools')
+   if(o.water.marsh)items.push(o.gray?'Gray shallow margins':'Green shallow margins')
+  }
+  else if(!o.gate&&o.level< -35&&!o.oasis)items.push(o.gray?'Gray enclosed basin':'Teal enclosed basin')
   if(!items.length)items.push('Global sea level applied to modern topography')
   ctx.font='500 '+(dpi*.104)+'px DM, sans-serif'
-  ctx.fillText(items.join('   ·   '),pad,mapH+dpi*.354,space)
+  ctx.fillText(items.join(' · '),pad,mapH+dpi*.354,space)
  }
  ctx.fillStyle=o.gray?'#444444':'#364e5b'
  ctx.font='400 '+(dpi*.096)+'px DM, sans-serif'
- lines.forEach((s,i)=>ctx.fillText(s,pad,mapH+dpi*((caption?.548:.13)+.119*i),space))
- return [label,...lines,'Data sources and papers · https://kalahari00.github.io/Tide-Atlas/sources.html'].join('\n')
+ lines.forEach((s,i)=>ctx.fillText(s,pad,mapH+dpi*creditY(caption,i),space))
 }
 function monochrome(c){
  const ctx=c.getContext('2d')
@@ -104,26 +203,28 @@ function monochrome(c){
 
 export function openExport(dlg,body,view,options,notice){
  const snap={...view},o={...options}
+ const description=describe(o)
  const vp=document.getElementById('viewport')
  const aspect=vp.clientWidth/Math.max(1,vp.clientHeight)
  dlg.setAttribute('aria-label','Export map')
  body.innerHTML=`
   <button class="close" aria-label="Close export" type="button"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
   <h2>Export map</h2>
-  <p>${describe(o).label}</p>
+  <p>${description.label}</p>
   <label>Map extent<select id="exFrame"><option value="view">Current view</option><option value="wide">Wide map · 2 to 1</option></select></label>
   <div style="display:flex;gap:15px"><label style="flex:1">Print width<select id="exWidth"><option value="6">6 inches</option><option value="8">8 inches</option></select></label>
   <label style="flex:1">Resolution<select id="exDPI"><option value="300">300 dpi</option><option value="600">600 dpi</option></select></label></div>
   <label>Palette<select id="exColor"><option value="color">Atlas color</option><option value="gray">Grayscale for print</option></select></label>
   <label class="choice">Date, sea level and map key<input id="exCaption" type="checkbox" checked></label>
   <hr><div role="status" aria-live="polite" id="exNote" style="color:var(--aqua);margin:10px 0"></div>
-  <small>Maps include the <a href="intro.html#author">author credit</a> and <a href="sources.html">data sources</a>. Higher print resolution makes labels and lines sharper. It cannot add detail to the terrain data.</small>
+  <small>Maps include the <a href="index.html#author">author credit</a> and <a href="sources.html">data sources</a>. Higher print resolution makes labels and lines sharper. It cannot add detail to the terrain data.</small>
   <button class="gold" type="button" id="exSave">Download PNG</button>`
  const field=id=>body.querySelector('#ex'+id),save=field('Save'),status=field('Note')
  const dimensions=()=>{
   const dpi=Number(field('DPI').value),inches=Number(field('Width').value),width=inches*dpi
   const ratio=field('Frame').value==='view'?aspect:2
-  const mapH=Math.round(width/ratio),height=mapH+Math.round(dpi*(field('Caption').checked?1.16:.745))
+  const mapH=Math.round(width/ratio),last=creditY(field('Caption').checked,description.lines.length-1)
+  const height=mapH+Math.ceil(dpi*(last+.132))
   return {dpi,inches,width,mapH,height}
  }
  function update(){
@@ -148,11 +249,11 @@ export function openExport(dlg,body,view,options,notice){
    if(!valid())return
    paint(c,f,{...o,gray},scale,(g.height-g.mapH)/scale)
    if(c.width!==g.width||c.height!==g.height)throw Error('Map data unavailable')
-   const desc=drawCaption(c,g,{...o,gray},caption)
+   drawCaption(c,g,{...o,gray},caption,description)
    if(gray)monochrome(c)
    const png=await new Promise(resolve=>c.toBlob(resolve,'image/png'))
    if(!png)throw Error('Encoding failed')
-   const file=await tagPNG(png,g.dpi,desc)
+   const file=await tagPNG(png,g.dpi,description.metadata)
    if(!valid())return
    const link=document.createElement('a')
    link.href=URL.createObjectURL(file)

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import {readFileSync,readdirSync} from 'node:fs'
-import {sea,startSeries} from '../time.js'
+import {sea,startSeries} from '../time.js?pulses=1'
 import {records,experiment} from '../gate-model.js'
 import {detailKeys} from '../detail.js'
 import {magnify} from '../terrain.js'

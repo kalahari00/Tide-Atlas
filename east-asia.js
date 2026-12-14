@@ -1,14 +1,24 @@
 import {init,paint,focus,frame,clamp,rad,json,shift} from './terrain.js?atlas=3'
 import {simulate,gates,openCount} from './lake-model.js'
-import {startSeries,sea,fmt,val,plot,matches} from './time.js'
-import {openExport} from './print.js?atlas=3'
-import {setupPapers} from './paper-settings.js?aral=1'
+import {startSeries,sea,fmt,val,plot,matches} from './time.js?pulses=1'
+import {extent,pulseControls,pulsesFor} from './pulses.js'
+import {openExport} from './print.js?pulses=1'
+import {setupPapers} from './paper-settings.js?pulses=1'
 import {tributaries} from './japan-rivers.js'
 const $=id=>document.getElementById(id),vp=$('viewport'),map=$('map'),cursor=$('cursor'),graph=$('graph')
 const qs=new URLSearchParams(location.search)
 const layers={coast:true,labels:true,grid:true,rivers:true,pins:true}
 let budget=qs.get('mode')!=='history',age=21000,level=-134,elapsed=500,states=[],rows,mask
-let papers
+let papers,pulse=null,replayTo=null
+const period=()=>pulse?extent(pulse):[21000,0]
+function selectPulse(p){
+ pause();pulse=p
+ atTime(p?p.older:age??21000)
+}
+const pulseBar=pulseControls($('pulseBar'),{
+ sea,choose:selectPulse,stop:pause,
+ replay(p){selectPulse(p);replayTo=p.younger;togglePlay()}
+})
 let view={lon:132,lat:39.5,span:48},fitted=true,ready=false,selected=null,queue,playing=false,rate=1,activeFrame,last,redrawTimer,overlayTimer,lowRes=false
 const inputs=()=>['rivers','rain','evap'].map(id=>Number($(id).value))
 const geo=()=>frame(view,vp.clientWidth,vp.clientHeight)
@@ -55,6 +65,7 @@ function render(){if(!ready||queue)return;queue=requestAnimationFrame(draw)}
 function fast(){lowRes=true;clearTimeout(redrawTimer);redrawTimer=setTimeout(()=>{lowRes=false;render()},125);render()}
 function draw(){
  queue=null
+ pulseBar(budget?null:'east',pulse,age)
  const f=geo(),o=opts(),s=states[Math.round(elapsed)],gateCount=openCount(o.level)
  if(!f.w||!f.h)return
  const ratio=(playing||lowRes)?Math.min(1.25,1030/f.w):Math.min(2,Math.max(1.5,devicePixelRatio),Math.sqrt(3400000/(f.w*f.h)))
@@ -110,8 +121,12 @@ function draw(){
    'Water can reach the basin through all four straits. This test measures connectivity, not the strength of currents.'
   ][gateCount]
   document.querySelectorAll('[data-level]').forEach(el=>el.setAttribute('aria-pressed',String(Math.abs(level-Number(el.dataset.level))<.001)))
-  cursor.max=21000;cursor.value=age===null?0:21000-age;cursor.setAttribute('aria-label','Time from the glacial low to today');cursor.setAttribute('aria-valuetext',age===null?'Hypothetical level':fmt(age)+' years before present')
-  plot(graph,[21000,0],age??21000,level,age===null,null)
+  const span=period(),[past,recent]=span
+  cursor.max=past-recent;cursor.value=age===null?0:past-age
+  cursor.setAttribute('aria-label','Time from '+fmt(past)+' to '+fmt(recent)+' years before present')
+  cursor.setAttribute('aria-valuetext',age===null?'Hypothetical level':fmt(age)+' years before present')
+  graph.setAttribute('aria-label','Global sea level from '+fmt(past)+' to '+fmt(recent)+' BP'+(pulse?', '+pulse.name:''))
+  plot(graph,span,age??past,level,age===null,null,'east',pulse)
  }
  papers?.update(budget,age,level)
 }
@@ -176,21 +191,31 @@ function annotate(c,f,o){
  c.restore()
 }
 function tab(isBudget){
- pause();budget=isBudget
+ pause()
+ if(budget!==isBudget)pulse=null
+ budget=isBudget
  $('budget').hidden=!budget;$('history').hidden=budget
  $('basinMode').setAttribute('aria-pressed',String(budget));$('seaMode').setAttribute('aria-pressed',String(!budget))
  $('graph').setAttribute('aria-label',budget?'Lake level in metres by years after isolation':'Global sea level for the last 21,000 years')
  render()
 }
 function setSea(v){
+ pulse=null;replayTo=null
  level=clamp(v,-170,0)
  const possible=matches(level).find(([a])=>a<=21000)
  age=level===-134?21000:possible?possible[0]:null
  progress($('ocean'));render()
 }
-function atTime(v){age=clamp(v,0,21000);level=sea(age);render()}
+function atTime(v){
+ age=clamp(v,0,21000)
+ if(pulse){
+  const [past,recent]=period()
+  if(age>past||age<recent){pulse=null;replayTo=null}
+ }
+ level=sea(age);render()
+}
 function pause(){
- playing=false;cancelAnimationFrame(activeFrame);$('run').setAttribute('aria-label','Play')
+ playing=false;replayTo=null;cancelAnimationFrame(activeFrame);$('run').setAttribute('aria-label','Play')
  $('stateIcon').innerHTML='<path d="M7 4l13 8-13 8z"/>'
  render()
 }
@@ -198,7 +223,9 @@ function togglePlay(){
  if(!ready)return
  if(playing){pause();return}
  if(budget&&elapsed>=states.length-1)elapsed=0
- if(!budget&&(age===null||age<=0))atTime(21000)
+ const [past,recent]=period(),end=replayTo??recent
+ if(!budget&&(age===null||age<=end))atTime(past)
+ const yearsPerSecond=pulse?(pulse.older-pulse.younger)/10:700
  playing=true;last=performance.now()
  $('run').setAttribute('aria-label','Pause')
  $('stateIcon').innerHTML='<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>'
@@ -208,9 +235,9 @@ function togglePlay(){
   if(dt>=.045){
     last=now
     if(budget)elapsed=Math.min(states.length-1,elapsed+rate*(states.length-1)*dt/30)
-    else atTime(age-rate*700*dt)
+    else atTime(Math.max(end,age-rate*yearsPerSecond*dt))
     render()
-    if(budget?elapsed>=states.length-1:age===0){pause();return}
+    if(budget?elapsed>=states.length-1:age<=end){pause();return}
   }
   activeFrame=requestAnimationFrame(tick)
  }
@@ -255,7 +282,7 @@ function wire(){
  document.querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>{pause();setSea(+b.dataset.level)})
  $('run').onclick=togglePlay
  $('speedBtn').onclick=()=>{rate=rate===1?2:rate===2?4:rate===4?.5:1;$('speedBtn').textContent=rate+'×'}
- cursor.oninput=()=>{pause();if(budget)elapsed=+cursor.value;else atTime(21000-cursor.value);fast()}
+ cursor.oninput=()=>{pause();if(budget)elapsed=+cursor.value;else atTime(period()[0]-cursor.value);fast()}
  $('lakeFocus').onclick=()=>$('lakeFocus').getAttribute('aria-pressed')==='true'?resetView():fitLake()
  $('more').onclick=()=>zoom(.62);$('less').onclick=()=>zoom(1/.62);$('resetView').onclick=resetView
  $('layersBtn').onclick=()=>{$('layerPanel').hidden=!$('layerPanel').hidden;$('layersBtn').setAttribute('aria-expanded',String(!$('layerPanel').hidden))}
@@ -304,6 +331,8 @@ try{
     else atTime(ref.age)
    }
  })
+ const requestedPulse=pulsesFor('east').find(p=>p.id===qs.get('pulse')?.toLowerCase())
+ if(requestedPulse){tab(false);selectPulse(requestedPulse)}
  if(qs.get('ref'))papers.apply(qs.get('ref'))
  if(qs.has('weather')){$('variable').checked=qs.get('weather')==='vary';model()}
  if(!budget&&qs.has('level')&&Number.isFinite(+qs.get('level')))setSea(+qs.get('level'))

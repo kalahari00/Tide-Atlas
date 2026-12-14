@@ -1,16 +1,18 @@
 # Tide Atlas
 
-Explore world coastlines and exposed continental shelves over the last 330,000 years. The [introduction](https://kalahari00.github.io/Tide-Atlas/intro.html) has a movable comparison of the Sunda Shelf then and now. [Open the explorer](https://kalahari00.github.io/Tide-Atlas/).
+Explore world coastlines and exposed continental shelves over the last 330,000 years. The [introduction](https://kalahari00.github.io/Tide-Atlas/index.html) has a movable comparison of the Sunda Shelf then and now. [Open the global atlas](https://kalahari00.github.io/Tide-Atlas/atlas.html).
 
 ## Author and reuse
 
-Salman Akhtar built Tide Atlas to make it easier to generate maps for research. [Author, ORCID and contact](https://kalahari00.github.io/Tide-Atlas/intro.html#author) · [Data sources and papers](https://kalahari00.github.io/Tide-Atlas/sources.html)
+Salman Akhtar built Tide Atlas to make it easier to generate maps for research. [Author, ORCID and contact](https://kalahari00.github.io/Tide-Atlas/index.html#author) · [Data sources and papers](https://kalahari00.github.io/Tide-Atlas/sources.html)
 
 Original Tide Atlas cartography and text are available under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). For a figure, include the following credit, identify any changes and retain the relevant third-party credits. Datasets, third-party imagery, fonts and cited works keep their respective terms.
 
-> Tide Atlas © Salman Akhtar · https://kalahari00.github.io/Tide-Atlas/ · CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+> Tide Atlas cartography © Salman Akhtar · https://kalahari00.github.io/Tide-Atlas/ · CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/ · Data sources and terms https://kalahari00.github.io/Tide-Atlas/sources.html
 
 ## Views
+
+[Before the Gulf flooded](https://kalahari00.github.io/Tide-Atlas/rose.html) follows the four stages in Rose (2010), with an independent map of possible water sources and clickable regional evidence. To rebuild the terrain-derived routes, run `python build-gulf-river.py path/to/ne_10m_rivers_lake_centerlines.shp` and `python build-black-rivers.py path/to/ne_10m_rivers_lake_centerlines.shp` from this directory. See the scripts for dependencies. River data courtesy of Natural Earth. The shelf routes are hypotheses on GEBCO terrain. See the [paper guide and methods](https://kalahari00.github.io/Tide-Atlas/rose.html#methods).
 
 - [Eight stages of Sundaland](https://kalahari00.github.io/Tide-Atlas/?region=sunda)
 - [East China and Yellow seas](https://kalahari00.github.io/Tide-Atlas/?region=china)
@@ -61,11 +63,17 @@ Run `python build-whole-aral.py aral` to verify image hashes and regenerate whol
 
 Source: EC JRC/Google. The Caspian and bay layers use [Global Surface Water v1.5](https://global-surface-water.appspot.com/download) from 1984–2024. See [Pekel et al. (2016), Nature 540, 418–422](https://doi.org/10.1038/nature20584). Run [build-caspian.py](build-caspian.py) in a separate working directory to regenerate the two rasters. The bay extent is illustrative and the main sea stays at a fixed level for context.
 
+## Pulse and shoreline comparisons
+
+The [last 21,000 years](https://kalahari00.github.io/Tide-Atlas/atlas.html?pulse=all) include selectable markers across the world, East Asia and gateway timelines. The atlas computes rise and mean rate from the unchanged linear interpolation in record.json. Dotted peaks have illustrative comparison windows. [Timing and credit notes](https://kalahari00.github.io/Tide-Atlas/sources.html#pulses) distinguish global evidence from shoreline advance in the Persian Gulf.
+
+[Compare Black Sea lake levels](https://kalahari00.github.io/Tide-Atlas/gateways.html?scenario=barrier&bed=-107&view=shelf) on the same one-minute grid. Low, middle and high are alternative starting conditions. The [outflow controls](https://kalahari00.github.io/Tide-Atlas/gateways.html?scenario=gradual&sill=-37) vary the crest and assumed lake height above it. The global curve approximates outside water. See the [evidence and assumptions](https://kalahari00.github.io/Tide-Atlas/sources.html#outflow).
+
 ## Running locally
 
 Serve the repository root over HTTP, for example with `python -m http.server 8000`, and open the local server in a browser. No build, API key, or remote map provider is required. All assets are local. The site is configured for GitHub Pages at the root of main.
 
-With Node.js 24 or later, run `node tests/gateways.mjs` to check reconnection scenarios, barrier settings and terrain detail. Run `node tests/lakes.mjs` to check the water balance, example outcomes and dated image coverage.
+With Node.js 24 or later, run `node tests/pulses.mjs`, `node tests/black-levels.mjs` and `node tests/gulf-area.mjs` for marker windows, outlet tests and basin geometry. Run `node tests/gateways.mjs` to check reconnection scenarios, barrier settings and terrain detail. Run `node tests/lakes.mjs` to check the water balance, example outcomes and dated image coverage.
 
 ## What is modeled
 
@@ -74,6 +82,8 @@ These are illustrations of changing ocean access, using a fixed modern elevation
 Read the [methods and references](https://kalahari00.github.io/Tide-Atlas/?info=1) and [plate data notes](PLATES.txt). The WebP depth tiles use lossless encoding. For each one-arc-minute cell, the red channel minus 181 is signed, limited terrain height and the green channel minus 181 gives the sea-level threshold for marine access. A value of 233 denotes inland water. The separate color tiles depict shaded relief. The overview samples every sixth cell. The time series in record.json gives years BP, metres and, when available, the stack's one-sigma uncertainty.
 
 ## Data credits
+
+Keep the [source-specific terms, changes and citations](https://kalahari00.github.io/Tide-Atlas/sources.html) with reused maps and data. The original map license does not replace third-party terms. Core samples retain separate CC BY 3.0 or 4.0 metadata. NASA imagery, EC JRC/Google water observations and structural data have their own notices. The [source page](sources.html) travels with this repository. Paper links identify evidence and give no blanket permission to republish article graphics.
 
 - GEBCO Compilation Group (2025), [GEBCO 2025 Grid](https://doi.org/10.5285/37c52e96-24ea-67ce-e063-7086abc05f29), via GMT. Derived map data and illustrations. [GEBCO terms](https://www.gebco.net/data-products/gridded-bathymetry/terms-of-use).
 - [Natural Earth](https://www.naturalearthdata.com/) land, coastline, lakes, river vectors and Natural Earth II land cover.

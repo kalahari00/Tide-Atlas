@@ -1,6 +1,12 @@
 [
   {
     "id":"SFK-1","lon":125.255,"lat":29.0525,"area":"East China Sea","source":"Wang et al. (2022), Table 2 and sections 4.2–4.4","url":"https://doi.org/10.3389/fmars.2022.863245",
+    "copyright":"© 2022 Wang, Yang, Tang, Zheng, Wang, Zhang, Zhang, Mei, Wang and Lai.",
+    "publisher":"Frontiers",
+    "citation":"Zhongbo Wang, Shouye Yang, Haiyan Tang, Yilin Zheng, Hongyue Wang, Zhixun Zhang, Yong Zhang, Xi Mei, Qiang Wang and Zhongping Lai (2022). Revisit the Sedimentary Stratigraphic Evolution and Environmental Changes on the Outer Shelf of the East China Sea Since MIS 5. Frontiers in Marine Science 9, 863245.",
+    "license":"CC BY 4.0",
+    "licenseURL":"https://creativecommons.org/licenses/by/4.0/",
+    "changes":"Selected four OSL dates and converted ages and uncertainties from thousands of years to years. Depositional settings summarized by Tide Atlas.",
     "title":"From river sands to tidal flats",
     "summary":"An 88.3 m water column covers this site today. Sand and microfossils deep in the core tell of a river or estuary influenced by tides. Overlying layers of sand and silt formed on tidal flats.",
     "age":20000,"ageNote":"Optically stimulated luminescence ages in years, converted from ka. Each age estimates when the grains were buried.",
@@ -13,6 +19,12 @@
   },
   {
     "id":"H10","lon":124,"lat":35,"area":"Yellow Sea","source":"Zhang et al. (2022), Table 1 and sections 4.3.2–4.3.3","url":"https://doi.org/10.3389/feart.2022.889268",
+    "copyright":"© 2022 Zhang, Meng, Han, Jin, Lai and Liu.",
+    "publisher":"Frontiers",
+    "citation":"Yao Zhang, Xianwei Meng, Zongzhu Han, Bingfu Jin, Zhiqing Lai and Jinqing Liu (2022). Distinctive Sedimentary Evolution at the East Edge of the Central Yellow Sea Mud Over the Past 45 kyr: Evidence From Detrital Mineralogy. Frontiers in Earth Science 10, 889268.",
+    "license":"CC BY 4.0",
+    "licenseURL":"https://creativecommons.org/licenses/by/4.0/",
+    "changes":"Selected four dates and converted depths from centimetres to metres. Sedimentary interpretation summarized by Tide Atlas.",
     "title":"A buried river landscape",
     "summary":"The authors infer a branch of the ancient Yellow River from minerals and carbonate nodules beneath this site, now 81 m underwater. A shell in the overlying marine sediment dates to about 9,600 years ago. Erosion left a gap in the record.",
     "age":9613,"ageNote":"Calibrated radiocarbon ages, years BP. These samples do not date the first arrival of seawater.",
@@ -25,6 +37,12 @@
   },
   {
     "id":"BHB1","lon":118.53,"lat":38.41,"area":"Bohai Sea","source":"Hu et al. (2024), Tables 1–2 and section 4.1.1","url":"https://doi.org/10.3389/fmars.2024.1378724",
+    "copyright":"© 2024 Hu, Liu, Liu, Feng, Feng, Wang and Chen.",
+    "publisher":"Frontiers",
+    "citation":"Weifen Hu, Shihao Liu, Yan Liu, Aiping Feng, Wei Feng, Xiuhang Wang and Shenliang Chen (2024). Pollen and spore records constrained by millennial prodelta evolution: a case study of the Huanghe (Yellow River) delta. Frontiers in Marine Science 11, 1378724.",
+    "license":"CC BY 4.0",
+    "licenseURL":"https://creativecommons.org/licenses/by/4.0/",
+    "changes":"Selected four dates and their reported age ranges. Depositional settings summarized by Tide Atlas.",
     "title":"Peat under the sea",
     "summary":"Researchers found peat 5.41 m below the seabed in coastal and estuarine mud. This buried layer of plant material records a wetland as the sea advanced across the shelf.",
     "age":10927,"ageNote":"Calibrated radiocarbon ages in years BP, with two-sigma ranges. The modern seabed lies 15.8 m below China’s 1956 Yellow Sea height datum.",

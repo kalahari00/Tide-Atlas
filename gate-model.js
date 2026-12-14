@@ -1,12 +1,12 @@
 // BP increases into the past. Published ages and the threshold experiment
 // intentionally use separate clocks. A specific crest need not reproduce a
 // paper's calibrated date on a global mean sea-level curve.
-import {sea,matches} from './time.js'
+import {sea,matches} from './time.js?pulses=1'
 export const records = {
  gradual:{
   title:'High lake · gradual exchange',paper:'Aksu & Hiscott (2022)',start:9500,view:11100,
-  points:[[11100,'Outflow'],[10200,'Salt wedge'],[9500,'Shell signal'],[7500,'Faunal change']],
-  note:'The review interprets a delta as evidence for outward flow, then salt water entering beneath it. Here a high lake is held near the −37 m spill level until the ocean catches up. The stages trace evidence for exchange. They do not measure a continuous lake level.'
+  points:[[11100,'Delta builds'],[10200,'Salt wedge'],[9500,'Shell signal'],[7500,'Faunal change']],
+  note:'The review interprets a delta south of the Bosporus as evidence of outflow. Salt water may have entered underneath the outward current later. These dates mark evidence for exchange. The lake and sill lines are a test of that interpretation.'
  },
  nicholas:{
   title:'Low lake · 400-year rise',paper:'Nicholas et al. (2011)',start:9600,view:9700,years:400,bed:-107,
@@ -39,13 +39,18 @@ export const records = {
  }
 }
 export const isTest=id=>id==='gulf'||id==='barrier'
-export function experiment(id,crest,bed,duration){
+export const outlets={
+ '-40':'Georgievski & Stanev (2006) used −40 m in their model. Hiscott et al. (2007) infer a lake above about −40 m for overflow.',
+ '-37':'Aksu & Hiscott (2022) cite today’s southern Bosporus sill at −37 m. The ancient crest remains uncertain.',
+ '-30':'Ryan et al. (2003) argue for a spillway shallower than −30 m and a later drawdown. This tests their approximate boundary only.'
+}
+export function experiment(id,crest,bed,duration,sill=-37,head=0){
  const rec=records[id],gulf=id==='gulf',test=isTest(id)
  if(id==='oasis'){
   // Archaeological dates provide context only. Use the unmodified atlas.
   return {stateAt(age){
-   const phase=age>14000?'Exposed plain':age>12000?'The sea advances':age>=11000?'First pulse in Rose’s review':
-    age>9000?'The coastline moves inland':age>=8000?'Second pulse in Rose’s review':age>7500?'The new shoreline':'More recorded coastal sites'
+   const phase=age>14000?'Exposed plain':age>12000?'The sea advances':age>=11000?'First Gulf shoreline advance':
+    age>9000?'The coastline moves inland':age>=8000?'Second Gulf shoreline advance':age>7500?'The new shoreline':'More recorded coastal sites'
    return {ocean:sea(age),local:null,crest:null,phase}
   }}
  }
@@ -55,12 +60,12 @@ export function experiment(id,crest,bed,duration){
  const base=gulf?-83:-35
  function stateAt(age){
   const ocean=sea(age)
-  if(id==='gradual')return {ocean,local:Math.max(-37,ocean),crest:null,marine:age<=9500,
-   phase:age>11100?'High lake reference':age>10200?'Outflow toward Marmara':age>9500?'Salt wedge in the strait':age>7500?'Marine signal in shells':'Salt-tolerant fauna'}
+  if(id==='gradual')return {ocean,local:Math.max(sill+head,ocean),crest:sill,marine:age<=9500,
+   phase:age>11100?'High lake reference':age>10200?'Delta evidence for outflow':age>9500?'Salt wedge in the strait':age>7500?'Marine signal in shells':'Salt-tolerant fauna'}
   if(id==='soulet')return {ocean,local:ocean,crest:null,marine:age<=start,
    phase:age>start?'Lake reference':age>8080?'Initial marine inflow':'Lake species disappear'}
   const fraction=Math.min(1,Math.max(0,(start-age)/years))
-  const local=gulf?(fraction===0?null:-83+(ocean+83)*fraction):prior+(ocean-prior)*fraction
+  const local=fraction===1?ocean:gulf?(fraction===0?null:-83+(ocean+83)*fraction):prior+(ocean-prior)*fraction
   return {ocean,local,crest:test?crest+(base-crest)*fraction:null,marine:age<=start,
    phase:age>start?(gulf?'Marine entry blocked':'Lake before inflow'):fraction<1?'Water entering basin':'Connected to ocean'}
  }

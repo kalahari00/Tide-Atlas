@@ -1,8 +1,9 @@
+import {markPulses} from './pulses.js'
 // Horizontal coordinates stay in CSS pixels so the scrubber can use the same scale.
 const years=new Intl.NumberFormat('en-US',{maximumFractionDigits:2})
 const colors={ocean:'#6ddbd7',local:'#c1abff',crest:'#ffce78'}
 
-export function chart(canvas,from,to,age,stateAt){
+export function chart(canvas,from,to,age,stateAt,mode='gateway',pulse=null){
  const w=canvas.clientWidth,h=canvas.clientHeight,duration=from-to
  if(!w||!h||duration<=0)return
  const ratio=Math.min(3,Math.max(2,globalThis.devicePixelRatio||1))
@@ -20,7 +21,19 @@ export function chart(canvas,from,to,age,stateAt){
  const width=right-left,top=10,bottom=h-26
  if(width<60||bottom<=top){g.restore();return}
  const x=t=>left+(from-t)/duration*width
- const y=v=>top-v/135*(bottom-top)
+ let levels=[0,-45,-90,-135]
+ if(pulse){
+  const heights=[]
+  for(let i=0;i<=48;i++){
+   const s=stateAt(from-duration*i/48)
+   for(const v of [s.ocean,s.local,s.crest])if(Number.isFinite(v))heights.push(v)
+  }
+  const high=Math.max(...heights),low=Math.min(...heights)
+  const step=Math.max(1,Math.ceil((high-low+2)/3))
+  const first=Math.ceil(high+1)
+  levels=[first,first-step,first-2*step,first-3*step]
+ }
+ const y=v=>top+(levels[0]-v)/(levels[0]-levels.at(-1))*(bottom-top)
  function line(ax,ay,bx,by,ink,weight=1){
   g.beginPath()
   g.moveTo(ax,ay);g.lineTo(bx,by)
@@ -28,10 +41,10 @@ export function chart(canvas,from,to,age,stateAt){
  }
  g.fillStyle='#bad0d8'
  g.textAlign='right'
- for(const v of [0,-45,-90,-135]){
+ for(const v of levels){
   const py=y(v)
   line(left,py,right,py,'#adcbd336')
-  g.fillText((v?'−'+(-v):'0')+' m',left-8,py)
+  g.fillText((v<0?'−'+(-v):v)+' m',left-8,py)
  }
  // Label both ends and choose interior dates that leave room for commas.
  const gap=Math.max(58,g.measureText(years.format(from)).width+17,w<480?0:79)
@@ -51,6 +64,7 @@ export function chart(canvas,from,to,age,stateAt){
   g.fillText(years.format(t),px,h-10)
  }
 
+ markPulses(g,x,from,to,top,bottom,mode,pulse)
  // Sample fractional years in close-up. Even on a phone the full timeline
  // takes at least five samples across a forty-year rise.
  const steps=Math.max(Math.ceil(duration/8),Math.ceil(width*1.75))

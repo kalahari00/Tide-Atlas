@@ -68,3 +68,29 @@
  .gatePage p{font-size:14px}#phase{font-size:12px}.evidence{padding-top:6px}
 }
 @media(max-width:380px){.gatePage .brand img{display:none}#year{font-size:16px}.controls{margin:0 4px}.chartKey span:last-child{flex-basis:100%}}
+
+#comparison{margin:0 16px 14px;border-top:1px solid var(--line);padding-top:10px}
+#flowReadout{color:#d8e8ee;font-size:14px;line-height:1.5}
+#areaNow{font-variant-numeric:tabular-nums;color:var(--aqua);font-weight:600}
+.compareTitle{display:flex;gap:4px 12px;align-items:baseline;justify-content:space-between;flex-wrap:wrap;margin:13px 0 8px}
+.compareTitle strong{font-size:16px}.compareTitle a{font-size:13px}
+#comparison p,#outlet p{font-size:13px;line-height:1.45;margin:7px 0 0;color:#bad1dc}
+#outlet{margin-top:12px;padding-top:4px;min-width:0}
+#outlet legend,#outlet label{font-size:14px;font-weight:600;display:block;color:#d9e7eb}
+#outlet label{margin-top:12px;font-weight:400}
+#outlet output{float:right;color:var(--gold);font-variant-numeric:tabular-nums}
+#outlet input{width:100%;margin:0;height:23px}
+.outChoices{display:flex;gap:6px}.outChoices button{border:1px solid #45616d;flex:1;padding:7px 3px;font-size:15px}
+.outChoices [aria-pressed=true]{border-color:var(--gold)}
+@media(max-width:790px){#comparison{margin-inline:10px}.compareTitle strong{font-size:14px}.compareTitle a{font-size:12px}#focus button{font-size:13px;padding:7px 9px}#focus{left:7px}#flowReadout{font-size:13px}}
+@media(max-width:355px){#focus button{font-size:12px;padding:7px 5px}.outChoices button{font-size:14px}}
+#flowReadout{border-top:1px solid var(--line);padding:10px 0 14px;margin:0 16px}
+#streamBox{margin-left:0}
+#comparison{padding-top:0;margin-bottom:10px}
+#comparison p{font-size:12px}
+.compareTitle{margin-top:8px}
+#oasisKey{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;padding:8px 15px;border-top:1px solid var(--line);font-size:14px}
+#oasisKey label{display:flex;align-items:center;gap:4px}
+#oasisColors{font-size:13px;color:#bed3df}
+#roseGuide{display:block;margin-bottom:10px}
+@media(max-width:790px){#oasisKey{font-size:13px;padding-inline:10px}.mapKey{gap:6px 9px}#flowReadout{margin:0 10px}}

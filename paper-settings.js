@@ -1,4 +1,4 @@
-import {fmt,sea,val} from './time.js'
+import {fmt,sea,val} from './time.js?pulses=1'
 const $=id=>document.getElementById(id)
 const lee='https://doi.org/10.1016/j.quaint.2007.03.021',zheng='https://doi.org/10.1029/2022PA004486',oba='https://doi.org/10.1029/91PA00560'
 const climate=[
@@ -63,22 +63,23 @@ export function setupPapers(api){
  $('restoreBudget').addEventListener('click',()=>{chosen=climate[0];previous=''})
  const links=$('timeLinks')
  function dates(){
-   const w=$('graph').clientWidth,h=$('graph').clientHeight
-   if(!w||!h)return
-   const {left:l,right:r}=$('graph').coords||{left:55,right:w-25}
-   const k=[w,h,l,r].join('/')
+   const graph=$('graph'),w=graph.clientWidth,h=graph.clientHeight
+   if(!w||!h||!graph.coords)return
+   const {left,right,past,recent,y,lo,hi}=graph.coords
+   const k=[w,h,left,right,past,recent,lo,hi].join('/')
    if(k===tag)return
    tag=k;links.replaceChildren()
-   const bottom=h-(h<75?20:25),top=8
    let prior=-99
    for(const p of history){
-    if(!p.age)continue
-    const x=l+(r-l)*(1-p.age/21000)
+    if(p.age==null||p.age>past||p.age<recent)continue
+    const height=sea(p.age)
+    if(height<lo||height>hi)continue
+    const x=left+(right-left)*(past-p.age)/(past-recent)
     if(x-prior<25)continue
     prior=x
     const b=document.createElement('button')
     b.className='timeDot';b.dataset.pick=p.id;b.title=p.title+' · '+fmt(p.age)+' BP · '+p.label
-    b.setAttribute('aria-label',b.title);b.style.left=x+'px';b.style.top=(top+(10-sea(p.age))/155*(bottom-top))+'px'
+    b.setAttribute('aria-label',b.title);b.style.left=x+'px';b.style.top=y(height)+'px'
     links.append(b)
    }
  }
@@ -114,18 +115,19 @@ export function setupPapers(api){
  async function showCores(target){
    target.innerHTML='<p>Loading dated samples…</p>'
    try{
-    data??=await Promise.all(['cores.json','shelf.json'].map(f=>fetch(f).then(r=>r.json()))).then(l=>l.flat())
+    data??=await Promise.all(['cores.json','shelf.json?pulses=1'].map(f=>fetch(f).then(r=>r.json()))).then(l=>l.flat())
     if(!$('paperBody')||$('paperBody')!==target)return
     target.innerHTML='<p>Choose a sample to set its age on the map. The atlas supplies sea level. Water temperature and shell chemistry are independent evidence.</p><label>Published core<select id="which">'+data.map((d,i)=>'<option value="'+i+'">'+d.id+' · '+(d.area||d.variable)+'</option>').join('')+'</select></label><div id="obs"></div>'
     const display=()=>{
      const d=data[+$('which').value],obs=$('obs')
      let title=d.id
      const credit=d.dataDOI?d.citation+' <a target="_blank" rel="noopener" href="https://doi.org/'+d.dataDOI+'">Data</a> · <a href="https://doi.org/'+d.studyDOI+'" target="_blank" rel="noopener">Paper</a> · <a href="'+d.licenseURL+'" target="_blank" rel="noopener">'+d.license+'</a>'+(d.ageDOI?'<br>'+d.ageCitation+' <a href="https://doi.org/'+d.ageDOI+'" target="_blank" rel="noopener">Ages</a>':'')+'<br>Selected through 21 ka. Ages converted to years BP.':d.source+' · '+source(d)+' · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Selected dates and sample details.'
-     obs.innerHTML='<p class="coreDetails">'+d.lat+'° N · '+d.lon+'° E</p><p>'+ (d.notes||d.summary+' '+d.ageNote)+'</p><details><summary>Sources and data credits</summary><p>'+credit+'</p></details>'
+     const attribution=(d.copyright?' '+d.copyright:'')+' <a href="sources.html#cores">Core data and credits</a>'
+     obs.innerHTML='<p class="coreDetails">'+d.lat+'° N · '+d.lon+'° E</p><p>'+ (d.notes||d.summary+' '+d.ageNote)+'</p><details><summary>Sources and data credits</summary><p>'+credit+attribution+'</p></details>'
      const entries=d.points?d.points.map(([age,v])=>({age,info:d.variable+' '+fmt(v,4)+' '+d.unit})):d.samples.map(s=>({age:s.years,info:s.detail+' · '+(Array.isArray(s.depthM)?s.depthM.join('–'):s.depthM)+' m below seabed'+(s.uncertaintyYears?' · ±'+fmt(s.uncertaintyYears)+' years':s.range?' · '+s.range.map(v=>fmt(v)).join('–')+' BP':'')}))
      for(let {age,info} of entries.sort((a,b)=>b.age-a.age)){
        const btn=document.createElement('button');btn.className='sample';btn.innerHTML='<span>'+info+'</span><strong>'+fmt(age)+' BP</strong>'
-       btn.onclick=()=>use({title,label:fmt(age)+' BP',age,info:info+'. The map uses the sample age.',url:d.url||'https://doi.org/'+d.dataDOI})
+       btn.onclick=()=>use({title,label:fmt(age)+' BP',age,info:info+'. The map uses the sample age.'+attribution,url:d.url||'https://doi.org/'+d.dataDOI})
        obs.append(btn)
      }
     }

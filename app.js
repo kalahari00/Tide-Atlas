@@ -1,9 +1,10 @@
 import {riverCount} from './rivers.js'
 import {init,paint,frame,focus,shift,clamp,wrap,inspect,json,rad} from './terrain.js?atlas=3'
-import {series,sea,fmt,val,short,matches,plot,startSeries} from './time.js'
-import {openExport} from './print.js?atlas=3'
+import {series,sea,fmt,val,short,matches,plot,startSeries} from './time.js?pulses=1'
+import {pulsesFor,extent,pulseControls} from './pulses.js'
+import {openExport} from './print.js?pulses=1'
 import {openRegionalLevel} from './coast_rsl.mjs'
-import {sources} from './sources.js?atlas=3'
+import {sources} from './sources.js?pulses=1'
 // Keep the original event URL usable from older bookmarks.
 if(new URLSearchParams(location.search).get('event')==='black'){
  const route=new URL('gateways.html',location.href)
@@ -48,7 +49,7 @@ const events={
  north:{name:'Southern North Sea',h:-43,x:4.258,y:54.992,r:'dogger',text:'A shallow North Sea depression gains a marine connection as Doggerland shrinks.'}
 }
 const steps=[[21000,'One connected shelf'],[14000,'The sea advances'],[11000,'Gulf of Thailand sill approaches'],[10600,'Gulf of Thailand connected'],[10200,'Java separates'],[9450,'Borneo separates'],[9000,'Sumatra separates'],[0,'Modern coastline']]
-const presets=[[330000,0,'330k years'],[330000,243000,'Oldest cycle'],[243000,125000,'Middle cycle'],[125000,0,'Last cycle'],[30000,0,'30k years'],[15000,0,'15k years']]
+const presets=[[330000,0,'330k years'],[330000,243000,'Oldest cycle'],[243000,125000,'Middle cycle'],[125000,0,'Last cycle'],[30000,0,'30k years'],[21000,0,'21k years'],[15000,0,'15k years']]
 let view={lon:0,lat:13,span:360},region='world',stage=presets[0],story=null,spot=null,playing=false,speed=1,ready=false
 let dispatch=0,settle,fast=false,noticeTimer,lastFrame,anim,anchor,regional,inspectionID=0,mapTouched=false
 function notice(str){$('toast').hidden=false;$('toast').textContent=str;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('toast').hidden=true,3400)}
@@ -80,7 +81,16 @@ function era(t){
  if(t<300000)return 'Marine isotope stage 8'
  return 'Marine isotope stage 9'
 }
-function range(r){stage=r;$('timeRange').querySelector('span').textContent=r[2];clock.max=r[0]-r[1]}
+let pulse=null,replayTo=null
+const pulseBar=pulseControls($('pulseBar'),{sea,choose:focusPulse,stop,replay(p){
+ focusPulse(p);replayTo=p.younger;play()
+}})
+function focusPulse(p){
+ backward=false;stop();dismissPoint();endStory(false)
+ range(p?[...extent(p),p.label]:presets.find(r=>r[0]===21000))
+ pulse=p;setTime(p?p.older:clamp(opt.age,0,21000))
+}
+function range(r){pulse=null;replayTo=null;stage=r;$('timeRange').querySelector('span').textContent=r[2];clock.max=r[0]-r[1]}
 function setTime(t){
  opt.custom=false;opt.age=clamp(t,0,330000);opt.level=sea(opt.age)
  if(opt.age>stage[0]||opt.age<stage[1]){endStory(false);range(presets[0])}
@@ -89,7 +99,7 @@ function setTime(t){
 function setLevel(h){
  stop();const choices=matches(h),near=choices.map(([a,b])=>clamp(opt.age,a,b)).sort((a,b)=>Math.abs(a-opt.age)-Math.abs(b-opt.age))
  if(near.length)setTime(near[0])
- else opt.custom=true
+ else {if(pulse)range(presets[0]);opt.custom=true}
  opt.level=h;flashDraw()
 }
 function refreshReadouts(){
@@ -108,7 +118,8 @@ function refreshReadouts(){
  $('riverKey').hidden=!south
  if(south)$('riverKey').textContent='Possible river paths · '+riverCount(h,'india')+' of 5 South Asian groups exposed'
  $('legend').hidden=(!opt.shelf||h===0)&&!opt.coast&&!opt.boundaries&&!south
- plot(chart,stage,t,h,custom,story?.h!==undefined?story:null)
+ pulseBar('world',pulse,custom?null:t)
+ plot(chart,stage,t,h,custom,story?.h!==undefined?story:null,'world',pulse)
 }
 function draw(){
  if(dispatch||!ready)return
@@ -130,7 +141,7 @@ function draw(){
 function flashDraw(){fast=true;clearTimeout(settle);settle=setTimeout(()=>{fast=false;draw()},135);draw()}
 let backward=false
 function stop(){
- playing=false;cancelAnimationFrame(anim)
+ replayTo=null;playing=false;cancelAnimationFrame(anim)
  $('play').innerHTML=icon('play');$('play').setAttribute('aria-label','Play');$('play').title=backward?'Play toward the past':'Play toward the present';$('play').style.transform=backward?'rotate(180deg)':'';draw()
 }
 function play(restart=false){
@@ -146,9 +157,9 @@ function play(restart=false){
   let dt=Math.min(220,now-lastFrame)
   if(dt>=33){
     const length=stage[0]-stage[1],duration=length>120000?120:length>30000?79:length>5000?39:16
-    setTime(clamp(opt.age+(backward?1:-1)*dt*.001*length*speed/duration,stage[1],stage[0]))
+    setTime(clamp(opt.age+(backward?1:-1)*dt*.001*length*speed/duration,replayTo??stage[1],stage[0]))
     lastFrame=now
-    if(backward?opt.age>=stage[0]:opt.age<=stage[1]){stop();return}
+    if(backward?opt.age>=stage[0]:opt.age<=(replayTo??stage[1])){stop();return}
   }
   anim=requestAnimationFrame(tick)
  }
@@ -328,11 +339,11 @@ map.onkeydown=e=>{
 }
 const menus={
  regions:()=>'<h3>Explore a region</h3><input type="search" id="find" placeholder="Find a region" aria-label="Filter regions"><a class="row guideLink" href="east-asia.html"><span>Sea of Japan · East Sea</span><em>Lake model</em></a><a class="row guideLink" href="lakes.html#aral"><span>Aral Sea</span><em>1960–2018</em></a><a class="row guideLink" href="lakes.html#north"><span>North Aral Sea</span><em>Kok-Aral Dam</em></a><a class="row guideLink" href="lakes.html#south"><span>South Aral Sea</span><em>Eastern retreat</em></a><a class="row guideLink" href="lakes.html#bay"><span>Caspian bay history</span><em>1978–1993</em></a><a class="row guideLink" href="lakes.html#natural"><span>Natural divide</span><em>Two lakes</em></a>'+Object.entries(regions).map(([id,r])=>row('place',id,r[0],id==='sunda'?'8 stages':['china','south','gujarat','indus','bengal'].includes(id)?'Rivers':id==='hanish'?'Sill':'',!mapTouched&&region===id)).join('')+'<p id="none" hidden>No preset here. Pan and zoom the map to explore any other shore.</p>',
- eventsList:()=>'<h3>Flood events</h3><p>Explore a shelf or replay a crossing. Compare published dates with modeled crossings.</p><a class="row guideLink" href="gateways.html"><span>Black Sea</span><em>Flood hypotheses</em></a><a class="row guideLink" href="gateways.html?scenario=gulf"><span>Strait of Hormuz</span><em>Test a barrier</em></a><a class="row guideLink" href="east-asia.html"><span>Sea of Japan · East Sea</span><em>Lake model</em></a><a class="row guideLink" href="lakes.html#aral"><span>Aral Sea</span><em>1960–2018</em></a><a class="row guideLink" href="lakes.html#north"><span>North Aral Sea</span><em>Kok-Aral Dam</em></a><a class="row guideLink" href="lakes.html#south"><span>South Aral Sea</span><em>Eastern retreat</em></a><a class="row guideLink" href="lakes.html#bay"><span>Caspian bay history</span><em>1978–1993</em></a><a class="row guideLink" href="lakes.html#natural"><span>Natural divide</span><em>Two lakes</em></a>'+row('story','sunda','Sundaland','8 stages')+row('story','china','East China & Yellow seas','River routes')+row('story','hanish','Red Sea passage','−137 m')+'<hr>'+Object.entries(events).map(([k,v])=>row('story',k,v.name,val(v.h)+' m')).join(''),
- layerList:()=>'<h3>Map layers</h3>'+Object.entries({shelf:'Highlight exposed land',coast:'Modern coastline',rivers:'Possible river routes',motion:'Tectonic plate motion',boundaries:'Modern plate boundaries',terrain:'Shaded relief',labels:'Place names',grid:'Latitude and longitude'}).map(([id,l])=>'<label>'+l+'<input type="checkbox" data-layer="'+id+'" '+(opt[id]?'checked':'')+'></label>').join('')+'<p>River routes cover selected parts of South Asia, Sundaland and the East China and Yellow seas. Tap the map for local details.</p><hr><a href="intro.html" class="link">Introduction</a><button class="link" data-act="about">Data & methods</button>',
+ eventsList:()=>'<h3>Flood events</h3><p>Explore a shelf or replay a crossing. Compare published dates with modeled crossings.</p><a class="row guideLink" href="gateways.html"><span>Black Sea</span><em>Flood hypotheses</em></a><a class="row guideLink" href="gateways.html?scenario=gulf"><span>Strait of Hormuz</span><em>Test a barrier</em></a><a class="row guideLink" href="east-asia.html"><span>Sea of Japan · East Sea</span><em>Lake model</em></a><a class="row guideLink" href="lakes.html#aral"><span>Aral Sea</span><em>1960–2018</em></a><a class="row guideLink" href="lakes.html#north"><span>North Aral Sea</span><em>Kok-Aral Dam</em></a><a class="row guideLink" href="lakes.html#south"><span>South Aral Sea</span><em>Eastern retreat</em></a><a class="row guideLink" href="lakes.html#bay"><span>Caspian bay history</span><em>1978–1993</em></a><a class="row guideLink" href="lakes.html#natural"><span>Natural divide</span><em>Two lakes</em></a><a class="row guideLink" href="rose.html"><span>Gulf Oasis</span><em>Rivers &amp; settlement</em></a>'+row('story','sunda','Sundaland','8 stages')+row('story','china','East China & Yellow seas','River routes')+row('story','hanish','Red Sea passage','−137 m')+'<hr>'+Object.entries(events).map(([k,v])=>row('story',k,v.name,val(v.h)+' m')).join(''),
+ layerList:()=>'<h3>Map layers</h3>'+Object.entries({shelf:'Highlight exposed land',coast:'Modern coastline',rivers:'Possible river routes',motion:'Tectonic plate motion',boundaries:'Modern plate boundaries',terrain:'Shaded relief',labels:'Place names',grid:'Latitude and longitude'}).map(([id,l])=>'<label>'+l+'<input type="checkbox" data-layer="'+id+'" '+(opt[id]?'checked':'')+'></label>').join('')+'<p>River routes cover selected parts of South Asia, Sundaland and the East China and Yellow seas. Tap the map for local details.</p><hr><a href="index.html" class="link">Introduction</a><button class="link" data-act="about">Data & methods</button>',
  ranges:()=>'<h3>Timeline span</h3><p>Equal distances always represent equal time. Dates run toward the present.</p>'+presets.map(([a,b,name],i)=>row('range',i,i===0?'All three cycles':name,short(a)+' – '+short(b),stage===presets[i])).join('')+row('range','near','Zoom around this date','5k years'),
  speeds:()=>'<h3>Playback</h3>'+row('direction','forward','Toward the present','',!backward)+row('direction','back','Toward the past','',backward)+'<hr>'+[.1,.25,.5,1,2,4].map(v=>row('speed',v,v+'×',v===1?'Normal':'',speed===v)).join(''),
- ages:()=>'<h3>Jump to a date</h3><p>Years before present (BP)</p><form id="dateForm"><input id="ageInput" aria-label="Years before present" type="number" min="0" max="330000" required value="'+Math.round(opt.age)+'"><button class="gold">Go</button></form><hr>'+[[0,'Present'],[8500,'Early Holocene'],[14500,'Meltwater pulse 1A'],[21000,'Last Glacial Maximum'],[125000,'Last interglacial'],[136000,'Glacial low · MIS 6'],[270000,'Glacial low · MIS 8'],[330000,'Start of timeline']].map(([y,l])=>row('date',y,l,fmt(y)+' BP')).join(''),
+ ages:()=>'<h3>Jump to a date</h3><p>Years before present (BP)</p><form id="dateForm"><input id="ageInput" aria-label="Years before present" type="number" min="0" max="330000" required value="'+Math.round(opt.age)+'"><button class="gold">Go</button></form><hr>'+[[0,'Present'],[8500,'Early Holocene'],[14500,'Meltwater pulse 1A'],[21000,'Last Glacial Maximum'],[125000,'Last interglacial'],[136000,'Glacial low · MIS 6'],[270000,'Glacial low · MIS 8'],[330000,'Start of timeline']].map(([y,l])=>row(y===14500?'pulse':'date',y,l,fmt(y)+' BP')).join(''),
  levels:()=>{
    const found=matches(opt.level)
    return '<h3>Sea level</h3><p>Relative to present. Enter a value between −170 m and +30 m.</p><form id="levelForm"><input aria-label="Sea level value" type="number" id="num" required step="any" value="'+Number(opt.level.toFixed(2))+'"><select aria-label="Unit" id="unit"><option>m</option><option>ft</option></select><button class="gold">Set</button></form>'+row('level',-152.4,'Try −500 ft','Hypothetical')+'<hr>'+(found.length?'<p>'+found.length+' matching '+(found.length===1?'date or interval':'dates or intervals')+' on the curve. The slider follows the nearest match.</p>'+found.map(([a,b])=>row('date',a,a===b?date(a):fmt(a)+'–'+fmt(b)+' BP',val(opt.level,1)+' m',!opt.custom&&opt.age>=a-.01&&opt.age<=b+.01)).join(''):'<p>No matching date. This scenario uses present plate positions.</p>'+row('date',21000,'Return to dated map','21k BP'))
@@ -375,9 +386,10 @@ function select(act,v){
  if(act==='place')chooseRegion(v)
  if(act==='story')journey(v)
  if(act==='about')about()
+ if(act==='pulse')focusPulse(pulsesFor('world').find(p=>p.id==='1a'))
  if(act==='date'){stop();setTime(+v)}
  if(act==='level'){setLevel(+v);if(opt.custom)notice('No matching date. Showing a hypothetical coastline.')}
- if(act==='direction'){backward=v==='back';if(!playing)stop();else if(backward?opt.age>=stage[0]:opt.age<=stage[1])setTime(stage[backward?1:0]);notice(backward?'Playing toward older dates':'Playing toward the present')}
+ if(act==='direction'){replayTo=null;backward=v==='back';if(!playing)stop();else if(backward?opt.age>=stage[0]:opt.age<=stage[1])setTime(stage[backward?1:0]);notice(backward?'Playing toward older dates':'Playing toward the present')}
  if(act==='speed'){speed=+v;$('speed').querySelector('span').textContent=v+'×'}
  if(act==='range'){
   endStory(false)
@@ -391,7 +403,7 @@ pop.onclick=e=>{const b=e.target.closest('[data-act]');if(b)select(b.dataset.act
 pop.onchange=e=>{const layer=e.target.dataset.layer;if(layer){opt[layer]=e.target.checked;if(layer==='rivers'&&opt.rivers&&view.span>130)notice('Choose the Indus delta, Sundaland or East China Sea to see river routes.');draw()}}
 document.addEventListener('pointerdown',e=>{if(!pop.hidden&&!pop.contains(e.target)&&!anchor.contains(e.target))closePop()})
 document.addEventListener('keydown',e=>{
- if(dlg.open)return
+ if(document.querySelector('dialog[open]'))return
  if(e.key==='Escape'){
   if(anchor)closePop();else if(spot)dismissPoint();else if(story)endStory();else if(document.body.classList.contains('expanded'))expand()
  }
@@ -411,6 +423,8 @@ try{
  const params=new URLSearchParams(location.search),id=params.get('event'),place=params.get('region')
  if(Object.hasOwn(events,id)||['sunda','china','hanish'].includes(id))journey(id)
  else chooseRegion(Object.hasOwn(regions,place)?place:'world')
+ const initialPulse=pulsesFor('world').find(p=>p.id===params.get('pulse'))
+ if(initialPulse||params.get('pulse')==='all')focusPulse(initialPulse||null)
  if(params.has('age')&&Number.isFinite(+params.get('age')))setTime(+params.get('age'))
  if(params.has('info'))about()
  $('loading').hidden=true;draw();document.fonts.ready.then(draw)

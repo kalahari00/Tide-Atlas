@@ -81,5 +81,5 @@ for(const name of ['caspian-mask.png','caspian-lagoon.png']){
  assert.equal(p.readUInt32BE(16),1440)
  assert.equal(p.readUInt32BE(20),1680)
 }
-assert.match(file('intro.html').toString(),/href="lakes\.html#bay">Caspian bay history/)
+assert.match(file('index.html').toString(),/href="lakes\.html#bay">Caspian bay history/)
 console.log('Caspian bay history, reference areas, map layers and Aral default passed')

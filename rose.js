@@ -1,0 +1,200 @@
+import {init,frame,paint,focus,clamp,json,rad} from './terrain.js?atlas=3'
+import {startSeries,sea,fmt,val} from './time.js?pulses=1'
+import {openExport} from './print.js?pulses=1'
+import {gulfWater,habitat} from './gulf-water.js'
+const $=id=>document.getElementById(id)
+const vp=$('viewport'),canvas=$('gulfMap'),q=new URLSearchParams(location.search)
+const stages=[
+ ['I · The exposed shelf','Rainfall varied through this long interval. Rose proposes that during dry spells, groups could have moved toward springs and river valleys on the shelf.'],
+ ['II · Before the sea returned','The Gulf floor lies open to view. Follow the river southeast through the low basins. A dry climate could have left some basins empty even when the ocean was far away.'],
+ ['III · The sea advances','As water entered through Hormuz, low channels and depressions became arms of the sea. Farther inland, the water table could rise ahead of the coast.'],
+ ['IV · A new shoreline','Coastal sites become easier to see in the archaeological record. Select Sites for examples of exchange, food and travel around the Gulf.']
+]
+// Map points locate regional examples. Dates are viewing contexts, never
+// converted radiocarbon dates, first settlement dates or inferred site ages.
+const places={
+ water:[
+  ['pools','Gulf lake basins',53.76,26.35,18000,'Rose · p. 850, fig. 2','Rose describes a large lake basin along the Ur-Schatt. The atlas finds several separate hollows. Their outlines here depend on the water you give them. Lower the lake slider to see which hollows empty first.'],
+  ['valley','Ur-Schatt valley',50.6,27.95,18000,'Rose · pp. 850, 853–854','River silt in cores points to an active valley beneath the Gulf. The dashed line tests one route across modern seabed slopes. It connects the hollows even where a real river might have ended in a lake.'],
+  ['join','Tigris & Euphrates',47.47,30.97,18000,'Rose · pp. 849–850','The two rivers now meet in southern Iraq and continue as the Shatt al-Arab. Rose traces the older drainage far beyond today’s mouth. Solid reaches mark modern waterways for orientation.'],
+  ['karun','Karun & Khuzestan',48.8,30.5,8750,'Rose · pp. 850, 854','The Karun brings water from the Iranian highlands. Peat in Lower Khuzestan records a marsh phase around 9,000–8,500 calendar years BP. The point locates the plain. The green layer tests possible shallow margins on the shelf separately.'],
+  ['batin','Wadi Batin',46.0,28.45,18000,'Rose · pp. 849–850, fig. 2','Rose includes this Arabian drainage among the sources of the Ur-Schatt. The broad alluvial fan extending toward Kuwait records earlier flows. Its existence cannot tell us how often water reached the Gulf during the glacial low.'],
+  ['springs','Bahrain springs',50.55,26.23,18000,'Rose · p. 853','Fresh water emerges through limestone near Bahrain. Rose asks whether similar springs sustained people on the exposed shelf during periods of reduced runoff. No individual ancient spring is located by this point.'],
+  ['zagros','Zagros runoff',52.65,29.45,18000,'Rose · pp. 850, 853','Mountain streams could have fed the eastern side of the valley. Reduced alluvial deposits suggest less runoff between about 20,000 and 12,000 years ago.']
+ ],
+ sites:[
+  ['h3','H3 · Kuwait',48.15,29.64,7250,'Rose · p. 864','At H3, dated to about 7,500–7,000 calendar years BP, archaeologists recovered bitumen bearing reed impressions and barnacles, a model boat and a painted boat image. They give us a glimpse of how people travelled between communities.'],
+  ['ain','Ain Qannas',49.6,25.6,7500,'Rose · p. 864','Rose highlights an earlier occupation layer beneath material associated with Ubaid pottery. This unusual sequence matters when asking whether the new settlements grew out of earlier camps.'],
+  ['dalma','Dalma Island',52.31,24.51,7000,'Rose · fig. 5 and p. 864 · Beech (2002)','Dalma is one of the island sites in Rose’s final stage. Fishing and recovered date stones help describe a coastal diet. A date stone by itself does not tell us whether people cultivated a palm.'],
+  ['marawah','Marawah · MR11',53.3,24.3,7500,'Rose · p. 864 · Beech et al. (2020)','Rose cites animal remains on the island as evidence for boat transport. Later work at MR11 investigated stone architecture and early pearling. Coastal households combined several ways of making a living.'],
+  ['faya','Jebel Faya',55.85,25.1,10000,'Rose · pp. 856–857, 863','Faya preserves several periods of occupation. Rose discusses distinctive Fasad stone points in the early Holocene. The radiocarbon ages he lists for these camps are pooled and uncalibrated. The map date is illustrative.'],
+  ['iran','Izeh Plain',49.86,31.83,11000,'Rose · p. 863','In the foothills of the Zagros, a survey recorded 54 assemblages with small stone blades. Rose asks how people along these tributaries related to other groups around the Gulf. Their precise dates remain uncertain.']
+ ],
+ climate:[
+  ['dawasir','Wadi ad Dawasir',44.8,20.5,9000,'Matter et al. (2016) · regional comparison','Sediments and freshwater shells record renewed flow along older channels during a wetter part of the Holocene. Rain in the Asir mountains supplied water far into the dry interior. This example is independent of the shelf simulation.'],
+  ['mundafan','Lake Mundafan',45.32,18.57,9000,'Crassard et al. (2013) · regional comparison','Ancient lake beds in the Rub’ al Khali preserve evidence of much wetter conditions. Archaeologists found stone tools associated with different wet periods. The marker identifies the basin, without estimating its shoreline.'],
+  ['sahba','Wadi Sahba',48.3,24.15,9000,'Rose · fig. 2 · Matter et al. (2016)','The Sahba drainage east of central Arabia is another example of an old river system. A gravel fan can outlast the climate that built it. A connection to a particular Gulf channel at a given date remains uncertain.'],
+  ['fan','Al-Batin fan',46.5,29.1,18000,'Al-Sulaimi & Pitty (1995) · regional comparison','A broad fan of sediment extends from the valley toward Kuwait and southwestern Iraq. These deposits reveal an older drainage system. The date button shows what lay downstream during a glacial low.'],
+  ['iranwet','Marshes in Khuzestan',49.0,30.55,8750,'Rose · p. 854','A rising water table changed the northern floodplain before marine conditions took over. The peat record gives evidence for local wetlands. Zoom in to compare the flat coastal plain with the mountain catchments farther east.']
+ ]
+}
+const all=Object.values(places).flat()
+let selected=all.find(p=>p[0]===q.get('place'))||(Number(q.get('age'))>=6000&&Number(q.get('age'))<=8500?places.sites[0]:places.water[0])
+let group=Object.keys(places).find(k=>places[k].includes(selected))
+let age=q.has('age')&&Number.isFinite(+q.get('age'))?clamp(Math.round(+q.get('age')),6000,74000):18000
+if(q.has('drop')&&Number.isFinite(+q.get('drop')))$('drop').value=clamp(+q.get('drop'),0,34)
+let view,ready=false,data,req,timer,play=false,last,quick=false,idle,fit=true
+function message(s){
+ $('toast').hidden=false;$('toast').textContent=s
+ clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,4400)
+}
+function fitView(){
+ const wide=group==='climate',lat=wide?25.3:27.55
+ const ratio=vp.clientWidth/Math.max(1,vp.clientHeight)
+ view={lon:wide?50:51.8,lat,span:Math.max(wide?18:14,(wide?16:10.3)*ratio/Math.cos(lat*rad))}
+ fit=true;render()
+}
+function settings(){
+ const water={rivers:$('rivers').checked,lakes:$('lakes').checked,marsh:$('marsh').checked,drop:+$('drop').value}
+ return {age,level:sea(age),coast:$('coast').checked,motion:false,terrain:true,shelf:true,labels:false,grid:false,
+  oasis:true,water,annotate:(c,f,o)=>gulfWater(c,f,data,o)}
+}
+function render(){
+ if(!ready||req)return
+ req=requestAnimationFrame(draw)
+}
+function flash(){
+ quick=true;clearTimeout(idle);idle=setTimeout(()=>{quick=false;render()},180);render()
+}
+function draw(){
+ req=0
+ if(!vp.clientWidth||!vp.clientHeight)return
+ const f=frame(view,vp.clientWidth,vp.clientHeight),o=settings()
+ const d=play||quick?Math.min(1,750/f.w):Math.min(2,Math.max(1.5,devicePixelRatio),Math.sqrt(2900000/(f.w*f.h)))
+ paint(canvas,f,o,d);focus(f)
+ const idx=age>24000?0:age>14000?1:age>8500?2:3
+ $('stage').textContent=stages[idx][0];$('situation').textContent=stages[idx][1]
+ document.querySelectorAll('.stageRow button').forEach((b,i)=>b.setAttribute('aria-pressed',i===idx))
+ $('age').textContent=fmt(age)+' BP';$('date').value=74000-age;$('date').setAttribute('aria-valuetext',fmt(age)+' calendar years BP')
+ $('ocean').textContent='Sea '+val(o.level,1)+' m'
+ $('depth').textContent=o.water.drop?o.water.drop+' m':'0 m'
+ $('poolControl').hidden=!o.water.lakes&&!o.water.marsh
+ const area=habitat(data,o.level,o.water.drop)
+ const total=Math.round((area.lake+area.margin)/100)*100
+ $('poolArea').textContent=total?'Across all layers, pools could cover about '+fmt(total)+' km², including '+fmt(Math.round(area.margin/100)*100)+' km² of shallow margins.':'No substantial pools remain at this setting.'
+ $('poolArea').title='All modeled depressions, including hidden layers. Fixed modern terrain.'
+ const href='gateways.html?scenario=oasis'
+ $('full').href=age<=15000&&age>=6500?href+'&age='+age:href
+ position(f)
+ if(!play&&!quick){
+  const url='?age='+age+'&place='+selected[0]+'&drop='+o.water.drop+location.hash
+  if(url!==location.search+location.hash)history.replaceState(null,'',url)
+ }
+}
+function position(f){
+ const boxes=[]
+ const list=places[group]
+ for(const b of [...$('markers').children].sort((a,b)=>Number(b.getAttribute('aria-pressed')==='true')-Number(a.getAttribute('aria-pressed')==='true'))){
+  const p=list[+b.dataset.i],x=f.x(p[2]),y=f.y(p[3])
+  b.style.left=x+'px';b.style.top=y+'px'
+  b.hidden=x<13||x>f.w-13||y<14||y>f.h-14
+  if(b.hidden)continue
+  const active=p===selected
+  b.classList.remove('hiddenLabel')
+  const w=b.firstChild.offsetWidth
+  let visible=false
+  if(f.w>=590||active)for(const left of [x>f.w*.62,x<=f.w*.62]){
+   const a=left?x-w-22:x+22,r=a+w
+   if(a<2||r>f.w-2||(r>f.w-59&&y<141))continue
+   if(list.some(v=>v!==p&&Math.abs(f.y(v[3])-y)<31&&f.x(v[2])>=a-16&&f.x(v[2])<=r+16))continue
+   if(boxes.some(([l,t,z])=>Math.abs(t-y)<29&&l<r+5&&z>a-5))continue
+   visible=true;boxes.push([a,y,r]);b.classList.toggle('left',left);break
+  }
+  b.classList.toggle('hiddenLabel',!visible)
+ }
+}
+function showPlace(p,recenter=false){
+ if($('markers').hidden)$('pins').click()
+ selected=p
+ $('pick').value=p[0]
+ for(const b of $('markers').children)b.setAttribute('aria-pressed',places[group][b.dataset.i]===p)
+ $('point').innerHTML='<h3>'+p[1]+'</h3><small>'+p[5]+'</small><p>'+p[6]+'</p><button class="atDate">View at '+fmt(p[4])+' BP</button>'
+ $('point').querySelector('button').onclick=()=>{setAge(p[4]);if(!fit){view.lon=p[2];view.lat=p[3]}vp.scrollIntoView({block:'nearest'})}
+ if(recenter&&!fit){view.lon=p[2];view.lat=p[3]}
+ render()
+}
+function showGroup(k,p=places[k][0]){
+ const change=(k==='climate')!==(group==='climate')
+ group=k
+ for(const key in places)$(key).setAttribute('aria-pressed',key===k)
+ $('markers').replaceChildren();$('pick').replaceChildren()
+ places[k].forEach((v,i)=>{
+  const b=document.createElement('button'),label=document.createElement('span')
+  b.dataset.i=i;b.setAttribute('aria-label',String(i+1)+' · '+v[1])
+  b.title=v[1];label.textContent=v[1];b.append(label,String(i+1))
+  b.onclick=()=>showPlace(v)
+  $('markers').append(b)
+  $('pick').add(new Option((i+1)+' · '+v[1],v[0]))
+ })
+ if(change||!fit)fitView()
+ showPlace(p)
+}
+function stop(){play=false;$('start').textContent='Play';render()}
+function setAge(t){stop();age=t;render()}
+function tick(now){
+ if(!play)return
+ const elapsed=Math.min(650,now-last)
+ if(elapsed>=35){
+  last=now;age=Math.max(6000,age-Math.round(elapsed*(age>24000?2.6:.58)));render()
+  if(age<=6000)return stop()
+ }
+ requestAnimationFrame(tick)
+}
+function zoom(k){
+ view.span=clamp(view.span*k,3,35);fit=false;flash()
+}
+function wire(){
+ $('pins').onclick=()=>{
+  const m=$('markers')
+  m.hidden=!m.hidden;$('pins').setAttribute('aria-pressed',!m.hidden)
+  $('pins').textContent=m.hidden?'Show pins':'Hide pins';render()
+ }
+ for(const b of document.querySelectorAll('.stageRow button'))b.onclick=()=>{setAge(+b.dataset.age);if(!fit)fitView()}
+ for(const key of Object.keys(places))$(key).onclick=()=>showGroup(key)
+ $('pick').onchange=()=>showPlace(places[group].find(p=>p[0]===$('pick').value),true)
+ for(const b of document.querySelectorAll('[data-place]'))b.onclick=()=>{
+  const v=all.find(p=>p[0]===b.dataset.place)
+  showGroup(Object.keys(places).find(k=>places[k].includes(v)),v)
+  setAge(v[4]);fitView();$('explore').scrollIntoView()
+ }
+ $('date').oninput=()=>{setAge(74000-Number($('date').value));flash()}
+ $('start').onclick=()=>{
+  if(play)return stop()
+  if(age<=6000)age=18000
+  play=true;$('start').textContent='Pause';last=performance.now();requestAnimationFrame(tick)
+ }
+ for(const k of ['coast','rivers','lakes','marsh'])$(k).onchange=render
+ $('drop').oninput=flash
+ $('save').onclick=()=>{stop();openExport($('modal'),$('dialogBody'),view,settings(),message)}
+ $('more').onclick=()=>zoom(.68);$('less').onclick=()=>zoom(1/.68);$('reset').onclick=fitView
+ let drag
+ canvas.onpointerdown=e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)}
+ canvas.onpointermove=e=>{
+  if(!drag)return
+  const f=frame(view,vp.clientWidth,vp.clientHeight)
+  view.lon=clamp(view.lon-(e.clientX-drag[0])/f.sx,42,60)
+  view.lat=clamp(view.lat+(e.clientY-drag[1])/f.sy,17,35)
+  fit=false;drag=[e.clientX,e.clientY];flash()
+ }
+ canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=()=>{drag=null}
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
+ new ResizeObserver(()=>fit?fitView():render()).observe(vp)
+}
+try{
+ const [,record,rivers]=await Promise.all([init(render,message),json('record.json'),json('gulf-river.json')])
+ data=rivers;startSeries(record)
+ wire();showGroup(group,selected);fitView()
+ ready=true;draw()
+ $('start').disabled=$('save').disabled=false;$('load').hidden=true
+ document.fonts.ready.then(render)
+}catch(err){console.error(err);$('load').textContent='Map unavailable. Reload to try again. The paper guide is below.'}

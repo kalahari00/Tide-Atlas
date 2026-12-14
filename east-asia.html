@@ -5,15 +5,15 @@
 <meta name="theme-color" content="#091b29">
 <title>Was the Sea of Japan a lake? · Tide Atlas</title>
 <meta name="description" content="Explore the exposed shelves of China and Korea, test the four straits around Japan and simulate a closed basin fed by rivers and rain.">
-<link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="east-asia.css"><link rel="stylesheet" href="lakes.css?lakes=2">
+<link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="east-asia.css"><link rel="stylesheet" href="lakes.css?lakes=2"><link rel="stylesheet" href="pulses.css">
 <link rel="preload" as="image" href="maps/earth.webp"><link rel="preload" as="image" href="maps/earthd.webp">
 </head>
 <body class="asia">
 <header>
-<a class="brand" href="intro.html"><img src="logo.svg" alt="">Tide Atlas</a><i class="rule"></i><span class="regionName">East Asia</span>
+<a class="brand" href="index.html"><img src="logo.svg" alt="">Tide Atlas</a><i class="rule"></i><span class="regionName">East Asia</span>
 <div class="spacer"></div>
 <button id="papers" class="shade" aria-label="Paper settings" disabled><i class="studyDot"></i>Paper settings</button>
-<a class="navItem" href="index.html" aria-label="World map"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2q-9 10 0 20 9-10 0-20"/></svg><span>World map</span></a>
+<a class="navItem" href="atlas.html" aria-label="World map"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2q-9 10 0 20 9-10 0-20"/></svg><span>World map</span></a>
 <a class="navItem" href="#evidence" aria-label="Read the evidence"><svg viewBox="0 0 24 24"><path d="M2 4q5-2 10 1 5-3 10-1v15q-5-2-10 1-5-3-10-1zM12 5v15"/></svg><span>Evidence</span></a>
 <button id="save" class="gold" disabled aria-label="Export map"><svg viewBox="0 0 24 24"><path d="M12 2v13M7 10l5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></svg><span>Export map</span></button>
 </header>
@@ -60,7 +60,7 @@
 <p class="smallnote"><a href="#aral">Aral Sea</a> &nbsp;·&nbsp; <a href="lakes.html#natural">Natural divide</a> &nbsp;·&nbsp; <a href="#balance">Model notes</a></p>
 </section>
 <section id="history" hidden>
-<p class="introText">Select a dot on the timeline to load a paper’s date, or adjust the sea level to test a crossing.</p>
+<p class="introText">Select a pulse to zoom in and replay the rise. Gold circles mark dates from papers. Adjust sea level to test a crossing.</p>
 <div class="snapshots"><button data-level="-152.4">−500 ft</button><button data-level="-134">Glacial low</button><button data-level="0">Today</button></div>
 <div class="rowTitle"><label for="ocean">Pacific level</label><output id="os"></output></div>
 <input type="range" min="-170" max="0" step=".1" value="-134" id="ocean" aria-label="Pacific level in metres">
@@ -77,6 +77,7 @@
 <div class="spacer"></div><div id="graphKey">Lake level</div>
 <button id="speedBtn" class="shade" title="Change speed" aria-label="Change playback speed">1×</button>
 </div>
+<div class="riseBar" id="pulseBar" role="group" aria-label="Sea-level pulses" hidden></div>
 <div class="track"><canvas id="graph" aria-label="Water level over time"></canvas><input id="cursor" type="range" min="0" max="1000" value="500" aria-label="Years since isolation"><div id="timeLinks" hidden></div></div>
 </section>
 </main>
@@ -124,14 +125,14 @@
 <p>Evaporation removes water and leaves the salt behind. The readout tracks the percentage change in average salt concentration relative to the start. It assumes freshwater inflow, no groundwater exchange and well-mixed overflow. It cannot resolve a fresh surface layer or establish the original salinity.</p>
 <h3>How the shore is drawn</h3>
 <p>The lake occupies the low part of the basin bounded by the −136 m outline. The level–volume relation uses one-arc-minute <a href="https://doi.org/10.5285/37c52e96-24ea-67ce-e063-7086abc05f29">GEBCO 2025</a> cells weighted by latitude. All remaining pools within that outline share a modeled level. The uppermost metre uses the starting area. Sediment, tectonic uplift, ice loading and erosion can change these thresholds.</p>
-<p>Ocean history uses the atlas curve for the last 21,000 years and includes horizontal plate motion. An isolated basin in this view is shaded at the selected ocean height as a reference. Use Closed basin to change its water level independently. Read the <a href="index.html?info=1">atlas methods and source credits</a>.</p></div>
+<p>Ocean history uses the atlas curve for the last 21,000 years and includes horizontal plate motion. An isolated basin in this view is shaded at the selected ocean height as a reference. Use Closed basin to change its water level independently. Read the <a href="atlas.html?info=1">atlas methods and source credits</a>.</p></div>
 </div>
 </section>
 </article>
-<footer><a href="intro.html">Introducing Tide Atlas</a><a href="index.html?region=china">Yellow &amp; East China seas</a><a href="index.html">World map</a><a href="intro.html#author">Salman Akhtar · CC BY 4.0</a><a href="sources.html">Data sources and papers</a><a href="#viewport">Return to map</a></footer>
+<footer><a href="index.html">Introducing Tide Atlas</a><a href="atlas.html?region=china">Yellow &amp; East China seas</a><a href="atlas.html">World map</a><a href="index.html#author">Salman Akhtar · CC BY 4.0</a><a href="sources.html">Data sources and papers</a><a href="#viewport">Return to map</a></footer>
 <dialog id="modal"><div id="dialogBody"></div></dialog>
 <div id="toast" role="status" hidden></div>
-<script type="module" src="lakes.js?atlas=3"></script>
-<script type="module" src="east-asia.js?atlas=3"></script>
+<script type="module" src="lakes.js?pulses=1"></script>
+<script type="module" src="east-asia.js?pulses=1"></script>
 </body>
 </html>

@@ -1,0 +1,53 @@
+.riseBar[hidden]{display:none}.riseBar{container-type:inline-size;display:flex;align-items:center;gap:6px;min-width:0;flex:none;min-height:34px;font-variant-numeric:tabular-nums}
+.riseBar button{font-size:13px;padding:5px 10px;min-height:32px;line-height:1.25;gap:4px;border-radius:6px;white-space:nowrap}
+.riseBar .riseHelp{color:#bfced9;padding-left:2px;gap:6px}
+.riseBar i{border-radius:50%;display:inline-grid;place-content:center;width:14px;height:14px;border:1px solid currentColor;font:600 11px/1 Georgia,serif;flex:none}
+.riseBar .riseTag,.riseRead,.riseEntry{--mark:#d0bdff}
+.riseBar .coast,.riseEntry.coast{--mark:#ffb079}
+.riseBar .riseTag{border:1px solid #c4a6ff36;color:var(--mark);background:#c4a6ff09}
+.riseBar .riseTag:before{content:'';width:8px;height:11px;border:1px solid var(--mark);background:#c4a6ff44;border-radius:2px;margin-right:2px}
+.riseBar .coast:before{background:#ffae6044}
+.riseBar .peak:before{border:0;border-left:2px dotted var(--mark);width:2px;border-radius:0;background:none}
+.riseBar .debated:before{border-style:dashed}
+.riseBar .riseTag:hover,.riseBar .atRise{border-color:var(--mark);background:#c4a6ff20}
+.riseBar .riseOverview{color:var(--aqua);margin-left:auto;border:1px solid var(--edge)}
+.riseBar .riseRead{color:var(--mark);flex:auto;display:flex;gap:4px 18px;line-height:1.28;padding:1px;flex-wrap:wrap}
+.riseBar .riseRead span+span{color:#d7e4ed}
+.riseBar .risePlay{background:var(--gold);color:#0b1f2a}
+.riseInfo{background:#0c2130;border:1px solid #567183;border-radius:16px;overscroll-behavior:contain;line-height:1.5}
+.riseInfo .close{font-size:24px;line-height:1}
+.riseInfo h2{margin-right:32px}
+.riseInfo a{color:#8ee4dc}
+.riseInfo .riseEntry{padding:16px 0;border-top:1px solid #365262;margin-top:8px;color:var(--mark);font-size:16px}
+.riseInfo .riseValues{color:#e4f2f9;margin:9px 0 12px;font-size:15px}
+.riseInfo p{font-size:15px}
+@container (max-width:640px){
+ .riseBar button{font-size:12px;gap:3px;padding:5px 6px}
+ .riseBar .riseTag span,.riseBar .riseOverview{display:none}
+ .riseBar .riseRead{font-size:12px;gap:0 12px;flex-direction:column}
+ .riseBar .riseTag{flex:auto}
+}
+@container (max-width:410px){
+ .riseBar button{padding:5px 3px}
+ .riseBar .riseTag:before{display:none}
+ .riseBar .riseHelp{gap:3px;padding-inline:0}
+ .riseBar .riseRead{font-size:11px;line-height:1.4}
+ .riseBar .riseRead i{display:none}
+ .riseBar .risePlay{padding-inline:5px}
+}
+@container (max-width:345px){
+ .riseBar .riseTag,.riseBar .riseHelp{font-size:11px;padding-inline:1px}
+ .riseBar .riseHelp i{display:none}
+ .riseBar .riseRead{font-size:10.5px}
+}
+@media(max-width:735px){.riseBar{gap:3px}.riseInfo{padding:19px}}
+body:has(#deck):not(.expanded){--panel:clamp(216px,26dvh,273px)}
+#deck{gap:5px}
+@media(max-height:680px) and (min-width:736px){body:has(#deck):not(.expanded){--panel:192px}}
+@media(max-width:735px){body:has(#deck):not(.expanded){--panel:247px}#deck{gap:4px}}
+@media(max-height:520px){body:has(#deck):not(.expanded){--panel:165px}#deck{gap:1px}.riseBar button{min-height:27px;padding-block:2px}}
+.gatePage .riseBar{margin:8px 16px 2px}
+.asia .timeline:has(.riseBar:not([hidden])){padding-top:8px;gap:3px}
+.asia .timeline:has(.riseBar:not([hidden])) .track{margin-top:0}
+.asia .work:has(.riseBar:not([hidden])){grid-template-rows:minmax(0,1fr) clamp(188px,22vh,225px)}
+@media(max-width:900px){.asia .work:has(.riseBar:not([hidden])){grid-template-rows:auto auto clamp(360px,52svh,600px) 180px auto}}

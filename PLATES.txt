@@ -4,6 +4,12 @@ Contains information from PB2002, available under the Open Data Commons Attribut
 https://github.com/fraxen/tectonicplates
 https://opendatacommons.org/licenses/by/1-0/
 
+Keep this notice with redistributed plate data. When publishing a map that uses PB2002, retain the database and license links or print both URLs.
+The Tide Atlas CC BY 4.0 notice covers its original text and cartography. The plate database retains ODC-By 1.0.
+
+Upstream license notice
+https://github.com/fraxen/tectonicplates/blob/339b0c56563c118307b1f4542703047f5f698fae/LICENSE.md
+
 Peter Bird (2003), An updated digital model of plate boundaries. Geochemistry, Geophysics, Geosystems, 4(3), 1027. https://doi.org/10.1029/2001GC000252
 GIS conversion by Hugo Ahlenius, Nordpil. GeoJSON conversion by csterling.
 Revision 339b0c56563c118307b1f4542703047f5f698fae of fraxen/tectonicplates.

@@ -5,10 +5,11 @@
 <meta name="theme-color" content="#081a26"><meta name="author" content="Salman Akhtar">
 <title>Black Sea and Persian Gulf · Tide Atlas</title>
 <meta name="description" content="Compare the Black Sea flood hypotheses and the earlier inundation of the Persian Gulf. Explore dated evidence and test the height of a lost barrier.">
-<link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css?atlas=3"><link rel="stylesheet" href="gateways.css">
+<link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css?atlas=3"><link rel="stylesheet" href="gateways.css?pulses=1">
+<link rel="stylesheet" href="pulses.css"><link rel="stylesheet" href="black-levels.css">
 </head>
 <body class="gatePage">
-<header><a class="brand" href="intro.html"><img src="logo.svg" alt="">Tide Atlas</a><div class="spacer"></div><a href="index.html" class="intro">World map</a><button class="gold" disabled id="save">Export map</button></header>
+<header><a class="brand" href="index.html"><img src="logo.svg" alt="">Tide Atlas</a><div class="spacer"></div><a href="atlas.html" class="intro">World map</a><button class="gold" disabled id="save">Export map</button></header>
 <main>
 <div class="topline"><div><div class="eyebrow">The last deglaciation</div><h1 id="pageTitle">When did the sea break through?</h1></div>
 <nav aria-label="Choose basin"><button id="black" aria-pressed="true">Black Sea</button><button id="gulf" aria-pressed="false">Persian Gulf</button></nav></div>
@@ -18,19 +19,39 @@
 <canvas id="map" tabindex="0" role="img" aria-label="Interactive coastline map. Drag to pan. Use plus or minus to zoom."></canvas>
 <div id="loading" role="status">Loading coastlines…</div>
 <div class="mapControls"><div class="glass pair"><button id="more" aria-label="Zoom in">+</button><button id="less" aria-label="Zoom out">−</button></div></div>
-<div id="focus"><button id="whole" aria-pressed="true">Basin</button><button id="strait" aria-pressed="false">Bosporus</button></div>
+<div id="focus"><button id="whole" aria-pressed="true">Basin</button><button id="shelfView" aria-pressed="false">NW shelf</button><button id="strait" aria-pressed="false">Bosporus</button></div>
 <div id="phase"></div>
 </div>
-<div class="mapKey"><span><b></b>Exposed shelf</span><span id="lkKey"><b></b>Lake</span><span><b></b>Marine water</span><label><input type="checkbox" id="coast" checked>Modern coast</label></div>
+<div class="mapKey"><span><b></b>Exposed shelf</span><span id="lkKey"><b></b>Lake</span><span><b></b>Marine water</span><span id="areaNow"></span><label id="streamBox"><input type="checkbox" id="streams" checked>River routes</label><label><input type="checkbox" id="coast" checked>Modern coast</label></div>
+<div id="oasisKey" hidden><label><input type="checkbox" id="oasisWater" checked>Test lakes, marshes &amp; rivers</label> <a href="rose.html">Rose’s paper &amp; site map →</a><span id="oasisColors">Blue pools · green shallow margins · dashed river hypothesis</span></div>
+<div id="comparison">
+<div class="compareTitle"><strong>Compare starting lake levels</strong><a href="sources.html#lake-area">How large was it?</a></div>
+<div id="levels" role="group" aria-label="Test a starting lake level"></div>
+<p>Choose a starting level for the breach test. Heights refer to today’s sea level. The middle case is illustrative.</p>
+</div>
 <div class="controls"><button class="gold" id="play" disabled>Play</button><output id="year"></output><div class="spacer"></div><button id="all" aria-pressed="true">Full timeline</button><button id="near" aria-pressed="false">Close-up</button></div>
+<div class="riseBar" id="pulseBar" role="group" aria-label="Sea-level pulses"></div>
 <div class="chartBox"><canvas id="plot" role="img" aria-label="Water and barrier heights on a linear timeline"></canvas><input type="range" id="clock" min="0" step="1" max="8500" value="0" aria-label="Calendar years before present"></div>
 <div class="chartKey"><span id="oceanKey">Ocean</span><span id="localKey">Basin</span><span id="crestKey">Sill</span><span>Calendar years BP</span></div>
+<div id="flowReadout"></div>
 </section>
 <aside>
 <label for="scenario" class="eyebrow">Reconstruction</label>
 <select id="scenario"></select>
 <h2 id="paper"></h2>
 <div class="points" id="points"></div>
+<fieldset id="outlet">
+<legend>Test the outflow height</legend>
+<div class="outChoices">
+<button data-sill="-40">−40 m</button>
+<button data-sill="-37">−37 m</button>
+<button data-sill="-30">−30 m</button>
+</div>
+<p id="outSource"></p>
+<label for="head">Extra lake height above sill <output id="headVal">0 m</output></label>
+<input id="head" type="range" step="0.5" min="0" max="5" value="0">
+<p>At zero, the lake just reaches the sill. Raise it to try a flowing layer. Its thickness is unknown. <a href="sources.html#outflow">Compare the studies</a></p>
+</fieldset>
 <div id="experiments">
 <fieldset><legend>Former sill</legend><div id="presets"></div></fieldset>
 <label for="crest">Crest before overflow <output id="crestVal"></output></label>
@@ -42,7 +63,7 @@
 <div class="actions"><button id="before">Before</button><button id="replay" class="gold">Replay</button><button id="after">After</button></div>
 <p id="note"></p>
 <button id="otherView" class="shade" hidden style="width:100%;margin-bottom:14px"></button>
-<a id="refs" href="sources.html#black-sea">Read the studies</a>
+<a id="roseGuide" hidden href="rose.html">Rivers, springs and settlements in Rose’s paper →</a><a id="refs" href="sources.html#black-sea">Read the studies</a>
 </aside>
 </div>
 <section class="evidence">
@@ -50,10 +71,13 @@
 <div><h2>Was there a natural dam?</h2><p>In the <a href="gateways.html?scenario=barrier">higher barrier experiment</a>, choose a former sill and replay the crossing. Genov proposed a wave-built sand barrier at the Bosporus around 20 m below today’s sea level. Soulet and colleagues inferred a former sill near −23 m. Other researchers found signs of sustained outward flow. At Hormuz, a lost dam remains hypothetical. The height of a sill alone cannot tell us whether it failed suddenly.</p><a href="sources.html#black-sea">Black Sea evidence</a></div>
 </section>
 <details><summary>How the experiment works</summary><p>BP refers to calendar years before 1950. The turquoise curve is the atlas estimate of global sea level. It approximates the water outside each strait. Local levels differed as the land and ocean responded to melting ice. The purple line shows the selected basin scenario. The map changes from teal to blue at the selected marine marker. This color change does not imply that the lake instantly became salty. Where the lines overlap the basin and ocean levels agree. The gold dashed curve represents a hypothetical sill.</p>
+<p>The high lake view uses the greater of the outside level and your sill plus the extra lake height. This tests how an overflowing lake might look. Once both sides are above the sill, currents can flow in opposite directions at different depths. The dated evidence stays fixed when you change the sill. A mismatch can reveal where this simple picture fails.</p>
 <p>For the Black Sea, the map fills cells reachable from the deep lake at the selected level. In the Gulf Oasis view, the map uses the world atlas without a hypothetical barrier. In the Hormuz experiment, it delays marine access west of a model barrier near 55.5° E, then fills the interior along the atlas spill paths. A blocked Gulf shows no marine incursion there. Rivers, marshes and local freshwater pools are outside this experiment.</p>
+<p>Try <a href="gateways.html?scenario=barrier&amp;bed=-107&amp;view=shelf">the northwest shelf</a> for the largest changes. The Danube, Dniester and Dnieper crossed parts of this shelf when the lake was lower. Solid lines follow modern rivers. Dashed lines trace possible routes from their mouths to the lake using modern seabed slopes. Today’s seabed does not preserve every former channel or show where waterfalls might have been. <a href="sources.html#lake-area">Shelf evidence and area estimates</a></p>
+<p>In the Gulf Oasis view, turn on the landscape test to see potential pools filled to their outlets, green shallows up to 2 m deep and a dashed route through the low terrain. This test holds the terrain fixed. <a href="rose.html#methods">Read the assumptions</a>.</p>
 <p>These are illustrations on modern terrain. The high lake reference is held near the spill point. In the other rise scenarios water levels change linearly toward the rising ocean over the selected interval. The breach test also lowers the sill linearly over that interval. It does not calculate erosion, current speed or salinity. The gold ring marks the strait region. The map cannot locate a former dam precisely. Timing of a modeled crossing can differ from the dated evidence.</p></details>
-<footer><a href="intro.html#author">Salman Akhtar · CC BY 4.0</a><a href="sources.html">Data sources and papers</a><a href="lakes.html">Changing lakes</a></footer>
+<footer><a href="index.html#author">Atlas maps © Salman Akhtar · CC BY 4.0</a><a href="sources.html">Data sources and papers</a><a href="lakes.html">Changing lakes</a></footer>
 </main>
 <dialog id="modal"><div id="dialogBody"></div></dialog><div id="toast" role="status" hidden></div>
-<script type="module" src="gateways.js?rose=1"></script>
+<script type="module" src="gateways.js?pulses=1"></script>
 </body></html>

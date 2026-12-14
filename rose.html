@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#081a26"><meta name="author" content="Salman Akhtar">
+<title>Before the Gulf flooded · Jeffrey Rose’s Gulf Oasis · Tide Atlas</title>
+<meta name="description" content="Explore the rivers, lake basins and possible wetland margins beneath the Persian Gulf and follow Jeffrey I. Rose’s Gulf Oasis hypothesis through four stages.">
+<link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css?atlas=3"><link rel="stylesheet" href="rose.css">
+</head>
+<body class="rose">
+<header><a class="brand" href="index.html"><img src="logo.svg" alt="">Tide Atlas</a><div class="spacer"></div>
+<a href="atlas.html" class="intro">World map</a><a href="#reading" class="intro reading">Read the paper guide</a><button id="save" class="gold" disabled>Export map</button></header>
+<main>
+<div class="lead">
+<div class="kicker">Jeffrey I. Rose &nbsp; / &nbsp; The Gulf Oasis hypothesis &nbsp; / &nbsp; 2010</div>
+<h1>Before the Gulf flooded</h1>
+<p>Where did people find fresh water when Arabia’s interior dried out? Archaeologist Jeffrey Rose looked to a valley now beneath the Persian Gulf. Start 18,000 years ago, then follow the water as the sea returns.</p>
+</div>
+<div class="stageRow" role="group" aria-label="Rose’s four landscape stages">
+<button data-age="50000"><b>I &nbsp; Open shelf</b><small>74,000–24,000 BP</small></button>
+<button data-age="18000" aria-pressed="true"><b>II &nbsp; Glacial low</b><small>24,000–14,000 BP</small></button>
+<button data-age="11000"><b>III &nbsp; Rising sea</b><small>14,000–8,500 BP</small></button>
+<button data-age="7500"><b>IV &nbsp; New coast</b><small>8,500–6,000 BP</small></button>
+</div>
+<section id="explore" aria-label="Interactive Gulf Oasis map">
+<div class="mapColumn">
+<div id="viewport">
+<canvas id="gulfMap" role="img" aria-label="Gulf basin with possible river routes, lake basins and shallow marsh margins"></canvas>
+<div id="markers"></div><button id="pins" aria-pressed="true">Hide pins</button><div id="load" role="status">Building the pre-flood landscape…</div>
+<div class="scaleButtons"><button id="more" aria-label="Zoom in">+</button><button id="less" aria-label="Zoom out">−</button><button id="reset" aria-label="Show whole basin">Fit</button></div>
+</div>
+<div class="dateStrip"><button class="gold" id="start" disabled>Play</button><strong id="age"></strong><span id="ocean"></span></div>
+<div class="slider"><input id="date" type="range" min="0" max="68000" step="1" value="56000" aria-label="Gulf landscape date">
+<div><span>74,000 BP</span><span>6,000 BP</span></div></div>
+<div class="legend"><span><i></i>Exposed shelf</span><span><i class="marine"></i>Sea</span><span>Solid river · modern</span><span>Dashed river · modeled</span></div>
+<div class="layers">
+<label><input id="rivers" type="checkbox" checked>Rivers</label>
+<label><input id="lakes" type="checkbox" checked><i class="lake"></i>Possible lakes</label>
+<label><input id="marsh" type="checkbox" checked><i class="grass"></i>Marsh candidates</label>
+<label><input id="coast" type="checkbox" checked>Modern coast</label>
+</div>
+<div id="poolControl"><label for="drop">Water below each basin’s outlet <output id="depth"></output></label>
+<input id="drop" type="range" min="0" max="34" value="0" step="1">
+<div class="poolEnds"><span>At the outlet</span><span>Dry</span></div>
+<p id="poolArea"></p></div>
+</div>
+<aside>
+<div id="timeNote"><div class="kicker" id="stage"></div><p id="situation"></p></div>
+<div class="switches" role="group" aria-label="Reference locations"><button id="water" aria-pressed="true">Water</button><button id="sites" aria-pressed="false">Sites</button><button id="climate" aria-pressed="false">Past climate</button></div>
+<div class="selectRow"><label for="pick">Place</label><select id="pick"></select></div>
+<div id="point" aria-live="polite"></div>
+<p class="caution">Numbers locate reference areas, including later research in Past climate. The places stay visible for comparison across dates. They do not indicate continuous occupation or flowing water.</p>
+<div class="moreLinks"><a id="full" href="gateways.html?scenario=oasis">Explore the flooding timeline →</a><a href="#methods">How the water layers work</a></div>
+</aside>
+</section>
+<article id="reading">
+<div class="byline"><div class="kicker">A guide to the paper</div><h2>Could a valley beneath the sea have been a refuge?</h2>
+<p>Jeffrey I. Rose, <a href="https://doi.org/10.1086/657397"><cite>New Light on Human Prehistory in the Arabo-Persian Gulf Oasis</cite></a>. <i>Current Anthropology</i> 51(6), 849–883, December 2010.</p></div>
+<div class="articleText">
+<p>Picture a family following a river downstream during a long dry spell. Today its members would reach the northern Gulf. At the glacial low, they could have kept walking for hundreds of kilometres across the exposed plain. Rose asks whether people followed water into that plain and left much of their evidence there.</p>
+<p>His argument hinges on two changes that could work together. During some cold, dry periods, lower seas exposed new land while rainfall declined inland. In wetter periods, people could range farther into Arabia again. Later, the sea took back the lower valley just as rain made the uplands more inviting. Rose credits Juris Zarins and Serge Cleuziou with earlier versions of the idea. <small>pp. 849–854, 867–868</small></p>
+<h3>Follow the fresh water</h3>
+<p>Rose describes four contributors to the Ur-Schatt valley. The Tigris and Euphrates drained Mesopotamia. The Karun brought water from the Iranian highlands. Wadi Batin approached from the Arabian side. Runoff from the Zagros and eastern Arabia could enter farther downstream. As the climate dried, some channels may have flowed only intermittently.</p>
+<p>Groundwater offers another possibility. Rose describes <i>khawakb</i>, springs in the Gulf floor fed through limestone. He recounts how people off Bahrain collected fresh water from submerged springs. A spring emerging on dry land could sustain a small oasis even when surface flow was scarce. <small>pp. 850, 853</small></p>
+<p>On the <button data-place="pools" class="textLink">pre-flood map</button>, move the lake slider while keeping sea level fixed. A few metres of drawdown can remove wide, shallow margins while water persists in deeper hollows. Filling a depression requires enough water to offset evaporation and seepage. Its shape alone cannot tell us whether it held fresh water, brine, or a dry salt flat.</p>
+<h3>When rivers ran through the desert</h3>
+<p>Switch to <button data-place="dawasir" class="textLink">Past climate</button> for a wider view. In 2016, Matter and colleagues reported that wetter conditions reactivated older channels in the Wadi ad Dawasir system. They found signs of perennial streams and a freshwater lake far downstream. Rain falling in the Asir mountains could sustain a narrow green corridor across much drier country.</p>
+<p><button data-place="mundafan" class="textLink">Lake Mundafan</button> offers another clue. In what is now the Empty Quarter, lake deposits and stone tools record visits during wetter periods. These examples help explain why a modern drainage map alone can miss former habitats. They do not establish that every Gulf tributary flowed at the same time.</p>
+<h3>What did the sea cover first?</h3>
+<p>In Rose’s account, sediment cores record river deposits followed by increasingly marine mud. In Lower Khuzestan, peat above the earlier floodplain records a period of marsh development around 9,000–8,500 calendar years BP. Different parts of the valley changed at different times. <small>pp. 853–854</small></p>
+<div class="pairLinks"><a href="gateways.html?scenario=oasis&amp;pulse=gulf1"><small>12,000–11,000 BP</small>First rapid advance →</a><a href="gateways.html?scenario=oasis&amp;pulse=gulf2"><small>9,000–8,000 BP</small>Second rapid advance →</a></div>
+<p>These dates describe rapid movement of the shoreline across a shallow plain. Rose allows for the second advance to fall as late as 8,000–7,000 BP. He does not establish a sudden failure of a barrier at Hormuz. <small>p. 854, note 2</small></p>
+<h3>Why do so many sites appear on the new coast?</h3>
+<p>Between about 7,500 and 6,500 calendar years BP, Rose reports a rise from roughly ten known sites to more than sixty. He asks whether the people arriving along that shore already had experience with boats, fishing, herding and trade in the lower valley. Buildings and pottery also survive more visibly than brief camps. A site count cannot tell us how many people moved.</p>
+<p>Select <button class="textLink" data-place="h3">H3 in Kuwait</button> to examine evidence for boats, <button class="textLink" data-place="dalma">Dalma</button> for fishing and dates, and <button class="textLink" data-place="marawah">Marawah</button> for island settlement. The spread of Ubaid pottery links communities over long distances. An exchange network can carry objects between groups with different origins. <small>fig. 5, pp. 863–864</small></p>
+<h3>From a refuge to the first cities</h3>
+<p>Rose suggests that part of the transition to settled life in eastern Arabia might have taken place on land now underwater. He connects that question to the much later development of cities in southern Mesopotamia. He also asks how repeated retreats into a refuge might have shaped early human dispersal and genetic diversity. The sequence leaves a gap of millennia between the flooding and written Sumerian history. <small>pp. 865–868</small></p>
+<p>The published discussion gives this idea a practical test. Geoffrey N. Bailey calls attention to submerged archaeology. Robert Carter questions continuity between different stone-tool traditions. In his reply, Rose considers multiple movements of people and the limits of genetic dating. A decisive find would be a securely dated occupation surface beside a buried channel or spring, sealed beneath younger marine sediment. <small>pp. 870–871, 875–876</small></p>
+</div>
+</article>
+<section id="methods">
+<h2>Reading the map</h2>
+<p><strong>Four stages.</strong> The date ranges follow Rose’s Figure 5 and pp. 862–864. Each button opens an illustrative year within a stage. BP is measured before 1950. The timeline is linear. The coastline follows the <a href="sources.html#sea-level">Tide Atlas global curve</a> on fixed modern terrain. Local changes in sediment, land height and plate position are outside this view.</p>
+<p><strong>Rivers.</strong> The solid lines are selected reaches of today’s Tigris, Euphrates and Shatt al-Arab from Natural Earth. The dashed path begins at the modern mouth and follows the steepest adjacent downslope after a computer fills local depressions. It ends at ocean access or the −130 m reference. It shows a possible drainage connection, including through hollows that could trap water. Flow through dry hollows is uncertain. Points mark the Karun and Wadi Batin regions without assigning them ancient channels.</p>
+<p><strong>Lakes and marshes.</strong> Rose’s Figure 2 identifies a broad lake basin. This experiment uses independent modern depth data. West of 55.5° E, the atlas selects groups of at least 40 connected cells below their spill elevations, on a one-arc-minute grid. The default fills each depression to its outlet. Green marks shallow water up to 2 m deep as a possible wetland margin. Blue marks deeper water. Once the ocean can reach a cell, marine color replaces both. These are potential habitats. Neither the extent nor the salinity of an ancient lake is known from this test.</p>
+<p><strong>Evidence and reuse.</strong> Rose credits Lambeck (1996) for shorelines and Zarins (1998) for drainage in Figure 5. Reference pins are for exploration and are excluded from map exports. This page uses original summaries and independent maps. The paper and its figures remain © 2010 The Wenner-Gren Foundation for Anthropological Research. <a href="sources.html#oasis">Paper references and data terms</a> · <a href="sources.html#terrain">GEBCO 2025 and Natural Earth</a> · <a href="build-gulf-river.py">Calculation</a>.</p>
+<p><strong>Past climate.</strong> <a href="https://doi.org/10.1016/0037-0738(95)00011-V">Al-Sulaimi and Pitty (1995)</a> on the Al-Batin fan, <a href="https://doi.org/10.1016/j.geomorph.2016.07.013">Matter et al. (2016)</a> on Wadi ad Dawasir and Sahba, and <a href="https://doi.org/10.1371/journal.pone.0069665">Crassard et al. (2013)</a> on Mundafan. These regional examples supplement Rose’s paper. Dates on the point buttons are comparison views. They are not precise occupation or flow dates.</p>
+<p><strong>Location references.</strong> Rounded points identify general areas. See <a href="https://www.iranicaonline.org/articles/shatt-al-arab/">Encyclopaedia Iranica</a> for the river junction, <a href="https://markbeech.com/pdf/Beech-2002-JOS12.pdf">Beech (2002)</a> for H3 and Dalma, <a href="https://doi.org/10.1111/aae.12148">Beech et al. (2020)</a> for Marawah, <a href="https://www.wikidata.org/wiki/Q22688967">Ain Qannas</a> and <a href="https://whc.unesco.org/en/tentativelists/6643">Mleiha near Jebel Faya</a>. Later excavation evidence is identified separately.</p>
+</section>
+<footer><a href="index.html#author">Cartography and text © Salman Akhtar · CC BY 4.0</a><a href="sources.html">Data sources and papers</a><a href="gateways.html?scenario=oasis">Gulf timeline</a></footer>
+</main>
+<dialog id="modal"><div id="dialogBody"></div></dialog><div id="toast" role="status" hidden></div>
+<script type="module" src="rose.js"></script>
+</body></html>

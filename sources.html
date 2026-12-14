@@ -94,8 +94,8 @@ footer .brand img{width:30px;height:30px}
 <a href="#main" class="skip">Skip to the references</a>
 <div class="wrap">
 <header>
-<a href="intro.html" class="brand"><img src="logo.svg" alt="">Tide Atlas</a>
-<a href="index.html" class="open">Open map <span aria-hidden="true">↗</span></a>
+<a href="index.html" class="brand"><img src="logo.svg" alt="">Tide Atlas</a>
+<a href="atlas.html" class="open">Open map <span aria-hidden="true">↗</span></a>
 </header>
 <main id="main">
 <div class="intro">
@@ -109,6 +109,7 @@ footer .brand img{width:30px;height:30px}
 <ol>
 <li><a href="#terrain">Terrain &amp; plates</a></li>
 <li><a href="#sea-level">Sea level</a></li>
+<li><a href="#pulses">Sea-level pulses</a></li>
 <li><a href="#gateways">Straits &amp; rivers</a></li>
 <li><a href="#oasis">Gulf Oasis</a></li>
 <li><a href="#black-sea">Black Sea</a></li>
@@ -124,18 +125,18 @@ footer .brand img{width:30px;height:30px}
 <article>
 <h3>Elevation and ocean depth</h3>
 <p>GEBCO Compilation Group (2025), <a href="https://doi.org/10.5285/37c52e96-24ea-67ce-e063-7086abc05f29">GEBCO 2025 Grid</a>, distributed by <a href="https://www.generic-mapping-tools.org/remote-datasets/earth-gebco.html">Generic Mapping Tools</a>. The atlas calculates ocean access on a one-arc-minute grid, about 1.85 km at the equator. At close zoom, selected regions use 15-arc-second data for shaded relief. The finer shading leaves the flooding calculations unchanged. At close zoom, the map smooths the boundaries between classified cells. For numerical values use the point inspector.</p>
-<p>Credit the grid under the <a href="https://www.gebco.net/data-products/gridded-bathymetry/terms-of-use">GEBCO terms of use</a>. These maps are unsuitable for navigation or flood planning.</p>
+<p>The GEBCO Grid is in the public domain. Its <a href="https://www.gebco.net/data-products/gridded-bathymetry/terms-of-use">terms of use</a> require source acknowledgment. Keep the GEBCO credit with the map. Tide Atlas produces its own illustrations. GEBCO, IHO and IOC do not endorse them. These maps are unsuitable for navigation or flood planning.</p>
 </article>
 <article>
 <h3>Modern shores and rivers</h3>
-<p><a href="https://www.naturalearthdata.com/">Natural Earth</a> supplies the land, lakes, river lines, Natural Earth II colors and the <a href="https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-coastline/">1:10 million coastline</a>. The dashed reference line follows the modern shore. The atlas uses today’s land boundary to distinguish land from sea in coastal grid cells.</p>
+<p><a href="https://www.naturalearthdata.com/">Natural Earth</a> supplies the land, lakes, river lines, Natural Earth II colors and the <a href="https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-coastline/">1:10 million coastline</a>. Tide Atlas uses the land boundary to classify coastal cells and draws the modern shore as a dashed line. The raster and vector data are in the <a href="https://www.naturalearthdata.com/about/terms-of-use/">public domain</a>. Credit to Tom Patterson, Nathaniel Vaughn Kelso and the Natural Earth contributors.</p>
 </article>
 <article>
 <h3>Moving the plates</h3>
 <p>Peter Bird (2003), <a href="https://doi.org/10.1029/2001GC000252">An updated digital model of plate boundaries</a>. The atlas uses PB2002 boundaries and rotation rates for 52 plates. It calculates horizontal displacement at constant rates and leaves local uplift and subsidence out of the model.</p>
-<p>Contains <a href="https://github.com/fraxen/tectonicplates">PB2002 data</a> converted by Hugo Ahlenius of Nordpil and csterling. The plate data and derived plate files use <a href="https://opendatacommons.org/licenses/by/1-0/">ODC-By 1.0</a>.</p>
+<p>Contains information from <a href="https://github.com/fraxen/tectonicplates">PB2002</a>, available under the <a href="https://opendatacommons.org/licenses/by/1-0/">Open Data Commons Attribution License 1.0</a> (ODC-By). Hugo Ahlenius of Nordpil and csterling converted the data. Tide Atlas sampled the polygons, simplified boundaries and transformed the rotation vectors. The derived plate files retain ODC-By 1.0.</p>
 </article>
-<div class="links"><a href="index.html?info=1">Map methods</a><a href="PLATES.txt">Rotation calculations</a></div>
+<div class="links"><a href="atlas.html?info=1">Map methods</a><a href="PLATES.txt">Rotation calculations</a></div>
 </section>
 
 <section id="sea-level">
@@ -143,18 +144,46 @@ footer .brand img{width:30px;height:30px}
 <p>BP means years before 1950. The global curve connects two reconstructions between 23,000 and 24,000 BP. The atlas interpolates between dates.</p>
 <article>
 <h3>Present to 23,000 BP</h3>
-<p>Lambeck et al. (2014), <a href="https://doi.org/10.1073/pnas.1411762111">Sea level and global ice volumes from the Last Glacial Maximum to the Holocene</a>. Through 13,979 BP the atlas uses the high-viscosity series in the <a href="https://doi.org/10.5281/zenodo.7986160">Creel et al. (2023) archive</a>, converting ages to years. Older values in this interval are approximate readings of Figure 4B. The archive uses <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p>Lambeck et al. (2014), <a href="https://doi.org/10.1073/pnas.1411762111">Sea level and global ice volumes from the Last Glacial Maximum to the Holocene</a>. The atlas uses approximate numerical readings from Figure 4B for 14,250–23,000 BP.</p>
+<p>For 0–13,979 BP the atlas takes the high-viscosity estimates from the <a href="https://zenodo.org/records/7986160">Creel et al. supporting archive</a> (2023, v1, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Roger Creel, Jacqueline Austermann, Robert Kopp, Nicole Khan, Torsten Albrecht and Jonathan Kingslake archived the data. Tide Atlas uses the <i>esl</i> column of <i>lambeck2014_holocene.txt</i>, converts ages from thousands of years to years and interpolates between samples.</p>
 </article>
 <article>
 <h3>24,000 to 330,000 BP</h3>
-<p>Spratt and Lisiecki (2016), <a href="https://doi.org/10.5194/cp-12-1079-2016">A Late Pleistocene sea level stack</a>. The authors combined seven records. Typical uncertainty is about 9–12 m at one standard deviation.</p>
-<p><a href="https://www.ncei.noaa.gov/access/paleo-search/study/19982">NOAA/WDS Paleoclimatology, study 19982</a> · <a href="https://doi.org/10.25921/rd66-5820">Dataset DOI</a> · Accessed 13 December 2026.</p>
+<p>Spratt and Lisiecki (2016), <a href="https://doi.org/10.5194/cp-12-1079-2016">A Late Pleistocene sea level stack</a>. The authors combined seven records. Typical uncertainty is about 9–12 m at one standard deviation. The paper is © the authors, 2016, under <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</p>
+<p>R. M. Spratt and L. E. Lisiecki (11 April 2016). <a href="https://www.ncei.noaa.gov/access/paleo-search/study/19982">NOAA/WDS Paleoclimatology – Global Sea Level Reconstruction using Stacked Records from 0–800 ka</a>. NOAA National Centers for Environmental Information, study 19982, <a href="https://doi.org/10.25921/rd66-5820">doi:10.25921/rd66-5820</a>. Accessed 13 December 2026.</p>
+<p>Tide Atlas uses 307 values from 24–330 ka, with the short sea-level stack and its one-standard-deviation uncertainty. The atlas converts ages to years and interpolates heights. The <a href="https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/noaa-ocean-19982/html">NOAA use constraints</a> request citation and disclaim warranties. The dataset record lists no separate Creative Commons license.</p>
 </article>
 <article>
 <h3>Regional comparisons through 26,000 BP</h3>
-<p><a href="https://doi.org/10.1111/geb.13573">De Groeve et al. (2022)</a> provide an independent sea-level estimate when you inspect a point. Tide Atlas samples their <a href="https://doi.org/10.21942/uva.20029991.v2">regional grids</a> at 1° intervals, rounds heights to 0.25 m and interpolates between 500-year steps. The map still follows the global curve. Data under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p><a href="https://doi.org/10.1111/geb.13573">De Groeve et al. (2022)</a> provide an independent sea-level estimate when you inspect a point. The map still follows the global curve.</p>
+<p>J. De Groeve, B. Kusumoto, E. Koene, W. D. Kissling, A. C. Seijmonsbergen, B. W. Hoeksema et al. (2022), <a href="https://doi.org/10.21942/uva.20029991.v2">Spatio-Temporal Relative Sea Level Curve (RSL)</a>, v2. University of Amsterdam / Amsterdam University of Applied Sciences, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Tide Atlas samples the 0.2° grids at 1° intervals, rounds heights to 0.25 m and interpolates between locations and 500-year steps.</p>
 </article>
-<div class="links"><a href="record.json">Atlas timeline · JSON</a><a href="index.html">Explore the curve</a></div>
+<div class="links"><a href="record.json">Atlas timeline · JSON</a><a href="atlas.html">Explore the curve</a></div>
+</section>
+
+<section id="pulses">
+<h2>Sea-level pulses</h2>
+<p>Sea level rose faster at some times than at others. A 500-year pulse occupies about 0.15% of a 330,000-year timeline. Zoom in to see the slope. The markers show dates from published studies. The line and the map still follow the <a href="#sea-level">atlas reconstruction</a>, whose widely spaced observations and interpolation can smooth out a rapid rise.</p>
+<article>
+<h3>Evidence from the last deglaciation</h3>
+<dl class="sequence">
+<dt>About 19,000 BP</dt><dd><a href="https://doi.org/10.1126/science.1094449">Clark et al. (2004)</a> inferred an early pulse from evidence in the Irish Sea basin. The atlas compares levels 500 years on either side of that date.</dd>
+<dt>14,500–14,000 BP</dt><dd><strong>Meltwater pulse 1A.</strong> <a href="https://doi.org/10.1073/pnas.1411762111">Lambeck et al. (2014), discussion vii</a>, estimate a global rise of about 20 m in roughly 500 years or less. The atlas curve rises <strong>15.1 m</strong> between the two dates. It combines an approximate figure reading with interpolation near the join between records. At Tahiti, <a href="https://doi.org/10.1038/nature10902">Deschamps et al. (2012)</a> place the rise within 14,650–14,310 BP and give a likely local rise of 14–18 m.</dd>
+<dt>11,450–11,100 BP</dt><dd><strong>Meltwater pulse 1B remains debated.</strong> <a href="https://doi.org/10.1038/s41467-025-59858-0">Webster et al. (2025)</a> used Great Barrier Reef corals to constrain the rise. Their findings challenge a large, abrupt global step. Lambeck et al. found no clear global pulse in this interval.</dd>
+<dt>10,300 and 8,300 BP</dt><dd><a href="https://doi.org/10.1038/s41586-025-08769-7">Hijma et al. (2025)</a> found two peaks in the rate of rise recorded by North Sea peats after correcting for regional effects of Eurasian ice loss. These peak rates apply to the remaining North Sea signal and may differ from the global average. Each replay compares 250 years on either side of the peak.</dd>
+</dl>
+<p>Tide Atlas chose the comparison windows around individual dates. Their widths do not measure how long a pulse lasted or the uncertainty in its date.</p>
+</article>
+<article>
+<h3>Why could the Gulf shoreline move so quickly?</h3>
+<p>On a shallow plain, a small rise can carry the sea far inland. <a href="https://doi.org/10.1086/657397">Rose (2010), p. 854 and note 2</a>, describes two modeled Gulf advances around <strong>12,000–11,000</strong> and <strong>9,000–8,000 calendar years BP</strong>. He allows that the second may have come as late as 8,000–7,000 BP. Separately, <a href="https://doi.org/10.1002/jqs.3614">Naderi Beni et al. (2024)</a> identify advances in western Gulf sediment cores centered near 10,400 and 9,200 calendar years BP.</p>
+<p>The Gulf area estimate counts cells west of 55.5° E that gained marine access between two dates, weighting each cell by its area. These calculations use the atlas grid and global curve. They cannot determine the speed of a flood or prove a global meltwater pulse.</p>
+</article>
+<article>
+<h3>Using the sources</h3>
+<p>Tide Atlas summarizes the dates in its own words and draws its own charts. The original papers and data retain their separate terms. Webster et al. and Hijma et al. published their articles under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>. The <a href="https://doi.org/10.5281/zenodo.10801302">Hijma et al. supporting archive</a> lists <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Rose’s article is © 2010 The Wenner-Gren Foundation for Anthropological Research.</p>
+</article>
+<div class="links"><a href="atlas.html?pulse=1a">Explore meltwater pulse 1A</a><a href="gateways.html?scenario=oasis&amp;pulse=gulf2">Explore the second Gulf advance</a><a href="#oasis">Gulf Oasis archaeology</a></div>
 </section>
 
 <section id="gateways">
@@ -178,7 +207,7 @@ footer .brand img{width:30px;height:30px}
 <h3>Sundaland and other exposed shelves</h3>
 <p><a href="https://doi.org/10.1046/j.1365-2699.2000.00489.x">Voris (2000)</a> mapped Pleistocene shorelines and river systems in Southeast Asia. The atlas traces its own possible routes by following slopes to the modeled −120 m shoreline. Dashed channels are hypotheses. Sediments may have shifted river courses since then.</p>
 </article>
-<div class="links"><a href="index.html?event=gulf">Eastern Gulf crossing</a><a href="index.html?region=hanish">Hanish sill</a><a href="index.html?region=sunda">Sundaland</a></div>
+<div class="links"><a href="atlas.html?event=gulf">Eastern Gulf crossing</a><a href="atlas.html?region=hanish">Hanish sill</a><a href="atlas.html?region=sunda">Sundaland</a></div>
 </section>
 
 <section id="oasis">
@@ -192,7 +221,13 @@ footer .brand img{width:30px;height:30px}
 <dt>7,500–6,500 BP</dt><dd>Rose reports an increase from about ten known sites to more than sixty along the Gulf shore. Archaeological visibility can change as the coast moves. The number of known sites alone cannot tell us how many people moved or where they came from.</dd>
 </dl>
 <p>In his acknowledgments on page 868, Rose credits Juris Zarins and Serge Cleuziou with earlier versions of the Gulf Oasis idea.</p>
-<div class="links"><a href="gateways.html?scenario=oasis">Explore Rose’s timeline</a><a href="gateways.html?scenario=oasis&amp;age=7500">See the Gulf at 7,500 BP</a></div>
+<p><a href="rose.html#methods">The paper guide</a> draws fresh maps from the GEBCO-derived atlas and <a href="https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/">Natural Earth river lines</a> (public domain). Rose’s figure 5 credits Lambeck (1996) for shorelines and Zarins (1998) for drainage. The dashed path here comes from a separate terrain calculation. Basin fills and shallow margins are experimental. See <a href="build-gulf-river.py">calculation</a> and <a href="gulf-river.json">derived data</a>. The linked paper and figures remain © 2010 The Wenner-Gren Foundation for Anthropological Research.</p>
+<div class="links"><a href="rose.html">Map the Gulf Oasis paper</a><a href="gateways.html?scenario=oasis">Explore Rose’s timeline</a><a href="gateways.html?scenario=oasis&amp;age=7500">See the Gulf at 7,500 BP</a></div>
+</article>
+<article>
+<h3>Where did water flow across Arabia?</h3>
+<p><a href="https://doi.org/10.1016/0037-0738(95)00011-V">Al-Sulaimi and Pitty (1995)</a> describe the Al-Batin fan. <a href="https://doi.org/10.1016/j.geomorph.2016.07.013">Matter et al. (2016)</a> report renewed flow in Wadi ad Dawasir during the humid Holocene. The location of Lake Mundafan is rounded from <a href="https://doi.org/10.1371/journal.pone.0069665">Crassard et al. (2013)</a>, © the authors under Creative Commons Attribution. The <a href="rose.html#methods">location notes</a> list the regional references for archaeological examples. No article figures are reproduced.</p>
+<div class="links"><a href="rose.html?place=dawasir&amp;age=9000">Past climate</a><a href="rose.html?place=h3&amp;age=7250">Coastal sites</a></div>
 </article>
 <article>
 <h3>How could the new coast have supported cities?</h3>
@@ -216,6 +251,29 @@ footer .brand img{width:30px;height:30px}
 <dt>By 7,500 BP</dt><dd>Increasing salinity allows marine organisms to replace lake species.</dd>
 </dl>
 <p><a href="https://doi.org/10.1038/s43247-026-03730-6">Evangelinos et al. (2026)</a> interpret a change in sediment and water chemistry in the Aegean around 11,000 BP as evidence of vigorous Black Sea outflow.</p>
+</article>
+<article id="outflow">
+<h3>How high did the water have to rise to flow out?</h3>
+<p>A river-fed lake can stand above the sea outside if a ridge separates them. The sill is the lowest point water must cross. The lake must rise above it for sustained overflow. All heights here use today’s sea level as zero. A negative number can still be higher than the sea at that time.</p>
+<dl class="sequence">
+<dt><a href="gateways.html?scenario=gradual&amp;sill=-40">−40 m</a></dt><dd><a href="https://doi.org/10.1007/s00382-006-0123-y">Georgievski and Stanev (2006)</a> used this sill in their water balance model. From the sill and delta geometry, <a href="https://doi.org/10.1016/j.quaint.2006.11.007">Hiscott et al. (2007)</a> argue that overflow required a lake higher than about −40 m. Their 10–11 thousand years are uncalibrated radiocarbon ages.</dd>
+<dt><a href="gateways.html?scenario=gradual&amp;sill=-37">−37 m</a></dt><dd><a href="https://doi.org/10.1016/j.earscirev.2022.103960">Aksu and Hiscott (2022)</a> cite this modern southern sill. They interpret sediments from 12,300–9,500 calendar years BP as consistent with a high lake spilling toward Marmara. The elevation of a submerged sediment sample is different from the height of the lake surface above it.</dd>
+<dt><a href="gateways.html?scenario=gradual&amp;sill=-30">−30 m</a></dt><dd><a href="https://doi.org/10.1146/annurev.earth.31.100901.141249">Ryan et al. (2003), pp. 541–548</a>, use shelf deposits and Younger Dryas overflow to argue for a spillway shallower than −30 m. They propose subsequent drawdown and dispute persistent outflow. The button tests the approximate boundary.</dd>
+</dl>
+<p>Try <a href="gateways.html?scenario=gradual&amp;sill=-37&amp;age=11100">11,100 calendar years BP</a>. The global curve gives −56.9 m. A lake just reaching −37 m would be about 19.9 m higher than that proxy. This difference describes the drop to the outside water, not the depth flowing over the sill. Set the extra height to test 0–5 m of water above the crest. Zero marks first contact. The slider range is illustrative. The atlas does not estimate discharge or reconstruct local Marmara water levels.</p>
+<p>The buttons vary one height while keeping the review’s dates fixed so the alternatives can be compared. The earlier and later studies use different clocks and do not describe identical events. These are summaries of the cited research. The authors and publishers retain rights to their articles and figures.</p>
+</article>
+<article id="lake-area">
+<h3>How much of the Black Sea was still water?</h3>
+<p>The deep basin remains large even when the broad northwest shelf emerges. Choose a starting level below to compare the same terrain with a common hypothetical barrier. The estimates span competing interpretations and an intermediate test. They are not three measurements at one date.</p>
+<dl class="sequence">
+<dt><a href="gateways.html?scenario=barrier&amp;bed=-107">Low · −107 m</a></dt><dd>About 321,000 km². <a href="https://doi.org/10.1016/j.quascirev.2011.09.018">Nicholas et al. (2011)</a> propose this starting height. Their own timing is available in the <a href="gateways.html?scenario=nicholas">400-year rise</a>.</dd>
+<dt><a href="gateways.html?scenario=barrier&amp;bed=-70">Mid · −70 m</a></dt><dd>About 344,000 km². <a href="https://doi.org/10.1007/s00382-006-0123-y">Georgievski and Stanev (2006), Fig. 5</a>, obtain a similar level in a sensitivity experiment with less precipitation and more evaporation. This choice illustrates an intermediate climate response.</dd>
+<dt><a href="gateways.html?scenario=barrier&amp;bed=-37">High · −37 m</a></dt><dd>About 382,000 km². The modern southern sill supplies a high lake reference. Under the test barrier at −20 m, this same lake would still be 17 m below the crest.</dd>
+</dl>
+<p>The atlas adds the spherical areas of connected one-arc-minute cells on modern GEBCO terrain, including only water reachable from the deep basin. The one-metre depth steps and the absence of a sediment or uplift correction limit precision. Labels round to 1,000 km². The area covers the entire basin even when zoomed.</p>
+<p>Explore <a href="gateways.html?scenario=barrier&amp;bed=-107&amp;view=shelf">the northwest shelf</a>. A <a href="https://doi.org/10.1130/2011.2473(06)">reconstruction of the Pontic Lowland</a> describes a plain shared by the Danube, Dniester and Dnieper valleys during a low stand. Solid reaches follow Natural Earth 1:10m rivers, including the Chilia branch of the Danube. The <a href="build-black-rivers.py">dashed routes</a> follow the steepest of eight neighboring slopes after filling depressions on the 1′ GEBCO grid. They stop at the selected lake level. Modern topography alone cannot locate ancient waterfalls or trace every buried river.</p>
+<p><a href="https://doi.org/10.1016/j.epsl.2010.04.045">Soulet et al. (2010)</a> find evidence for fresh to brackish lake water in the chemistry of water trapped in sediment. The teal tint distinguishes the lake phase. It does not encode a measured salinity.</p>
 </article>
 <article>
 <h3>How high was the natural barrier?</h3>
@@ -253,39 +311,47 @@ footer .brand img{width:30px;height:30px}
 
 <section id="cores">
 <h2>Evidence from sediment cores</h2>
-<p>In East Asia, select <strong>Paper settings → Samples</strong> to explore 84 dated samples from eight cores. Each sample sets the date on the timeline. The atlas curve supplies the sea level. A shell’s age alone cannot date the first flooding of a shelf.</p>
+<p>In East Asia, select <strong>Paper settings → Samples</strong> to explore 84 dated samples from eight cores. Each sample sets the date on the timeline. The atlas curve supplies the sea level. A shell’s age alone cannot date the first flooding of a shelf. The atlas selects PANGAEA records through 21,000 years BP and converts ages from thousands of years to years. Each archive retains its own license.</p>
 <article>
 <h3>LV53-19-1 · Sea of Japan</h3>
-<p><a href="https://doi.org/10.1029/2020GL088255">Wu et al. (2020)</a> studied upper-ocean layering. The atlas pairs 27 <a href="https://doi.org/10.1594/PANGAEA.920824">shell oxygen isotope measurements</a> with the authors’ <a href="https://doi.org/10.1594/PANGAEA.920795">core chronology</a>. Both water chemistry and temperature affect the measurements. PANGAEA · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p><a href="https://doi.org/10.1029/2020GL088255">Wu et al. (2020)</a> studied upper-ocean layering. The atlas uses 27 <a href="https://doi.org/10.1594/PANGAEA.920824">shell oxygen isotope measurements</a> and their published ages. See the authors’ <a href="https://doi.org/10.1594/PANGAEA.920795">core chronology</a> and the <a href="https://doi.org/10.1594/PANGAEA.920797">full data collection</a>. Both water chemistry and temperature affect the measurements. PANGAEA · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
 </article>
 <article>
 <h3>KT94-15_PC-9 · Sea of Japan</h3>
-<p><a href="https://doi.org/10.1594/PANGAEA.802148">Seki et al. (2004)</a> archived the ages and temperature estimates used for 35 samples. <a href="https://doi.org/10.1016/S0146-6380(00)00151-0">Ishiwatari et al. (2001)</a> discuss using compounds produced by algae to reconstruct surface temperatures. PANGAEA · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</p>
+<p><a href="https://doi.org/10.1594/PANGAEA.802148">Seki et al. (2004)</a> archived the ages and temperature estimates used for 35 samples in their <a href="https://doi.org/10.1594/PANGAEA.802171">three-core data series</a>. <a href="https://doi.org/10.1016/S0146-6380(00)00151-0">Ishiwatari et al. (2001)</a> discuss using compounds produced by algae to reconstruct surface temperatures. PANGAEA · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0 Unported</a>.</p>
 </article>
 <article>
 <h3>C11, C21 and C26 · Ulleung Basin</h3>
-<p><a href="https://doi.org/10.1029/1999PA000393">Kim et al. (2000)</a> report isotope measurements for <a href="https://doi.org/10.1594/PANGAEA.855337">C11 and C21</a> and <a href="https://doi.org/10.1594/PANGAEA.855338">C26</a>. The atlas selects ten samples with matching depths in their <a href="https://doi.org/10.1594/PANGAEA.855335">radiocarbon age table</a>. PANGAEA · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</p>
+<p><a href="https://doi.org/10.1029/1999PA000393">Kim et al. (2000)</a> report isotope measurements for <a href="https://doi.org/10.1594/PANGAEA.855337">C11 and C21</a> and <a href="https://doi.org/10.1594/PANGAEA.855338">C26</a>. The atlas selects ten samples with matching depths in their <a href="https://doi.org/10.1594/PANGAEA.855335">radiocarbon age table</a>. PANGAEA · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0 Unported</a>.</p>
 </article>
 <article>
 <h3>SFK-1, H10 and BHB1 · China’s continental shelf</h3>
 <p><a href="https://doi.org/10.3389/fmars.2022.863245">Wang et al. (2022), Table 2</a> date buried sands and tidal flats in the East China Sea. <a href="https://doi.org/10.3389/feart.2022.889268">Zhang et al. (2022), Table 1</a> describe a former river landscape beneath the Yellow Sea. <a href="https://doi.org/10.3389/fmars.2024.1378724">Hu et al. (2024), Tables 1–2</a> document peat and coastal sediments in the Bohai Sea.</p>
-<p>The atlas selects four dates per core and converts ages in thousands of years to years. Sample descriptions summarize the studies. Frontiers · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p>Frontiers published these articles under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The atlas summarizes the studies and selects four samples per core. It converts SFK-1 ages and uncertainties from thousands of years to years and H10 depths from centimetres to metres. See the <a href="https://www.frontiersin.org/legal/copyright-statement">publisher’s copyright statement</a>.</p>
+<details><summary>Original articles and copyright notices</summary>
+<p><strong>SFK-1</strong> · <a href="https://doi.org/10.3389/fmars.2022.863245">Zhongbo Wang, Shouye Yang, Haiyan Tang, Yilin Zheng, Hongyue Wang, Zhixun Zhang, Yong Zhang, Xi Mei, Qiang Wang and Zhongping Lai (2022). Revisit the Sedimentary Stratigraphic Evolution and Environmental Changes on the Outer Shelf of the East China Sea Since MIS 5. Frontiers in Marine Science 9, 863245.</a> © 2022 Wang, Yang, Tang, Zheng, Wang, Zhang, Zhang, Mei, Wang and Lai.</p>
+<p><strong>H10</strong> · <a href="https://doi.org/10.3389/feart.2022.889268">Yao Zhang, Xianwei Meng, Zongzhu Han, Bingfu Jin, Zhiqing Lai and Jinqing Liu (2022). Distinctive Sedimentary Evolution at the East Edge of the Central Yellow Sea Mud Over the Past 45 kyr: Evidence From Detrital Mineralogy. Frontiers in Earth Science 10, 889268.</a> © 2022 Zhang, Meng, Han, Jin, Lai and Liu.</p>
+<p><strong>BHB1</strong> · <a href="https://doi.org/10.3389/fmars.2024.1378724">Weifen Hu, Shihao Liu, Yan Liu, Aiping Feng, Wei Feng, Xiuhang Wang and Shenliang Chen (2024). Pollen and spore records constrained by millennial prodelta evolution: a case study of the Huanghe (Yellow River) delta. Frontiers in Marine Science 11, 1378724.</a> © 2024 Hu, Liu, Liu, Feng, Feng, Wang and Chen.</p>
+</details>
 </article>
-<div class="links"><a href="cores.json">PANGAEA samples and citations · JSON</a><a href="shelf.json">Shelf samples · JSON</a></div>
+<div class="links"><a href="cores.json">PANGAEA samples and citations · JSON</a><a href="shelf.json">Shelf samples and citations · JSON</a></div>
 </section>
 
 <section id="lakes">
 <h2>Changing lakes</h2>
 <article id="aral">
 <h3>Aral Sea · 1960–2018</h3>
-<p>The area graph uses UNESCO’s <a href="https://www.cawater-info.net/library/eng/aral-sic-icwc-2020-e.pdf#page=16">Aral Sea and the Aral Region</a> (2020), Table 2.1, pp. 16–17, compiled by SIC ICWC. Tide Atlas converts areas to km², interpolates 1966–69 and 1976–79, and adds the separate basins after the split.</p>
-<p>NASA Earth Observatory’s <a href="https://science.nasa.gov/earth/earth-observatory/world-of-change/aral-sea/all-images/">Terra/MODIS series</a> supplies the 1960 shoreline reference and one August image for each year from 2000 to 2018. The atlas traces the main water bodies. Earlier outlines fit the area record to modern terrain over a 2014 image, so their shapes are approximate.</p>
+<p>The area graph uses UNESCO’s <a href="https://www.cawater-info.net/library/eng/aral-sic-icwc-2020-e.pdf#page=16">Aral Sea and the Aral Region</a> (2020), Table 2.1, PDF pp. 16–17, compiled by SIC ICWC. The report is © UNESCO, 2020 (ISBN 978-9943-5849-2-1). The graph plots the reported measurements. The atlas license does not extend to the report. Tide Atlas converts areas to km², interpolates 1966–69 and 1976–79, and adds the separate basins after the split.</p>
+<p>NASA Earth Observatory’s <a href="https://science.nasa.gov/earth/earth-observatory/world-of-change/aral-sea/all-images/"><i>World of Change · Shrinking Aral Sea</i></a> (Terra/MODIS) supplies the 1960 shoreline reference and one August image for each year from 2000 to 2018. The atlas traces the main water bodies. Earlier outlines fit the area record to modern terrain over a 2014 image, so their shapes are approximate.</p>
+<p>For the images, credit <strong>NASA Earth Observatory, Terra/MODIS</strong> and identify any maps or outlines added by Tide Atlas. <a href="https://science.nasa.gov/earth/faq/">NASA Earth Science’s reuse guidance</a> allows reuse of its imagery, including commercial publication, unless a separate copyright is indicated.</p>
 <p>NASA also documents <a href="https://science.nasa.gov/earth/earth-observatory/world-of-change/aral-sea/">the retreat</a> and <a href="https://science.nasa.gov/earth/earth-observatory/north-aral-sea-recovery-7645/">the northern lake’s recovery</a> after completion of the Kok-Aral Dam in 2005.</p>
 </article>
 <article id="bay">
 <h3>Kara-Bogaz-Gol · 1978–1993</h3>
-<p>Shiklomanov, Georgievsky and Kopaliani (1995), <a href="https://www.jodc.go.jp/info/ioc_doc/Workshop/138836eo.pdf#page=19">IOC Workshop Report 108, supplement, Table 4</a>, provide annual estimates of inflow from the Caspian Sea. The map estimates bay area between observations from <a href="https://archive.iwlearn.org/caspianenvironment.org/NewSite/DocCenter/Contract%20Reports/Climate_Change/Report_Panin_TDA_CC_1.pdf#page=35">Panin (2006), p. 35</a> and <a href="https://doi.org/10.3319/TAO.2008.19.1-2.71(SA)">Lebedev and Kostianoy (2008), §8</a>. Compare <a href="https://eros.usgs.gov/earthshots/kbg-water-level">USGS satellite imagery</a>.</p>
-<p>Source: EC JRC/Google. The atlas uses <a href="https://global-surface-water.appspot.com/download">Global Surface Water v1.5</a> (1984–2024) to estimate where water might spread. See <a href="https://doi.org/10.1038/nature20584">Pekel et al. (2016)</a> for the Landsat method. The main sea stays fixed in this view. Its reference area uses work by <a href="https://doi.org/10.1088/1748-9326/abaad8">Akbari et al. (2020)</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p>Shiklomanov, Georgievsky and Kopaliani (1995), <a href="https://www.jodc.go.jp/info/ioc_doc/Workshop/138836eo.pdf#page=19">IOC Workshop Report 108, supplement, Table 4</a>, provide annual estimates of inflow from the Caspian Sea. The map estimates bay area between observations from <a href="https://archive.iwlearn.net/caspianenvironment.org/NewSite/DocCenter/Contract%20Reports/Climate_Change/Report_Panin_TDA_CC_1.pdf?dir=NewSite%2FDocCenter%2FContract+Reports%2FClimate_Change%2F&amp;file=Report_Panin_TDA_CC_1.pdf#page=35">Panin (2006), p. 35</a> and <a href="https://doi.org/10.3319/TAO.2008.19.1-2.71(SA)">Lebedev and Kostianoy (2008), §8</a>. Compare <a href="https://eros.usgs.gov/earthshots/kbg-water-level">USGS satellite imagery</a>.</p>
+<p><strong>Source: EC JRC/Google</strong>. Contains modified Copernicus Service information 2026. Tide Atlas resamples the <a href="https://global-surface-water.appspot.com/download">Global Surface Water v1.5 occurrence layer</a> (1984–2024) and ranks connected cells to illustrate the bay at different sizes. Retain these acknowledgments when publishing the layer. See the <a href="https://ewds.climate.copernicus.eu/licences/ec-sentinel">Copernicus terms for service information</a>.</p>
+<p>Jean-Francois Pekel, Andrew Cottam, Noel Gorelick and Alan S. Belward (2016). <a href="https://doi.org/10.1038/nature20584"><i>High-resolution mapping of global surface water and its long-term changes</i></a>. Nature 540, 418–422. DOI 10.1038/nature20584.</p>
+<p>The atlas adapts an area scale from Mahdi Akbari, Aziza Baubekova, Amin Roozbahani, Abror Gafurov, Alexander Shiklomanov, Kabir Rasouli, Natalya Ivkina, Bjørn Kløve and Ali Torabi Haghighi (2020). <a href="https://doi.org/10.1088/1748-9326/abaad8"><i>Vulnerability of the Caspian Sea shoreline to changes in hydrology and climate</i></a>. Environmental Research Letters 15, 115002. DOI 10.1088/1748-9326/abaad8. © 2020 The Author(s), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The main sea stays fixed in this view.</p>
 </article>
 <article id="natural">
 <h3>A natural divide</h3>
@@ -297,20 +363,20 @@ footer .brand img{width:30px;height:30px}
 <section id="credit">
 <h2>How to credit a map</h2>
 <p>For a research figure, record the region, date or chosen sea level, and whether plate motion was enabled. For an experiment, include the settings you changed. Give credit to the atlas and the sources used in that view.</p>
-<blockquote>Tide Atlas © <a href="intro.html#author">Salman Akhtar</a> · <a href="https://kalahari00.github.io/Tide-Atlas/">kalahari00.github.io/Tide-Atlas/</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></blockquote>
+<blockquote>Tide Atlas cartography © <a href="index.html#author">Salman Akhtar</a> · <a href="https://kalahari00.github.io/Tide-Atlas/">kalahari00.github.io/Tide-Atlas/</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></blockquote>
 <p>The original text and cartography use Creative Commons Attribution 4.0 International. Include the license link and indicate any changes. Retain the relevant data and image credits. Third-party materials keep their own terms.</p>
-<div class="links"><a href="intro.html#author">About the author and copyable credit</a><a href="https://github.com/kalahari00/Tide-Atlas">Project files</a></div>
+<div class="links"><a href="index.html#author">About the author and copyable credit</a><a href="https://github.com/kalahari00/Tide-Atlas">Project files</a></div>
 <article>
 <h3>Typefaces</h3>
-<p><a href="fonts/dm-sans-license.txt">DM Sans</a> and <a href="fonts/source-serif-4-license.txt">Source Serif 4</a> are distributed under the SIL Open Font License 1.1.</p>
+<p>The bundled fonts use the <a href="https://openfontlicense.org/open-font-license-official-text/">SIL Open Font License 1.1</a>. <a href="fonts/dm-sans-license.txt">DM Sans</a> © 2014 The DM Sans Project Authors. <a href="fonts/source-serif-4-license.txt">Source Serif 4</a> © 2014–2021 Adobe Systems Incorporated, with the reserved font name “Source”. Each font link opens its copyright notice and license.</p>
 </article>
 </section>
 </div>
 </div>
 </main>
 <footer>
-<a href="intro.html" class="brand"><img src="logo.svg" alt="">Tide Atlas</a>
-<a href="index.html">World map</a><a href="east-asia.html">East Asia</a><a href="lakes.html">Changing lakes</a><a href="#top">Back to top ↑</a>
+<a href="index.html" class="brand"><img src="logo.svg" alt="">Tide Atlas</a>
+<a href="atlas.html">World map</a><a href="east-asia.html">East Asia</a><a href="lakes.html">Changing lakes</a><a href="#top">Back to top ↑</a>
 </footer>
 </div>
 </body>

@@ -1,8 +1,13 @@
 import {init,focus,paint,frame,clamp,rad,json} from './terrain.js?atlas=3'
-import {startSeries,fmt,val} from './time.js'
-import {openExport} from './print.js?atlas=4'
-import {chart} from './gate-chart.js'
-import {experiment,isTest,records} from './gate-model.js?rose=1'
+import {startSeries,fmt,val,sea} from './time.js?pulses=1'
+import {extent,pulsesFor,pulseControls} from './pulses.js'
+import {blackLevels} from './black-levels.js'
+import {blackRivers} from './black-rivers.js'
+import {gulfWater} from './gulf-water.js'
+import {gulfAdvance} from './gulf-area.js'
+import {openExport} from './print.js?pulses=1'
+import {chart} from './gate-chart.js?pulses=1'
+import {experiment,isTest,records,outlets} from './gate-model.js?pulses=1'
 const $=s=>document.getElementById(s)
 const vp=$('viewport'),map=$('map'),clock=$('clock'),plot=$('plot')
 const requested=new URLSearchParams(location.search)
@@ -15,6 +20,64 @@ const cache={}
 const settings={
  barrier:{crest:-20,bed:-107,duration:40},
  gulf:{crest:-83,bed:-107,duration:100}
+}
+let sill=Object.hasOwn(outlets,requested.get('sill'))?Number(requested.get('sill')):-37
+let updateLake,pulse=null,replayTo=null
+const pulseMode=()=>id==='oasis'?'oasis':'gateway'
+const pulseBar=pulseControls($('pulseBar'),{
+ sea,stop,choose:focusPulse,
+ area:(older,younger)=>gulfAdvance(cache.gulf.depth,older,younger),
+ replay(p){focusPulse(p);replayTo=p.younger;play()}
+})
+function focusPulse(p){
+ stop();scaleTime(false)
+ if(p){
+  pulse=p
+  const bounds=extent(p)
+  from=bounds[0];to=bounds[1];age=p.older
+  pressed('all',false)
+ }
+ render()
+}
+function selectLevel(level){
+ settings.barrier.bed=level
+ choose('barrier',true)
+ if(age<=run.start)go(Math.ceil(run.start)+30)
+}
+function compare(s){
+ const area=updateLake(s.local)
+ $('areaNow').textContent='Basin ≈ '+fmt(Math.round(area/1000)*1000)+' km²'
+ const gap=s.local-s.ocean
+ const diff=Math.abs(gap)<.05?'Basin and global sea level coincide.':
+  'Lake '+fmt(Math.abs(gap),1)+' m '+(gap>0?'above':'below')+' the global sea level at this date.'
+ let flow=''
+ if(id==='soulet')flow='This study dates marine inflow. The shoreline follows the global curve as a reference.'
+ else if(id==='gradual'){
+  if(s.ocean>=s.crest)flow='The outside water reaches the sill. Two-way exchange is possible.'
+  else if(s.local===s.crest)flow='The lake just reaches the sill. More inflow could spill toward Marmara.'
+  else flow='The lake stands '+fmt(s.local-s.crest,1)+' m above the sill. Outflow toward Marmara is possible.'
+  if(s.ocean<s.crest && age<=10200)flow+=' The global curve here is too low for the proposed marine entry. Local water or sill levels would have to differ.'
+  if(age>12300)flow+=' The high lake here is an illustrative extension.'
+ }else if(id==='barrier'){
+  if(age>run.start)flow='Both sides are below the crest. No water can cross.'
+  else if(age>run.end)flow='The outside water reaches the crest and the basin fills in this test.'
+  else flow='The modeled breach has filled the basin.'
+ }else if(s.crest==null)flow='This rise scenario does not specify an outlet elevation.'
+ $('flowReadout').textContent=id==='soulet'?flow:diff+' '+flow
+}
+let previousURL=''
+function reflect(){
+ const q=new URLSearchParams({scenario:id})
+ if(id==='barrier')q.set('bed',settings.barrier.bed)
+ if(isTest(id)){
+  q.set('crest',settings[id].crest);q.set('duration',settings[id].duration)
+ }
+ if(id==='gradual'){q.set('sill',sill);q.set('head',$('head').value)}
+ if(pulse)q.set('pulse',pulse.id)
+ if(view.focus==='shelf')q.set('view','shelf')
+ if(requested.has('age')&&age===+requested.get('age'))q.set('age',age)
+ const next='?'+q
+ if(previousURL!==next){history.replaceState(null,'',next);previousURL=next}
 }
 const geo=()=>frame(view,vp.clientWidth,vp.clientHeight)
 const display=value=>value==null?'dry':val(value,1)+' m'
@@ -35,18 +98,22 @@ async function readAccess(key,width){
 }
 function center(detail=false){
  const gulf=isGulf(id)
- const [lon,lat,sx,sy]=detail?(gulf?[55.85,26.5,4.8,3.2]:[29.07,41.13,2.6,1.1]):
+ const shelf=detail==='shelf'&&!gulf
+ const [lon,lat,sx,sy]=shelf?[30.85,45.2,6.9,3.95]:detail?(gulf?[55.85,26.5,4.8,3.2]:[29.07,41.13,2.6,1.1]):
    (gulf?[52.8,26.9,13.3,8.9]:[34.45,43.7,18.5,9.7])
- view={lon,lat,span:Math.max(sx,sy*vp.clientWidth/vp.clientHeight/Math.cos(lat*rad)),focus:detail?'strait':'whole'}
- pressed('whole',!detail);pressed('strait',detail);render()
+ view={lon,lat,span:Math.max(sx,sy*vp.clientWidth/vp.clientHeight/Math.cos(lat*rad)),focus:shelf?'shelf':detail?'strait':'whole'}
+ pressed('whole',!detail);pressed('strait',detail===true);pressed('shelfView',shelf);render()
 }
 function options(){
  const state=run.stateAt(age),gulf=isGulf(id)
- return {level:state.ocean,age,coast:$('coast').checked,terrain:true,shelf:true,labels:true,grid:false,motion:true,
+ const water=id==='oasis'&&$('oasisWater').checked&&cache.water?{drop:0,marsh:true,lakes:true,rivers:true}:null
+ return {level:state.ocean,age,coast:$('coast').checked,terrain:true,shelf:true,labels:true,grid:false,motion:!water,water,blackRivers:!gulf&&$('streams').checked,
   gate:id==='oasis'?null:{...basin,...state,name:gulf?'Persian Gulf':'Black Sea',setting:records[id].title,
-   initial:isTest(id)?+$('crest').value:null,years:run.years,bed:gulf?null:run.stateAt(from>run.start?from:run.start+1).local},
+   head:id==='gradual'?+$('head').value:null,initial:isTest(id)?+$('crest').value:null,years:run.years,bed:gulf?null:run.stateAt(from>run.start?from:run.start+1).local},
   oasis:id==='oasis',
-  annotate(c,f){
+  annotate(c,f,o){
+   if(o.blackRivers)blackRivers(c,f,o.gate.local,o.gray)
+   if(o.water)gulfWater(c,f,cache.water,o)
    const x=f.x(gulf?55.5:29.05),y=f.y(gulf?26.5:41.15)
    c.save();c.lineWidth=2;c.fillStyle='#122530';c.strokeStyle='#ffce78'
    c.beginPath();c.arc(x,y,5,0,Math.PI*2);c.fill();c.stroke();c.restore()
@@ -62,6 +129,8 @@ function draw(){
  paint(map,f,o,scale);focus(f)
  $('year').textContent=fmt(age)+' BP'
  $('phase').textContent=s.phase
+ $('oasisColors').hidden=!o.water
+ if(o.oasis)$('roseGuide').href='rose.html?age='+Math.round(age)
  $('lkKey').hidden=s.marine||isGulf(id)
  $('localKey').hidden=o.oasis
  $('before').disabled=o.oasis&&age>=records.oasis.points[0][0]
@@ -72,21 +141,24 @@ function draw(){
  if(s.crest!=null)$('crestKey').textContent='Sill '+display(s.crest)
  $('oceanKey').textContent='Ocean '+display(s.ocean)
  $('points').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.year===Math.round(age)))
- chart(plot,from,to,age,run.stateAt)
+ if(!isGulf(id))compare(s)
+ pulseBar(pulseMode(),pulse,age)
+ chart(plot,from,to,age,run.stateAt,pulseMode(),pulse)
+ reflect()
  clock.max=from-to;clock.value=from-age;clock.setAttribute('aria-valuetext',fmt(age)+' calendar years before present')
  clock.style.left=plot.axis.left+'px';clock.style.width=(plot.axis.right-plot.axis.left)+'px'
  plot.setAttribute('aria-label','Calendar timeline, '+fmt(from)+' to '+fmt(to)+' BP. Ocean '+display(s.ocean)+(o.oasis?'':', basin '+display(s.local)))
  if(!playing)$('play').textContent=age<=to?'Restart':'Play'
 }
 function scaleTime(close){
- near=close
+ pulse=null;replayTo=null;near=close
  const margin=run.years?Math.max(3,run.years*.5):450
  from=near?(id==='oasis'?8500:id==='gradual'?11500:Math.ceil(run.start+margin)):15000
  to=near?(id==='oasis'?6500:id==='gradual'?7200:id==='soulet'?7750:Math.floor(run.end-margin)):6500
  age=clamp(age,to,from)
  pressed('all',!near);pressed('near',near);render()
 }
-function stop(){playing=false;cancelAnimationFrame(anim);render()}
+function stop(){replayTo=null;playing=false;cancelAnimationFrame(anim);render()}
 function go(t){
  stop()
  if(t>from||t<to)scaleTime(false)
@@ -99,9 +171,9 @@ function play(){
  function tick(now){
   if(!playing)return
   if(now-last>=36){
-   age=Math.max(to,age-(from-to)*Math.min(180,now-last)/(near?9200:32000))
+   age=Math.max(replayTo??to,age-(from-to)*Math.min(180,now-last)/(pulse?18000:near?9200:32000))
    last=now;render()
-   if(age<=to){stop();return}
+   if(age<=(replayTo??to)){stop();return}
   }
   anim=requestAnimationFrame(tick)
  }
@@ -116,14 +188,20 @@ function recalc(){
  $('bedVal').textContent=display(bed)
  $('durationVal').textContent=years+(years===1?' year':' years')
  for(const btn of $('presets').children)btn.setAttribute('aria-pressed',+btn.dataset.height===crest)
- run=experiment(id,crest,bed,years)
+ const head=+$('head').value
+ run=experiment(id,crest,bed,years,sill,head)
+ if(id==='gradual'){
+  $('outSource').textContent=outlets[sill]
+  $('headVal').textContent=fmt(head,1)+' m'
+  for(const b of document.querySelectorAll('[data-sill]'))b.setAttribute('aria-pressed',+b.dataset.sill===sill)
+ }
  if(isTest(id))$('testNote').textContent='Modeled overtopping at ≈ '+fmt(Math.round(run.start/10)*10)+' calendar years BP. '+(gulf?'A higher Hormuz barrier is hypothetical.':'Former crest estimates are hypotheses. The date comes from the atlas curve.')
- scaleTime(near)
+ if(id==='gradual'&&pulse)render();else scaleTime(near)
 }
 function choose(next,keepAge=false){
  stop()
  const changed=!view||isGulf(id)!==isGulf(next)
- id=next
+ id=next;pulse=null
  const rec=records[id],gulf=isGulf(id)
  if(gulf)gulfId=id
  else blackId=id
@@ -132,6 +210,10 @@ function choose(next,keepAge=false){
  $('after').textContent=oasis?'Next':'After'
  $('near').textContent=oasis?'Later years':'Close-up'
  $('pageTitle').textContent=oasis?'Where did people go as the Gulf filled?':'When did the sea break through?'
+ $('shelfView').hidden=$('comparison').hidden=$('areaNow').hidden=$('streamBox').hidden=$('flowReadout').hidden=gulf
+ $('oasisKey').hidden=$('roseGuide').hidden=!oasis
+ if(oasis&&!cache.water)json('gulf-river.json').then(data=>{cache.water=data;render()}).catch(()=>{notice('River layer unavailable');$('oasisWater').checked=false})
+ $('outlet').hidden=id!=='gradual'
  $('otherView').hidden=!gulf
  $('otherView').textContent=oasis?'Test a barrier at Hormuz':'Explore Rose’s Gulf Oasis'
  $('otherView').onclick=()=>choose(oasis?'gulf':'oasis')
@@ -156,7 +238,7 @@ function choose(next,keepAge=false){
  if(!keepAge)age=rec.view
  recalc()
  if(changed)center()
- if(ready)history.replaceState(null,'','?scenario='+id)
+
 }
 function zoom(k,x=vp.clientWidth/2,y=vp.clientHeight/2){
  const old=geo()
@@ -164,7 +246,7 @@ function zoom(k,x=vp.clientWidth/2,y=vp.clientHeight/2){
  const next=geo();view.lon+=old.lon(x)-next.lon(x);view.lat+=old.lat(y)-next.lat(y);pan()
 }
 function pan(){
- view.focus=null;pressed('whole',false);pressed('strait',false)
+ view.focus=null;pressed('whole',false);pressed('strait',false);pressed('shelfView',false)
  view.lon=clamp(view.lon,18,64);view.lat=clamp(view.lat,16,55);fast()
 }
 function wire(){
@@ -178,8 +260,11 @@ function wire(){
  $('replay').onclick=()=>{stop();scaleTime(id!=='oasis');age=from;play()}
  $('all').onclick=()=>{stop();scaleTime(false)}
  $('near').onclick=()=>{stop();scaleTime(true);age=from}
+ $('shelfView').onclick=()=>center('shelf')
+ for(const b of document.querySelectorAll('[data-sill]'))b.onclick=()=>{stop();sill=+b.dataset.sill;recalc()}
+ $('head').oninput=()=>{stop();recalc();fast()}
  $('whole').onclick=()=>center();$('strait').onclick=()=>center(true)
- $('coast').onchange=render
+ $('streams').onchange=$('oasisWater').onchange=$('coast').onchange=render
  $('play').onclick=play
  clock.oninput=()=>{go(from-Number(clock.value));fast()}
  for(const k of ['bed','crest','duration'])$(k).oninput=()=>{stop();recalc();fast()}
@@ -208,12 +293,25 @@ function wire(){
  }
  map.onpointercancel=map.onpointerup=map.onlostpointercapture=e=>points.delete(e.pointerId)
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
- new ResizeObserver(()=>{if(view.focus)center(view.focus==='strait');else render()}).observe(vp)
+ new ResizeObserver(()=>{if(view.focus)center(view.focus==='shelf'?'shelf':view.focus==='strait');else render()}).observe(vp)
 }
 try{
  const [,data,black,gulf]=await Promise.all([init(render,notice),json('record.json'),readAccess('black',1020),readAccess('gulf',600)])
  cache.black=black;cache.gulf=gulf;startSeries(data)
+ updateLake=blackLevels($('levels'),black.depth,selectLevel)
+ if(isTest(id)){
+  const opt=settings[id]
+  for(const [k,min,max] of [['crest',id==='barrier'?-35:-83,id==='barrier'?-10:-35],['bed',-130,opt.crest-1],['duration',1,500]]){
+   const v=+requested.get(k)
+   if(requested.has(k)&&Number.isInteger(v)&&v>=min&&v<=max)opt[k]=v
+  }
+ }
+ if(requested.has('head')&&Number.isFinite(+requested.get('head')))$('head').value=clamp(+requested.get('head'),0,5)
  wire();choose(id)
+ if(id==='barrier'&&requested.has('bed')&&age<=run.start)go(Math.ceil(run.start)+30)
+ if(!isGulf(id)&&requested.get('view')==='shelf')center('shelf')
+ const initialPulse=pulsesFor(pulseMode()).find(p=>p.id===requested.get('pulse'))
+ if(initialPulse)focusPulse(initialPulse)
  if(requested.has('age')&&Number.isFinite(+requested.get('age')))go(+requested.get('age'))
  ready=true;$('loading').hidden=true;$('play').disabled=$('save').disabled=false;render()
  document.fonts.ready.then(render)

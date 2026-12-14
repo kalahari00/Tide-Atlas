@@ -1,70 +1,447 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0a1a26">
-<title>Tide Atlas • Ice Age coastline explorer</title>
-<meta name="description" content="Travel through 330,000 years of changing seas. Explore former shorelines, compare them with today's coast and replay the flooding of the Persian Gulf.">
-<link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css?atlas=3">
-<link rel="preload" href="maps/earth.webp" as="image"><link rel="preload" href="maps/earthd.webp" as="image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#081923">
+<title>Tide Atlas · Explore changing coastlines over 330,000 years</title>
+<link rel="canonical" href="https://kalahari00.github.io/Tide-Atlas/">
+<script>
+// Earlier editions opened the map directly at the project root.
+if(['region','event','age','info','pulse'].some(k=>new URLSearchParams(location.search).has(k)))location.replace('atlas.html'+location.search+location.hash)
+</script>
+<meta name="author" content="Salman Akhtar">
+<meta name="description" content="Compare the Sunda Shelf today and at the last glacial maximum, then explore rising seas, land bridges and the flooding of the Persian Gulf over three glacial cycles.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/source-serif-4-500.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:DM;src:url(fonts/dm-sans-400.woff2);font-weight:400;font-display:swap}
+@font-face{font-family:DM;src:url(fonts/dm-sans-500.woff2);font-weight:500;font-display:swap}
+@font-face{font-family:DM;src:url(fonts/dm-sans-600.woff2);font-weight:600;font-display:swap}
+@font-face{font-family:DM;src:url(fonts/dm-sans-700.woff2);font-weight:700;font-display:swap}
+@font-face{font-family:Source;src:url(fonts/source-serif-4-500.woff2);font-weight:500;font-display:swap}
+@font-face{font-family:Source;src:url(fonts/source-serif-4-600.woff2);font-weight:600;font-display:swap}
+:root{--night:#081923;--cream:#f7f6ef;--gold:#ffce72;--mute:#bad0d8;--line:#28424f;--aqua:#8fd9de;color-scheme:dark;font:100% DM,Arial,sans-serif;background:var(--night);color:var(--cream)}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,figure{margin:0}
+body{background:radial-gradient(ellipse at 85% 15%,#103446 0,transparent 38%)}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--gold)}
+a:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:5px}
+svg{display:block}
+.wrap{width:min(91%,1320px);margin:auto}
+nav,.brand,nav div,.button,.together,.credit,footer,.jump,.legend{display:flex;align-items:center}
+nav,.credit,footer{justify-content:space-between}
+nav{height:80px;border-bottom:1px solid var(--line)}
+.brand{gap:12px;font:600 1.77rem/1 Source,Georgia,serif;letter-spacing:-.04em}
+.brand img{width:40px;height:40px}
+nav div,.together{gap:clamp(18px,2.6vw,38px);font-weight:500;font-size:.95rem}
+nav div a,.jump{display:inline-flex;align-items:center;gap:9px}
+h1,h2,h3{font:500 1rem/1.06 Source,Georgia,serif;letter-spacing:-.045em;text-wrap:balance}
+h1{font-size:clamp(3.35rem,5.7vw,5.55rem);line-height:1.025}
+h2{font-size:clamp(2.35rem,3.7vw,3.4rem)}
+h3{font-size:1.64rem;letter-spacing:-.02em}
+p{font-size:1.06rem;color:var(--mute);line-height:1.65;max-width:64ch}
+.eyebrow{color:var(--gold);font-size:.8rem;line-height:1.4;text-transform:uppercase;letter-spacing:.17em;font-weight:600;margin-bottom:1.4rem}
+.hero,.story{display:grid;align-items:center;gap:clamp(42px,5vw,86px);padding:clamp(58px,6vw,96px) 0}
+.hero{grid-template-columns:2fr 3fr}
+.hero-copy p{margin:1.55rem 0 2.15rem;font-size:clamp(1.05rem,1.35vw,1.2rem);line-height:1.6}
+.button{display:inline-flex;justify-content:center;gap:11px;font-weight:600;background:var(--gold);color:var(--night);border-radius:9px;padding:15px 23px;font-size:1.04rem;transition:background .2s}
+.button:hover{color:var(--night);background:#ffe2a5}
+.slide{position:relative;aspect-ratio:38/28;border:1px solid #44616b;isolation:isolate;border-radius:15px;overflow:hidden;background:#0c2838;--cut:51%}
+.slide canvas,.slice,.slide input,.geo,.marker,.modern,.then{position:absolute;inset:0;width:100%;height:100%}
+.slice{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+.slide input{appearance:none;background:transparent;cursor:ew-resize;margin:0;opacity:0;touch-action:pan-y}
+.slide input::-webkit-slider-thumb{appearance:none;width:1px;height:100%}
+.slide input::-moz-range-thumb{border:0;width:1px;height:100%}
+.slide:focus-within{outline:3px solid var(--gold);outline-offset:4px}
+.slide[aria-busy=true] canvas{visibility:hidden}.marker{left:var(--cut);width:2px;background:var(--cream);box-shadow:0 0 7px #0007;transform:translateX(-50%);display:grid;align-items:center}
+.marker b{display:flex;align-items:center;justify-content:center;border-radius:50%;width:40px;height:40px;background:var(--cream);color:#0a2536;box-shadow:0 2px 9px #0005;transform:translateX(calc(-50% + 1px))}
+.tag{position:absolute;top:16px;font-weight:500;letter-spacing:.015em;padding:7px 12px;border-radius:6px;background:#061b28e8;font-size:.86rem}
+.then .tag{left:16px;color:var(--gold)}
+.modern .tag{right:16px}
+.modern{clip-path:inset(0 0 0 var(--cut))}
+.geo{user-select:none;pointer-events:none}
+.geo text{font:500 14px DM,sans-serif;letter-spacing:2px;text-transform:uppercase;fill:white;paint-order:stroke;stroke:#061c2580;stroke-width:3.2px;stroke-linejoin:round;filter:drop-shadow(0px 1px 2px #062024)}
+.geo .ocean{font:italic 21px Georgia,serif;text-transform:none;fill:#c6e7ee}
+.geo path{stroke:#fff;stroke-width:.7;opacity:.2;fill:none}
+.credit{gap:16px;margin-top:13px;font-size:.89rem;color:#c0d3da;line-height:1.5}
+.legend{gap:9px}
+.legend:before{content:'';width:13px;height:13px;background:#eabc69;display:block;border-radius:3px}
+.legend strong{color:var(--cream);font-weight:500}
+.map-load{position:absolute;text-align:center;top:65%;left:15%;width:70%;background:#081923e3;font-size:.95rem;padding:10px;border-radius:7px}
+.shelfTitle{grid-column:1/-1;margin:0}.interlude{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(36px,5vw,86px);padding:3.5rem 0;border-block:1px solid var(--line)}
+.interlude{row-gap:24px}.interlude svg{color:var(--gold);margin-bottom:1.25rem}
+.interlude p{font-size:1rem;margin-top:.8rem}
+.story{grid-template-columns:1fr 1.2fr}
+.story p{margin-top:1.3rem}
+.story a,.notes a,footer a:not(.brand){color:var(--cream);text-decoration:underline;text-underline-offset:4px;text-decoration-color:#78919c}
+.story a:hover,.notes a:hover,footer a:hover{color:var(--gold)}
+.story figure{margin-top:8px}
+.chart-title{font-weight:500;font-size:1rem;margin:0 0 .8rem}
+.chart{width:100%;display:block;overflow:visible;font:400 14px DM,sans-serif;color:#bfced5}
+.replays{display:flex;gap:18px;flex-wrap:wrap;padding-top:.9rem}
+.replays .jump{color:var(--gold);font-weight:600;font-size:.95rem;text-decoration:none;padding:.4rem 0}
+.replays .jump:hover{text-decoration:underline}
+.notes{padding:2.4rem 0 3rem;border-top:1px solid var(--line);display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(36px,5vw,86px)}
+.notes p{font-size:.94rem}
+.notes strong{color:var(--cream);font-weight:600}
+#author{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(36px,5vw,86px);border-top:1px solid var(--line);padding:clamp(2.5rem,5vw,4.5rem) 0}
+#author>div{min-width:0}
+#author h2{font-size:clamp(2rem,3vw,2.75rem)}
+#author .eyebrow{margin-bottom:.9rem}
+#author p{font-size:1rem;margin-top:1rem}
+#author .role{margin-top:.4rem;color:var(--aqua)}
+#author a{color:var(--cream);text-decoration:underline;text-underline-offset:4px;text-decoration-color:#78919c}
+#author a:hover{color:var(--gold)}
+.profiles{display:flex;gap:6px 18px;flex-wrap:wrap;margin-top:1.15rem;font-size:.94rem;line-height:1.9}
+div.profiles a:first-child{flex-basis:100%}
+.citation{border-left:3px solid var(--gold);background:#102b39;padding:.85rem 1rem;border-radius:0 8px 8px 0;margin-top:1.25rem}
+#author #creditLine{margin:0;color:var(--cream);font-size:.94rem;overflow-wrap:anywhere;user-select:all}
+#creditLine span{display:block}
+#creditLine span+span{margin-top:.3rem}
+.copyRow{display:flex;align-items:center;gap:.75rem;margin-top:.85rem;font-size:.9rem;color:var(--aqua)}
+#copyCredit{flex:none;display:inline-flex;align-items:center;gap:7px;padding:.65rem .85rem;min-height:44px;font:600 .93rem DM,Arial,sans-serif;border:1px solid #6995a1;border-radius:7px;color:var(--cream);background:transparent;cursor:pointer}
+#copyCredit:hover{background:#194153;border-color:var(--aqua)}
+#copyCredit[hidden]{display:none}
+footer{padding:1.8rem 0 2rem;border-top:1px solid var(--line);gap:1.3rem;flex-wrap:wrap}
+footer .brand{font-size:1.45rem}
+footer .brand img{width:30px;height:30px}
+footer a:not(.brand){font-size:.94rem}
+@media(max-width:1050px){
+.hero{grid-template-columns:.94fr 1.2fr;gap:30px}
+.credit{font-size:.82rem;gap:7px}
+.hero-copy p{font-size:1.05rem;margin:1.1rem 0 1.55rem}
+.eyebrow{margin-bottom:1rem}
+.hero h1{font-size:clamp(2.8rem,5.8vw,4rem)}
+.interlude{gap:30px}
+.story{gap:36px}
+}
+@media(max-width:835px){
+.wrap{width:min(90%,650px)}
+.hero,.story{grid-template-columns:1fr;gap:36px;padding:46px 0}
+.hero h1{font-size:clamp(3.1rem,9vw,4.8rem)}
+.hero-copy p{font-size:1.1rem}
+nav{height:68px}
+.brand{font-size:1.55rem;gap:9px}
+.brand img{width:33px;height:33px}
+.interlude{grid-template-columns:1fr;padding:2.75rem 0}
+.interlude article{display:grid;grid-template-columns:36px 1fr;gap:10px}
+.interlude p{grid-column:2;margin:0}
+.interlude svg{margin:0}
+.notes{grid-template-columns:1fr;gap:18px}
+#author{grid-template-columns:1fr;gap:2.25rem}
+.credit{font-size:.88rem}
+}
+@media(max-width:560px){
+.wrap{width:89%}
+nav .how,nav svg{display:none}
+nav div{font-size:.88rem}
+.hero,.story{padding:35px 0 42px;gap:30px}
+.hero-copy p,.story p{font-size:1rem}
+.hero h1{font-size:clamp(2.7rem,12.7vw,3.55rem)}
+.button{padding:13px 19px;font-size:1rem}
+.marker b{width:33px;height:33px}
+.tag{top:10px;padding:6px 9px;font-size:.78rem}
+.then .tag{left:10px}
+.modern .tag{right:10px}
+.geo text{font-size:20px;letter-spacing:1.5px}
+.geo .ocean{font-size:25px}
+.credit{flex-direction:column;align-items:start;gap:3px}
+.interlude article{grid-template-columns:33px 1fr}
+.replays{gap:5px;flex-direction:column}
+footer .together{gap:20px}
+footer{padding-bottom:2.5rem}
+.eyebrow{font-size:.76rem}
+}
+.stages{display:block;margin-top:22px;font-size:1rem;color:#a5e1dd;text-decoration:underline;text-underline-offset:4px}
+footer .together{flex-wrap:wrap;row-gap:14px}footer{gap:22px;flex-wrap:wrap}
+.openAtlas{color:var(--gold);border:1px solid #c8a56680;padding:9px 15px;border-radius:8px}
+.hero{padding-block:clamp(36px,4.5vw,70px)}
+.tour{padding:36px 0 26px;border-top:1px solid var(--line)}
+.tour .eyebrow{margin-bottom:13px}.tour h2{font-size:clamp(31px,3vw,43px)}
+.tour p{margin:14px 0 20px;max-width:74ch}
+.tour ol{display:flex;flex-wrap:wrap;gap:9px 32px;list-style-position:inside;margin:0;padding:0;color:var(--gold)}
+.tour a,.interlude a{color:var(--aqua);text-decoration:underline;text-underline-offset:4px}
+.tour a:hover,.interlude a:hover{color:var(--gold)}
+.story,.interlude,.notes,#guide{scroll-margin:12px}
+.story{border-top:1px solid var(--line);padding-block:clamp(33px,4.2vw,65px)}
+.story .button,.story .button:hover,.finalLink .button{color:#081923;text-decoration:none;margin-top:18px}
+.story .jump,.notes .jump{margin-top:16px;color:var(--aqua)}
+.story .sub{font-size:.96rem}
+#blackSea .jump{margin-top:20px}
+#gulfSample{width:100%;height:auto;border-radius:12px;display:block;border:1px solid var(--line);background:var(--night)}
+.dates{display:flex;margin:10px 0;gap:6px}
+.dates button{flex:1;background:#102635;color:var(--mute);border:1px solid #355462;padding:10px 0;border-radius:7px;font:500 15px DM,sans-serif;cursor:pointer}
+.dates button[aria-pressed=true]{color:var(--gold);border-color:var(--gold);background:#24373d}
+#gulfNote{color:var(--mute);font-size:.91rem;line-height:1.55}
+.finalLink{border-top:1px solid var(--line);padding:34px 0;display:flex;flex-wrap:wrap;gap:5px 32px;align-items:center;justify-content:space-between}
+.finalLink p{margin-top:9px}
+@media(max-width:725px){nav .how{display:none}.tour ol{display:grid;grid-template-columns:1fr 1fr;gap:13px;font-size:.92rem}.hero h1 br{display:none}.hero .eyebrow{font-size:.67rem;letter-spacing:.12em}.hero .button{display:flex}.stages{margin-top:16px;text-align:center}.dates button{font-size:13px}.openAtlas{padding:8px 11px}.hero{padding:27px 0;gap:22px}.hero-copy p{margin:14px 0 18px}.hero h1{font-size:clamp(30px,8.9vw,49px)}.interlude{padding-block:28px}}
+@media(max-width:366px){.tour ol{grid-template-columns:1fr}.brand{font-size:1.35rem}.openAtlas{font-size:13px;padding:7px}}
+</style>
 </head>
 <body>
-<header>
-<a class="brand" href="intro.html" title="Introducing Tide Atlas"><img src="logo.svg" alt="">Tide Atlas</a>
-<i class="rule"></i>
-<button class="location shade" id="region" data-menu="regions" aria-label="Choose region"><i data-icon="globe"></i><span id="place">World view</span><i data-icon="down"></i></button>
-<div class="spacer"></div>
-<a class="intro" href="intro.html">Introduction</a>
-<a class="intro guideNav" href="east-asia.html">East Asia</a>
-<a class="intro guideNav lakeNav" href="lakes.html#aral">Aral Sea</a>
-<button id="events" data-menu="eventsList" title="Explore flood events" aria-label="Flood events"><i data-icon="waves"></i><span>Flood events</span></button>
-<button id="layers" data-menu="layerList" aria-label="Map layers"><i data-icon="layers"></i><span>Layers</span></button>
-<button id="about" title="How it works and data sources" aria-label="How it works and data sources"><i data-icon="info"></i></button>
-<button id="export" class="gold" aria-label="Export map"><i data-icon="download"></i><span>Export map</span></button>
-</header>
+<svg aria-hidden="true" style="display:none"><defs>
+<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.6" ry="9.5"/><path d="M2.5 12h19m-17-5q7.5 3 15 0m-15 10q7.5-3 15 0"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M7 5.8a1 1 0 011.5-.9l10.3 6.2a1 1 0 010 1.8L8.5 19.1a1 1 0 01-1.5-.9z" fill="currentColor"/></symbol>
+</defs></svg>
+<div class="wrap">
+<nav aria-label="Main navigation">
+<a href="index.html" class="brand"><img src="logo.svg" alt="">Tide Atlas</a>
+<div><a href="#guide" class="how">Start here</a><a href="rose.html" class="how">Gulf Oasis</a><a href="sources.html" class="how">Sources</a><a class="openAtlas" href="atlas.html">Global atlas →</a></div>
+</nav>
 <main>
-<section id="viewport" aria-label="Coastline map">
-<canvas id="map" tabindex="0" aria-label="Relief map. Drag to pan, use plus or minus to zoom. Tap the map to inspect a point."></canvas>
-<div class="shadows"></div>
-<div id="loading" role="status"><img src="logo.svg" alt="">Loading the atlas…</div>
-<div class="mapControls">
-<svg class="compass" viewBox="0 0 52 67" aria-label="North is up" role="img"><g fill="none" stroke="#fff8e4" stroke-width=".85"><circle cx="26" cy="40" r="18"/><path d="M3 40h46M26 17v46M14 28l24 24M14 52l24-24" opacity=".7"/></g><path fill="#fff3d9" d="M26 15L20 41l6-3 6 3z"/><path fill="#e8a451" d="M26 63L20 41l6-3 6 3z"/><path fill="#523e28" opacity=".55" d="M26 15v48l6-22z"/><text fill="white" x="26" y="12" text-anchor="middle" font-size="13" font-family="Georgia,serif">N</text></svg>
-<div class="glass pair"><button id="in" title="Zoom in" aria-label="Zoom in"><i data-icon="plus"></i></button><button id="out" title="Zoom out" aria-label="Zoom out"><i data-icon="minus"></i></button></div>
-<button class="glass" id="fit" title="Reset world view" aria-label="Reset world view"><i data-icon="fit"></i></button>
-<button class="glass" id="expand" title="Expand map" aria-label="Expand map"><i data-icon="expand"></i></button>
+<section class="hero">
+<div class="hero-copy">
+<div class="eyebrow">330,000 years · Three glacial cycles</div>
+<h1>Where was <br>the coast?</h1>
+<p>Drag the divider across Southeast Asia. About 21,000 years ago, sea level was roughly 134 metres lower. The gold plain joined Sumatra, Java and Borneo to the mainland. Now try any coast in the world.</p>
+<a class="button" href="atlas.html"><svg width="22" height="22" stroke="currentColor" fill="none" stroke-width="1.6" aria-hidden="true"><use href="#globe"/></svg>Open the global atlas</a>
+<a href="#guide" class="stages">Take the guided tour ↓</a>
 </div>
-<div id="legend" class="glass"><span id="shelfKey"><b></b><span>Exposed land</span></span><span id="coastKey"><u></u>Modern coastline</span><span id="riverKey" hidden></span><span id="inlandKey" hidden><b></b>Isolated basin</span><span id="plateKey" hidden><u></u>Plate boundaries</span></div>
-<div class="measure"><span id="coords"></span><div id="scale"></div></div>
-<div id="beacon" hidden></div>
-<aside class="glass detail" id="eventCard" hidden></aside>
-<aside class="glass detail" id="inspect" hidden></aside>
-<button id="restore" hidden class="glass"><i data-icon="chart"></i> Show timeline</button>
+<figure>
+<div class="slide" id="slide" aria-busy="true">
+<canvas id="now" aria-hidden="true"></canvas>
+<div class="slice"><canvas id="past" aria-hidden="true"></canvas></div>
+<svg class="geo" viewBox="0 0 760 560" aria-hidden="true" preserveAspectRatio="none">
+<path d="M180 0v560M380 0v560M580 0v560M0 100h760M0 300h760M0 500h760"/>
+<g text-anchor="middle">
+<text x="196" y="322" transform="rotate(43 196 322)">Sumatra</text>
+<text x="459" y="297">Borneo</text>
+<text x="392" y="450" transform="rotate(8 392 450)">Java</text>
+<text x="140" y="474" class="ocean">Indian Ocean</text>
+</g>
+</svg>
+<div class="then slice"><span class="tag">21,000 years ago</span></div>
+<div class="modern"><span class="tag">Today</span></div>
+<div class="marker"><b><svg width="25" height="25" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 7.5 4 12l4.5 4.5m7-9L20 12l-4.5 4.5"/></svg></b></div>
+<input type="range" min="0" max="100" value="51" id="compare" aria-label="Compare the Sunda Shelf at the last glacial maximum and today" aria-describedby="map-note">
+<div id="waiting" role="status" class="map-load">Loading the Sunda Shelf…</div>
+</div>
+<figcaption class="credit" id="map-note"><span class="legend"><strong>Exposed shelf</strong> at −134 m</span><span>Sunda Shelf · Fixed modern terrain</span></figcaption>
+</figure>
 </section>
-<section id="deck" aria-label="Time and sea level">
-<div class="deckTop">
-<div class="playbox"><button id="play" title="Play toward the present" aria-label="Play" class="gold"><i data-icon="play"></i></button>
-<button id="speed" data-menu="speeds" title="Playback speed"><span>1×</span><i data-icon="down"></i></button></div>
-<i class="rule"></i>
-<button id="age" title="Choose a date or jump to a glacial low" data-menu="ages"><span id="year">21,000</span><span id="ago">years ago</span><i data-icon="down"></i></button>
-<span id="era">Last Glacial Maximum</span>
-<div class="spacer"></div>
-<div id="seaBox">
-<button id="seaReadout" data-menu="levels" title="Set a sea level or see matching dates"><i data-icon="waves"></i><span class="seaTitle">Sea level</span><strong id="meters">−134 m</strong><span id="feet">−440 ft</span><i data-icon="down"></i></button>
-<input id="level" type="range" min="-170" max="30" step=".1" value="-134" aria-label="Sea level in metres">
-</div>
-<i class="rule"></i>
-<button class="shade" id="timeRange" data-menu="ranges" title="Change the time span" aria-label="Change time span"><i data-icon="time"></i><span>330k years</span><i data-icon="down"></i></button>
-</div>
-<div class="plot"><canvas id="chart" aria-label="Reconstructed global sea level over time. Time runs linearly from older dates on the left to younger dates on the right." role="img"></canvas>
-<input type="range" aria-label="Time from past to present" id="time" min="0" max="330000" step="1" value="309000">
-<div id="tip" hidden></div></div>
+<section class="tour" id="guide"><div class="eyebrow">The guided tour</div><h2>From a shoreline to a settlement</h2>
+<p>Start with a change you can see, then explore what it might have meant for rivers, lakes and people. Each stop includes a map you can explore.</p>
+<ol><li><a href="#shelves">Exposed shelves</a></li><li><a href="#valley">Rivers and people</a></li><li><a href="#flood">Sea-level pulses</a></li><li><a href="#blackSea">Lake levels</a></li><li><a href="#eastAsia">Closed seas</a></li><li><a href="#aral">Changing lakes</a></li></ol></section>
+<section class="interlude" id="shelves" aria-label="How to use Tide Atlas">
+<div class="eyebrow shelfTitle">1 &nbsp; / &nbsp; Exposed shelves</div>
+<article>
+<svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 25h26M3 18l6-9 6 11 8-15 6 8M15 5v10m0 10v3"/><circle cx="15" cy="20" r="3" fill="#081923"/></svg>
+<h3>Follow the timeline</h3>
+<p>Play through 330,000 years and three glacial cycles. Equal distances on the timeline represent equal spans of time, so a steep rise means the sea rose quickly. <a href="atlas.html?pulse=all">Start with the last 21,000 years</a>.</p>
+</article>
+<article>
+<svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 9h15m6 0h5M3 19q3-4 6 0t7 0 7 0 6 0M3 25q3-4 6 0t7 0 7 0 6 0"/><circle cx="21" cy="9" r="3"/></svg>
+<h3>Choose a sea level</h3>
+<p>The sea has crossed the same height many times. Set a level to find matching dates, or try a hypothetical shoreline. <a href="atlas.html?region=indus">Trace the Indus</a> or <a href="atlas.html?region=china">follow the Yangtze</a> out onto the shelf.</p>
+</article>
+<article>
+<svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m2 10 9-5 9 4 10-5v18l-10 5-9-4-9 5zM11 5v18m9-14v18M4 17l4-2m5-1 4 1m6 0 4-2"/></svg>
+<h3>Trace a land bridge</h3>
+<p>Follow <a href="atlas.html?region=sunda">eight stages of Sundaland</a> as a plain becomes islands. Compare <a href="atlas.html?region=beringia">Beringia</a> and <a href="atlas.html?region=dogger">Doggerland</a>. Toggle plate motion to test horizontal drift.</p>
+</article>
 </section>
-<footer class="mapByline"><a href="intro.html#author">© Salman Akhtar</a><span>·</span><a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a><span>·</span><a href="sources.html">Data sources and papers</a></footer>
+<section class="story" id="valley">
+<div><div class="eyebrow">2 &nbsp; / &nbsp; Rivers and people</div><h2>What lay beneath the Persian Gulf?</h2>
+<p>Before the sea returned, rivers crossed a low plain. Which hollows could have held lakes? Where might marshes, springs and camps have been?</p>
+<p>Explore Jeffrey Rose’s Gulf Oasis hypothesis. Try a drier basin, then visit the archaeological sites around the new coast.</p>
+<a class="button" href="rose.html">Before the Gulf flooded →</a>
+<p class="sub"><a href="rose.html?place=dawasir&amp;age=9000">Past climate</a> &nbsp; · &nbsp; <a href="rose.html?place=h3&amp;age=7250">Settlement evidence</a></p>
+</div>
+<figure id="gulfPreview"><a id="gulfLink" href="rose.html"><canvas id="gulfSample" width="870" height="506" role="img" aria-label="Possible Gulf basins and river route at 18,000 BP"></canvas></a>
+<div class="dates" role="group" aria-label="Compare the Gulf at three dates"><button data-view="18000" aria-pressed="true">18,000 BP</button><button data-view="11000" aria-pressed="false">11,000 BP</button><button data-view="7500" aria-pressed="false">7,500 BP</button></div>
+<figcaption id="gulfNote">Explore possible lakes, marshes and a river route on modern terrain.</figcaption></figure>
+</section>
+<section class="story" id="flood">
+<div>
+<div class="eyebrow">3 &nbsp; / &nbsp; Sea-level pulses</div>
+<h2>How did the sea enter the Persian Gulf?</h2>
+<p>A basin can lie below sea level and still be cut off from the ocean. The water has to reach the lowest pass in the surrounding ridge. Geologists call this a sill.</p>
+<p>In the atlas, seawater reaches a depression in the eastern Gulf at about −83 m. A second depression farther west opens to the sea at about −65 m. Replay each crossing to see the change in ocean access.</p>
+<p>The violet band marks <a href="atlas.html?region=sunda&amp;pulse=1a">Meltwater Pulse 1A</a>. Select a pulse in the atlas to zoom in and replay the rise. Compare it with <a href="gateways.html?scenario=oasis&amp;pulse=gulf2">the later Gulf advance</a>, when rising water spread across a shallow plain.</p>
+<p>What happened to people living on the exposed plain? Archaeologist <a href="rose.html">Jeffrey I. Rose</a> proposed that some may have moved to the new shoreline as water covered the valley.</p>
+<a class="jump" href="rose.html">Explore Rose’s Gulf Oasis</a> &nbsp; <a class="jump" href="gateways.html?scenario=oasis">Replay the flood</a>
+</div>
+<figure>
+<div class="chart-title">Global sea level relative to today</div>
+<svg id="chart" class="chart" viewBox="0 0 520 266" role="img" aria-label="Sea level rose past the eastern Gulf threshold around 13,900 years ago and the central Gulf threshold around 12,400 years ago."></svg>
+<figcaption class="replays">
+<a class="jump" href="atlas.html?event=gulf"><svg width="21" height="21" aria-hidden="true"><use href="#play"/></svg>Replay eastern Gulf</a>
+<a class="jump" href="atlas.html?event=central"><svg width="21" height="21" aria-hidden="true"><use href="#play"/></svg>Replay central Gulf</a>
+</figcaption>
+</figure>
+</section>
+<div class="notes">
+<p><strong>How fast did it flood?</strong> A sudden change on the map marks the moment a path opens. The atlas does not calculate the speed of water flowing through that path or how long the basin took to fill.</p>
+<p><strong>How do the dates compare?</strong> <a href="https://doi.org/10.1016/0012-821X(96)00069-6">Kurt Lambeck’s regional reconstruction</a> places an opening at Hormuz near 14,000 radiocarbon years BP and marine entry into the central basin near 12,500 radiocarbon years BP. Those ages need calibration before comparison with the atlas timeline in calendar years.</p>
+</div>
+<section class="notes" id="blackSea" aria-labelledby="bosporusTitle">
+<div><div class="eyebrow">4 &nbsp; / &nbsp; The Black Sea</div><h2 id="bosporusTitle">How big was the lake?</h2></div>
+<div><p>The Persian Gulf began flooding first. At the Bosporus, evidence of outward flow, marine inflow and a change in lake life points to different moments in the story. How much land disappeared depends on how low the lake stood before seawater arrived.</p><p>Compare <a href="gateways.html?scenario=barrier&amp;bed=-107&amp;view=shelf">three lake levels on the northwest shelf</a> and follow the possible paths of the Danube, Dniester and Dnieper. Then <a href="gateways.html?scenario=gradual&amp;sill=-37">change the sill height</a> to see when water could flow out.</p>
+<a class="jump" href="gateways.html">Explore the Black Sea</a> &nbsp; <a class="jump" href="gateways.html?scenario=gulf">Test a barrier at Hormuz</a></div>
+</section>
+<section class="story" id="eastAsia">
+<div><div class="eyebrow">5 &nbsp; / &nbsp; East Asia</div>
+<h2>Was the Sea of Japan a lake?</h2>
+<p>Four shallow straits connect a deep basin to the surrounding seas. Lower the ocean until the last passage closes, then decide how much water the rivers bring back each year.</p>
+<a class="button" href="east-asia.html">Explore the closed basin</a></div>
+<div><h3>Can a lake fall while rivers flow in?</h3><p>Try the balance between river inflow, rain and evaporation. Watch the shoreline move independently of the Pacific, then switch to ocean history and follow the passages as they reopen.</p>
+<a class="jump" href="east-asia.html?mode=history">See the four straits</a> &nbsp; <a class="jump" href="lakes.html#aral">Explore the Aral Sea</a></div>
+</section>
+<section class="story" id="aral">
+<div>
+<div class="eyebrow">6 &nbsp; / &nbsp; Changing lakes</div>
+<h2>Where did the Aral Sea go?</h2>
+<p>In 1960 the Aral Sea covered about 68,900 km². By 2018 only a tenth remained. Follow the retreat, then zoom in on the northern lake that recovered behind the Kok-Aral Dam.</p>
+<a class="button" href="lakes.html#aral">Play the 1960–2018 record</a>
+<p>On the Caspian Sea, a dam cut off the water feeding Kara-Bogaz-Gol. See how the shallow bay dried out and began to refill.</p>
+<a class="jump" href="lakes.html#bay">Caspian bay history</a></div>
+<div><h3>Two shores, two outcomes</h3>
+<p>Compare August satellite images of the northern and southern basins. In 2014 the shallow eastern lobe of the South Aral dried out while the North Aral held water.</p>
+<a class="jump" href="lakes.html#north">See the northern recovery</a> &nbsp; <a class="jump" href="lakes.html#south">Follow the southern retreat</a>
+<p>Can a natural ridge also separate two lakes? Change the height of a pass and the flow of each river in a model valley.</p>
+<a class="jump" href="lakes.html#natural">Try the natural divide</a></div>
+</section>
+<div class="finalLink"><div><h3>Choose your own coastline</h3>
+<p>Zoom in, drag the timeline or choose a water level. Use Export map for a research figure with source credits.</p></div><a class="button" href="atlas.html">Open the global atlas →</a></div>
+<section id="author" aria-labelledby="authorName">
+<div>
+<div class="eyebrow">About the author</div>
+<h2 id="authorName">Salman Akhtar</h2>
+<p class="role">Independent researcher</p>
+<p>I built Tide Atlas to make it easier to create maps for research. You can choose a date or sea level, compare coastlines and export a map for a paper, book or presentation.</p>
+<p>My work on the Conformal Emergent Reality Model (CERM) explores the relationships between geometry, time and matter.</p>
+<p class="profiles"><a href="mailto:kalahari00@gmail.com">kalahari00@gmail.com</a><a rel="me" href="https://kalahari00.github.io/Conformal-Emergent-Reality-Model-CERM/">CERM research homepage</a></p>
+<div class="profiles" role="group" aria-label="Research profiles">
+<a href="https://orcid.org/0009-0000-8105-9597" rel="me">ORCID 0009-0000-8105-9597</a>
+<a href="https://scholar.google.com/citations?user=90R6n4YAAAAJ">Google Scholar</a>
+<a href="https://independent.academia.edu/SalmanAkhtar61">Academia.edu</a>
+<a href="https://www.wikidata.org/wiki/Q142293532">Wikidata</a>
+<a href="https://scholia.toolforge.org/author/Q142293532">Scholia</a>
+</div>
+</div>
+<div>
+<div class="eyebrow">Research and publication</div>
+<h2>How to credit a map</h2>
+<p>You can share and adapt the original Tide Atlas maps and text under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">Creative Commons Attribution 4.0 International</a>. Include the credit below and describe any changes you make.</p>
+<div class="citation">
+<p id="creditLine"><span>Tide Atlas cartography © Salman Akhtar · https://kalahari00.github.io/Tide-Atlas/</span><span>CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/</span><span>Data credits and terms · https://kalahari00.github.io/Tide-Atlas/sources.html</span></p>
+<div class="copyRow"><button id="copyCredit" type="button" hidden><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2"/></svg>Copy credit</button><span id="copyStatus" role="status"></span></div>
+</div>
+<p>Keep the source credits with your map. Third-party data and images retain their own terms. See <a href="sources.html">Data sources and papers</a>.</p>
+</div>
+</section>
 </main>
-<div id="pop" class="glass" hidden></div>
-<dialog id="modal"><div id="dialogBody"></div></dialog>
-<div id="toast" hidden role="status"></div>
-<script type="module" src="app.js?atlas=3"></script>
+<footer><a class="brand" href="index.html"><img src="logo.svg" alt="">Tide Atlas</a>
+<div class="together"><a href="atlas.html?region=sunda">Sundaland</a><a href="atlas.html?region=china">East China Sea</a><a href="atlas.html?region=indus">Indus delta</a><a href="atlas.html?region=hanish">Red Sea</a><a href="atlas.html?region=beringia">Beringia</a><a href="sources.html">Data sources and papers</a></div></footer>
+</div>
+<script>
+const byId=id=>document.getElementById(id)
+const copyCredit=byId('copyCredit')
+copyCredit.hidden=false
+copyCredit.addEventListener('click',async()=>{
+ const line=byId('creditLine'),status=byId('copyStatus')
+ status.textContent=''
+ try{
+  await navigator.clipboard.writeText(Array.from(line.children,part=>part.textContent).join(' · '))
+  status.textContent='Credit copied.'
+ }catch{
+  const range=document.createRange(),selection=window.getSelection()
+  range.selectNodeContents(line)
+  selection.removeAllRanges()
+  selection.addRange(range)
+  status.textContent='Use Copy to copy the selected credit.'
+ }
+})
+function compare(){
+ const cut=Number(byId('compare').value)
+ byId('slide').style.setProperty('--cut',cut+'%')
+ byId('compare').setAttribute('aria-valuetext',cut+'% Ice Age, '+(100-cut)+'% today')
+}
+byId('compare').addEventListener('input',compare)
+compare()
+async function photo(file){
+ const image=new Image()
+ image.src='maps/'+file+'.webp'
+ await image.decode()
+ return image
+}
+async function comparison(){
+ const width=38*60,height=28*60
+ const surface=byId('now'),old=byId('past')
+ for (const canvas of [surface,old]){canvas.width=width;canvas.height=height}
+ const ctx=surface.getContext('2d',{willReadFrequently:true})
+ const layer=old.getContext('2d',{willReadFrequently:true})
+ layer.imageSmoothingEnabled=false
+ try{
+  await Promise.all([33,34,45,46].map(async n=>{
+   const [base,data]=await Promise.all([photo(n),photo(n+'d')])
+   const x=((n%12)*30-180-91)*60, y=(Math.floor(n/12)*30-90+15)*60
+   ctx.drawImage(base,x,y,1800,1800)
+   layer.drawImage(data,x,y)
+  }))
+ }catch(error){
+  const [base,data]=await Promise.all([photo('earth'),photo('earthd')])
+  ctx.drawImage(base,2710,750,380,280,0,0,width,height)
+  layer.drawImage(data,2710,750,380,280,0,0,width,height)
+ }
+ const relief=ctx.getImageData(0,0,width,height)
+ const terrain=layer.getImageData(0,0,width,height).data
+ const color=relief.data
+ for(let k=0;k<color.length;k+=4){
+  const floor=terrain[k]-181,spill=terrain[k+1]-181
+  if(floor<0 && spill>-134){
+   const shade=(color[k+1]-155)*.48+floor*.12
+   color[k]=245+shade;color[k+1]=198+shade;color[k+2]=116+shade
+  }
+ }
+ layer.putImageData(relief,0,0)
+ byId('slide').setAttribute('aria-busy','false')
+ byId('waiting').hidden=true
+}
+comparison().catch(()=>{byId('waiting').textContent='The map could not load. Reload the page to try again.'})
+async function chart(){
+ const svg=byId('chart')
+ const all=await (await fetch('record.json')).json()
+ const series=all.filter(([age])=>age>=10000 && age<=16000)
+ function interp(data,x){
+  const i=data.findIndex(d=>d[0]>=x)
+  if(i===0)return data[0][1]
+  const a=data[i-1],b=data[i]
+  return a[1]+(x-a[0])*(b[1]-a[1])/(b[0]-a[0])
+ }
+ series.unshift([10000,interp(all,10000)])
+ const pathData=series.reverse()
+ function plot(){
+  const mobile=svg.getBoundingClientRect().width<420
+  const w=mobile?372:510,h=264,L=62,R=w-26,T=14,B=h-52
+  svg.setAttribute('viewBox','0 0 '+w+' '+h)
+  const pos=age=>L+(16000-age)/6000*(R-L),y=level=>T+(-level-30)/90*(B-T)
+  let html='<defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#46bdcf" stop-opacity=".38"/><stop offset="1" stop-color="#46bdcf" stop-opacity=".02"/></linearGradient></defs>'
+  for(const level of [-40,-60,-80,-100,-120]){
+   const gy=y(level)
+   html+='<path d="M'+L+' '+gy+' H'+R+'" stroke="#35525f"/><text x="'+(L-11)+'" y="'+(gy+4)+'" text-anchor="end" fill="currentColor">−'+(-level)+' m</text>'
+  }
+  html+='<rect x="'+pos(14500)+'" y="'+T+'" width="'+(pos(14000)-pos(14500))+'" height="'+(B-T)+'" fill="#be9eff" fill-opacity=".24" stroke="#cab4ff" stroke-width="1"/><text x="'+pos(14250)+'" y="'+(T+18)+'" text-anchor="middle" fill="#e0d3ff">1A</text>'
+  const path=pathData.map(([a,l])=>pos(a).toFixed(2)+' '+y(l).toFixed(2)).join(' L')
+  html+='<path d="M'+path+' V'+B+' H'+L+' Z" fill="url(#area)"/><path d="M'+path+'" fill="none" stroke="#87dcdf" stroke-linejoin="round" stroke-width="2.6"/>'
+  for(const age of [16000,14000,12000,10000]){
+   html+='<text x="'+pos(age)+'" y="'+(B+22)+'" fill="currentColor" text-anchor="middle">'+age.toLocaleString('en-US')+'</text>'
+  }
+  for(const [threshold,name,side] of [[-83,'Eastern Gulf',-1],[-65,'Central Gulf',1]]){
+   const age=interp(pathData.map(([a,l])=>[l,a]),threshold)
+   const px=pos(age),py=y(threshold),cx=px+side*11,cy=py+side*26
+   html+='<path d="M'+px+' '+py+'V'+B+'" stroke="#ffce72" stroke-opacity=".65" stroke-dasharray="3 4"/><circle cx="'+px+'" cy="'+py+'" r="5.2" fill="#ffce72" stroke="#081923" stroke-width="2"/><text text-anchor="'+(side===1?'start':'end')+'" x="'+cx+'" y="'+cy+'" fill="#ffce72" font-weight="600">'+name+'<tspan x="'+cx+'" dy="17">−'+(-threshold)+' m</tspan></text>'
+  }
+  svg.innerHTML=html+'<text x="'+((L+R)/2)+'" y="'+(h-4)+'" text-anchor="middle" fill="currentColor">Years before present</text>'
+ }
+ plot()
+ window.addEventListener('resize',plot)
+}
+chart().catch(()=>{byId('chart').style.display='none';document.querySelector('.chart-title').textContent='Replay the two modelled crossings'})
+</script>
+<script type="module" src="home.js"></script>
 </body>
 </html>
