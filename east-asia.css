@@ -114,17 +114,6 @@ body.asia{overflow:auto;--paper:#f5f2e9;--light:#d0dee4;--line:#a9d9ed32;--teal:
 @media(max-width:900px){.asia header #papers{padding:8px;gap:6px;font-size:13px}.asia .settings .tabs{margin:7px 16px 12px}.asia .brand{font-size:21px}.asia .navItem{padding:7px}.asia .settings #budget{padding-top:12px}}
 @media(max-width:466px){.asia header .navItem[href="#evidence"]{display:none}.asia .brand{font-size:20px}.asia #save{padding:9px}.asia header #papers{font-size:13px;padding:8px}.settings .dotRange input{margin-bottom:12px}}
 @media(max-width:355px){.asia .brand{font-size:0}.climatePresets button{font-size:12px}}
-.casGrid{display:grid;grid-template-columns:34fr 60fr;gap:5%;margin:28px 0;align-items:center}
-.casControls label,.casMetrics,.casPlayback{display:flex;align-items:center;gap:10px;justify-content:space-between}
-.casControls label{font-size:15px;font-weight:500}
-#caspian input{width:100%;accent-color:var(--teal);cursor:pointer;margin:5px 0 15px;height:24px;min-width:0}
-.casCases{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:14px}
-.casCases button{border:1px solid var(--line);background:#102938;padding:10px 6px;font-size:15px}
-.casCases button:hover{border-color:var(--teal)}.casCases [aria-pressed=true]{color:var(--gold);border-color:var(--gold);background:#243744}
-.casResult{min-width:0;padding:21px 24px 19px;background:#102938;border:1px solid var(--line);border-radius:12px}
-.casMetrics .readout{flex:1}.casMetrics .readout:nth-child(2){flex:1.25}.casMetrics .readout strong{font-size:clamp(17px,1.7vw,22px)}
-#casChart{width:100%;height:185px;display:block;margin:13px 0 7px}
-.casPlayback output{font-size:15px;min-width:68px;text-align:right}.casPlayback button{min-width:75px;padding:8px}#caspian #casTime{margin:0}
-#casOutcome{margin:14px 0 0;line-height:1.45}#casSource{margin:10px 0 15px;line-height:1.48}
-@media(max-width:900px){.casGrid{grid-template-columns:1fr;gap:5px}.casResult{padding:15px 12px}.casMetrics{gap:6px}.casMetrics .readout+.readout{padding-left:9px}.casMetrics .readout span{font-size:12px}.casMetrics .readout strong{font-size:clamp(14px,4vw,19px)}.casMetrics .readout:first-child{flex:.8}.asia #caspian p.under{font-size:14px}.casPlayback button{min-width:65px}.casControls label{font-size:14px}}
-@media(max-width:355px){.casMetrics{gap:3px}.casMetrics .readout strong{font-size:13px}.casMetrics .readout+.readout{padding-left:5px}.casMetrics .readout span{font-size:11px}}
+
+#lakeFocus[aria-pressed=true]{background:#355063;color:#94f3eb}
+@media(max-width:366px){.toolbar button{padding-inline:5px;font-size:12px}}

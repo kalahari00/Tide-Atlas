@@ -1,0 +1,124 @@
+body.lakePage{overflow:auto;background:#091b29}
+.lakePage header{gap:18px;padding-inline:max(4%,calc((100% - 1240px)/2));color:#c6d6de}
+.lakePage header a{color:#eff6f4;text-decoration:none;font-weight:500}
+.lakePage header a:hover{color:var(--gold)}
+#lakeLab{--line:#b0d6ec31;--teal:#7ce2d5;--muted:#bdd1dc;color:#f6f3ea;max-width:1240px;position:relative;height:auto;min-height:0;background:none;margin:auto}
+main#lakeLab{width:92%;padding:27px 0 50px}
+.asia article #caspian{padding-top:26px}
+.lkNav{display:flex;align-items:center;gap:5px;border-bottom:1px solid var(--line);padding:0}
+#lakeLab .lkNav a{display:block;flex:none;color:#c6d6df;text-decoration:none;padding:11px clamp(12px,1.8vw,26px) 14px;font-size:16px;font-weight:500;position:relative;text-align:center}
+#lakeLab .lkNav a[aria-current],#lakeLab .lkNav a:hover{color:var(--gold)}
+.lkNav a[aria-current]:after{content:"";position:absolute;inset:auto 0 -1px;height:3px;background:var(--gold);border-radius:2px}
+.lkHeading{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:7px 4%;margin:30px 0 24px}
+.lkTag{font-size:12px;color:var(--gold);font-weight:700;text-transform:uppercase;letter-spacing:1.8px}
+#lakeLab .lkHeading :is(h1,h2){font:500 clamp(31px,3.2vw,46px)/1.12 Source,Georgia,serif;letter-spacing:-1.35px;margin:0;grid-column:1;text-wrap:balance}
+#lakeLab .lkHeading p{font-size:16px;line-height:1.56;color:#c8dbe4;margin:0;grid-area:1/2/3/2}
+.lkBoard{display:grid;grid-template-columns:1fr 1.02fr;overflow:hidden;border:1px solid var(--line);border-radius:15px;background:#102938}
+.lkVisual,.lkData{min-width:0}
+.lkVisual{position:relative;display:flex;flex-direction:column;border-right:1px solid var(--line)}
+.lkMapWrap{position:relative;min-height:410px;flex:1;overflow:hidden;background:#153448}
+#lkMap{position:absolute;inset:0;width:100%;height:100%;display:block}
+#lkStatus{position:absolute;inset:0;display:grid;place-content:center;background:#0c2c3b;color:#c8dce6}
+.lkCredit{position:absolute;bottom:10px;right:10px;padding:4px 8px;font-size:11px;line-height:1.35;border-radius:5px;background:#051923ce;color:#eef8f8}
+.lkTools,.lkKeys,.lkZoom,.lkRef,.lkKeys span,.lkMarks,.lkOptions,.lkAxis,.lkPlayer,.lkStats,.lkMore{display:flex;align-items:center}
+.lkTools{flex-wrap:wrap;justify-content:space-between;padding:11px 18px 7px;gap:8px}
+.lkRef{font-size:14px;color:#d7e5ed;gap:7px;cursor:pointer}.lkRef input{width:16px;height:16px;accent-color:var(--teal);margin:0}
+.lkZoom{background:#081d29;border-radius:8px;border:1px solid var(--line);padding:3px}
+.lkZoom button,.lkOptions button,.lkMarks button{font-size:14px;padding:7px 11px;color:#d7e9ef;border-radius:6px}
+.lkZoom button[aria-pressed=true]{color:#fff;background:#305268}
+.lkKeys{padding:6px 18px 15px;gap:10px 18px;font-size:14px;color:#cee0e6;flex-wrap:wrap}
+.lkKeys span{gap:7px}.lkKeys i{height:11px;width:13px;border:1px solid #ffffff52;border-radius:2px;background:#37b7b1}
+.lkKeys .lkColor1{background:#e9b467}.lkKeys .lkColor2{background:#62e2cb}
+[data-lake=natural] .lkKeys .lkColor2{background:#569adc}
+[data-lake=bay] .lkKeys .lkColor1{background:#dbc197}
+[data-lake=aral] .lkKeys i{height:2px;width:18px;border:none;background:#6defe0}
+[data-lake=aral] .lkKeys .lkColor1{background:#f6ce65}
+.lkData{padding:clamp(17px,2vw,28px);display:flex;flex-direction:column;justify-content:center;gap:14px}
+.lkStats{align-items:stretch;gap:0}.lkStats>div{flex:1;min-width:0;padding-left:4%;border-left:1px solid var(--line)}
+.lkStats>div:first-child{border:0;padding-left:0}
+.lkStats span,.lkStats strong{display:block;font-variant-numeric:tabular-nums}
+.lkStats span{font-size:14px;color:var(--muted);margin-bottom:2px}
+.lkStats strong{font-size:clamp(18px,1.66vw,24px);font-weight:600;letter-spacing:-.6px;white-space:nowrap;color:var(--teal)}
+[data-lake=natural] #lkMetric1{color:#96bfff}
+.lkAxis{justify-content:space-between;font-size:13px;color:var(--muted);margin-top:5px}
+.lkAxis span{color:var(--gold)}
+.lkPlot{position:relative;min-height:145px;height:clamp(145px,19vh,215px);flex:auto;margin-top:-9px;max-height:240px}
+#lkChart{position:absolute;inset:0;width:100%;height:100%;cursor:ew-resize;touch-action:pan-y}
+.lkPlayer{gap:14px}
+#lkPlay{min-width:79px;padding:10px 14px}
+#lakeLab input[type=range]{width:100%;height:22px;min-width:0;accent-color:#73ded0;margin:0;cursor:pointer}
+#lakeLab output{font-weight:600;color:var(--teal);font-variant-numeric:tabular-nums;white-space:nowrap}
+#lakeLab #lkYear{min-width:67px;text-align:right;color:#f9f0d9}
+.lkOptions{gap:6px;border-top:1px solid var(--line);padding-top:17px;flex-wrap:wrap}
+.lkOptions button{flex:auto;border:1px solid var(--line);padding:8px 9px;font-size:14px}
+.lkOptions button[aria-pressed=true]{color:var(--gold);border-color:#ffce78b3;background:#f3cd7511}
+.lkInputs{display:grid;gap:2px 15px;grid-template-columns:1fr 1fr}
+.lkInputs label{font-size:14px;display:flex;align-items:center;justify-content:space-between;gap:3px 8px;flex-wrap:wrap}
+.lkInputs label:last-child:nth-child(odd){grid-column:1/-1}
+[data-lake=natural] .lkInputs label:first-child{grid-column:1/-1}
+[data-lake=natural] .lkInputs label:last-child{grid-column:auto}
+.lkMarks{justify-content:space-between;gap:4px}
+.lkMarks button{padding:3px 5px;font-size:14px;color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+.lkMarks button[aria-pressed=true]{color:var(--gold)}
+#lakeLab #lkCaption,.lkData small{margin:0;color:#d0e2ea;font-size:15px;line-height:1.45}
+.lkData small{font-size:13px;color:var(--muted)}
+.lkNotes{margin:21px 0 16px;line-height:1.55}
+.lkNotes summary{cursor:pointer;color:var(--teal);font-weight:500}
+#lakeLab .lkNotes p{font-size:15px;line-height:1.65;color:#c4d6df;margin:12px 0;max-width:95ch}
+.lkMore{gap:24px;flex-wrap:wrap;border-top:1px solid var(--line);padding:15px 0;font-size:15px}
+#lakeLab a{color:var(--teal);text-underline-offset:3px}
+@media(max-width:1150px){
+ .lkBoard{grid-template-columns:1fr 1.1fr}.lkData{gap:11px;padding:17px}.lkMapWrap{min-height:375px}
+ .lkStats span,.lkKeys,.lkRef,.lkOptions button,.lkInputs label,.lkZoom button{font-size:13px}
+ .lkOptions button{padding:8px 5px}.lkInputs{grid-template-columns:1fr;gap:5px}.lkTools{padding-inline:13px}.lkKeys{gap:7px 12px;padding-inline:13px}
+ #lakeLab #lkCaption{font-size:14px}
+}
+@media(max-width:880px){
+ .lkBoard{grid-template-columns:1fr}.lkVisual{border-right:0;border-bottom:1px solid var(--line)}
+ .lkMapWrap{min-height:0;flex:none;height:clamp(245px,42svh,395px)}
+ .lkHeading{display:block;margin:19px 0 15px}.lkTag{margin-bottom:5px;font-size:11px}
+ #lakeLab .lkHeading p{font-size:15px;margin-top:8px}
+ .lkTools{padding:8px 12px}.lkKeys{padding:0 12px 11px}
+ .lkData{padding:14px;gap:9px}
+ .lkHeading :is(h1,h2){text-wrap:pretty}.lkStats strong{font-size:21px}
+ .lkPlot{height:130px;min-height:0;flex:none}.lkAxis{margin:0}
+ .lakePage header{height:58px;gap:14px;font-size:14px}.lakePage .brand{font-size:23px;gap:6px}.lakePage .brand img{width:30px}
+ .lakePage header span,.lakePage header i{display:none}
+ main#lakeLab{padding-top:9px;max-width:680px}.lkNav{justify-content:space-between}
+ #lakeLab .lkNav a{padding:11px 6px;font-size:14px}
+ .lkInputs{grid-template-columns:1fr 1fr}
+ .lkOptions{padding-top:10px}
+}
+@media(max-width:540px){
+ .lkNav{display:grid;grid-template-columns:1fr 1fr;gap:4px;border:0}
+ #lakeLab .lkNav a{border:1px solid var(--line);padding:8px 4px;font-size:14px;border-radius:7px}
+ .lkNav a[aria-current]:after{display:none}#lakeLab .lkNav a[aria-current]{border-color:#ffce78a3;background:#e1b25b0d}
+ .lakePage header{padding-inline:13px;font-size:13px;gap:9px}
+ .lakePage .brand{font-size:20px}
+ .lkTools{padding:8px}.lkZoom button{padding:5px 7px;font-size:12px}
+ .lkRef{font-size:12px;gap:5px}.lkRef input{width:14px;height:14px}
+ .lkKeys{font-size:12px;gap:7px 11px;padding:0 9px 9px}.lkKeys span{gap:5px}
+ .lkCredit{font-size:10px;right:6px;bottom:7px}
+ .lkMapWrap{height:clamp(237px,34svh,325px)}
+ #lakeLab .lkHeading p{font-size:14px;line-height:1.45}
+ #lakeLab .lkHeading :is(h1,h2){font-size:29px}
+ .lkStats strong{font-size:clamp(14px,4.2vw,20px)}.lkStats span{font-size:12px}
+ .lkStats>div{padding-left:2.5%}.lkData{padding:12px 10px}
+ .lkPlot{height:118px}.lkPlayer{gap:9px}.lkPlayer button#lkPlay{min-width:61px;padding:8px}
+ .lkOptions button{font-size:13px;padding:7px}
+ [data-lake=caspian] .lkOptions{display:grid;grid-template-columns:1fr 1fr}
+ .lkInputs{grid-template-columns:1fr}
+ .lkInputs label{font-size:14px}
+ .lkMore{gap:13px;font-size:14px}.lkNotes{font-size:14px}
+ .asia #lakeLab{width:104%;margin-left:-2%}
+}
+@media(max-width:350px){.lakePage header a:nth-last-child(2){display:none}.lkStats span{font-size:11px}.lkOptions button{font-size:12px}}
+
+@media(max-width:540px){
+ .lkHeading{margin:12px 0}.lkHeading .lkTag{font-size:10px}
+ #lakeLab .lkHeading p{margin-top:5px;font-size:13.5px}
+ .lkMapWrap{height:clamp(209px,28svh,270px)}.lkData{gap:7px;padding-top:8px}
+ .lkPlot{height:108px}.lkStats span{margin-bottom:0}
+ .lkCredit{font-size:9px}.lkTools{padding-block:5px}
+ #lakeLab .lkNav a{padding:6px 4px}
+}

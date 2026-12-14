@@ -90,3 +90,5 @@ body.expanded{--panel:0px;--gap:18px}body.expanded #deck{display:none}body.expan
 .guideLink:hover{background:#ffffff15}.guideLink em,.guideJump,.guideNav{color:#8de3dd}.guideJump{display:inline-block;font-size:14px;margin:0 5px 8px}
 @media(max-width:1175px) and (min-width:1091px){.guideNav{display:none}}
 @media(max-width:660px){#legend:has(#inlandKey:not([hidden])){display:grid;grid-template-columns:auto auto;gap:6px 11px}}
+
+@media(max-width:1250px){.lakeNav{display:none}}

@@ -25,6 +25,11 @@ async function loadMask(){
  if(c.width!==900||c.height!==1020||cells!==319923)throw Error('Unexpected basin mask')
  return values
 }
+function fitLake(){
+ const aspect=vp.clientWidth/vp.clientHeight
+ view={lon:135,lat:42,span:Math.max(19,19.5*aspect/Math.cos(42*rad))}
+ fitted=false;selectGate(null);$('lakeFocus').setAttribute('aria-pressed','true');render()
+}
 function resetView(){
  const a=vp.clientWidth/vp.clientHeight
  view={lon:133.1,lat:39.7,span:Math.min(93,Math.max(32,31.5*a/Math.cos(39.7*rad)))}
@@ -213,6 +218,7 @@ function togglePlay(){
 }
 function selectGate(g){
  selected=g
+ $('lakeFocus').setAttribute('aria-pressed','false')
  const info=$('gateInfo');info.hidden=!g
  if(!g){render();return}
  pause();fitted=false
@@ -232,6 +238,7 @@ function makeGates(){
 }
 function scrollMap(){if(vp.getBoundingClientRect().top<0||vp.getBoundingClientRect().bottom>innerHeight)vp.scrollIntoView({block:'start'})}
 function pan(){
+ $('lakeFocus').setAttribute('aria-pressed','false')
  view.lon=clamp(view.lon,113,153);view.lat=clamp(view.lat,20,55);fitted=false;fast()
 }
 function zoom(k,px=vp.clientWidth/2,py=vp.clientHeight/2){
@@ -249,6 +256,7 @@ function wire(){
  $('run').onclick=togglePlay
  $('speedBtn').onclick=()=>{rate=rate===1?2:rate===2?4:rate===4?.5:1;$('speedBtn').textContent=rate+'×'}
  cursor.oninput=()=>{pause();if(budget)elapsed=+cursor.value;else atTime(21000-cursor.value);fast()}
+ $('lakeFocus').onclick=()=>$('lakeFocus').getAttribute('aria-pressed')==='true'?resetView():fitLake()
  $('more').onclick=()=>zoom(.62);$('less').onclick=()=>zoom(1/.62);$('resetView').onclick=resetView
  $('layersBtn').onclick=()=>{$('layerPanel').hidden=!$('layerPanel').hidden;$('layersBtn').setAttribute('aria-expanded',String(!$('layerPanel').hidden))}
  $('layerPanel').onchange=e=>{layers[e.target.dataset.layer]=e.target.checked;render()}
@@ -300,6 +308,7 @@ try{
  if(qs.has('weather')){$('variable').checked=qs.get('weather')==='vary';model()}
  if(!budget&&qs.has('level')&&Number.isFinite(+qs.get('level')))setSea(+qs.get('level'))
  ready=true;$('loading').hidden=true;$('save').disabled=false;if(!selected)resetView();else render()
+ if(qs.get('view')==='lake')fitLake()
  if(qs.has('gate'))selectGate(gates.find(g=>g.id===qs.get('gate'))||null)
  await document.fonts.ready;render()
 }catch(e){console.error(e);$('loading').innerHTML='The map could not load. <button class="shade" onclick="location.reload()">Retry</button>'}

@@ -104,8 +104,8 @@ export function setupPapers(api){
    body.querySelectorAll('[data-group]').forEach(b=>b.onclick=()=>open(b.dataset.group))
    const target=$('paperBody')
    if(mode==='model'){
-     target.innerHTML='<p>Select a climate to load the values below. Each experiment holds the Pacific at −500 ft. The closed basin and the optional annual fluctuations are atlas assumptions.</p><div class="paperGrid">'+cards()+'</div><button class="shade" id="goCaspian">Try the Caspian Sea comparison</button>'
-     $('goCaspian').onclick=()=>{modal.close();$('caspian').scrollIntoView()}
+     target.innerHTML='<p>Select a climate to load the values below. Each experiment holds the Pacific at −500 ft. The closed basin and the optional annual fluctuations are atlas assumptions.</p><div class="paperGrid">'+cards()+'</div><button class="shade" id="goCaspian">Explore the Caspian and other lakes</button>'
+     $('goCaspian').onclick=()=>{modal.close();location.hash='caspian';$('caspian').scrollIntoView()}
    }else if(mode==='date'){
      target.innerHTML='<p>Choose a reference to set the map. Dated points use the atlas sea-level curve. A proxy or event date alone cannot tell us when a strait opened.</p>'+history.map(p=>'<button class="sample" data-pick="'+p.id+'"><span><b>'+p.title+'</b><small>'+p.label+'</small></span><strong>'+(p.age?fmt(p.age)+' BP':val(p.level)+' m')+'</strong></button>').join('')
    }else showCores(target)

@@ -20,9 +20,26 @@ Use the linear time graph to follow the global sea-level record or set sea level
 - In [Ocean history](https://kalahari00.github.io/Tide-Atlas/east-asia.html?mode=history), select a point to set its date or sea level. Paper settings includes 84 dated samples from eight cores. Source credits, license links and age notes are in the Samples tab, [cores.json](cores.json) and [shelf.json](shelf.json). Ages locate samples on the atlas curve. A shell measurement alone does not determine local water level.
 - The [Caspian comparison](https://kalahari00.github.io/Tide-Atlas/east-asia.html#caspian) uses three published period averages from [Akbari et al. (2020)](https://doi.org/10.1088/1748-9326/abaad8) and an illustrative steady case. Each starts at −27.5 m with constant forcing. The linear area approximation applies only between −29 m and −26 m.
 
+## Changing lakes
+
+[Open Changing lakes](https://kalahari00.github.io/Tide-Atlas/lakes.html). The map, chart and year slider share a cursor. Select the graph or move the slider and check the reference shoreline to see what changed. The same views are available on the East Asia page. Its [Lake view](https://kalahari00.github.io/Tide-Atlas/east-asia.html?view=lake) frames the Sea of Japan experiment.
+
+- [Caspian Sea](https://kalahari00.github.io/Tide-Atlas/lakes.html#caspian) shows the modeled shoreline for each step in the existing level–area calculation. The North shore view makes small changes easier to see.
+- [North Aral Sea](https://kalahari00.github.io/Tide-Atlas/lakes.html#aral) pairs 15 August scenes with annual North Aral areas from [Karlykhanov et al. (2018), Table 1](https://www.revistaespacios.com/a18v39n37/18393720.html). Nearby imagery and the annual data may differ seasonally. The permanent Kok-Aral Dam held water in the northern lake from 2005.
+- [Kara-Bogaz-Gol](https://kalahari00.github.io/Tide-Atlas/lakes.html#bay) compares the 1980 closure with limited flow in 1984 and removal in 1992. The chart uses [IOC Workshop Report 108 supplement, Table 4](https://www.jodc.go.jp/info/ioc_doc/Workshop/138836eo.pdf#page=19). The bay outlines interpolate approximate areas from [Panin, p. 35](https://archive.iwlearn.org/caspianenvironment.org/NewSite/DocCenter/Contract%20Reports/Climate_Change/Report_Panin_TDA_CC_1.pdf#page=35) and [Lebedev and Kostianoy (2008), §8](https://doi.org/10.3319/TAO.2008.19.1-2.71(SA)).
+- [Natural divide](https://kalahari00.github.io/Tide-Atlas/lakes.html#natural) uses illustrative terrain in divide.js. The lowest pass sets the elevation for joining the lakes or transferring water between them. The surface and storage tables come from one grid. The eastern and western basins have separate river inflows and a common net evaporation rate. The levels are hypothetical.
+
+### Map credits and reproduction
+
+Source: EC JRC/Google. The Caspian and bay illustrations rank connected cells by water occurrence and proximity. The [Global Surface Water v1.5](https://global-surface-water.appspot.com/download) data cover 1984–2024. See [Pekel et al. (2016), Nature 540, 418–422](https://doi.org/10.1038/nature20584). Run [build-caspian.py](build-caspian.py) in a new working directory to regenerate both stage rasters. The resulting spatial estimates are constrained by area. They are unsuitable for site-level decisions.
+
+North Aral imagery from NASA Earth Observatory, [World of Change · Shrinking Aral Sea](https://science.nasa.gov/earth/earth-observatory/world-of-change/aral-sea/all-images/), Terra/MODIS, 2000–2014. NASA's yellow outline represents the 1960 shore. The atlas supplies the labels, approximate dam marker, outlines and graph. Rebuild north-aral.json with `python build-north-aral.py aral`. The script checks the NASA files against the recorded SHA-256 hashes.
+
 ## Running locally
 
 Serve the repository root over HTTP, for example with `python -m http.server 8000`, and open the local server in a browser. No build, API key, or remote map provider is required. All assets are local. The site is configured for GitHub Pages at the root of main.
+
+With Node.js 24 or later, run `node tests/lakes.mjs` to check the water balance, example outcomes and dated image coverage.
 
 ## What is modeled
 

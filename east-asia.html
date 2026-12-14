@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#091b29">
 <title>Was the Sea of Japan a lake? · Tide Atlas</title>
 <meta name="description" content="Explore the exposed shelves of China and Korea, test the four straits around Japan and simulate a closed basin fed by rivers and rain.">
-<link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="east-asia.css">
+<link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="east-asia.css"><link rel="stylesheet" href="lakes.css">
 <link rel="preload" as="image" href="maps/earth.webp"><link rel="preload" as="image" href="maps/earthd.webp">
 </head>
 <body class="asia">
@@ -24,6 +24,7 @@
 <div id="markers"></div>
 <div class="toolbar glass">
 <button id="resetView" title="Reset East Asia view"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6"/></svg>Region</button>
+<button id="lakeFocus" title="Zoom to the basin" aria-pressed="false">Lake view</button>
 <button id="layersBtn" aria-label="Map layers" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>Layers</button>
 </div>
 <div class="glass layerPanel" hidden id="layerPanel">
@@ -56,7 +57,7 @@
 <div class="readout"><span>Lake level</span><strong id="lakeLevel"></strong></div><div class="readout"><span>Net input</span><strong id="net"></strong></div>
 <p id="finding"></p><small id="salt"></small>
 </div>
-<p class="smallnote"><a href="#caspian">Try the Caspian Sea</a> &nbsp;·&nbsp; <a href="#balance">Model notes</a></p>
+<p class="smallnote"><a href="#caspian">Caspian Sea</a> &nbsp;·&nbsp; <a href="lakes.html#natural">Natural divide</a> &nbsp;·&nbsp; <a href="#balance">Model notes</a></p>
 </section>
 <section id="history" hidden>
 <p class="introText">Select a dot on the timeline to load a paper’s date, or adjust the sea level to test a crossing.</p>
@@ -102,35 +103,7 @@
 <p class="under">Values use a 365-day year. For river discharge, 1 sverdrup equals 31,536 km³ per year. Use steady inputs to apply published means every year. The switch adds illustrative variation around those values.</p>
 <button class="shade" id="browse">Browse dated measurements</button>
 </section>
-<section id="caspian">
-<div class="eyebrow">Caspian Sea · A modern comparison</div>
-<h2>Can a shrinking lake stabilize?</h2>
-<p>As the shore retreats, less water is exposed to the air. If evaporation exceeds rainfall, the smaller surface loses less water each year. Eventually, the rivers may replace exactly what the lake loses.</p>
-<div class="casGrid">
-<div class="casControls">
-<h3>Try a water balance</h3>
-<div class="casCases" role="group" aria-label="Caspian water budgets">
-<button data-case="0" aria-pressed="true">Steady example</button><button data-case="1">1940–1977</button>
-<button data-case="2">1977–1995</button><button data-case="3">2008–2015</button>
-</div>
-<p class="under" id="casSource"></p>
-<label for="casQ">River inflow <output id="casFlux"></output></label>
-<input id="casQ" type="range" min="230" max="330" value="270">
-<label for="casE">Evaporation minus rain <output id="casDepth"></output></label>
-<input id="casE" type="range" min="620" max="850" value="750">
-</div>
-<div class="casResult">
-<div class="casMetrics"><div class="readout"><span>Level</span><strong id="casLevel"></strong></div>
-<div class="readout"><span>Surface area</span><strong id="casArea"></strong></div>
-<div class="readout"><span>Rate of change</span><strong id="casRate"></strong></div></div>
-<canvas id="casChart" role="img" aria-label="Simulated Caspian level in metres over time"></canvas>
-<div class="casPlayback"><button class="gold" id="casPlay">Play</button><input id="casTime" type="range" aria-label="Simulated Caspian year" min="0" max="250" value="0"><output id="casYear"></output></div>
-<p class="under" id="casOutcome"></p>
-</div></div>
-<p class="under"><a href="https://doi.org/10.1088/1748-9326/abaad8" target="_blank" rel="noopener">Akbari et al. (2020)</a> supply the three period averages and the area change of about 7,684 km² per metre. Each run starts at −27.5 m and holds the inputs steady so you can compare them. The atlas estimates area from 380,000 km² at −26 m and stops before leaving the −29 to −26 m range. It omits groundwater and transfers to neighboring bays. These curves illustrate the feedback under fixed conditions. They do not reconstruct individual years or predict the Caspian’s future.</p>
-<p class="under">Adapted from M. Akbari et al., <a href="https://doi.org/10.1088/1748-9326/abaad8">Vulnerability of the Caspian Sea shoreline to changes in hydrology and climate</a>, <i>Environmental Research Letters</i> 15, 115002 (2020), Table 1 and section 3.3, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
-<a href="#viewport">Return to the Japan basin ↑</a>
-</section>
+<section id="caspian"><div id="lakeLab"></div><a href="#viewport">Return to the Japan basin ↑</a></section>
 <section id="passages">
 <div class="eyebrow">The four straits</div>
 <h2>Try each crossing</h2>
