@@ -10,7 +10,7 @@
 <body class="gatePage">
 <header><a class="brand" href="intro.html"><img src="logo.svg" alt="">Tide Atlas</a><div class="spacer"></div><a href="index.html" class="intro">World map</a><button class="gold" disabled id="save">Export map</button></header>
 <main>
-<div class="topline"><div><div class="eyebrow">The last deglaciation</div><h1>When did the sea break through?</h1></div>
+<div class="topline"><div><div class="eyebrow">The last deglaciation</div><h1 id="pageTitle">When did the sea break through?</h1></div>
 <nav aria-label="Choose basin"><button id="black" aria-pressed="true">Black Sea</button><button id="gulf" aria-pressed="false">Persian Gulf</button></nav></div>
 <div class="board">
 <section class="visual">
@@ -41,6 +41,7 @@
 </div>
 <div class="actions"><button id="before">Before</button><button id="replay" class="gold">Replay</button><button id="after">After</button></div>
 <p id="note"></p>
+<button id="otherView" class="shade" hidden style="width:100%;margin-bottom:14px"></button>
 <a id="refs" href="sources.html#black-sea">Read the studies</a>
 </aside>
 </div>
@@ -49,10 +50,10 @@
 <div><h2>Was there a natural dam?</h2><p>In the <a href="gateways.html?scenario=barrier">higher barrier experiment</a>, choose a former sill and replay the crossing. Genov proposed a wave-built sand barrier at the Bosporus around 20 m below today’s sea level. Soulet and colleagues inferred a former sill near −23 m. Other researchers found signs of sustained outward flow. At Hormuz, a lost dam remains hypothetical. The height of a sill alone cannot tell us whether it failed suddenly.</p><a href="sources.html#black-sea">Black Sea evidence</a></div>
 </section>
 <details><summary>How the experiment works</summary><p>BP refers to calendar years before 1950. The turquoise curve is the atlas estimate of global sea level. It approximates the water outside each strait. Local levels differed as the land and ocean responded to melting ice. The purple line shows the selected basin scenario. The map changes from teal to blue at the selected marine marker. This color change does not imply that the lake instantly became salty. Where the lines overlap the basin and ocean levels agree. The gold dashed curve represents a hypothetical sill.</p>
-<p>For the Black Sea, the map fills cells reachable from the deep lake at the selected level. In the Gulf, it delays marine access west of a model barrier near 55.5° E, then fills the interior along the atlas spill paths. A blocked Gulf shows no marine incursion there. Rivers, marshes and local freshwater pools are outside this experiment.</p>
+<p>For the Black Sea, the map fills cells reachable from the deep lake at the selected level. In the Gulf Oasis view, the map uses the world atlas without a hypothetical barrier. In the Hormuz experiment, it delays marine access west of a model barrier near 55.5° E, then fills the interior along the atlas spill paths. A blocked Gulf shows no marine incursion there. Rivers, marshes and local freshwater pools are outside this experiment.</p>
 <p>These are illustrations on modern terrain. The high lake reference is held near the spill point. In the other rise scenarios water levels change linearly toward the rising ocean over the selected interval. The breach test also lowers the sill linearly over that interval. It does not calculate erosion, current speed or salinity. The gold ring marks the strait region. The map cannot locate a former dam precisely. Timing of a modeled crossing can differ from the dated evidence.</p></details>
 <footer><a href="intro.html#author">Salman Akhtar · CC BY 4.0</a><a href="sources.html">Data sources and papers</a><a href="lakes.html">Changing lakes</a></footer>
 </main>
 <dialog id="modal"><div id="dialogBody"></div></dialog><div id="toast" role="status" hidden></div>
-<script type="module" src="gateways.js"></script>
+<script type="module" src="gateways.js?rose=1"></script>
 </body></html>

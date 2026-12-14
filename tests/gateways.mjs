@@ -9,6 +9,14 @@ const local=path=>new URL('../'+path,import.meta.url)
 startSeries(JSON.parse(readFileSync(local('record.json'))))
 const approx=(a,b,tol=1e-8)=>assert.ok(Math.abs(a-b)<tol,a+' vs '+b)
 for(const [key,rec] of Object.entries(records)){
+ if(key==='oasis'){
+  const model=experiment(key)
+  for(const [t] of rec.points){
+   const s=model.stateAt(t)
+   assert.equal(s.ocean,sea(t));assert.equal(s.crest,null);assert.equal(s.local,null)
+  }
+  continue
+ }
  const model=experiment(key,key==='gulf'?-83:-20,-107,40)
  for(let age=15000;age>=6500;age-=10){
   const s=model.stateAt(age)
@@ -52,4 +60,4 @@ assert.equal(magnify(patch,.5,.1,0)&255,50)
 assert.equal(magnify(patch,.5,.5,0)&255,125)
 assert.equal(magnify(patch,.5,.9,0)&255,200)
 assert.equal(magnify(patch,.5,.9,75)&255,255)
-console.log('Six reconstructions, 75 crest settings, 45 detail tiles and shoreline sampling passed')
+console.log('Six reconstructions, Gulf Oasis chronology, 75 crest settings, 45 detail tiles and shoreline sampling passed')

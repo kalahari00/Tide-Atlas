@@ -27,6 +27,11 @@ export const records = {
   title:'Higher barrier · breach test',paper:'Test a former sill',view:9100,
   note:'Raise the crest to delay overtopping. This experiment holds the lake at its starting level until the ocean reaches the crest. It then lowers the crest toward −35 m and raises the lake over the interval you select. You choose the duration. The model does not calculate flow speed.'
  },
+ oasis:{
+  title:'Gulf Oasis · Rose (2010)',paper:'Jeffrey I. Rose (2010)',view:14000,
+  points:[[14000,'Gulf plain'],[12000,'First advance'],[9000,'Later advance'],[8500,'New coast'],[7500,'Coastal settlements'],[6500,'More recorded sites']],
+  note:'Did people move from the river valley to the new coast? Rose proposed that some did. He reports an increase from about ten known shoreline sites to more than sixty between 7,500 and 6,500 years ago. The buttons select dates from his discussion. Tide Atlas draws the shoreline. It cannot identify settlements or trace migrations.'
+ },
  gulf:{
   title:'Hormuz · barrier test',paper:'Test the western approach',view:14400,
   points:[[11500,'Western Gulf'],[10400,'Advance'],[9200,'Advance'],[8800,'Marine conditions']],
@@ -36,6 +41,14 @@ export const records = {
 export const isTest=id=>id==='gulf'||id==='barrier'
 export function experiment(id,crest,bed,duration){
  const rec=records[id],gulf=id==='gulf',test=isTest(id)
+ if(id==='oasis'){
+  // Archaeological dates provide context only. Use the unmodified atlas.
+  return {stateAt(age){
+   const phase=age>14000?'Exposed plain':age>12000?'The sea advances':age>=11000?'First pulse in Rose’s review':
+    age>9000?'The coastline moves inland':age>=8000?'Second pulse in Rose’s review':age>7500?'The new shoreline':'More recorded coastal sites'
+   return {ocean:sea(age),local:null,crest:null,phase}
+  }}
+ }
  const start=test?matches(crest)[0][0]:rec.start
  const years=test?duration:rec.years||0
  const prior=test?bed:rec.bed

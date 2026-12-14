@@ -22,6 +22,8 @@ Use the linear time graph to follow the global sea-level record or set sea level
 
 ## Black Sea and Persian Gulf
 
+[Jeffrey I. Rose’s Gulf Oasis](https://kalahari00.github.io/Tide-Atlas/gateways.html?scenario=oasis) pairs six dates from the paper with the standard atlas shoreline. [Archaeological sources](https://kalahari00.github.io/Tide-Atlas/sources.html#oasis) discuss settlement and state formation. The dates provide context and do not determine the hydrology.
+
 [Compare the published reconstructions](https://kalahari00.github.io/Tide-Atlas/gateways.html) or try the [higher Bosporus barrier](https://kalahari00.github.io/Tide-Atlas/gateways.html?scenario=barrier) and the [Hormuz experiment](https://kalahari00.github.io/Tide-Atlas/gateways.html?scenario=gulf). Compare maps on a common calendar timeline. A dated shell signal, a shoreline change and the onset of inflow are distinct events. See [the evidence](https://kalahari00.github.io/Tide-Atlas/sources.html#black-sea).
 
 The comparison uses a separate level for the lake. The experiments approximate the outside water level with the global curve, then lower a hypothetical barrier and raise the basin water over a user-selected duration. They do not simulate hydraulic flow or determine whether a barrier existed. Run `python build-gateways.py` to rebuild the connected lake and Gulf masks from the atlas depth tiles. The mouth cuts are modeling choices.

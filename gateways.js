@@ -1,13 +1,14 @@
 import {init,focus,paint,frame,clamp,rad,json} from './terrain.js?atlas=3'
 import {startSeries,fmt,val} from './time.js'
-import {openExport} from './print.js?atlas=3'
+import {openExport} from './print.js?atlas=4'
 import {chart} from './gate-chart.js'
-import {experiment,isTest,records} from './gate-model.js'
+import {experiment,isTest,records} from './gate-model.js?rose=1'
 const $=s=>document.getElementById(s)
 const vp=$('viewport'),map=$('map'),clock=$('clock'),plot=$('plot')
 const requested=new URLSearchParams(location.search)
 let id=Object.hasOwn(records,requested.get('scenario'))?requested.get('scenario'):'gradual'
-let blackId=id==='gulf'?'gradual':id
+const isGulf=key=>key==='gulf'||key==='oasis'
+let blackId=isGulf(id)?'gradual':id,gulfId=isGulf(id)?id:'gulf'
 let age=records[id].view,from=15000,to=6500,near=false,basin,run,view
 let ready=false,request,playing=false,last,anim,quick=false,idle,toast
 const cache={}
@@ -33,17 +34,18 @@ async function readAccess(key,width){
  return {depth,width,x:key==='black'?12360:13620,y:key==='black'?2520:3540}
 }
 function center(detail=false){
- const gulf=id==='gulf'
+ const gulf=isGulf(id)
  const [lon,lat,sx,sy]=detail?(gulf?[55.85,26.5,4.8,3.2]:[29.07,41.13,2.6,1.1]):
    (gulf?[52.8,26.9,13.3,8.9]:[34.45,43.7,18.5,9.7])
  view={lon,lat,span:Math.max(sx,sy*vp.clientWidth/vp.clientHeight/Math.cos(lat*rad)),focus:detail?'strait':'whole'}
  pressed('whole',!detail);pressed('strait',detail);render()
 }
 function options(){
- const state=run.stateAt(age),gulf=id==='gulf'
+ const state=run.stateAt(age),gulf=isGulf(id)
  return {level:state.ocean,age,coast:$('coast').checked,terrain:true,shelf:true,labels:true,grid:false,motion:true,
-  gate:{...basin,...state,name:gulf?'Persian Gulf':'Black Sea',setting:records[id].title,
+  gate:id==='oasis'?null:{...basin,...state,name:gulf?'Persian Gulf':'Black Sea',setting:records[id].title,
    initial:isTest(id)?+$('crest').value:null,years:run.years,bed:gulf?null:run.stateAt(from>run.start?from:run.start+1).local},
+  oasis:id==='oasis',
   annotate(c,f){
    const x=f.x(gulf?55.5:29.05),y=f.y(gulf?26.5:41.15)
    c.save();c.lineWidth=2;c.fillStyle='#122530';c.strokeStyle='#ffce78'
@@ -54,13 +56,16 @@ function render(){if(ready&&!request)request=requestAnimationFrame(draw)}
 function fast(){quick=true;clearTimeout(idle);idle=setTimeout(()=>{quick=false;render()},140);render()}
 function draw(){
  request=null
- const f=geo(),o=options(),s=o.gate
+ const f=geo(),o=options(),s=o.gate||run.stateAt(age)
  if(!f.w||!f.h)return
  const scale=quick||playing?Math.min(1.25,1000/f.w):Math.min(2,Math.max(1.5,devicePixelRatio),Math.sqrt(3300000/(f.w*f.h)))
  paint(map,f,o,scale);focus(f)
  $('year').textContent=fmt(age)+' BP'
  $('phase').textContent=s.phase
- $('lkKey').hidden=s.marine||id==='gulf'
+ $('lkKey').hidden=s.marine||isGulf(id)
+ $('localKey').hidden=o.oasis
+ $('before').disabled=o.oasis&&age>=records.oasis.points[0][0]
+ $('after').disabled=o.oasis&&age<=records.oasis.points.at(-1)[0]
  $('localKey').textContent=(id==='gulf'?'Gulf ':'Basin ')+display(s.local)
  $('localKey').title=id==='gulf'?'Marine fill level west of the sill':'Illustrative level inside the basin'
  $('crestKey').hidden=s.crest==null
@@ -70,14 +75,14 @@ function draw(){
  chart(plot,from,to,age,run.stateAt)
  clock.max=from-to;clock.value=from-age;clock.setAttribute('aria-valuetext',fmt(age)+' calendar years before present')
  clock.style.left=plot.axis.left+'px';clock.style.width=(plot.axis.right-plot.axis.left)+'px'
- plot.setAttribute('aria-label','Calendar timeline, '+fmt(from)+' to '+fmt(to)+' BP. Ocean '+display(s.ocean)+', basin '+display(s.local))
+ plot.setAttribute('aria-label','Calendar timeline, '+fmt(from)+' to '+fmt(to)+' BP. Ocean '+display(s.ocean)+(o.oasis?'':', basin '+display(s.local)))
  if(!playing)$('play').textContent=age<=to?'Restart':'Play'
 }
 function scaleTime(close){
  near=close
  const margin=run.years?Math.max(3,run.years*.5):450
- from=near?(id==='gradual'?11500:Math.ceil(run.start+margin)):15000
- to=near?(id==='gradual'?7200:id==='soulet'?7750:Math.floor(run.end-margin)):6500
+ from=near?(id==='oasis'?8500:id==='gradual'?11500:Math.ceil(run.start+margin)):15000
+ to=near?(id==='oasis'?6500:id==='gradual'?7200:id==='soulet'?7750:Math.floor(run.end-margin)):6500
  age=clamp(age,to,from)
  pressed('all',!near);pressed('near',near);render()
 }
@@ -103,7 +108,7 @@ function play(){
  anim=requestAnimationFrame(tick)
 }
 function recalc(){
- const gulf=id==='gulf',crest=+$('crest').value,years=+$('duration').value
+ const gulf=isGulf(id),crest=+$('crest').value,years=+$('duration').value
  $('bed').max=crest-1
  const bed=+$('bed').value
  if(isTest(id))settings[id]={crest,bed,duration:years}
@@ -112,15 +117,24 @@ function recalc(){
  $('durationVal').textContent=years+(years===1?' year':' years')
  for(const btn of $('presets').children)btn.setAttribute('aria-pressed',+btn.dataset.height===crest)
  run=experiment(id,crest,bed,years)
- $('testNote').textContent='Modeled overtopping at ≈ '+fmt(Math.round(run.start/10)*10)+' calendar years BP. '+(gulf?'A higher Hormuz barrier is hypothetical.':'Former crest estimates are hypotheses. The date comes from the atlas curve.')
+ if(isTest(id))$('testNote').textContent='Modeled overtopping at ≈ '+fmt(Math.round(run.start/10)*10)+' calendar years BP. '+(gulf?'A higher Hormuz barrier is hypothetical.':'Former crest estimates are hypotheses. The date comes from the atlas curve.')
  scaleTime(near)
 }
 function choose(next,keepAge=false){
  stop()
- const changed=!view||(id==='gulf')!==(next==='gulf')
+ const changed=!view||isGulf(id)!==isGulf(next)
  id=next
- const rec=records[id],gulf=id==='gulf'
- if(!gulf)blackId=id
+ const rec=records[id],gulf=isGulf(id)
+ if(gulf)gulfId=id
+ else blackId=id
+ const oasis=id==='oasis'
+ $('before').textContent=oasis?'Previous':'Before'
+ $('after').textContent=oasis?'Next':'After'
+ $('near').textContent=oasis?'Later years':'Close-up'
+ $('pageTitle').textContent=oasis?'Where did people go as the Gulf filled?':'When did the sea break through?'
+ $('otherView').hidden=!gulf
+ $('otherView').textContent=oasis?'Test a barrier at Hormuz':'Explore Rose’s Gulf Oasis'
+ $('otherView').onclick=()=>choose(oasis?'gulf':'oasis')
  basin=cache[gulf?'gulf':'black']
  pressed('black',!gulf);pressed('gulf',gulf)
  $('strait').textContent=gulf?'Hormuz':'Bosporus'
@@ -129,7 +143,7 @@ function choose(next,keepAge=false){
  $('points').innerHTML=(rec.points||[]).map(([t,label])=>'<button data-year="'+t+'"><strong>'+fmt(t)+' BP</strong>'+label+'</button>').join('')
  $('points').querySelectorAll('button').forEach(b=>b.onclick=()=>go(+b.dataset.year))
  $('note').textContent=rec.note
- $('refs').href='sources.html#'+(gulf?'gateways':'black-sea')
+ $('refs').href='sources.html#'+(oasis?'oasis':gulf?'gateways':'black-sea')
  $('experiments').hidden=!isTest(id);$('bedBox').hidden=gulf
  const presets=gulf?[[-83,'Atlas'],[-75,'Test'],[-65,'Test'],[-55,'Test']]:[[-35,'Atlas'],[-28,'Soulet range'],[-23,'Soulet'],[-20,'Genov']]
  $('presets').innerHTML=presets.map(([h,title])=>'<button data-height="'+h+'">'+title+' '+display(h)+'</button>').join('')
@@ -156,11 +170,12 @@ function pan(){
 function wire(){
  $('scenario').innerHTML=Object.entries(records).map(([key,r])=>'<option value="'+key+'">'+r.title+'</option>').join('')
  $('scenario').onchange=e=>choose(e.target.value)
- $('gulf').onclick=()=>{if(id!=='gulf')choose('gulf',true)}
- $('black').onclick=()=>{if(id==='gulf')choose(blackId,true)}
- $('before').onclick=()=>go(run.start+(run.years?1:100))
- $('after').onclick=()=>go(run.end-(run.years?1:100))
- $('replay').onclick=()=>{stop();scaleTime(true);age=from;play()}
+ $('gulf').onclick=()=>{if(!isGulf(id))choose(gulfId,true)}
+ $('black').onclick=()=>{if(isGulf(id))choose(blackId,true)}
+ const dates=records.oasis.points.map(([t])=>t)
+ $('before').onclick=()=>go(id==='oasis'?dates.findLast(t=>t>age):run.start+(run.years?1:100))
+ $('after').onclick=()=>go(id==='oasis'?dates.find(t=>t<age):run.end-(run.years?1:100))
+ $('replay').onclick=()=>{stop();scaleTime(id!=='oasis');age=from;play()}
  $('all').onclick=()=>{stop();scaleTime(false)}
  $('near').onclick=()=>{stop();scaleTime(true);age=from}
  $('whole').onclick=()=>center();$('strait').onclick=()=>center(true)

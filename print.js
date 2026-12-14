@@ -48,6 +48,7 @@ function describe(o){
  const source=o.custom?'User-selected water level':o.age>=24000?'Spratt & Lisiecki (2016), NOAA/WDS':o.age>23000?'Lambeck et al. (2014) and Spratt & Lisiecki (2016)':'Lambeck et al. (2014) via Creel et al. and Fig. 4B'
  const label=when+'   ·   '+sea+' relative to present'
  const method='Tide Atlas  •  '+source+'  •  '+(o.motion&&o.age>0?'Horizontal plate motion':'Fixed terrain')+'  •  Modeled coastlines'
+ if(o.oasis)return {label:'Persian Gulf · '+label,lines:['Atlas coastline · Gulf Oasis chronology, Rose (2010), doi:10.1086/657397 · '+source,...credit]}
  if(o.gate){
   const g=o.gate
   const height=v=>v==null?'dry':Number(v.toFixed(1)).toLocaleString('en-US').replace('-','−')+' m'
