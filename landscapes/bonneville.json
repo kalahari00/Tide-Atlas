@@ -1,0 +1,379 @@
+{
+ "title": "Lake Bonneville and Lahontan",
+ "region": "Great Basin · Utah, Idaho and Nevada",
+ "heading": "The day the outlet gave way",
+ "intro": "At the northern edge of Lake Bonneville the water reached a natural barrier. Compare the shoreline before and after the flood, then explore a separate lake system to the west.",
+ "tag": "Compare a breached outlet with the rocks exposed by receding water.",
+ "bounds": [
+  -121.5,
+  37,
+  -110,
+  43.4
+ ],
+ "start": 25000,
+ "initial": 18000,
+ "view": [
+  -112.9,
+  40.22,
+  5,
+  5.1
+ ],
+ "overview": [
+  -115.45,
+  40.33,
+  12,
+  6.4
+ ],
+ "legend": "Dashed outlines show modern lakes. Switch basins to inspect each independent water history.",
+ "chart": "A sudden fall and a lower shoreline",
+ "method": "The two dates 18,000 and 17,999 BP bracket a single flood in this illustration. The one-year spacing makes a rapid transition visible. The survey estimates weeks to months and the event age is approximate. Conventional outlet heights are used on modern relief. Rebound, erosion and the loss of the original outlet distort the comparison. Long gaps and levels below the gridded lake surface are left unassigned.",
+ "credit": "Utah Geological Survey, USGS and Adams & Rhodes (2019). Heights are viewing scenarios. Each lake uses a separate seed on modern terrain.",
+ "basins": [
+  {
+   "name": "Bonneville",
+   "bounds": [
+    -114.9,
+    37,
+    -110.7,
+    42.4
+   ],
+   "view": [
+    -112.9,
+    40.22,
+    5,
+    5.1
+   ],
+   "seeds": [
+    [
+     -112.5,
+     41.1
+    ]
+   ],
+   "range": [
+    1282,
+    1552
+   ],
+   "levels": [
+    1282,
+    1296,
+    1360,
+    1444,
+    1552
+   ],
+   "curve": [
+    [
+     25000,
+     1360
+    ],
+    [
+     18000,
+     1552
+    ],
+    [
+     17999,
+     1444
+    ],
+    [
+     15000,
+     1444
+    ],
+    [
+     13000,
+     1282
+    ],
+    [
+     11600,
+     1296
+    ],
+    [
+     11000,
+     1289
+    ],
+    [
+     10999,
+     null
+    ],
+    [
+     0,
+     1282
+    ]
+   ]
+  },
+  {
+   "name": "Lahontan",
+   "bounds": [
+    -121,
+    38,
+    -116.2,
+    42.6
+   ],
+   "view": [
+    -118.85,
+    40.3,
+    5.7,
+    4.4
+   ],
+   "seeds": [
+    [
+     -119.58,
+     39.97
+    ]
+   ],
+   "range": [
+    1164,
+    1338
+   ],
+   "levels": [
+    1164,
+    1193,
+    1200,
+    1215,
+    1230,
+    1338
+   ],
+   "curve": [
+    [
+     25000,
+     null
+    ],
+    [
+     15500,
+     1338
+    ],
+    [
+     13500,
+     1200
+    ],
+    [
+     12000,
+     1230
+    ],
+    [
+     10500,
+     null
+    ],
+    [
+     8000,
+     1200
+    ],
+    [
+     6800,
+     null
+    ],
+    [
+     4800,
+     1193
+    ],
+    [
+     3400,
+     1193
+    ],
+    [
+     2300,
+     null
+    ],
+    [
+     1200,
+     1190
+    ],
+    [
+     1199,
+     null
+    ],
+    [
+     0,
+     1164
+    ]
+   ]
+  }
+ ],
+ "stops": [
+  [
+   25000,
+   "Rising lake",
+   "A test at 1,360 m represents part of the Stansbury shoreline range. In the cooler Great Basin, water entering the lake exceeded losses to evaporation.",
+   1
+  ],
+  [
+   18000,
+   "Before the breach",
+   "The 1,552 m test uses a conventional Bonneville shoreline height. At Red Rock Pass, water reached a divide built of loose sediment. Select After the breach for the abrupt drop.",
+   0
+  ],
+  [
+   17999,
+   "After the breach",
+   "The flood travelled into the Snake and Columbia river system. The 1,444 m test illustrates the lower Provo outlet. The two reference elevations are simplified, and published estimates of total drawdown differ.",
+   1
+  ],
+  [
+   15500,
+   "Lahontan peak",
+   "Near its highstand, water spread from the Pyramid basin into adjoining depressions. Bonneville was still at a lower overflow stage.",
+   3
+  ],
+  [
+   12000,
+   "Younger Dryas",
+   "The 1,230 m Lahontan scenario illustrates a proposed high lake in the Pyramid and Winnemucca subbasins. Compare the alternative 1,215 m test.",
+   3
+  ],
+  [
+   11600,
+   "Gilbert rise",
+   "In Utah the water rose again toward the Gilbert shoreline. Compare the 1,296 m test with the historical Great Salt Lake reference.",
+   2
+  ]
+ ],
+ "places": [
+  [
+   "Great Salt Lake",
+   -112.48,
+   41.09,
+   18000,
+   4,
+   "Today’s lake occupies part of the former northern basin. Its changing size makes it a useful landmark when following the much larger ice-age lake.",
+   0
+  ],
+  [
+   "Red Rock Pass",
+   -112.05,
+   42.35,
+   18000,
+   1.65,
+   "At the divide in southern Idaho, outflow cut a lower path through unconsolidated material. The modern pass preserves the result of erosion. Compare the two breach dates at a regional scale.",
+   0
+  ],
+  [
+   "Provo shoreline",
+   -111.66,
+   40.28,
+   15500,
+   1.4,
+   "Sustained overflow left a younger shoreline below the Bonneville highstand. Earth’s crust rose unevenly after the heavy lake drained. Former shorelines no longer lie at one elevation.",
+   1
+  ],
+  [
+   "Old River Bed delta",
+   -113.1,
+   40.32,
+   12300,
+   2.4,
+   "A hearth at Wishbone preserved charred tobacco seeds around 12,300 years ago. This marker represents the delta area. The hearth dates a later use of the wetlands, thousands of years after the flood.",
+   4
+  ],
+  [
+   "Wendover caves",
+   -114.0,
+   40.75,
+   11000,
+   2.2,
+   "At the western margin of the basin, Danger and Jukebox caves preserve more than 11,000 years of human history. The early lake and the much later occupations require different timelines.",
+   5
+  ],
+  [
+   "Pyramid Lake",
+   -119.56,
+   39.95,
+   15500,
+   2.6,
+   "Select Lahontan. At the illustrated highstand, several basins shared a water surface. As levels fell, the Pyramid record became a local history. Isolated basins need their own water budgets.",
+   3
+  ],
+  [
+   "Winnemucca Lake",
+   -119.34,
+   40.12,
+   12000,
+   1.8,
+   "Carbonate crusts and water levels narrow the possible periods when deeply carved rocks were exposed. Estimates include 14,800–13,200 or 11,300–10,500 BP. The pin marks the basin, not the rocks.",
+   6
+  ],
+  [
+   "Grimes Point",
+   -118.66,
+   39.4,
+   3800,
+   2.4,
+   "Near Fallon, waves helped form Hidden Cave. Much later, people used the sheltered space for storage. Compare its location with Lahontan’s former high shoreline.",
+   7
+  ]
+ ],
+ "reading": [
+  [
+   "How fast did the lake fall?",
+   "Utah Geological Survey estimates about 425 feet, roughly 130 m, over weeks to months. Conventional shoreline references used here differ by 108 m. These values come from different reconstructions. Use the two buttons to compare land exposure, not to calculate flood discharge.",
+   0
+  ],
+  [
+   "When could a rock be carved?",
+   "A submerged rock surface may be inaccessible for carving. A mineral coating that covers an engraving must be younger than the engraving. At Winnemucca, combining those constraints gives possible windows for the work. It does not identify a single year.",
+   6
+  ],
+  [
+   "After the water left",
+   "The Old River Bed delta supported wetlands. A hearth and plant remains show how people used this landscape long after Bonneville shrank. The date of the hearth cannot establish whether people witnessed the flood.",
+   4
+  ]
+ ],
+ "refs": [
+  [
+   "Utah Geological Survey · Lake Bonneville and Great Salt Lake",
+   "https://geology.utah.gov/popular/great-salt-lake/commonly-asked-questions/",
+   "Flood, route and estimated duration. High water is clipped near the modern outlet."
+  ],
+  [
+   "USGS · Utah Valley, table 1",
+   "https://pubs.usgs.gov/imap/2095/report.pdf#page=6",
+   "Conventional shore elevations for Bonneville and Provo. Terrain surfaces do not correct for differential rebound."
+  ],
+  [
+   "Utah Geological Survey · The Gilbert episode",
+   "https://geology.utah.gov/the-gilbert-episode-in-the-great-salt-lake-basin-utah/",
+   "Late lake rise and uncertainty."
+  ],
+  [
+   "Adams & Rhodes (2019) · Pyramid and Winnemucca lake levels",
+   "https://doi.org/10.1017/qua.2018.134",
+   "Local timeline after Lahontan fragmented. The 1,200 m setting at 13,500 BP illustrates an upper bound. Lowstands below the grid surface are omitted."
+  ],
+  [
+   "Duke et al. · Wishbone hearth",
+   "https://doi.org/10.1038/s41562-021-01202-9",
+   "Evidence of tobacco use in the Great Salt Lake Desert."
+  ],
+  [
+   "Utah State Parks · Danger Cave",
+   "https://stateparks.utah.gov/parks/danger-cave/",
+   "Cave archaeology and conservation."
+  ],
+  [
+   "USGS · Dating the Winnemucca Lake petroglyphs",
+   "https://www.usgs.gov/publications/dating-north-americas-oldest-petroglyphs-winnemucca-lake-subbasin-nevada",
+   "Age constraints from tufa and the lake record."
+  ],
+  [
+   "Churchill County Museum · Hidden Cave",
+   "https://www.ccmuseum.org/visit/hidden-cave/",
+   "Landform and archaeological use."
+  ]
+ ],
+ "stopBasins": [
+  0,
+  0,
+  0,
+  1,
+  1,
+  0
+ ],
+ "placeBasins": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  1,
+  1,
+  1
+ ]
+}

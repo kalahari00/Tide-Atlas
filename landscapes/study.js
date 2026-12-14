@@ -201,7 +201,7 @@ function draw(){
  const km=f.w*.16*111.195*Math.cos(view.lat*rad)/f.sx
  const unit=10**Math.floor(Math.log10(km)),n=unit*([5,2,1].find(r=>r*unit<=km)||1)
  $('distance').textContent=fmt(n,1)+' km';$('distance').style.width=f.w*.16*n/km+'px'
- const stop=closest(d.stops,age)
+ const stop=key==='bonneville'&&age<=17999&&age>16750?d.stops[2]:closest(d.stops,age)
  $('period').textContent='Nearest stop · '+bp(stop[0])
  $('phaseTitle').textContent=stop[1];$('explanation').textContent=stop[2];$('reference').href=d.refs[stop[3]][1]
  for(const btn of document.querySelectorAll('[data-stop]'))btn.setAttribute('aria-pressed',d.stops[btn.dataset.stop][0]===age)
@@ -259,6 +259,7 @@ function chooseLake(i){
 }
 function select(i){
  p=i
+ if(ready&&d.placeBasins&&b!==d.placeBasins[i])chooseLake(d.placeBasins[i])
  const [name,lon,lat,t,zoom,note,ref]=d.places[i]
  $('pick').value=String(p);$('num').textContent=' · '+(p+1)+' / '+d.places.length
  $('description').textContent=note;$('placeRef').href=d.refs[ref][1]
@@ -266,6 +267,14 @@ function select(i){
  $('dateHere').onclick=()=>go(t)
  $('locate').onclick=$('view').onclick=()=>{stop();fit([lon,lat,zoom,zoom*.54]);vp.scrollIntoView({block:'nearest'})}
  if(ready){stop();$('pins').checked=true;view.lon=lon;view.lat=lat;render()}
+}
+function jump(i){
+ go(d.stops[i][0])
+ if(d.stopBasins){
+  const target=d.stopBasins[i]
+  if(target!==b||view.lon<d.basins[b].bounds[0]||view.lon>d.basins[b].bounds[2])fit(d.basins[target].view)
+  chooseLake(target)
+ }
 }
 function samples(){
  for(const [t,label,hint,fn] of sampleRows()){
@@ -288,7 +297,7 @@ function sampleRows(){
  if(extra?.dali)return extra.dali.map(r=>[r.age,r.id+' · '+bp(r.age)+(r.error?' ± '+fmt(r.error):''),fmt(r.elevation,1)+' m · '+fmt(r.area,1)+' ± '+fmt(r.areaError,1)+' km²',()=>{
   manual=r.elevation;fit(d.view)
  }])
- return d.stops.map(([t,title])=>[t,bp(t),title])
+ return d.stops.map(([t,title],i)=>[t,bp(t),title,()=>jump(i)])
 }
 function zoom(factor,x=vp.clientWidth/2,y=vp.clientHeight/2){
  const old=fNow();view.span=clamp(view.span*factor,.35,55)
@@ -304,7 +313,7 @@ function wire(){
  $('water').oninput=e=>{stop();manual=+e.target.value;preview()}
  $('auto').onclick=()=>go(age)
  $('lake').onchange=e=>{stop();chooseLake(+e.target.value);fit(d.basins[b].view||d.view)}
- for(const btn of document.querySelectorAll('[data-stop]'))btn.onclick=()=>go(d.stops[btn.dataset.stop][0])
+ for(const btn of document.querySelectorAll('[data-stop]'))btn.onclick=()=>jump(+btn.dataset.stop)
  for(const el of document.querySelectorAll('.layers input'))el.onchange=render
  $('pick').onchange=()=>select(+$('pick').value)
  $('prev').onclick=()=>select((p+d.places.length-1)%d.places.length)

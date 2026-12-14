@@ -64,9 +64,11 @@ def page(key,i,d):
 <ol class="bibliography">{sources}</ol><p class="minor">Elevation and relief from GEBCO Compilation Group (2025), via GMT. Modern rivers and shores from Natural Earth 1:10m. <a href="sources.html#terrain">Terrain credits</a> · <a href="sources.html#sea-level">Sea-level curve</a> · <a href="landscapes/{key}.json" download>Study settings</a> · <a href="landscapes/{key}-water.json" download>Map data</a>{extra}</p></section>
 <footer><a href="index.html#author">Tide Atlas™ · Salman Akhtar</a> <a href="sources.html#credit">Original maps and text · CC BY 4.0</a><a href="index.html#landscapes">All landscapes ↑</a></footer></main>
 <div id="toast" hidden role="status"></div><dialog id="modal"><div id="dialogBody"></div></dialog>
-<script type="module" src="landscapes/study.js?v=2"></script></body></html>
+<script type="module" src="landscapes/study.js?v=3"></script></body></html>
 '''
     options=''
+    if key=='bonneville':
+        options='<div class="layers"><button data-stop="1">Before overflow</button><button data-stop="2">After overflow</button><span>1,552 → 1,444 m · threshold test</span></div>'
     if key=='doggerland':
         options='<div class="layers"><label><input type="checkbox" id="routes"> 11,000 BP routes</label><label><input type="checkbox" checked id="points"> Peat samples</label><label><input type="checkbox" id="cores"> 102 boreholes</label></div>'
     html=sheet.format(options=options,**{k:escape(d.get(k,'')) for k in ['title','intro','region','heading','feature','legend','chart','method']},key=key,ordinal=f'{i:02d}',base=base,stops=stops,start=d['start'],pos=d['start']-d['initial'],opts=opts,lakes=lakes,read=read,related=related,sources=sources,methods=methods,bh='' if lakes else 'hidden',lh='hidden' if len(d['basins'])<2 else '',featureHide='' if d.get('feature') else 'hidden',extra=' · <a href="landscapes/'+d['extra']+'" download>Research layers</a>' if d.get('extra') else '')
