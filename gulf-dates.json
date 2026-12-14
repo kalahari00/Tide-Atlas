@@ -1,0 +1,725 @@
+{
+ "h3": {
+  "quality": "dated",
+  "spans": [
+   [
+    7500,
+    6900
+   ]
+  ],
+  "note": "A firepit at H3 dates to 5530–5340 BCE. Later ashes extend the early phase to about 4940 BCE. The map rounds the dates to centuries.",
+  "source": "https://doi.org/10.15184/aqy.2025.13"
+ },
+ "dosariyah": {
+  "quality": "dated",
+  "spans": [
+   [
+    7200,
+    6500
+   ]
+  ],
+  "note": "Parker and colleagues place the main occupation around 7,200–6,500 BP. A rising tide may have cut the settlement off from the mainland.",
+  "source": "https://doi.org/10.1016/j.quascirev.2020.106618"
+ },
+ "g3": {
+  "quality": "broad",
+  "spans": [
+   [
+    6685,
+    5820
+   ]
+  ],
+  "note": "Two samples from the lowest excavated layer gave wide, overlapping ranges. The map uses their outer limits as reported by Potts, p. 46. The pottery may be older.",
+  "source": "https://doi.org/10.1093/oso/9780198143901.003.0003"
+ },
+ "g4": {
+  "quality": "broad",
+  "spans": [
+   [
+    8200,
+    7170
+   ]
+  ],
+  "note": "Charcoal from the lower levels places people here before the pottery arrived. The map brackets three early charcoal estimates in Potts, p. 43. A layer of sand separates those deposits from the later pottery.",
+  "source": "https://doi.org/10.1093/oso/9780198143901.003.0003"
+ },
+ "dalma": {
+  "quality": "dated",
+  "spans": [
+   [
+    7430,
+    6500
+   ]
+  ],
+  "note": "Charcoal and charred date stones put people on the island around 5480–4550 BCE. The charcoal reaches further back than the date stones.",
+  "source": "https://doi.org/10.15184/aqy.2025.13"
+ },
+ "marawah": {
+  "quality": "dated",
+  "spans": [
+   [
+    7750,
+    6300
+   ]
+  ],
+  "note": "Charcoal brackets Room 5 and its pearl at about 5800–5600 BCE. Dates from Room 1 reach about 4350 BCE. The rooms record separate episodes.",
+  "source": "https://www.markbeech.com/pdf/Beech-et-al-2022-Neolithic-settlement-Marawah-Island.pdf#page=13"
+ },
+ "g7": {
+  "quality": "broad",
+  "spans": [
+   [
+    7450,
+    7250
+   ]
+  ],
+  "note": "Carter and colleagues linked the pottery at H200 to the Ubaid 2 style. The map uses its broad Mesopotamian chronology, about 5500–5300 BCE. The original findspot remains uncertain.",
+  "source": "https://www.ancientportsantiques.com/wp-content/uploads/Documents/PLACES/IndOc-Gulf/Bushir-Carter2006.pdf#page=16",
+  "periodSource": "https://www.bisi.ac.uk/wp-content/uploads/Ur.pdf#page=107"
+ },
+ "bahra": {
+  "quality": "dated",
+  "spans": [
+   [
+    7690,
+    6840
+   ]
+  ],
+  "note": "Radiocarbon samples from the settlement span about 5740–4890 BCE. Study of its vessels places the potters in the Ubaid 2 and early Ubaid 3 periods.",
+  "source": "https://doi.org/10.15184/aqy.2025.13"
+ },
+ "sayh": {
+  "quality": "dated",
+  "spans": [
+   [
+    7540,
+    6915
+   ]
+  ],
+  "note": "Three shell dates from Site F together span 5590–4965 BCE in Cuttler’s calibration. The proposed move inland in the later fifth millennium BCE is a separate event.",
+  "source": "https://fileserver-az.core.ac.uk/download/pdf/20535666.pdf#page=27"
+ },
+ "g10": {
+  "quality": "broad",
+  "spans": [
+   [
+    5950,
+    5450
+   ]
+  ],
+  "note": "The fishers left pottery that Potts tentatively placed around 3800 BCE by style. The map shows the early fourth millennium BCE. A later group kept livestock and hunted.",
+  "source": "https://doi.org/10.1093/oso/9780198143901.003.0003"
+ },
+ "g11": {
+  "quality": "dated",
+  "spans": [
+   [
+    7500,
+    7420
+   ]
+  ],
+  "note": "A hearth among postholes in Area 27 dates to 5550–5470 BCE. This early fire is one moment in a much longer history of people returning to the wadi.",
+  "source": "https://fileserver-az.core.ac.uk/download/pdf/20535666.pdf#page=28"
+ },
+ "g12": {
+  "quality": "broad",
+  "spans": [
+   [
+    6750,
+    5750
+   ]
+  ],
+  "note": "Surface pottery resembles late Ubaid and later vessels at Al Markh. The map uses a broad comparison from roughly 4800 to 3800 BCE. Visits may have been seasonal.",
+  "source": "https://doi.org/10.1093/oso/9780198143901.003.0003",
+  "periodSource": "https://www.bisi.ac.uk/wp-content/uploads/Ur.pdf#page=107"
+ },
+ "g13": {
+  "quality": "broad",
+  "spans": [
+   [
+    7250,
+    6450
+   ]
+  ],
+  "note": "Most of the published pottery fits the Ubaid 3 and 4 styles, roughly 5300–4500 BCE in Mesopotamia. Two fragments may belong to an earlier phase.",
+  "source": "https://doi.org/10.1093/oso/9780198143901.003.0003",
+  "periodSource": "https://www.bisi.ac.uk/wp-content/uploads/Ur.pdf#page=107"
+ },
+ "khor": {
+  "quality": "broad",
+  "spans": [
+   [
+    7450,
+    6450
+   ]
+  ],
+  "note": "The National Museum of Qatar dates the jar fragment to 5500–4500 BCE. That is a date for the vessel type. The sites grouped here have separate histories.",
+  "source": "https://explorer.nmoq.org.qa/api/en/artefact/?culture=english&id=aHR0cHM6Ly9xY3BtYWluc3Rvbm1vcWttMDEuYmxvYi5jb3JlLndpbmRvd3MubmV0L3Byb2RxbWRpZ2xpYi9hc3NldHMvRzMvQVJDLjE5NzguMTMuMjMuanBn0"
+ },
+ "g15": {
+  "quality": "broad",
+  "spans": [
+   [
+    7940,
+    7010
+   ]
+  ],
+  "note": "Three hearth samples span 5990–5060 BCE under terrestrial calibration. Marine material in the ash could make them several centuries younger.",
+  "source": "https://etheses.whiterose.ac.uk/id/eprint/10909/1/341849.pdf#page=148"
+ },
+ "g16": {
+  "quality": "undated",
+  "spans": [],
+  "note": "A surface collection includes Ubaid pottery, a net weight and a shell button. There is no separate date for the ridge.",
+  "source": "https://www.markbeech.com/pdf/Beech-et-al-2022-Neolithic-settlement-Marawah-Island.pdf"
+ },
+ "g17": {
+  "quality": "broad",
+  "spans": [
+   [
+    6950,
+    5950
+   ]
+  ],
+  "note": "The fish deposits probably date to the fifth millennium BCE. Their exact age remains open.",
+  "source": "https://www.archaeopress.com/Archaeopress/download/9781805831259#page=179"
+ },
+ "g18": {
+  "quality": "dated",
+  "spans": [
+   [
+    6650,
+    6050
+   ]
+  ],
+  "note": "Fishers used this island intermittently around 4700–4100 BCE. The ceremonial dugong mound came centuries later.",
+  "source": "https://www.inrap.fr/sites/inrap.fr/files/atoms/files/cp-akab-eng.pdf#page=1"
+ },
+ "g19": {
+  "quality": "dated",
+  "spans": [
+   [
+    7450,
+    7090
+   ]
+  ],
+  "note": "A shell in the earliest occupation layer dates to 5500–5140 BCE. The denser deposits above and later seasonal visits span several more centuries.",
+  "source": "https://www.archaeopress.com/Archaeopress/download/9781805831259#page=109"
+ },
+ "g20": {
+  "quality": "dated",
+  "spans": [
+   [
+    6450,
+    6050
+   ]
+  ],
+  "note": "Excavated deposits date brief visits to about 4500–4100 BCE. A season of fishing could leave a great many shells.",
+  "source": "https://www.archaeopress.com/Archaeopress/download/9781805831259#page=92"
+ },
+ "g21": {
+  "quality": "broad",
+  "spans": [
+   [
+    7450,
+    5950
+   ]
+  ],
+  "note": "The earliest objects may date to the second half of the sixth millennium BCE. Most excavated layers belong to the fifth.",
+  "source": "https://www.ancientportsantiques.com/wp-content/uploads/Documents/PLACES/IndOc-Gulf/UmmalQuwain-DegliEsposti2019.pdf#page=12"
+ },
+ "g22": {
+  "quality": "undated",
+  "spans": [],
+  "note": "Three coarse red pottery fragments connect this locality to a wider Gulf tradition. Their context gives no independent starting date.",
+  "source": "https://doi.org/10.15184/aqy.2025.13"
+ },
+ "g23": {
+  "quality": "broad",
+  "spans": [
+   [
+    7950,
+    5950
+   ]
+  ],
+  "note": "The plaster vessel belongs to a regional pottery tradition placed broadly in the sixth and fifth millennia BCE.",
+  "source": "https://www.dainst.org/fileadmin/Media/Publikationen__PDFs_/DAI_Orient_South_Qatar_Survey_Project.pdf#page=33"
+ },
+ "g24": {
+  "quality": "broad",
+  "spans": [
+   [
+    7950,
+    5950
+   ]
+  ],
+  "note": "The oldest pottery from HAR 5011 belongs to the sixth or fifth millennium BCE on stylistic grounds.",
+  "source": "https://www.dainst.org/fileadmin/Media/Publikationen__PDFs_/DAI_Orient_South_Qatar_Survey_Project.pdf#page=43"
+ },
+ "g25": {
+  "quality": "broad",
+  "spans": [
+   [
+    7500,
+    7500
+   ]
+  ],
+  "note": "Researchers compare these fishers’ huts with a settlement about 7,500 years old. This is a rounded estimate.",
+  "source": "https://egqsj.copernicus.org/articles/68/215/2020/"
+ },
+ "ghagha": {
+  "quality": "dated",
+  "spans": [
+   [
+    8350,
+    8150
+   ],
+   [
+    7950,
+    7750
+   ],
+   [
+    7650,
+    7350
+   ]
+  ],
+  "note": "Charcoal dates the first stone rooms to about 6400–6200 BCE. People returned around 6000–5800 BCE and again around 5700–5400 BCE.",
+  "source": "https://doi.org/10.1371/journal.pone.0326259"
+ },
+ "g27": {
+  "quality": "undated",
+  "spans": [],
+  "note": "One Ubaid sherd links the island to an exchange network. The survey gives no independent age for this visit.",
+  "source": "https://enhg.org/Portals/1/trib/V12N2/TribulusV12N2Searchable.pdf#page=9"
+ },
+ "g28": {
+  "quality": "broad",
+  "spans": [
+   [
+    6950,
+    5950
+   ]
+  ],
+  "note": "The painted decoration on two potsherds suggests a fifth-millennium BCE visit.",
+  "source": "https://enhg.org/Portals/1/trib/V06N2/TribulusV06N2.pdf#page=11"
+ },
+ "g29": {
+  "quality": "broad",
+  "spans": [
+   [
+    6950,
+    5950
+   ]
+  ],
+  "note": "Excavators assign the shell midden and its painted pottery to the fifth millennium BCE.",
+  "source": "https://doi.org/10.1111/j.1600-0471.1996.tb00082.x"
+ },
+ "g30": {
+  "quality": "broad",
+  "spans": [
+   [
+    7950,
+    4950
+   ]
+  ],
+  "note": "The way people worked the flint suggests a broad Neolithic range from the sixth through the fourth millennium BCE.",
+  "source": "https://doi.org/10.1034/j.1600-0471.2003.00001.x"
+ },
+ "g31": {
+  "quality": "broad",
+  "spans": [
+   [
+    6950,
+    4950
+   ]
+  ],
+  "note": "Early stone tools suggest visits in the fifth or fourth millennium BCE, well before the Bronze Age settlement.",
+  "source": "https://www.markbeech.com/pdf/Beech-et-al-2004-Abu-Dhabi-Airport.pdf#page=5"
+ },
+ "g32": {
+  "quality": "pottery",
+  "spans": [
+   [
+    7500,
+    6000
+   ]
+  ],
+  "note": "This is one of 26 Saudi survey finds shown with a common Ubaid pottery range. It has no separate date for the beginning of settlement.",
+  "source": "https://ehrafarchaeology.yale.edu/traditions/mh55/documents/031"
+ },
+ "g33": {
+  "quality": "pottery",
+  "spans": [
+   [
+    7500,
+    6000
+   ]
+  ],
+  "note": "This is one of 26 Saudi survey finds shown with a common Ubaid pottery range. It has no separate date for the beginning of settlement.",
+  "source": "https://ehrafarchaeology.yale.edu/traditions/mh55/documents/031"
+ },
+ "g34": {
+  "quality": "pottery",
+  "spans": [
+   [
+    7500,
+    6000
+   ]
+  ],
+  "note": "This is one of 26 Saudi survey finds shown with a common Ubaid pottery range. It has no separate date for the beginning of settlement.",
+  "source": "https://ehrafarchaeology.yale.edu/traditions/mh55/documents/031"
+ },
+ "g35": {
+  "quality": "pottery",
+  "spans": [
+   [
+    7500,
+    6000
+   ]
+  ],
+  "note": "This is one of 26 Saudi survey finds shown with a common Ubaid pottery range. It has no separate date for the beginning of settlement.",
+  "source": "https://ehrafarchaeology.yale.edu/traditions/mh55/documents/031"
+ },
+ "g36": {
+  "quality": "pottery",
+  "spans": [
+   [
+    7500,
+    6000
+   ]
+  ],
+  "note": "This is one of 26 Saudi survey finds shown with a common Ubaid pottery range. It has no separate date for the beginning of settlement.",
+  "source": "https://ehrafarchaeology.yale.edu/traditions/mh55/documents/031"
+ },
+ "g37": {
+  "quality": "pottery",
+  "spans": [
+   [
+    7500,
+    6000
+   ]
+  ],
+  "note": "This is one of 26 Saudi survey finds shown with a common Ubaid pottery range. It has no separate date for the beginning of settlement.",
+  "source": "https://ehrafarchaeology.yale.edu/traditions/mh55/documents/031"
+ },
+ "g38": {
+  "quality": "pottery",
+  "spans": [
+   [
+    7500,
+    6000
+   ]
+  ],
+  "note": "This is one of 26 Saudi survey finds shown with a common Ubaid pottery range. It has no separate date for the beginning of settlement.",
+  "source": "https://ehrafarchaeology.yale.edu/traditions/mh55/documents/031"
+ },
+ "g39": {
+  "quality": "pottery",
+  "spans": [
+   [
+    7500,
+    6000
+   ]
+  ],
+  "note": "This is one of 26 Saudi survey finds shown with a common Ubaid pottery range. It has no separate date for the beginning of settlement.",
+  "source": "https://ehrafarchaeology.yale.edu/traditions/mh55/documents/031"
+ },
+ "g40": {
+  "quality": "pottery",
+  "spans": [
+   [
+    7500,
+    6000
+   ]
+  ],
+  "note": "This is one of 26 Saudi survey finds shown with a common Ubaid pottery range. It has no separate date for the beginning of settlement.",
+  "source": "https://ehrafarchaeology.yale.edu/traditions/mh55/documents/031"
+ },
+ "g41": {
+  "quality": "pottery",
+  "spans": [
+   [
+    7500,
+    6000
+   ]
+  ],
+  "note": "This is one of 26 Saudi survey finds shown with a common Ubaid pottery range. It has no separate date for the beginning of settlement.",
+  "source": "https://ehrafarchaeology.yale.edu/traditions/mh55/documents/031"
+ },
+ "g42": {
+  "quality": "pottery",
+  "spans": [
+   [
+    7500,
+    6000
+   ]
+  ],
+  "note": "This is one of 26 Saudi survey finds shown with a common Ubaid pottery range. It has no separate date for the beginning of settlement.",
+  "source": "https://ehrafarchaeology.yale.edu/traditions/mh55/documents/031"
+ },
+ "g43": {
+  "quality": "pottery",
+  "spans": [
+   [
+    7500,
+    6000
+   ]
+  ],
+  "note": "This is one of 26 Saudi survey finds shown with a common Ubaid pottery range. It has no separate date for the beginning of settlement.",
+  "source": "https://ehrafarchaeology.yale.edu/traditions/mh55/documents/031"
+ },
+ "g44": {
+  "quality": "pottery",
+  "spans": [
+   [
+    7500,
+    6000
+   ]
+  ],
+  "note": "This is one of 26 Saudi survey finds shown with a common Ubaid pottery range. It has no separate date for the beginning of settlement.",
+  "source": "https://ehrafarchaeology.yale.edu/traditions/mh55/documents/031"
+ },
+ "g45": {
+  "quality": "pottery",
+  "spans": [
+   [
+    7500,
+    6000
+   ]
+  ],
+  "note": "This is one of 26 Saudi survey finds shown with a common Ubaid pottery range. It has no separate date for the beginning of settlement.",
+  "source": "https://ehrafarchaeology.yale.edu/traditions/mh55/documents/031"
+ },
+ "g46": {
+  "quality": "pottery",
+  "spans": [
+   [
+    7500,
+    6000
+   ]
+  ],
+  "note": "This is one of 26 Saudi survey finds shown with a common Ubaid pottery range. It has no separate date for the beginning of settlement.",
+  "source": "https://ehrafarchaeology.yale.edu/traditions/mh55/documents/031"
+ },
+ "g47": {
+  "quality": "pottery",
+  "spans": [
+   [
+    7500,
+    6000
+   ]
+  ],
+  "note": "This is one of 26 Saudi survey finds shown with a common Ubaid pottery range. It has no separate date for the beginning of settlement.",
+  "source": "https://ehrafarchaeology.yale.edu/traditions/mh55/documents/031"
+ },
+ "g48": {
+  "quality": "pottery",
+  "spans": [
+   [
+    7500,
+    6000
+   ]
+  ],
+  "note": "This is one of 26 Saudi survey finds shown with a common Ubaid pottery range. It has no separate date for the beginning of settlement.",
+  "source": "https://ehrafarchaeology.yale.edu/traditions/mh55/documents/031"
+ },
+ "g49": {
+  "quality": "pottery",
+  "spans": [
+   [
+    7500,
+    6000
+   ]
+  ],
+  "note": "This is one of 26 Saudi survey finds shown with a common Ubaid pottery range. It has no separate date for the beginning of settlement.",
+  "source": "https://ehrafarchaeology.yale.edu/traditions/mh55/documents/031"
+ },
+ "g50": {
+  "quality": "pottery",
+  "spans": [
+   [
+    7500,
+    6000
+   ]
+  ],
+  "note": "This is one of 26 Saudi survey finds shown with a common Ubaid pottery range. It has no separate date for the beginning of settlement.",
+  "source": "https://ehrafarchaeology.yale.edu/traditions/mh55/documents/031"
+ },
+ "g51": {
+  "quality": "pottery",
+  "spans": [
+   [
+    7500,
+    6000
+   ]
+  ],
+  "note": "This is one of 26 Saudi survey finds shown with a common Ubaid pottery range. It has no separate date for the beginning of settlement.",
+  "source": "https://ehrafarchaeology.yale.edu/traditions/mh55/documents/031"
+ },
+ "g52": {
+  "quality": "pottery",
+  "spans": [
+   [
+    7500,
+    6000
+   ]
+  ],
+  "note": "This is one of 26 Saudi survey finds shown with a common Ubaid pottery range. It has no separate date for the beginning of settlement.",
+  "source": "https://ehrafarchaeology.yale.edu/traditions/mh55/documents/031"
+ },
+ "g53": {
+  "quality": "pottery",
+  "spans": [
+   [
+    7500,
+    6000
+   ]
+  ],
+  "note": "This is one of 26 Saudi survey finds shown with a common Ubaid pottery range. It has no separate date for the beginning of settlement.",
+  "source": "https://ehrafarchaeology.yale.edu/traditions/mh55/documents/031"
+ },
+ "g54": {
+  "quality": "pottery",
+  "spans": [
+   [
+    7500,
+    6000
+   ]
+  ],
+  "note": "This is one of 26 Saudi survey finds shown with a common Ubaid pottery range. It has no separate date for the beginning of settlement.",
+  "source": "https://ehrafarchaeology.yale.edu/traditions/mh55/documents/031"
+ },
+ "g55": {
+  "quality": "pottery",
+  "spans": [
+   [
+    7500,
+    6000
+   ]
+  ],
+  "note": "This is one of 26 Saudi survey finds shown with a common Ubaid pottery range. It has no separate date for the beginning of settlement.",
+  "source": "https://ehrafarchaeology.yale.edu/traditions/mh55/documents/031"
+ },
+ "g56": {
+  "quality": "pottery",
+  "spans": [
+   [
+    7500,
+    6000
+   ]
+  ],
+  "note": "This is one of 26 Saudi survey finds shown with a common Ubaid pottery range. It has no separate date for the beginning of settlement.",
+  "source": "https://ehrafarchaeology.yale.edu/traditions/mh55/documents/031"
+ },
+ "g57": {
+  "quality": "pottery",
+  "spans": [
+   [
+    7500,
+    6000
+   ]
+  ],
+  "note": "This is one of 26 Saudi survey finds shown with a common Ubaid pottery range. It has no separate date for the beginning of settlement.",
+  "source": "https://ehrafarchaeology.yale.edu/traditions/mh55/documents/031"
+ },
+ "g58": {
+  "quality": "broad",
+  "spans": [
+   [
+    7950,
+    5950
+   ]
+  ],
+  "note": "A pottery find may belong to the sixth or fifth millennium BCE. Most of the island’s pottery came from much later visits.",
+  "source": "https://www.antiquity.ac.uk/projgall/hull295"
+ },
+ "g59": {
+  "quality": "broad",
+  "spans": [
+   [
+    7950,
+    7950
+   ]
+  ],
+  "note": "Two dates on ash beside the flint scatters fall near the transition from the seventh to sixth millennium BCE. The map uses 6000 BCE as a rounded reference for these visits.",
+  "source": "https://www.academia.edu/29344732/2016_SPRING_SEASON_THE_SOUTH_QATAR_SURVEY_PROJECT_SQSP_QATARI_GERMAN_JOINT_ARCHAEOLOGICAL_FIELDWORK_BY_QM_AND_DAI"
+ },
+ "g60": {
+  "quality": "broad",
+  "spans": [
+   [
+    6950,
+    5950
+   ]
+  ],
+  "note": "Flint finds around Jabal ad Dukhan belong to several Late Neolithic sites, broadly dated to 5000–4000 BCE.",
+  "source": "https://culture.gov.bh/en/eservices/BahrainHistoryTimeline/"
+ },
+ "buhais": {
+  "quality": "dated",
+  "spans": [
+   [
+    7150,
+    5950
+   ]
+  ],
+  "note": "Radiocarbon dates trace visits from about 5200 to 4000 BCE. Herders returned seasonally to the spring and buried more than 420 people nearby.",
+  "source": "https://pdfs.semanticscholar.org/b4fb/75f24e83d7991c75a6f30c92831fbdabb5d2.pdf#page=2"
+ },
+ "g62": {
+  "quality": "dated",
+  "spans": [
+   [
+    8150,
+    5150
+   ]
+  ],
+  "note": "Radiocarbon dating puts the oldest village layers around 6200 BCE. People stored grain together and later fired pottery here. They left the settlement around 3200 BCE.",
+  "source": "https://archeologie.culture.gouv.fr/larsa/fr/avant-larsa-le-site-de-oueili"
+ },
+ "eridu": {
+  "quality": "broad",
+  "spans": [
+   [
+    7550,
+    5950
+   ]
+  ],
+  "note": "Excavators found houses and a succession of mudbrick temples from the Ubaid period, about 5600–4000 BCE. An earlier shrine may precede this phase. Occupation continued into later periods.",
+  "source": "https://doi.org/10.1017/irq.2025.10037"
+ },
+ "g64": {
+  "quality": "broad",
+  "spans": [
+   [
+    7950,
+    5950
+   ]
+  ],
+  "note": "Reed and earth houses belong to the broad Ubaid period of the sixth and fifth millennia BCE. The temple and its dairy frieze date to the third millennium BCE.",
+  "source": "https://www.bisi.ac.uk/wp-content/uploads/Ur.pdf#page=104"
+ },
+ "g65": {
+  "quality": "broad",
+  "spans": [
+   [
+    6950,
+    2250
+   ]
+  ],
+  "note": "Occupation at Ur reaches back to about 5000 BCE. A settlement estimated at 10 hectares by the late Ubaid grew to roughly 21 hectares around 2900–2600 BCE. Activity continued until about 300 BCE.",
+  "source": "https://doi.org/10.1086/725907"
+ },
+ "uruk": {
+  "quality": "broad",
+  "spans": [
+   [
+    6150,
+    1650
+   ]
+  ],
+  "note": "Several villages stood near the marshes by about 4200 BCE. They grew together into a city during the fourth millennium BCE. Occupation extended to about 300 CE. By about 3200 BCE Uruk was a major city.",
+  "source": "https://www.dainst.org/en/research/projects/noslug/2604",
+  "cityBP": 5150
+ }
+}

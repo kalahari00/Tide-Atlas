@@ -6,6 +6,7 @@ import {regions,themes,stageIndex,regionAt,landscapes,feeders,regionNames} from 
 import {figureNumber,wireIndex} from './rose-compare.js?paper=3&photos=1&timeline=1'
 import {addArrows} from './place-pages.js'
 import {gulfWater,habitat} from './gulf-water.js'
+import {phaseAt,dateLabel} from './gulf-time.js'
 const $=id=>document.getElementById(id)
 const vp=$('viewport'),canvas=$('gulfMap'),q=new URLSearchParams(location.search)
 const stages=[
@@ -14,8 +15,12 @@ const stages=[
  ['III · The sea advances','As water entered through Hormuz, low channels and depressions became arms of the sea. Farther inland, the water table could rise ahead of the coast.'],
  ['IV · A new shoreline','Coastal sites become easier to see in the archaeological record. Select Sites for examples of exchange, food and travel around the Gulf.']
 ]
-// Map points locate regional examples. Dates are viewing contexts, never
-// converted radiocarbon dates, first settlement dates or inferred site ages.
+// The fifth item is an illustrative map date. Figure 5 uses the same
+// evidence windows as Gulf communities on the Arabia map instead.
+const siteIds={h3:'h3',halili:'g7',abu:'g3',dosariyah:'dosariyah',ain:'g4',dalma:'dalma',marawah:'marawah'}
+let gulfDates
+const siteRecord=p=>gulfDates[siteIds[p[0]]]
+const firstEvidence=p=>siteRecord(p).spans[0][0]
 const places={
  land:regions,
  water:[
@@ -28,7 +33,7 @@ const places={
   ['zagros','Zagros runoff',52.65,29.45,18000,'Rose · pp. 850, 853','Mountain streams could have fed the eastern side of the valley. Reduced alluvial deposits suggest less runoff between about 20,000 and 12,000 years ago.']
  ],
  sites:[
-  ['h3','H3 · Kuwait',48.15,29.64,7250,'Rose · p. 864','At H3, dated to about 7,500–7,000 calendar years BP, archaeologists recovered bitumen bearing reed impressions and barnacles, a model boat and a painted boat image. They give us a glimpse of how people travelled between communities.'],
+  ['h3','H3 · Kuwait',48.15,29.64,7250,'Rose · p. 864','At H3, archaeologists recovered bitumen bearing reed impressions and barnacles, a model boat and a painted boat image. They give us a glimpse of how people travelled between communities.'],
   ['halili','Halili · Bushehr',50.8,28.9,7500,'Rose · fig. 5 · Carter et al. (2006)','The Halileh area on Iran’s Bushehr Peninsula yielded pottery with connections to both Khuzestan and southern Mesopotamia. This regional marker locates the peninsula. The original H200 findspot was difficult to relocate.'],
   ['abu','Abu Khamis',49.15,27.5,7500,'Rose · fig. 5 · Drechsler (2018)','North of Jubail, surveys and test excavations at Abu Khamis produced Ubaid ceramics. Compare this part of the Arabian shore with Halili on the Iranian side.'],
   ['dosariyah','Dosariyah',49.6,26.9,7000,'Rose · fig. 5 · Drechsler (2018)','At this settlement south of Jubail, fishing and shellfish gathering accompanied animal husbandry and stone working. Ubaid pottery links local material culture to wider exchange.'],
@@ -135,7 +140,7 @@ function draw(){
  $('arabiaMap').href='arabia.html?age='+arabiaAge
  $('paperWide').href='arabia.html?mode=places&place=ref'+$('paperNumber').value+'&age='+arabiaAge+'#explore'
  const note=$('point').querySelector('.fullNote')
- if(note)note.href='arabia.html?mode=places&place=ref'+figureNumber[selected[0]]+'&age='+arabiaAge+'#reader'
+ if(note)note.href=(group==='sites'?'arabia.html?mode=shore&place='+siteIds[selected[0]]:'arabia.html?mode=places&place=ref'+figureNumber[selected[0]])+'&age='+arabiaAge+'#reader'
  $('arabiaMap').textContent='Explore all Arabia · Figure 2'+(age>21000?' at 21,000 BP':'')+' →'
  position(f)
  if(!play&&!quick){
@@ -143,11 +148,43 @@ function draw(){
   if(url!==location.search+location.hash)history.replaceState(null,'',url)
  }
 }
+function syncSites(){
+ const timing={future:'Later evidence · pin hidden',current:'Within the evidence range',earlier:'Earlier evidence · faded pin'}
+ let current=0,earlier=0,next=null
+ for(const b of $('markers').children){
+  const p=places.sites[b.dataset.i],phase=phaseAt(siteRecord(p),age)
+  if(phase==='current')current++
+  if(phase==='earlier')earlier++
+  if(phase==='future'&&(!next||firstEvidence(p)>firstEvidence(next)))next=p
+  if(b.dataset.phase!==phase){
+   b.dataset.phase=phase
+   b.title=p[1]+' · '+timing[phase]
+   b.setAttribute('aria-label',(+b.dataset.i+1)+' · '+b.title)
+  }
+  if(phase==='future')b.hidden=true
+  if(p===selected){
+   const status=$('point').querySelector('.siteTiming')
+   if(status.textContent!==timing[phase])status.textContent=timing[phase]
+  }
+ }
+ const summary=$('markers').hidden?'Site pins hidden':current+' in range · '+earlier+' earlier (faded) · '+(places.sites.length-current-earlier)+' later'
+ if($('siteCount').textContent!==summary)$('siteCount').textContent=summary
+ const jump=$('nextSite')
+ jump.hidden=!next||$('markers').hidden
+ if(next&&jump.dataset.place!==next[0]){
+  jump.dataset.place=next[0]
+  jump.textContent='Next · '+next[1].split(' · ')[0]+' · '+fmt(firstEvidence(next))+' BP →'
+  jump.onclick=()=>{setAge(firstEvidence(next));showPlace(next,true)}
+ }
+}
 function position(f){
+ if(group==='sites')syncSites()
  if(group==='land'||$('markers').hidden)return
  const boxes=[],pins=[]
  const list=places[group]
- for(const b of [...$('markers').children].sort((a,b)=>Number(b.getAttribute('aria-pressed')==='true')-Number(a.getAttribute('aria-pressed')==='true'))){
+ const buttons=[...$('markers').children].filter(b=>b.dataset.phase!=='future')
+ const shownPlaces=buttons.map(b=>list[b.dataset.i])
+ for(const b of buttons.sort((a,b)=>Number(b.getAttribute('aria-pressed')==='true')-Number(a.getAttribute('aria-pressed')==='true'))){
   const p=list[+b.dataset.i],x=f.x(p[2]),origY=f.y(p[3])
   let y=origY
   // Separate near neighbours on phone screens. A leader identifies the
@@ -173,7 +210,7 @@ function position(f){
   if(f.w>=590||active)for(const left of [x>f.w*.62,x<=f.w*.62]){
    const a=left?x-w-22:x+22,r=a+w
    if(a<2||r>f.w-2||(r>f.w-59&&y<141))continue
-   if(list.some(v=>v!==p&&Math.abs(f.y(v[3])-y)<31&&f.x(v[2])>=a-16&&f.x(v[2])<=r+16))continue
+   if(shownPlaces.some(v=>v!==p&&Math.abs(f.y(v[3])-y)<31&&f.x(v[2])>=a-16&&f.x(v[2])<=r+16))continue
    if(boxes.some(([l,t,z])=>Math.abs(t-y)<29&&l<r+5&&z>a-5))continue
    visible=true;boxes.push([a,y,r]);b.classList.toggle('left',left);break
   }
@@ -186,12 +223,23 @@ function showPlace(p,recenter=false){
  if(group==='earlier')paperIndex.choose(figureNumber[p[0]])
  $('pick').value=p[0];updatePicker()
  for(const b of $('markers').children)b.setAttribute('aria-pressed',places[group][b.dataset.i]===p)
- $('point').innerHTML='<h3>'+p[1]+'</h3><small>'+p[5]+'</small><p>'+p[6]+'</p><button class="atDate">View at '+fmt(p[4])+' BP</button>'
+ const record=group==='sites'?siteRecord(p):null
+ const target=record?firstEvidence(p):p[4]
+ $('point').innerHTML='<h3>'+p[1]+'</h3><small>'+p[5]+'</small><p>'+p[6]+'</p><button class="atDate">'+(record?'See evidence at ':'View at ')+fmt(target)+' BP</button>'
+ if(record){
+  const range=document.createElement('strong'),status=document.createElement('span'),evidence=document.createElement('p'),source=document.createElement('a')
+  range.className='siteRange';range.textContent=(record.quality==='broad'?'Broad estimate':'Dated evidence')+' · '+dateLabel(record)
+  status.className='siteTiming'
+  evidence.className='siteEvidence';evidence.textContent=record.note+' '
+  source.href=record.source;source.textContent='Dating source';evidence.append(source)
+  $('point').querySelector('p').before(range,status)
+  $('point').querySelector('button').before(evidence)
+ }
  if(group==='land'){
   const chip=document.createElement('i');chip.className='zone';chip.style.background=p[8]
   $('point').querySelector('h3').prepend(chip)
  }
- $('point').querySelector('button').onclick=()=>{setAge(p[4]);if(!fit){view.lon=p[2];view.lat=p[3]}vp.scrollIntoView({block:'nearest'})}
+ $('point').querySelector('button').onclick=()=>{setAge(target);if($('markers').hidden)$('pins').click();if(!fit){view.lon=p[2];view.lat=p[3]}vp.scrollIntoView({block:'nearest'})}
  const closeUp=document.createElement('button')
  closeUp.className='atDate zoomTo';closeUp.textContent='Zoom here'
  closeUp.onclick=()=>{
@@ -199,11 +247,10 @@ function showPlace(p,recenter=false){
   vp.scrollIntoView({block:'nearest'})
  }
  $('point').append(closeUp)
- if(group==='earlier'){
-  placePhoto($('point'),'rose'+figureNumber[p[0]],$('point').querySelector('p'))
+ if(group==='earlier'||record){
+  if(!record)placePhoto($('point'),'rose'+figureNumber[p[0]],$('point').querySelector('p'))
   const link=document.createElement('a')
-  link.href='arabia.html?mode=places&place=ref'+figureNumber[p[0]]+'&age='+Math.min(21000,age)+'#reader'
-  link.textContent='Read the full place note →'
+  link.textContent=record?'Read this site’s story on the Arabia map →':'Read the full place note →'
   link.className='fullNote'
   $('point').append(link)
  }
@@ -216,10 +263,12 @@ function showGroup(k,p=places[k][0],keepView=false){
  const site=k==='sites'||k==='earlier'
  for(const key of ['land','water','climate','sites'])$(key).setAttribute('aria-pressed',key==='sites'?site:key===k)
  $('whichSites').hidden=!site
+ $('siteClock').hidden=k!=='sites'
  if(!site)paperIndex.open(false)
  $('laterSites').setAttribute('aria-pressed',k==='sites')
  $('olderSites').setAttribute('aria-pressed',k==='earlier')
  $('contextNote').textContent=k==='land'?'Five broad study areas drawn from modern terrain. Outlines stay fixed as the water changes. They are not boundaries of ancient settlements.':
+ k==='sites'?'Each pin marks an approximate locality and fades after its evidence range. The dates tell us when people left traces here. Founding and abandonment may have happened at other times.':
  site?'Markers indicate approximate localities, not the area of a settlement. The dates give a view of the landscape. Several sites have only tentative ages.':
  'Reference places stay visible through time. They do not indicate continuous occupation or flowing water.'
  $('markers').replaceChildren();$('pick').replaceChildren()
@@ -283,7 +332,9 @@ function wire(){
  for(const b of document.querySelectorAll('[data-place]'))b.onclick=()=>{
   const v=all.find(p=>p[0]===b.dataset.place)
   showGroup(Object.keys(places).find(k=>places[k].includes(v)),v)
-  setAge(v[4]);fitView();$('explore').scrollIntoView()
+  if(group==='sites')stop()
+  else setAge(v[4])
+  fitView();$('explore').scrollIntoView()
  }
  $('date').onpointerdown=()=>{if(play)stop()}
  $('date').oninput=()=>{setAge(74000-Number($('date').value));flash()}
@@ -323,7 +374,8 @@ function wire(){
  new ResizeObserver(()=>fit?fitView():render()).observe(vp)
 }
 try{
- const [,record,rivers,areas,paths]=await Promise.all([init(render,message),json('record.json'),json('gulf-river.json'),json('gulf-zones.json'),json('gulf-feeders.json')])
+ const [,record,rivers,areas,paths,dates]=await Promise.all([init(render,message),json('record.json'),json('gulf-river.json'),json('gulf-zones.json'),json('gulf-feeders.json'),json('gulf-dates.json')])
+ gulfDates=dates
  data=rivers;zones=areas;routes=paths;startSeries(record)
  wire();showGroup(group,selected);fitView()
  ready=true;draw()

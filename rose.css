@@ -30,6 +30,13 @@ body.rose{overflow:auto;--line:#304956;--tint:#bcd2d9;line-height:1.55}
 #markers button:hover,#markers button[aria-pressed=true]{color:#0a1926;background:var(--gold);border-color:#fff}
 #markers button:hover span,#markers button[aria-pressed=true] span{color:var(--gold)}
 #markers button.hiddenLabel span{display:none}
+#markers button[data-phase=earlier]{opacity:.55;border-style:dashed}
+#markers button[data-phase=earlier]:is(:hover,:focus-visible){opacity:1}
+#siteClock{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;margin:0 10px 8px;padding:6px 9px;border-radius:7px;background:#09202d;color:#d4e3e8;font-size:13px;font-variant-numeric:tabular-nums}
+#nextSite{padding:5px 7px;border:1px solid #537a80;font-size:13px;color:var(--aqua);white-space:normal}
+#point .siteRange{font-size:14px;color:var(--aqua);display:block;margin-top:10px}
+#point .siteTiming{display:block;font-size:14px;color:var(--gold);margin-bottom:6px}
+#point .siteEvidence{font-size:14px;color:var(--tint)}
 .scaleButtons{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;background:#0a202fea;border:1px solid var(--line);border-radius:9px}
 .scaleButtons button{width:40px;height:38px;font-size:23px;padding:4px}.scaleButtons button:last-child{font-size:14px}
 .dateStrip,.legend,.layers,.selectRow,.moreLinks,.rose footer{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap}

@@ -1,7 +1,7 @@
-import {placePhoto} from './site-photos.js?gulf=2'
+import {placePhoto} from './site-photos.js?gulf=3'
 import {init,json,frame,paint,focus,rad,clamp} from './terrain.js?atlas=3'
 import {sea,startSeries,fmt,val} from './time.js?pulses=1'
-import {openExport} from './print.js?dry=3'
+import {openExport} from './print.js?dry=4'
 import {arabia,clusters} from './regions.js?v=1'
 import {keyEntries} from './rose-compare.js?paper=3'
 import {placeNotes} from './rose-notes.js'
@@ -16,7 +16,8 @@ const q=new URLSearchParams(location.search)
 const whole=arab?[47.3,24.9,30.3,26.6]:[8.9,23.5,59.5,30]
 let age=q.has('age')&&Number.isFinite(+q.get('age'))?clamp(Math.round(+q.get('age')),0,21000):arab?18000:9000
 let view,auto=true,playing=false,animation,ready=false,moving=false,task,finish,timer,points=[],hits=[],markerMode=q.get('mode')==='places',names=true
-let shore=arab&&q.get('mode')==='shore',communities,coastGuide
+let shore=arab&&q.get('mode')==='shore',communities,coastGuide,timeData
+let watching=false,pausedStory=false
 if(shore&&!q.has('age'))age=7250
 let updatePicker,selected,network,basins,fans,gulf,levelChoice={},extra
 const index=keyEntries.map(({number,name,reference,country})=>{
@@ -155,6 +156,10 @@ const on=id=>!!$(id)?.checked
 function options(){
  const levels=arab?{athelah:levelChoice.athelah??-1}:extra.levels(age,levelChoice)
  const landscape={key,shore,moves:shore&&on('retreat')&&age>5900&&age<=11000,levels,date:age,heights:Object.fromEntries(Object.entries(basins).map(([k,b])=>[k,b.levels.map(l=>l.height)])),fan:on('fan'),low:on('low'),flow:on('flow'),modern:on('modern'),wet:on('wet'),names,mode:markerMode,current:selected[0],points}
+ if(shore){
+  landscape.timeline=coastGuide.evidenceAt(points,timeData,age,{earlier:on('earlierMarks'),pottery:on('pottery'),undated:on('undated')})
+  landscape.points=landscape.timeline.visible
+ }
  return {age,level:sea(age),coast:on('coast'),terrain:true,motion:false,shelf:true,labels:false,grid:false,landscape,annotate:layers}
 }
 function arabTime(t){
@@ -186,7 +191,8 @@ function draw(){
  document.querySelectorAll('[data-age]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.age===age))
  if(shore){
   for(const btn of document.querySelectorAll('[data-shore]'))btn.setAttribute('aria-pressed',+btn.dataset.shore===age)
-  $('shoreWhy').textContent='The coast moves with time. Pins show finds from several periods.'+(o.landscape.moves?' Dashed pink arrows suggest directions families might have taken as water rose.':on('retreat')?' For the inland movement hypothesis choose 11,000 to 6,500 BP.':'')
+  $('shoreSea').textContent=$('heightSea').textContent
+  coastGuide.updateEvidence(o.landscape.timeline,age,selected[0],watching,pausedStory)
  }
  const [title,note]=shore?coastGuide.shoreStory(age):arab?arabTime(age):extra.phase(age)
  if($('epoch').dataset.phase!==title){
@@ -200,7 +206,13 @@ function draw(){
   if($('compareCities'))$('compareCities').href=age<=15000?'settlement.html?age='+age:'settlement.html'
   const u=new URLSearchParams({age,place:selected[0]})
   if(markerMode)u.set('mode','places')
-  if(shore){u.set('mode','shore');if(!on('retreat'))u.set('moves','off')}
+  if(shore){
+   u.set('mode','shore')
+   if(!on('retreat'))u.set('moves','off')
+   if(!on('earlierMarks'))u.set('earlier','off')
+   if(!on('pottery'))u.set('pottery','off')
+   if(on('undated'))u.set('undated','on')
+  }
   if(!auto){u.set('x',view.lon.toFixed(4));u.set('y',view.lat.toFixed(4));u.set('span',view.span.toFixed(4))}
   for(const [k,n] of Object.entries(levelChoice))u.set(k,n)
   if(!on('wet'))u.set('water','off')
@@ -220,6 +232,15 @@ function display(p){
  line('h3',p[1])
  if(arab&&markerMode)line('div','Approximate area · '+p[9].area+', '+p[9].country,'siteRegion')
  line('small',p[5])
+ if(shore)coastGuide.placeDates(box,timeData[p[0]],t=>{
+  if(t===undefined){stop();$('undated').checked=true}
+  else{
+   if(timeData[p[0]].quality==='pottery')$('pottery').checked=true
+   go(t)
+  }
+  revealSite(p)
+  vp.scrollIntoView({block:'nearest'})
+ })
  placePhoto(box,shore?p[10]:arab&&markerMode?'rose'+p[9].number:p[0])
  line('p',p[6])
  const link=line('a',p[7]+' →')
@@ -239,17 +260,24 @@ function display(p){
   if(p[0]==='h3')line('a',' · See Marta Momot’s Gulf map ↗').href='https://www.cambridge.org/core/journals/antiquity/article/first-pottery-in-the-arabian-gulf-origins-production-and-distribution/23200BD927E7368C4536881A32203BF6#fig01'
   if(p[0]==='g64')line('p','On the later frieze, a cow feeds a household without being slaughtered. Compare this glimpse of dairy work with the milk proteins and cheese preserved far to the east.','cluster')
   if(p[0]==='g64')line('a','Follow the dairy story →').href='mongolia.html?story=3#storyBox'
-  line('p',coastGuide.categories[p[9]]+' · Approximate location. The year on the map sets the coastline.','siteRegion')
+  coastGuide.dateSources(box,timeData[p[0]])
+  line('p',coastGuide.categories[p[9]]+' · Approximate location.','siteRegion')
  }
  if(!arab)extra.show(p)
  refresh()
 }
+function revealSite(p){
+ const f=frame(view,vp.clientWidth,vp.clientHeight),x=f.x(p[2]),y=f.y(p[3])
+ if(x<14||y<14||x>f.w-14||y>f.h-14){auto=false;view.lon=p[2];view.lat=p[3]}
+ refresh()
+}
 function group(mode,id){
+ if(shore)stop()
  shore=arab&&mode==='shore'
  markerMode=mode===true
  if(arab){
   $('coastal').setAttribute('aria-pressed',shore)
-  $('shorePanel').hidden=!shore;$('arabNotice').hidden=shore
+  $('shorePanel').hidden=$('shoreOptions').hidden=!shore;$('arabNotice').hidden=shore
  }
  points=shore?communities:arab?(mode?index:arabia):(mode?extra.people:extra.features)
  $('geo').setAttribute('aria-pressed',!mode);$('places').setAttribute('aria-pressed',markerMode)
@@ -277,7 +305,11 @@ function localLake(){
   else refresh()
  }
 }
-function stop(){playing=false;cancelAnimationFrame(animation);refresh()}
+function stop(resume=false){
+ pausedStory=resume===true&&watching
+ watching=playing=false
+ cancelAnimationFrame(animation);refresh()
+}
 function go(t){stop();age=clamp(Math.round(t),0,21000);refresh()}
 function bind(){
  const [startPct,widthPct]=dryasBand({left:0,right:100,past:+$('dateSlide').max,recent:0})
@@ -286,21 +318,45 @@ function bind(){
  track.style.setProperty('--band-width',widthPct+'%')
  updatePicker=addArrows($('pick'),$('reader'))
  $('pick').onchange=()=>{
-  const p=points[$('pick').selectedIndex]
+  const p=points.find(row=>row[0]===$('pick').value)
   if(!p)return
+  if(watching)stop(true)
   if(!names){names=true;toggleName()}
   if(!auto){view.lon=p[2];view.lat=p[3];if(arab&&markerMode)view.span=Math.max(4,view.span)}
   display(p)
  }
  if(arab){
   $('retreat').checked=q.get('moves')!=='off'
-  $('retreat').onchange=refresh
+  $('earlierMarks').checked=q.get('earlier')!=='off'
+  $('pottery').checked=q.get('pottery')!=='off'
+  $('undated').checked=q.get('undated')==='on'
+  for(const id of ['retreat','earlierMarks','pottery','undated'])$(id).onchange=refresh
+  function frameStory(){
+   const play=$('shorePlay')
+   if(vp.getBoundingClientRect().bottom>innerHeight||play.getBoundingClientRect().top<0)play.scrollIntoView({block:'start'})
+  }
+  $('nextShore').onclick=()=>{
+   const next=options().landscape.timeline.next
+   if(!next)return
+   const [t,id]=next,p=communities.find(row=>row[0]===id)
+   go(t);display(p);revealSite(p);frameStory()
+  }
+  $('watchShore').onclick=()=>{
+   if(watching)return stop(true)
+   const resume=pausedStory
+   stop()
+   if(!resume){
+    age=8500
+    display(communities.find(p=>p[0]==='ghagha'))
+    fit()
+   }
+   watching=true;play();frameStory()
+  }
   $('coastal').onclick=()=>{stop();group('shore');fit()}
   for(const btn of document.querySelectorAll('[data-shore]'))btn.onclick=()=>{
    go(+btn.dataset.shore)
    display(communities.find(p=>p[0]===btn.dataset.locus))
-   if(age===5150){view={lon:46.4,lat:30.9,span:4.6};auto=false}
-   else fit()
+   fit()
    refresh()
   }
  }
@@ -316,17 +372,30 @@ function bind(){
  function tick(now){
   if(!playing)return
   if(now-last>55){
-   age=Math.max(0,age-Math.round(Math.min(now-last,500)*.59));last=now;refresh()
-   if(!age)return stop()
+   const speed=watching ? .105 : shore&&age<=8500&&age>=5100 ? .18 : .59
+   let target=Math.max(watching?5150:0,age-Math.round(Math.min(now-last,500)*speed))
+   if(shore){
+    // Always render an event at its own year, even on a slow device.
+    const next=options().landscape.timeline.next
+    if(next&&next[0]>=target){
+     target=next[0]
+     if(watching)display(communities.find(p=>p[0]===next[1]))
+    }
+   }
+   age=target;last=now;refresh()
+   if(!age||watching&&age===5150)return stop()
   }
   animation=requestAnimationFrame(tick)
  }
- $('animate').onclick=()=>{
-  if(playing)return stop()
-  if(age===0)age=21000
-  last=performance.now();playing=true;$('animate').textContent='Pause';animation=requestAnimationFrame(tick)
+ function play(){
+  last=performance.now();playing=true;$('animate').textContent='Pause';animation=requestAnimationFrame(tick);refresh()
  }
- document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
+ $('animate').onclick=()=>{
+  if(playing)return stop(true)
+  if(age===0)age=21000
+  pausedStory=false;play()
+ }
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)stop(true)})
  document.querySelectorAll('.layers input').forEach(el=>el.onchange=refresh)
  $('save').onclick=()=>{stop();openExport($('modal'),$('dialogBody'),view,options(),notify)}
  let drag,start
@@ -353,7 +422,7 @@ function bind(){
     id=Object.keys(basins).find(k=>{const level=k in keys?(on('wet')?keys[k]:-1):on('low')?0:-1;return level>=0&&contains(basins[k].levels[level].rings,lon,lat)})
     if(!id&&on('fan'))id=Object.keys(fans).find(k=>contains(fans[k],lon,lat))
    }
-   if(id){const p=points.find(t=>t[0]===id);if(p)display(p)}
+   if(id){const p=points.find(t=>t[0]===id);if(p){if(watching)stop(true);display(p)}}
   }
   drag=start=null
  }
@@ -366,7 +435,7 @@ try{
  for(const [id,b] of Object.entries(basins))if(b.levels.length===3&&q.has(id)&&Number.isInteger(+q.get(id))&&+q.get(id)>=-1&&+q.get(id)<3)levelChoice[id]=+q.get(id)
  if(q.get('water')==='off')$('wet').checked=false
  if(arab){
-  [communities,coastGuide]=await Promise.all([json('gulf-communities.json'),import('./gulf-communities.js')])
+  [communities,coastGuide,timeData]=await Promise.all([json('gulf-communities.json?dates=1'),import('./gulf-communities.js?dates=1'),json('gulf-dates.json')])
   localLake()
  }
  else extra=await (await import('./sahara.js?v=2')).setup({$,basins,levelChoice,refresh,go,closeup,group})

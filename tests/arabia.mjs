@@ -26,3 +26,49 @@ for(const [id,name,lon,lat,zoom,period,note,credit,url,category] of gulf){
 const {shoreStory}=await import('../gulf-communities.js')
 assert(shoreStory(6500)[1].includes('barnacles'))
 assert(shoreStory(5150)[1].includes('Uruk'))
+
+const {phaseAt,evidenceAt}=await import('../gulf-time.js')
+const dates=read('gulf-dates')
+assert.deepEqual(Object.keys(dates).sort(),gulf.map(p=>p[0]).sort())
+const marks=(age,toggles={})=>evidenceAt(gulf,dates,age,{earlier:true,pottery:true,undated:false,...toggles})
+for(const [id,r] of Object.entries(dates)){
+ assert(['dated','broad','pottery','undated'].includes(r.quality))
+ assert(r.source.startsWith('https://')&&r.note.length>25)
+ if(r.quality==='undated'){
+  assert(!r.spans.length&&marks(7000).states[id].hidden)
+  continue
+ }
+ assert(r.spans.length)
+ const start=r.spans[0][0]
+ assert.equal(phaseAt(r,start+1),'future')
+ assert(marks(start+1).states[id].hidden)
+ assert(!marks(start).states[id].hidden)
+ let limit=21001
+ for(const [a,b] of r.spans){
+  assert(a<limit&&a>=b&&b>0)
+  assert.equal(phaseAt(r,a),'current')
+  assert.equal(phaseAt(r,b),'current')
+  assert.equal(phaseAt(r,b-1),'earlier')
+  limit=b
+ }
+}
+assert.equal(marks(8500).visible.length,0)
+assert.deepEqual(marks(8500).next,[8350,'ghagha'])
+assert.equal(marks(8100).states.ghagha.phase,'earlier')
+assert(marks(8100,{earlier:false}).states.ghagha.hidden)
+assert.equal(marks(7950).states.ghagha.phase,'current')
+assert.equal(marks(7650).states.ghagha.phase,'current')
+assert.equal(marks(7490,{undated:true}).unknown,3)
+for(const [age,count] of [[7501,0],[7500,26],[6000,26],[5999,0]])assert.equal(marks(age).period,count)
+assert.equal(marks(7450,{pottery:false}).period,0)
+assert(!marks(6150).states.uruk.city&&marks(5150).states.uruk.city)
+assert.equal(marks(5150).next,undefined)
+assert.equal(marks(0,{earlier:false}).visible.length,0)
+assert.equal(marks(0).earlier,37)
+for(let t=8500;t>5100;t-=7){
+ const n=marks(t)
+ assert.equal(n.local+n.broad+n.unknown+n.earlier+n.period,n.visible.length)
+ assert(n.visible.every(p=>phaseAt(dates[p[0]],t)!=='future'))
+ if(n.next)assert(n.next[0]<t)
+}
+console.log('Gulf evidence windows, repeated visits, grouped pottery, city milestone and visibility passed')

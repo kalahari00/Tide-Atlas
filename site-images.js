@@ -1486,7 +1486,7 @@ export const pictures = [
     "license": "Public domain (US)",
     "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
     "caption": "In this April 2020 view of the Saudi coast near Jubail, pale water outlines islands and tidal inlets. Look for the narrow strips of land that separate a sheltered bay from open water.",
-    "page": "arabia.html?mode=shore&place=g3&age=7250#reader",
+    "page": "arabia.html?mode=shore&place=g3&age=6500#reader",
     "detail": "Full frame, resized or converted to WebP for the web. Original terms apply."
   },
   {
@@ -1582,7 +1582,7 @@ export const pictures = [
     "license": "CC BY-SA 4.0",
     "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
     "caption": "The headland at Ras Abruq, photographed in 2020. The pale rock towers would have stood out to people approaching the western peninsula by sea.",
-    "page": "arabia.html?mode=shore&place=g12&age=7250#reader",
+    "page": "arabia.html?mode=shore&place=g12&age=6500#reader",
     "detail": "Full frame, resized or converted to WebP for the web. Original terms apply."
   },
   {
@@ -1630,7 +1630,7 @@ export const pictures = [
     "license": "CC BY 4.0",
     "terms": "https://creativecommons.org/licenses/by/4.0/",
     "caption": "For comparison with the pierced shell button from Marawah, these beads come from Ghagha Island. Look for tiny holes struck through the shells. Some of these shells came from beyond the southern Gulf.",
-    "page": "arabia.html?mode=shore&place=g16&age=7250#reader",
+    "page": "arabia.html?mode=shore&place=g16&age=7250&undated=on#reader",
     "detail": "Full frame, resized or converted to WebP for the web. Original terms apply."
   },
   {
@@ -1646,7 +1646,7 @@ export const pictures = [
     "license": "CC BY-SA 4.0",
     "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
     "caption": "A present-day view across the mangroves of Umm al-Quwain. In this lagoon, Akab’s island community had sheltered water on its doorstep. This photograph shows the wider setting.",
-    "page": "arabia.html?mode=shore&place=g18&age=7250#reader",
+    "page": "arabia.html?mode=shore&place=g18&age=6500#reader",
     "detail": "Full frame, resized or converted to WebP for the web. Original terms apply."
   },
   {
@@ -1678,7 +1678,7 @@ export const pictures = [
     "license": "CC BY 4.0",
     "terms": "https://creativecommons.org/licenses/by/4.0/",
     "caption": "A comparison from another Gulf fishing community. Visitors to Ghagha left these stone weights behind. At UAQ36 it is the bones of small inshore fish that tell us about the catch.",
-    "page": "arabia.html?mode=shore&place=g20&age=7250#reader",
+    "page": "arabia.html?mode=shore&place=g20&age=6250#reader",
     "detail": "Full frame, resized or converted to WebP for the web. Original terms apply."
   },
   {
@@ -1742,7 +1742,7 @@ export const pictures = [
     "license": "CC BY 4.0",
     "terms": "https://creativecommons.org/licenses/by/4.0/",
     "caption": "Two views across the Asaila basin. Follow the gravel down from the limestone rim to the sandy flats. Runoff could collect in these hollows long after the surrounding slopes had dried.",
-    "page": "arabia.html?mode=shore&place=g59&age=7250#reader",
+    "page": "arabia.html?mode=shore&place=g59&age=7950#reader",
     "detail": "Full frame, resized or converted to WebP for the web. Original terms apply."
   },
   {
@@ -1758,7 +1758,7 @@ export const pictures = [
     "license": "CC BY-SA 4.0",
     "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
     "caption": "Bahrain’s Jabal ad Dukhan in 2016. This low ridge rises above the island’s coastal plain. Compare the flint finds here with the fishing remains at Al Markh.",
-    "page": "arabia.html?mode=shore&place=g60&age=7250#reader",
+    "page": "arabia.html?mode=shore&place=g60&age=6500#reader",
     "detail": "Full frame, resized or converted to WebP for the web. Original terms apply."
   },
   {
@@ -1790,7 +1790,7 @@ export const pictures = [
     "license": "CC0",
     "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
     "caption": "A regional comparison from the early Ubaid period, displayed in Chicago. A bowl could hold one meal. The granaries excavated at ‘Oueili tell us how families stored food for many meals to come.",
-    "page": "arabia.html?mode=shore&place=g62&age=8500#reader",
+    "page": "arabia.html?mode=shore&place=g62&age=8000#reader",
     "detail": "Full frame, resized or converted to WebP for the web. Original terms apply."
   },
   {

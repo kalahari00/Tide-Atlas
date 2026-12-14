@@ -26,6 +26,9 @@ for(const p of [...pictures,...Object.values(external)]){
   assert.ok(id&&url.hash==='#reader'&&read(section+'.html').includes('id="reader"'))
   if(section==='arabia'&&url.searchParams.get('mode')==='shore'){
    const target=JSON.parse(read('gulf-communities.json')).find(r=>r[0]===id)
+   const {spans}=JSON.parse(read('gulf-dates.json'))[id]
+   if(spans.length)assert(+url.searchParams.get('age')<=spans[0][0],p.name)
+   else assert.equal(url.searchParams.get('undated'),'on')
    assert.equal(target[10],p.id)
    assert.equal(target[1],p.name)
    assert(read('sitemap.xml').includes('/'+p.src+'</image:loc>'))

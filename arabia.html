@@ -4,13 +4,13 @@
 <link rel="canonical" href="https://kalahari00.github.io/Tide-Atlas/arabia.html"><link rel="icon" href="logo.svg">
 <link rel="stylesheet" href="style.css?atlas=3"><link rel="stylesheet" href="drylands.css?v=3">
 <link rel="stylesheet" href="place-pages.css?v=1">
-<link rel="stylesheet" href="site-photos.css"><link rel="stylesheet" href="gulf-communities.css">
+<link rel="stylesheet" href="site-photos.css"><link rel="stylesheet" href="gulf-communities.css?v=2">
 </head>
 <body data-map="arabia"><header><a class="brand" href="index.html"><img src="logo.svg" alt="">Tide Atlas™</a>
 <div class="spacer"></div><a id="atlasLink" href="atlas.html">World map</a><button id="save" class="gold" disabled>Export map</button></header>
 <main>
 <div class="lead"><div class="cap">From the Zagros to Yemen</div><h1>Rivers and lakes of ancient Arabia</h1><p>Follow channels from the highlands into the Empty Quarter and the exposed Gulf. Tap a name to explore a basin, or switch to the numbered places in Jeffrey Rose’s Figure 2.</p>
-<nav><a href="arabia.html?mode=shore&amp;age=7250&amp;place=h3#explore">Gulf communities · 7,250 BP</a><a href="arabia.html?mode=places&amp;place=ref1#reader">Read all 40 place notes</a><a id="gulfMap" href="rose.html">Gulf detail</a><a href="https://www.academia.edu/figures/1648631/figure-2-new-light-on-human-prehistory-in-the-arabo-persian" target="_blank" rel="noopener">Original Figure 2</a><a href="sahara.html" id="otherMap">Green Sahara</a><a href="indus.html" id="indusMap">Indus Valley</a><a href="anatolia.html" id="anatoliaMap">Anatolia &amp; Syria</a><a href="settlement.html" id="compareCities">Compare early cities</a><a href="#methods">Reading the map</a><a href="photos.html">Image gallery</a></nav></div>
+<nav><a href="arabia.html?mode=shore&amp;age=8500&amp;place=ghagha#explore">Watch Gulf communities appear</a><a href="arabia.html?mode=places&amp;place=ref1#reader">Read all 40 place notes</a><a id="gulfMap" href="rose.html">Gulf detail</a><a href="https://www.academia.edu/figures/1648631/figure-2-new-light-on-human-prehistory-in-the-arabo-persian" target="_blank" rel="noopener">Original Figure 2</a><a href="sahara.html" id="otherMap">Green Sahara</a><a href="indus.html" id="indusMap">Indus Valley</a><a href="anatolia.html" id="anatoliaMap">Anatolia &amp; Syria</a><a href="settlement.html" id="compareCities">Compare early cities</a><a href="#methods">Reading the map</a><a href="photos.html">Image gallery</a></nav></div>
 <section id="explore" aria-label="Regional atlas">
 <div class="ages" aria-label="Jump to a date"><button data-age="21000">Ice maximum<small>21,000 BP</small></button><button data-age="18000">Open Gulf<small>18,000 BP</small></button><button class="dryasPreset" data-age="12500" title="Jump to 12,500 BP within the Younger Dryas, about 12,900–11,700 BP">Younger Dryas<small>12,500 BP</small></button><button data-age="11000">Rising seas<small>11,000 BP</small></button><button data-age="8000">Wetter Arabia<small>8,000 BP</small></button><button data-age="0">Today<small>0 BP</small></button></div>
 <div class="layout">
@@ -20,7 +20,11 @@
 <div class="spotlight"><strong>Where did people go as the Gulf filled?</strong><a href="#shoreStory">Read the story ↓</a></div>
 <p class="rise">Between 7,500 and 6,500 BP, Jeffrey Rose reports an increase from about 10 known archaeological sites to more than 60.</p><div class="shoreSteps"><button data-shore="11000" data-locus="ghagha">The plain<small>11,000 BP</small></button><button data-shore="7500" data-locus="h3">Fishing by boat<small>7,500 BP</small></button><button data-shore="6500" data-locus="sayh">Water at home<small>6,500 BP</small></button><button data-shore="5150" data-locus="uruk">A city at Uruk<small>5,150 BP</small></button></div>
 <div class="shoreKey"><span><i class="findKey"></i> Gulf localities</span><span><i class="surveyKey"></i> Survey finds</span><span><i class="cityKey"></i> Comparisons</span><label><input type="checkbox" id="retreat" checked><i class="hypKey"></i> Possible moves inland</label></div>
-<div id="shoreWhy"></div><a href="photos.html?region=gulf" class="gulfPhotos">Gulf photographs &amp; finds →</a>
+<div id="shoreWhy">Solid marks have local dates. Outlines show broader estimates. Faint marks trace earlier evidence.</div>
+<div class="shorePlay" id="shorePlay"><button id="watchShore" class="gold" title="Follow the Gulf from 8,500 to 5,150 BP">Watch sites appear</button><button id="nextShore">Next date →</button>
+<strong><span id="shoreDate"></span><small id="shoreSea"></small></strong></div>
+<div id="shoreCounts"></div>
+<div id="shoreMoment"></div>
 </section>
 <div id="viewport"><canvas id="surface" aria-label="Terrain with interactive drainage and basin overlays" role="img"></canvas>
 <div class="zoom"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="reset">Fit</button></div>
@@ -32,6 +36,14 @@
 <div class="dryasKey"><span id="dryasRange">Younger Dryas · 12,900–11,700 BP</span><a href="anatolia.html?place=abuhureyra&amp;age=12500#dryas">What happened at Abu Hureyra? →</a></div></div>
 <div class="layers"><label><input type="checkbox" id="flow" checked><i class="flow"></i>Possible drainage</label><label><input type="checkbox" id="fan" checked><i class="dots"></i>Alluvial study areas</label><label><input type="checkbox" id="low" checked><i class="low"></i>Depressions</label>
 <label><input type="checkbox" id="wet" checked><i class="wet"></i>Lake tests</label><label><input type="checkbox" id="coast" checked>Modern coast</label><span><i class="shelf"></i>Exposed shelf</span></div>
+<details id="shoreOptions" hidden>
+<summary>Evidence layers and dates</summary>
+<label><input type="checkbox" id="earlierMarks" checked> Keep earlier traces faint</label>
+<label><input type="checkbox" id="pottery" checked> Show 26 Saudi pottery finds during their shared period</label>
+<label><input type="checkbox" id="undated"> Include 3 undated finds at every date</label>
+<p>Each place appears at the start of its earliest recorded range in this guide. A gold ring marks new evidence. A faint symbol means the date has passed, even where people stayed longer.</p>
+<p>One pottery tradition places 26 Saudi survey finds around 7,500–6,000 BP. We don’t know which camp came first. Zoom in to separate nearby marks.</p>
+<a href="photos.html?region=gulf">Gulf photographs &amp; finds →</a> · <a href="#shoreStory">Read the evidence ↓</a></details>
 <p class="notice" id="arabNotice"><b>Across Arabia</b> · The ocean moves with the date. Valley traces, sediments and lowlands span many climates. The lake experiment has its own control.</p>
 </div>
 <aside>
@@ -55,9 +67,12 @@
 <h3>From the shore to the city</h3>
 <p>Farther north, families had farmed the plains of southern Mesopotamia for generations. The marshes offered fish and reeds. Channels carried heavy loads between settlements. Could the arrival of people with coastal skills have helped those communities grow? By about 3200 BCE, over a thousand years after the coastal increase, <a href="?mode=shore&amp;age=5150&amp;place=uruk#reader">Uruk</a> had become a city. Its buildings and clay accounts give us a later chapter in the story. The route from a Gulf household to that city remains an open question.</p>
 <p><a href="https://library.naturalsciences.be/pdfs-open-access/2020/Parker_et_al_2020_QSR.pdf#page=17">Parker et al. · Changing shorelines</a> · <a href="https://doi.org/10.1080/15564890600586283">Kennett &amp; Kennett · Wetlands and early states</a> · <a href="https://www.metmuseum.org/essays/uruk-the-first-city">The Met · Uruk</a></p>
+<h3>When does a place first appear?</h3>
+<p><a href="?mode=shore&amp;age=8500&amp;place=ghagha#explore">Start at 8,500 BP</a> and choose <strong>Watch sites appear</strong>. Look for Ghagha on the southern shore. Charcoal in stone rooms puts people there around 8,350 BP. Its symbol fades, brightens and fades again as the record picks up later visits. Now follow the coast north. How much water lay between those rooms and the boat builders at H3?</p>
+<p>Each mark starts with the earliest evidence shown here. A hearth can date a visit. A potsherd can place a camp within a span of centuries. Neither tells us exactly when the first family arrived. The 26 Saudi survey squares share one pottery period. Farther north, watch the villages around Uruk grow into a city. Choose any entry to see its dates and sources.</p>
 <h3>Explore the evidence</h3>
 <p>The guide brings together 60 Gulf and hinterland locations from several studies, plus a herding camp and five Mesopotamian comparisons. The atlas covers a longer period than Rose’s count. Rose names some examples and reports a regional total. This guide is an independent selection. Each entry gives its own source, date or archaeological context. Gold diamonds include inland comparisons. Numbers beginning with P refer to Potts’s survey catalogue. Approximate markers can overlap. Use the list to visit every entry.</p>
-<p><a href="arabia.html?mode=shore&amp;age=7250&amp;place=h3#explore">Open Gulf communities ↑</a> · <a href="gulf-communities.json" download>Download the place guide</a> · <a href="sources.html#gulf-communities">Sources and image credits</a></p></section>
+<p><a href="arabia.html?mode=shore&amp;age=7250&amp;place=h3#explore">Open Gulf communities ↑</a> · <a href="gulf-communities.json" download>Download the place guide</a> · <a href="gulf-dates.json" download>Download site dates and sources</a> · <a href="sources.html#gulf-communities">Sources and image credits</a></p></section>
 <div class="story"><section id="people"><h2>Where did the water go?</h2>
 <p>Follow a wadi from the mountains until its channel disappears under sand. Where would you look for its next bend? A spread of gravel, a buried streambed or shells in a dry basin can offer clues. The shaded study areas help you look for these features. Their edges are approximate. The coastline changes with the date, while the deposits record many different wet periods.</p>
 <article>
@@ -95,4 +110,4 @@
 <footer><a href="index.html">Tide Atlas home</a><a href="sources.html#credit">Cartography by Salman Akhtar · CC BY 4.0</a></footer>
 </main>
 <dialog id="modal"><div id="dialogBody"></div></dialog><div id="toast" hidden role="status"></div>
-<script type="module" src="drylands.js?v=5&amp;communities=1"></script></body></html>
+<script type="module" src="drylands.js?v=5&amp;communities=2"></script></body></html>
