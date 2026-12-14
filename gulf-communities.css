@@ -1,0 +1,45 @@
+#shorePanel{padding:12px 14px;background:#102d3e}
+.spotlight,.shoreKey,.shoreSteps{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.spotlight{justify-content:space-between}
+.spotlight strong{font:500 23px/1.15 Source,Georgia,serif;color:#ffe2a6}
+.spotlight a{font-size:13px}
+.shoreSteps{margin:12px 0}
+.shoreSteps button{font:600 14px/1.35 DM,sans-serif;min-height:46px;flex:1;padding:7px;background:#0b2232;border:1px solid #456677;border-radius:8px;text-align:left}
+.shoreSteps small{display:block;color:#bcd7de;font-weight:400}
+.shoreKey{font-size:13px;gap:6px 14px}
+.shoreKey span,.shoreKey label{display:inline-flex;align-items:center;gap:7px}
+.shoreKey label{cursor:pointer}
+.shoreKey i{width:11px;height:11px;background:#35f1d2;border:1px solid white;border-radius:50%}
+.shoreKey i.surveyKey{border-radius:0;background:#f8edcc}
+.shoreKey i.cityKey{border-radius:0;background:#ffb54f;transform:rotate(45deg)}
+.shoreKey i.hypKey{width:24px;height:0;border:0;border-top:3px dashed #ff78bc;border-radius:0;background:none}
+#shoreWhy{font-size:13px;margin-top:8px;color:#bcd4dd}
+#shoreStory{margin:28px 0 20px;padding:clamp(18px,4vw,54px);background:#102737;border:1px solid var(--line);border-radius:16px;scroll-margin-top:12px}
+#shoreStory h2{margin:10px 0 15px}
+#shoreStory h3{font-size:26px;margin-top:25px;color:#ffe5b0}
+#shoreStory p{line-height:1.66;font-size:17px;max-width:82ch}
+.shoreCount{max-width:780px;display:grid;gap:13px;padding:18px 20px;margin:24px 0;background:#0a1e2b;border-radius:12px}
+.shoreCount strong{color:#ffdb92;font-size:20px;margin-right:14px}
+.shoreCount span{color:#c5dbe1;font-size:14px}
+.shoreCount i{display:block;height:7px;border-radius:4px;background:#58c9c4;margin:6px 0}
+.shoreCount div:first-child i{width:16.66%}
+#detail .cluster {font-size:14px;color:#e2d4b4}
+#detail a{overflow-wrap:anywhere}
+@media(max-width:650px){
+ [data-map=arabia] .bar{display:grid;grid-template-columns:1fr 1fr}
+ [data-map=arabia] .bar button{min-height:37px}
+ .shoreSteps{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+ .shoreSteps button{padding:6px 8px;font-size:13px}
+ .spotlight strong{font-size:19px}
+ .shoreKey{gap:8px 14px}
+ #shorePanel{padding:12px}
+ #shoreStory p{font-size:16px}
+ .shoreCount span{display:block}
+}
+.gulfPhotos{font-size:13px;display:inline-block;margin:4px 0 0}
+#shorePanel .shoreSteps button{display:block;min-width:0;white-space:normal}
+#shorePanel .shoreSteps small{display:block;margin:2px 0 0}
+#shorePanel .rise{color:#ffe4a9;font-size:14px;margin:5px 0}
+
+[data-map=arabia] .picIcon{font-size:0}
+[data-map=arabia] .picIcon:after{content:'+';font:22px/1 DM,sans-serif}

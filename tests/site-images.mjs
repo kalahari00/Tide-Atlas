@@ -19,7 +19,12 @@ for(const p of [...pictures,...Object.values(external)]){
   assert.equal(d.places[+id-1][3],url.searchParams.has('age')?+url.searchParams.get('age'):null)
  }else{
   assert.ok(id&&url.hash==='#reader'&&read(section+'.html').includes('id="reader"'))
-  if(section==='arabia'){
+  if(section==='arabia'&&url.searchParams.get('mode')==='shore'){
+   const target=JSON.parse(read('gulf-communities.json')).find(r=>r[0]===id)
+   assert.equal(target[10],p.id)
+   assert.equal(target[1],p.name)
+   assert(read('sitemap.xml').includes('/'+p.src+'</image:loc>'))
+  }else if(section==='arabia'){
    assert.match(id,/^ref([1-9]|[1-3][0-9]|40)$/)
    assert.equal(url.searchParams.get('mode'),'places')
   }else if(section==='sahara'){

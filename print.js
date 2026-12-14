@@ -158,7 +158,12 @@ function describe(o){
   label=(arab?'Arabia':'North Africa')+' · '+label
   const info=[s.flow?'Potential drainage':'',s.fan?'Alluvial study areas':'',s.low?'Depressions':'',s.modern?'Modern rivers':''].filter(Boolean)
   if(info.length)lines.push(info.join(' · '))
-  if(arab)lines.push('Regional context · Rose (2010), Fig. 2 · doi:10.1086/657397')
+  if(s.shore){
+   lines.push('Gulf communities · archaeological localities across periods'+(s.moves?' · dashed arrows show hypothetical movement':''))
+   notes.push('Rose (2010), pp. 863–864 · doi:10.1086/657397 · Independent multi-period place guide · '+site+'arabia.html#shoreStory')
+   notes.push('Circles · Gulf localities. Squares · survey finds. Diamonds · comparison locations. Source dates and locations vary.')
+   for(const p of s.points)notes.push(p[1]+' · '+p[5]+' · '+p[7]+' '+p[8])
+  }else if(arab)lines.push('Regional context · Rose (2010), Fig. 2 · doi:10.1086/657397')
   const lakeNames={athelah:'Umm Athelah',chad:'Chad',shati:'Shati',nubia:'West Nubia',faiyum:'Faiyum'}
   const tests=s.wet?Object.entries(s.levels).filter(([k,n])=>n>=0).map(([k,n])=>lakeNames[k]+' '+s.heights[k][n]+' m'):[]
   if(tests.length)lines.push('Lake tests relative to sea level · '+tests.join(' · '))

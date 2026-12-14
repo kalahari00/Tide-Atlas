@@ -661,3 +661,215 @@ Look for the southern curve of Sowa Pan on the right. The communities of Tlapane
 For comparison, a later group of glass beads from Mapela Hill in Zimbabwe. These beads and the earlier finds at Thabadimasego in Botswana come from different communities along the trade networks of southern Africa.
 
 [Local image](kalahari8.webp) · [Guide](https://kalahari00.github.io/Tide-Atlas/kalahari.html?place=8&age=1100#places)
+
+# Gulf communities
+
+Full frames are web-sized WebP copies. Each caption distinguishes the site, its modern setting or a regional comparison. Each image retains its original terms.
+
+## H3 · Kuwait
+
+[Kuwait Bay from the International Space Station · ISS062-E-45321](https://commons.wikimedia.org/wiki/File:ISS062-E-45321_-_View_of_Kuwait.jpg) · Earth Science and Remote Sensing Unit, NASA Johnson Space Center · [Public domain (US)](https://www.nasa.gov/nasa-brand-center/images-and-media/)
+
+Kuwait Bay in February 2020. H3 lies along the bay’s northern shore. Imagine crossing these sheltered waters in a boat made from bundles of reeds sealed with bitumen.
+
+[Local image](gulf1.webp) · [Guide](https://kalahari00.github.io/Tide-Atlas/arabia.html?mode=shore&place=h3&age=7250#reader)
+
+## Dosariyah
+
+[Al Jubail, Saudi Arabia · STS078-748-007](https://commons.wikimedia.org/wiki/File:Al_jubail.jpg) · NASA, Space Shuttle Columbia. Image orientation corrected on Wikimedia Commons. · [Public domain (US)](https://www.nasa.gov/nasa-brand-center/images-and-media/)
+
+Jubail and its shallow bays seen from orbit in June 1996. Dosariyah lies south of the modern town. Compare the pale shallows with the darker water offshore.
+
+[Local image](gulf2.webp) · [Guide](https://kalahari00.github.io/Tide-Atlas/arabia.html?mode=shore&place=dosariyah&age=6800#reader)
+
+## Abu Khamis
+
+[The coast north of Jubail · ISS062-E-121532](https://commons.wikimedia.org/wiki/File:ISS062-E-121532_-_View_of_Saudi_Arabia.jpg) · Earth Science and Remote Sensing Unit, NASA Johnson Space Center · [Public domain (US)](https://www.nasa.gov/nasa-brand-center/images-and-media/)
+
+In this April 2020 view of the Saudi coast near Jubail, pale water outlines islands and tidal inlets. Look for the narrow strips of land that separate a sheltered bay from open water.
+
+[Local image](gulf3.webp) · [Guide](https://kalahari00.github.io/Tide-Atlas/arabia.html?mode=shore&place=g3&age=7250#reader)
+
+## Dalma · DA11
+
+[Delma island shores.jpg](https://commons.wikimedia.org/wiki/File:Delma_island_shores.jpg) · GratiusDante · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+
+The shore of Dalma Island in 2025. Look at the narrow strip of sand under the rock ledge. A small change in the tide alters where a boat can land.
+
+[Local image](gulf5.webp) · [Guide](https://kalahari00.github.io/Tide-Atlas/arabia.html?mode=shore&place=dalma&age=7250#reader)
+
+## Marawah · MR11
+
+[Stone walls at GHG0088 on Ghagha Island · Fig. 4](https://doi.org/10.1371/journal.pone.0326259.g004) · Kevin Lidour, Noura Al Hameli, Rémy Crassard, Fabian D’Silva and Ahmed Al Haj, PLOS ONE (2025) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+An architectural comparison from nearby Ghagha Island. The curved walls and small adjoining compartments help us picture an older building tradition that researchers also recognise at Marawah’s MR11.
+
+[Local image](gulf6.webp) · [Guide](https://kalahari00.github.io/Tide-Atlas/arabia.html?mode=shore&place=marawah&age=7250#reader)
+
+## Halili · Bushehr
+
+[Boatman (Bushehr, Iran) (28168693660).jpg](https://commons.wikimedia.org/wiki/File:Boatman_(Bushehr,_Iran)_(28168693660).jpg) · Sasha India from Irpin, Ukraine · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)
+
+A boat off Bushehr, Iran, in 2015. This is the modern seascape near Halili. Look across the Gulf on the map to see how far a boat would have to travel to reach the opposite shore.
+
+[Local image](gulf7.webp) · [Guide](https://kalahari00.github.io/Tide-Atlas/arabia.html?mode=shore&place=g7&age=7250#reader)
+
+## Bahra 1
+
+[Coarse Red Ware from Bahra 1 · Figure 2](https://www.cambridge.org/core/journals/antiquity/article/first-pottery-in-the-arabian-gulf-origins-production-and-distribution/23200BD927E7368C4536881A32203BF6#fig02) · Adam Oleksiak in Anna Smogorzewska, Antiquity 99 (2025), doi:10.15184/aqy.2025.13 · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+These red pots came from Bahra 1 in Kuwait. Chemical tests link this pottery to local clays. The families who made it also obtained painted vessels from Mesopotamia.
+
+[Local image](gulf8.webp) · [Guide](https://kalahari00.github.io/Tide-Atlas/arabia.html?mode=shore&place=bahra&age=7250#reader)
+
+## Ain as-Sayh
+
+[Dammam, Khobar and Bahrain · ISS062-E-45331](https://commons.wikimedia.org/wiki/File:ISS062-E-45331_-_View_of_Saudi_Arabia.jpg) · Earth Science and Remote Sensing Unit, NASA Johnson Space Center · [Public domain (US)](https://www.nasa.gov/nasa-brand-center/images-and-media/)
+
+The Dammam and Khobar coast seen from the Space Station in February 2020. The broad pale flats help explain how a small rise in water could shift access to springs near Ain as-Sayh.
+
+[Local image](gulf9.webp) · [Guide](https://kalahari00.github.io/Tide-Atlas/arabia.html?mode=shore&place=sayh&age=6300#reader)
+
+## Ras Abruq
+
+[Ras brouq rock.jpg](https://commons.wikimedia.org/wiki/File:Ras_brouq_rock.jpg) · Youssef.ma.o · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+
+The headland at Ras Abruq, photographed in 2020. The pale rock towers would have stood out to people approaching the western peninsula by sea.
+
+[Local image](gulf12.webp) · [Guide](https://kalahari00.github.io/Tide-Atlas/arabia.html?mode=shore&place=g12&age=7250#reader)
+
+## Al Khor
+
+[Al Khor Island overlooking the mainland.jpg](https://commons.wikimedia.org/wiki/File:Al_Khor_Island_overlooking_the_mainland.jpg) · Alex Sergeev (www.asergeev.com) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+
+Looking toward the mainland from Al Khor Island in 2014. Between the fishing grounds and dry land lies a shallow belt of mangroves and tidal water.
+
+[Local image](gulf14.webp) · [Guide](https://kalahari00.github.io/Tide-Atlas/arabia.html?mode=shore&place=khor&age=7250#reader)
+
+## Marawah · MR1
+
+[Bu tinah Island.jpg](https://commons.wikimedia.org/wiki/File:Bu_tinah_Island.jpg) · Sami Ullah Majeed · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+
+For a view of the surrounding seascape, look across these shallows at Bu Tinah in the Marawah Marine Biosphere Reserve. The hearths at MR1 lie on a different island.
+
+[Local image](gulf15.webp) · [Guide](https://kalahari00.github.io/Tide-Atlas/arabia.html?mode=shore&place=g15&age=7250#reader)
+
+## Marawah · MR2.5
+
+[Shell ornaments from Ghagha Island, GHG0088 · Fig. 16](https://doi.org/10.1371/journal.pone.0326259.g016) · Photos by H. David-Cuny, drawings by K. Lidour in Kevin Lidour, Noura Al Hameli, Rémy Crassard, Fabian D’Silva and Ahmed Al Haj, PLOS ONE (2025) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+For comparison with the pierced shell button from Marawah, these beads come from Ghagha Island. Look for tiny holes struck through the shells. Some of these shells came from beyond the southern Gulf.
+
+[Local image](gulf16.webp) · [Guide](https://kalahari00.github.io/Tide-Atlas/arabia.html?mode=shore&place=g16&age=7250#reader)
+
+## Akab Island
+
+[Umm Al Quwain Mangroves WLE2021UAE.jpg](https://commons.wikimedia.org/wiki/File:Umm_Al_Quwain_Mangroves_WLE2021UAE.jpg) · Mohannaturelover · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+
+A present-day view across the mangroves of Umm al-Quwain. In this lagoon, Akab’s island community had sheltered water on its doorstep. This photograph shows the wider setting.
+
+[Local image](gulf18.webp) · [Guide](https://kalahari00.github.io/Tide-Atlas/arabia.html?mode=shore&place=g18&age=7250#reader)
+
+## Umm al-Quwain · UAQ2
+
+[Umm Al Quwain mangroves (7267363924).jpg](https://commons.wikimedia.org/wiki/File:Umm_Al_Quwain_mangroves_(7267363924).jpg) · Peter Dowley · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)
+
+The lagoon landscape of Umm al-Quwain today. Bands of mangroves and open flats lie between the water and the city. Archaeologists at UAQ2 found evidence for both fishing and herding.
+
+[Local image](gulf19.webp) · [Guide](https://kalahari00.github.io/Tide-Atlas/arabia.html?mode=shore&place=g19&age=7250#reader)
+
+## Umm al-Quwain · UAQ36
+
+[Stone fishing weights from Ghagha Island, GHG0088 · Fig. 13](https://doi.org/10.1371/journal.pone.0326259.g013) · Photos by H. David-Cuny in Kevin Lidour, Noura Al Hameli, Rémy Crassard, Fabian D’Silva and Ahmed Al Haj, PLOS ONE (2025) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+A comparison from another Gulf fishing community. Visitors to Ghagha left these stone weights behind. At UAQ36 it is the bones of small inshore fish that tell us about the catch.
+
+[Local image](gulf20.webp) · [Guide](https://kalahari00.github.io/Tide-Atlas/arabia.html?mode=shore&place=g20&age=7250#reader)
+
+## Simaisma
+
+[Uwaynat bin Hussain water well near Simaisma.jpg](https://commons.wikimedia.org/wiki/File:Uwaynat_bin_Hussain_water_well_near_Simaisma.jpg) · Alex Sergeev (www.asergeev.com) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+
+The Uwaynat bin Hussain well near Simaisma, photographed in 2014. This later well illustrates a problem facing coastal households in any period. Where could they fill their vessels with fresh water?
+
+[Local image](gulf23.webp) · [Guide](https://kalahari00.github.io/Tide-Atlas/arabia.html?mode=shore&place=g23&age=7250#reader)
+
+## South of Umm Bab · HAR 5011
+
+[Beach sands near Umm Bab.jpg](https://commons.wikimedia.org/wiki/File:Beach_sands_near_Umm_Bab.jpg) · Alex Sergeev (www.asergeev.com) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+
+Beach sands near the Al Hamala well at Umm Bab in 2015. The pottery fragments came from a survey farther south along this coast.
+
+[Local image](gulf24.webp) · [Guide](https://kalahari00.github.io/Tide-Atlas/arabia.html?mode=shore&place=g24&age=7250#reader)
+
+## Ghagha · GHG0088
+
+[Ghagha Island, GHG0088 · Phase 1 structures · Fig. 2](https://doi.org/10.1371/journal.pone.0326259.g002) · Kevin Lidour, Noura Al Hameli, Rémy Crassard, Fabian D’Silva and Ahmed Al Haj, PLOS ONE (2025) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+Look for the rounded rooms just inland from the present shore. Two aerial photographs and a 3D model show the stone walls that survived on Ghagha for about 8,400 years.
+
+[Local image](gulf26.webp) · [Guide](https://kalahari00.github.io/Tide-Atlas/arabia.html?mode=shore&place=ghagha&age=8300#reader)
+
+## Asaila basin · HAR 5800
+
+[Asaila basin field photographs · Engel et al. (2020), Figure 3](https://egqsj.copernicus.org/articles/68/215/2020/#Ch1.F3) · © Max Engel, Stefanie Rückmann, Philipp Drechsler, Dominik Brill, Stephan Opitz, Jörg W. Fassbinder, Anna Pint, Kim Peis, Dennis Wolf, Christoph Gerber, Kristina Pfeiffer, Ricardo Eichmann and Helmut Brückner (2020) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+Two views across the Asaila basin. Follow the gravel down from the limestone rim to the sandy flats. Runoff could collect in these hollows long after the surrounding slopes had dried.
+
+[Local image](gulf59.webp) · [Guide](https://kalahari00.github.io/Tide-Atlas/arabia.html?mode=shore&place=g59&age=7250#reader)
+
+## Jabal ad Dukhan · Bahrain
+
+[Jabal Ad Dukhan.jpg](https://commons.wikimedia.org/wiki/File:Jabal_Ad_Dukhan.jpg) · Eric Gilbertson · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+
+Bahrain’s Jabal ad Dukhan in 2016. This low ridge rises above the island’s coastal plain. Compare the flint finds here with the fishing remains at Al Markh.
+
+[Local image](gulf60.webp) · [Guide](https://kalahari00.github.io/Tide-Atlas/arabia.html?mode=shore&place=g60&age=7250#reader)
+
+## Jebel Buhais · BHS18
+
+[Neolithic burial of 5 people at Buhais 18.jpg](https://commons.wikimedia.org/wiki/File:Neolithic_burial_of_5_people_at_Buhais_18.jpg) · Alexander McNabb (Alexandermcnabb) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+
+A Neolithic burial of five people from Buhais 18. Herders who ranged across the plains returned to the same spring and cemetery.
+
+[Local image](gulf61.webp) · [Guide](https://kalahari00.github.io/Tide-Atlas/arabia.html?mode=shore&place=buhais&age=6650#reader)
+
+## Tell el-‘Oueili
+
+[Ubaid 0-1 pottery footed bowl - Oriental Institute Museum, University of Chicago - DSC06927.JPG](https://commons.wikimedia.org/wiki/File:Ubaid_0-1_pottery_footed_bowl_-_Oriental_Institute_Museum%2C_University_of_Chicago_-_DSC06927.JPG) · Daderot · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+A regional comparison from the early Ubaid period, displayed in Chicago. A bowl could hold one meal. The granaries excavated at ‘Oueili tell us how families stored food for many meals to come.
+
+[Local image](gulf62.webp) · [Guide](https://kalahari00.github.io/Tide-Atlas/arabia.html?mode=shore&place=g62&age=8500#reader)
+
+## Eridu
+
+[Bowl MET DP104227.jpg](https://commons.wikimedia.org/wiki/File:Bowl_MET_DP104227.jpg) · The Metropolitan Museum of Art, Gift of Egypt Exploration Fund, by exchange, 1949 (49.133.2) · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+Someone placed this painted bowl in grave 136 at Eridu during the Ubaid period. The dark lines are still visible across the inside of the vessel.
+
+[Local image](gulf63.webp) · [Guide](https://kalahari00.github.io/Tide-Atlas/arabia.html?mode=shore&place=eridu&age=6950#reader)
+
+## Tell al-Ubaid
+
+[Sumerian scene, milking cows and making dairy products. From the facade of the Temple of Ninhursag at Tell al-'Ubaid, Iraq, 2800-2600 BCE. Iraq Museum.jpg](https://commons.wikimedia.org/wiki/File:Sumerian_scene%2C_milking_cows_and_making_dairy_products._From_the_facade_of_the_Temple_of_Ninhursag_at_Tell_al-%27Ubaid%2C_Iraq%2C_2800-2600_BCE._Iraq_Museum.jpg) · Osama Shukir Muhammed Amin FRCP(Glasg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+
+A worker milks a cow while others handle vessels. This scene from the temple of Ninhursag at Tell al-Ubaid dates to about 2800–2600 BCE, many centuries after the Ubaid pottery found around the Gulf.
+
+[Local image](gulf64.webp) · [Guide](https://kalahari00.github.io/Tide-Atlas/arabia.html?mode=shore&place=g64&age=4650#reader)
+
+## Ur
+
+[Bowl - Ur Ubaid period.jpg](https://commons.wikimedia.org/wiki/File:Bowl_-_Ur_Ubaid_period.jpg) · Zunkir · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+
+A painted Ubaid-period bowl from Ur, now in the British Museum. Follow the dark curves from the rim towards the centre. Painted fragments help archaeologists trace connections between settlements across the Gulf.
+
+[Local image](gulf65.webp) · [Guide](https://kalahari00.github.io/Tide-Atlas/arabia.html?mode=shore&place=g65&age=5400#reader)
+
+## Uruk
+
+[White Temple ziggurat in Uruk.jpg](https://commons.wikimedia.org/wiki/File:White_Temple_ziggurat_in_Uruk.jpg) · tobeytravels · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)
+
+The platform of the White Temple at Uruk. Long after the first Ubaid villages, people here organised the labour to build above the surrounding plain. The source photograph is a crop from Uruk (3).jpg.
+
+[Local image](gulf66.webp) · [Guide](https://kalahari00.github.io/Tide-Atlas/arabia.html?mode=shore&place=uruk&age=5150#reader)

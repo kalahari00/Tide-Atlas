@@ -1,5 +1,5 @@
-import {pictures,external} from './site-images.js?guides=1'
-const groups={anatolia:'Anatolia & Syria',indus:'South Asia',arabia:'Arabia & the Gulf',sahara:'Green Sahara',submerged:'Submerged places',mongolia:'Green Mongolia',turkana:'Lake Turkana',doggerland:'Doggerland',bonneville:'Great Basin',altiplano:'Altiplano',kalahari:'Kalahari'}
+import {pictures,external} from './site-images.js?guides=2'
+const groups={anatolia:'Anatolia & Syria',indus:'South Asia',arabia:'Arabia & the Gulf',sahara:'Green Sahara',submerged:'Submerged places',gulf:'Gulf communities',mongolia:'Green Mongolia',turkana:'Lake Turkana',doggerland:'Doggerland',bonneville:'Great Basin',altiplano:'Altiplano',kalahari:'Kalahari'}
 const find=id=>pictures.find(p=>p.id===id)
 const node=(tag,cls='',text='')=>{
  const el=document.createElement(tag)
@@ -77,7 +77,7 @@ function enlarge(start,items){
   txt.append(title,node('p','',p.caption),provenance(p),src)
   if(p.detail)txt.append(node('div','picExtra',p.detail))
   const controls=node('div','picActions')
-  const showMap=document.body.matches('.photoPage,.survey')
+  const showMap=document.body.matches('.photoPage,.survey')||p.id.startsWith('gulf')
   const review=link(showMap?'Open on map →':'All site images →',showMap?p.page:'photos.html#'+p.id)
   const copy=node('button','','Copy credit')
   const manual=node('textarea')
@@ -125,7 +125,7 @@ export function placePhoto(box,id,before=null){
  if(p.h>p.w*1.12)fig.classList.add('portrait')
  const cap=node('figcaption','',p.caption+' ')
  cap.append(provenance(p))
- fig.append(preview(p,()=>box.id==='illustration'?pictures.filter(v=>v.region===p.region):[p]),cap)
+ fig.append(preview(p,()=>p.id.startsWith('gulf')?pictures.filter(v=>v.id.startsWith('gulf')):box.id==='illustration'?pictures.filter(v=>v.region===p.region):[p]),cap)
  box.insertBefore(fig,before)
 }
 
@@ -162,7 +162,7 @@ export function startPhotos(){
  }
  function update(){
   const q=clean(query.value.trim())
-  list=pictures.filter(p=>(!chosen||p.region===chosen)&&clean([p.name,p.credit,p.caption,p.title,groups[p.region]].join(' ')).includes(q))
+  list=pictures.filter(p=>(!chosen||p.region===chosen||chosen==='gulf'&&p.id.startsWith('gulf'))&&clean([p.name,p.credit,p.caption,p.title,groups[p.region]].join(' ')).includes(q))
   for(const btn of filters.children)btn.setAttribute('aria-pressed',String(btn.dataset.key===chosen))
   info.textContent=list.length===1?'1 image':list.length+' images'
   collection.replaceChildren(...list.map(p=>card(p,()=>list)))

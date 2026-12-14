@@ -1,7 +1,7 @@
-import {placePhoto} from './site-photos.js'
+import {placePhoto} from './site-photos.js?gulf=2'
 import {init,json,frame,paint,focus,rad,clamp} from './terrain.js?atlas=3'
 import {sea,startSeries,fmt,val} from './time.js?pulses=1'
-import {openExport} from './print.js?dry=2'
+import {openExport} from './print.js?dry=3'
 import {arabia,clusters} from './regions.js?v=1'
 import {keyEntries} from './rose-compare.js?paper=3'
 import {placeNotes} from './rose-notes.js'
@@ -16,6 +16,8 @@ const q=new URLSearchParams(location.search)
 const whole=arab?[47.3,24.9,30.3,26.6]:[8.9,23.5,59.5,30]
 let age=q.has('age')&&Number.isFinite(+q.get('age'))?clamp(Math.round(+q.get('age')),0,21000):arab?18000:9000
 let view,auto=true,playing=false,animation,ready=false,moving=false,task,finish,timer,points=[],hits=[],markerMode=q.get('mode')==='places',names=true
+let shore=arab&&q.get('mode')==='shore',communities,coastGuide
+if(shore&&!q.has('age'))age=7250
 let updatePicker,selected,network,basins,fans,gulf,levelChoice={},extra
 const index=keyEntries.map(({number,name,reference,country})=>{
  const [ids,x,y,area]=clusters.find(g=>g[0].includes(number))
@@ -25,7 +27,7 @@ function notify(s){$('toast').hidden=false;$('toast').textContent=s;clearTimeout
 function refresh(){if(ready&&!task)task=requestAnimationFrame(draw)}
 function quick(){moving=true;clearTimeout(finish);finish=setTimeout(()=>{moving=false;refresh()},150);refresh()}
 function fit(){
- const [lon,lat,w,h]=whole
+ const [lon,lat,w,h]=shore?[50.9,27.53,11.95,8.95]:whole
  view={lon,lat,span:Math.max(w,h*vp.clientWidth/Math.max(1,vp.clientHeight)/Math.cos(lat*rad))}
  auto=true;refresh()
 }
@@ -83,7 +85,10 @@ function layers(c,f,o){
   if(n<0)continue
   patch(c,f,basins[id].levels[n].rings,g?'#383838':'#149fc2e8',g?'#fff':'#a3fbff')
  }
- if(s.names)s.boxes=labels(c,f,s,g)
+ if(s.shore){
+  if(s.moves)coastGuide.drawHypothesis(c,f,g)
+  s.boxes=coastGuide.shoreMarks(c,f,s,g)
+ }else if(s.names)s.boxes=labels(c,f,s,g)
  // Local east-west map scale at the centre latitude.
  const kmPx=111.195*Math.cos(f.lat(f.h/2)*rad)/f.sx
  const target=Math.min(115,f.w*.22)*kmPx
@@ -149,7 +154,7 @@ function labels(c,f,s,g){
 const on=id=>!!$(id)?.checked
 function options(){
  const levels=arab?{athelah:levelChoice.athelah??-1}:extra.levels(age,levelChoice)
- const landscape={key,levels,date:age,heights:Object.fromEntries(Object.entries(basins).map(([k,b])=>[k,b.levels.map(l=>l.height)])),fan:on('fan'),low:on('low'),flow:on('flow'),modern:on('modern'),wet:on('wet'),names,mode:markerMode,current:selected[0],points}
+ const landscape={key,shore,moves:shore&&on('retreat')&&age>5900&&age<=11000,levels,date:age,heights:Object.fromEntries(Object.entries(basins).map(([k,b])=>[k,b.levels.map(l=>l.height)])),fan:on('fan'),low:on('low'),flow:on('flow'),modern:on('modern'),wet:on('wet'),names,mode:markerMode,current:selected[0],points}
  return {age,level:sea(age),coast:on('coast'),terrain:true,motion:false,shelf:true,labels:false,grid:false,landscape,annotate:layers}
 }
 function arabTime(t){
@@ -179,7 +184,11 @@ function draw(){
  $('dateSlide').setAttribute('aria-valuetext',age?age+' years before 1950'+(cold?', Younger Dryas':''):'Present')
  $('dryasRange').classList.toggle('within',cold)
  document.querySelectorAll('[data-age]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.age===age))
- const [title,note]=arab?arabTime(age):extra.phase(age)
+ if(shore){
+  for(const btn of document.querySelectorAll('[data-shore]'))btn.setAttribute('aria-pressed',+btn.dataset.shore===age)
+  $('shoreWhy').textContent='The coast moves with time. Pins show finds from several periods.'+(o.landscape.moves?' Dashed pink arrows suggest directions families might have taken as water rose.':on('retreat')?' For the inland movement hypothesis choose 11,000 to 6,500 BP.':'')
+ }
+ const [title,note]=shore?coastGuide.shoreStory(age):arab?arabTime(age):extra.phase(age)
  if($('epoch').dataset.phase!==title){
   $('epoch').dataset.phase=title;$('epoch').innerHTML='<div class="cap">'+title+'</div><p>'+note+'</p>'
  }
@@ -191,6 +200,7 @@ function draw(){
   if($('compareCities'))$('compareCities').href=age<=15000?'settlement.html?age='+age:'settlement.html'
   const u=new URLSearchParams({age,place:selected[0]})
   if(markerMode)u.set('mode','places')
+  if(shore){u.set('mode','shore');if(!on('retreat'))u.set('moves','off')}
   if(!auto){u.set('x',view.lon.toFixed(4));u.set('y',view.lat.toFixed(4));u.set('span',view.span.toFixed(4))}
   for(const [k,n] of Object.entries(levelChoice))u.set(k,n)
   if(!on('wet'))u.set('water','off')
@@ -210,7 +220,7 @@ function display(p){
  line('h3',p[1])
  if(arab&&markerMode)line('div','Approximate area · '+p[9].area+', '+p[9].country,'siteRegion')
  line('small',p[5])
- placePhoto(box,arab&&markerMode?'rose'+p[9].number:p[0])
+ placePhoto(box,shore?p[10]:arab&&markerMode?'rose'+p[9].number:p[0])
  line('p',p[6])
  const link=line('a',p[7]+' →')
  if(arab&&p[0]==='gulf')link.id='gulfDetail'
@@ -220,15 +230,38 @@ function display(p){
   line('p','Rose’s reference · '+p[9].reference,'studyRef')
   line('div','The map date sets the shoreline. The finds may be from a different period.','siteRegion')
  }
+ if(shore){
+  if(p[0]==='sayh')line('p','Survey areas A, B, C, D and F share this marker. At B, a painted sherd retained small barnacles. At F, pieces of plaster preserved the pattern of reeds.','cluster')
+  if(p[0]==='khor'){
+   line('p','Al Khor brings together five excavated localities in Carter’s table, FB, FPP, D, F and M.','cluster')
+   line('a','Carter · Table 2 ↗').href='https://doi.org/10.1111/aae.12145'
+  }
+  if(p[0]==='h3')line('a',' · See Marta Momot’s Gulf map ↗').href='https://www.cambridge.org/core/journals/antiquity/article/first-pottery-in-the-arabian-gulf-origins-production-and-distribution/23200BD927E7368C4536881A32203BF6#fig01'
+  if(p[0]==='g64')line('p','On the later frieze, a cow feeds a household without being slaughtered. Compare this glimpse of dairy work with the milk proteins and cheese preserved far to the east.','cluster')
+  if(p[0]==='g64')line('a','Follow the dairy story →').href='mongolia.html?story=3#storyBox'
+  line('p',coastGuide.categories[p[9]]+' · Approximate location. The year on the map sets the coastline.','siteRegion')
+ }
  if(!arab)extra.show(p)
  refresh()
 }
 function group(mode,id){
- markerMode=mode
- points=arab?(mode?index:arabia):(mode?extra.people:extra.features)
- $('geo').setAttribute('aria-pressed',!mode);$('places').setAttribute('aria-pressed',mode)
- $('placeLabel').textContent=mode?(arab?'Figure 2 · Regional index':'Archaeological evidence'):'Explore a feature'
+ shore=arab&&mode==='shore'
+ markerMode=mode===true
+ if(arab){
+  $('coastal').setAttribute('aria-pressed',shore)
+  $('shorePanel').hidden=!shore;$('arabNotice').hidden=shore
+ }
+ points=shore?communities:arab?(mode?index:arabia):(mode?extra.people:extra.features)
+ $('geo').setAttribute('aria-pressed',!mode);$('places').setAttribute('aria-pressed',markerMode)
+ $('placeLabel').textContent=shore?'60 Gulf locations · 6 comparisons':mode?(arab?'Figure 2 · Regional index':'Archaeological evidence'):'Explore a feature'
  $('pick').replaceChildren(...points.map(p=>new Option(p[1],p[0])))
+ if(shore){
+  const groups=Object.fromEntries(Object.entries(coastGuide.categories).map(([key,label])=>{
+   const opt=document.createElement('optgroup');opt.label=label;return [key,opt]
+  }))
+  for(const [i,opt] of Array.from($('pick').options).entries())groups[points[i][9]].append(opt)
+  $('pick').replaceChildren(...Object.values(groups))
+ }
  display(points.find(p=>p[0]===id)||points[0]);names=true;toggleName()
 }
 function toggleName(){
@@ -258,6 +291,18 @@ function bind(){
   if(!names){names=true;toggleName()}
   if(!auto){view.lon=p[2];view.lat=p[3];if(arab&&markerMode)view.span=Math.max(4,view.span)}
   display(p)
+ }
+ if(arab){
+  $('retreat').checked=q.get('moves')!=='off'
+  $('retreat').onchange=refresh
+  $('coastal').onclick=()=>{stop();group('shore');fit()}
+  for(const btn of document.querySelectorAll('[data-shore]'))btn.onclick=()=>{
+   go(+btn.dataset.shore)
+   display(communities.find(p=>p[0]===btn.dataset.locus))
+   if(age===5150){view={lon:46.4,lat:30.9,span:4.6};auto=false}
+   else fit()
+   refresh()
+  }
  }
  $('geo').onclick=()=>{group(false);fit()}
  $('places').onclick=()=>{group(true);fit()}
@@ -302,7 +347,7 @@ function bind(){
     const {ids,number}=selected[9]
     id='ref'+ids[(ids.indexOf(number)+1)%ids.length]
    }
-   if(!id&&!markerMode){
+   if(!id&&!markerMode&&!shore){
     const f=frame(view,vp.clientWidth,vp.clientHeight),lon=f.lon(x),lat=f.lat(y)
     const keys=options().landscape.levels
     id=Object.keys(basins).find(k=>{const level=k in keys?(on('wet')?keys[k]:-1):on('low')?0:-1;return level>=0&&contains(basins[k].levels[level].rings,lon,lat)})
@@ -320,9 +365,12 @@ try{
  network=net;basins=water;fans=areas;gulf=trunk;startSeries(record)
  for(const [id,b] of Object.entries(basins))if(b.levels.length===3&&q.has(id)&&Number.isInteger(+q.get(id))&&+q.get(id)>=-1&&+q.get(id)<3)levelChoice[id]=+q.get(id)
  if(q.get('water')==='off')$('wet').checked=false
- if(arab)localLake()
+ if(arab){
+  [communities,coastGuide]=await Promise.all([json('gulf-communities.json'),import('./gulf-communities.js')])
+  localLake()
+ }
  else extra=await (await import('./sahara.js?v=2')).setup({$,basins,levelChoice,refresh,go,closeup,group})
- bind();group(markerMode,q.get('place'));fit()
+ bind();group(shore?'shore':markerMode,q.get('place'));fit()
  if(['x','y','span'].every(k=>q.has(k)&&Number.isFinite(+q.get(k)))){
   view={lon:clamp(+q.get('x'),arab?31:-20,arab?63:38),lat:clamp(+q.get('y'),8,39),span:clamp(+q.get('span'),.83,arab?63:94)};auto=false
  }else if(q.has('zoom')){view={lon:selected[2],lat:selected[3],span:selected[4]};auto=false}
@@ -330,6 +378,7 @@ try{
  $('loading').hidden=true;$('save').disabled=$('animate').disabled=false
  document.fonts.ready.then(()=>{
   refresh()
+  if(location.hash==='#explore'&&shore)$('explore').scrollIntoView({block:'start'})
   if(location.hash==='#reader'){
    const start=matchMedia('(min-width:961px)').matches?vp.parentElement:$('reader')
    start.scrollIntoView({block:'start'})
