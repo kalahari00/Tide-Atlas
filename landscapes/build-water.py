@@ -6,8 +6,7 @@ GEBCO 2025, doi:10.5285/37c52e96-24ea-67ce-e063-7086abc05f29 via GMT
 https://oceania.generic-mapping-tools.org/server/earth/earth_gebco/earth_gebco_15s_p/
 Supply 10-degree pixel tiles SWcorner.earth_gebco_15s_p.jp2 for grid bounds.
 Pillow shifts signed 16-bit JPEG 2000 to unsigned. Inputs are modern terrain,
-including lake surfaces and modern infrastructure. No subsurface bathymetry
-is inferred. Costs represent the lowest water surface giving connectivity
+including lake surfaces and modern infrastructure. The Titicaca experiment also uses measured lakebed data. Costs represent the lowest water surface giving connectivity
 to the seed via eight neighbouring pixels. Inspect boundary warnings.
 """
 from pathlib import Path
@@ -37,6 +36,15 @@ def grid(w,s,e,n):
 def flood(b):
     w,s,e,n=b['bounds']
     a=grid(w,s,e,n)
+    if b.get('bathymetry'):
+        # For Titicaca only, use the two Bess et al. CC0 depth rasters.
+        # Run build-titicaca-bathy.py --out SOURCE_DIR/titicaca-bathy.npz.
+        src=np.load(folder/b['bathymetry'])
+        z=src['depth']
+        assert a.shape==z.shape and abs(src['lon'][0]-w-1/480)<1e-5
+        assert abs(src['lat'][0]-n+1/480)<1e-5
+        wet=np.isfinite(z)
+        a[wet]=np.rint(b['reference']+z[wet]).astype(np.int16)
     lo,hi=b['range']
     fill=np.full(a.shape,65535,dtype=np.uint16)
     queue=[]

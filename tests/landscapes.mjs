@@ -57,3 +57,12 @@ for(const [t,view,point,mode,title,note,ref] of story.tour){
 assert.equal(story.tour[1][3],'jade')
 assert.equal(story.tour[4][3],'move')
 assert(!read('mongolia.html').includes('id="features" checked'))
+const andes=src('altiplano'),lake=andes.basins[1].curve,titicaca=src('titicaca-data')
+assert.equal(titicaca.length,78)
+assert.equal(heightAt(lake,5000),null)
+for(const [age,mean,lo,hi,cal] of titicaca){
+ assert.equal(heightAt(lake,age),mean)
+ assert.equal(age,1950-cal)
+ assert(mean>=lo&&mean<=hi)
+}
+assert.equal(heightAt(lake,1450),3805.22)

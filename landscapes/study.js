@@ -46,7 +46,13 @@ function waterMask(c,f,layer,level){
  if(layer.last!==m){
   const cx=mask.getContext('2d'),im=cx.createImageData(w,h),a=im.data
   const dry=i=>!z[i]||z[i]>m
-  for(let i=0;i<z.length;i++)if(!dry(i)){
+  for(let i=0;i<z.length;i++){
+   if(dry(i)){
+    if(layer.reference&&z[i]&&z[i]<=layer.reference){
+     a[i*4]=204;a[i*4+1]=165;a[i*4+2]=94;a[i*4+3]=251
+    }
+    continue
+   }
    const edge=dry(i-1)||dry(i+1)||dry(i-w)||dry(i+w)
    const j=i*4,k=Math.max(0,40-(m-z[i])*2)
    a[j]=edge?186:6+k;a[j+1]=edge?251:116+k;a[j+2]=edge?245:142+k;a[j+3]=edge?255:239
@@ -252,6 +258,9 @@ function graph(h){
  const chain=basin?curve:Array.from({length:321},(_,i)=>{let t=d.start*(1-i/320);return [t,sea(t)]})
  for(const [t,z] of chain){if(z==null){up=true;continue}if(up)c.moveTo(x(t),y(z));else c.lineTo(x(t),y(z));up=false}
  c.stroke();c.lineWidth=1
+ if(basin?.reference&&Array.isArray(extra)){
+  for(const [t,z,low,high] of extra)line(x(t),y(Math.max(lo,low)),x(t),y(Math.min(hi,high)),'#f8c88180')
+ }
  const dots=extra?.dali?.map(row=>[row.age,row.elevation,row.error])||extra?.slips?.map(row=>[row[4],row[7]])||curve
  c.fillStyle='#ffd38a'
  for(const [t,z,e] of dots)if(z!=null){
@@ -280,6 +289,15 @@ function draw(){
  const stop=key==='bonneville'&&age<=17999&&age>16750?d.stops[2]:closest(d.stops,age)
  $('period').textContent='Nearest stop · '+bp(stop[0])
  $('phaseTitle').textContent=stop[1];$('explanation').textContent=stop[2];$('reference').href=d.refs[stop[3]][1]
+ if(key==='altiplano'&&b===1&&age<=7950){
+  const r=extra.find(row=>row[0]===age)
+  if(r){
+   $('period').textContent='Titicaca · '+bp(age)
+   $('phaseTitle').textContent=age===1450?'Tiwanaku':age===4350?'Titicaca low':'A changing shore'
+   $('explanation').textContent=(age===1450||age===4350?stop[2]+' ':'')+'The study estimates '+fmt(r[1],2)+' m, with bounds of '+fmt(r[2],2)+' to '+fmt(r[3],2)+' m. Compare the ochre lakebed on either side of Tiquina.'
+   $('reference').href=d.refs[3][1]
+  }
+ }
  if(d.tour&&p>=10&&view.lon<110){
   $('period').textContent='Across the steppe · '+bp(d.places[p][3])
   $('phaseTitle').textContent=d.places[p][0]
@@ -381,7 +399,16 @@ function sampleRows(){
  if(extra?.dali)return extra.dali.map(r=>[r.age,r.id+' · '+bp(r.age)+(r.error?' ± '+fmt(r.error):''),fmt(r.elevation,1)+' m · '+fmt(r.area,1)+' ± '+fmt(r.areaError,1)+' km²',()=>{
   manual=r.elevation;fit(d.view)
  }])
- return d.stops.map(([t,title],i)=>[t,bp(t),title,()=>jump(i)])
+ const records=d.stops.map(([t,title],i)=>[t,bp(t),title,()=>jump(i)])
+ if(key==='altiplano'){
+  for(const [t,mean,lo,hi,year] of [...extra].reverse()){
+   const label=year===0?'1 BCE / 1 CE':fmt(Math.abs(year))+(year>0?' CE':' BCE')
+   records.push([t,label+' · '+bp(t),fmt(mean,2)+' m · bounds '+fmt(lo,2)+'–'+fmt(hi,2)+' m',()=>{
+    chooseLake(1);fit(d.basins[1].view)
+   }])
+  }
+ }
+ return records
 }
 function zoom(factor,x=vp.clientWidth/2,y=vp.clientHeight/2){
  const old=fNow();view.span=clamp(view.span*factor,.35,55)
@@ -396,6 +423,9 @@ function wire(){
   $('bins').innerHTML='Records per cell '+bins.map(([,n,color])=>'<span><i style="background:'+color+'"></i>'+n+'</span>').join('')
   $('hideCell').onclick=()=>{cell=null;render()}
   $('features').addEventListener('change',()=>{cell=null;stop()})
+ }
+ for(const btn of document.querySelectorAll('[data-sample]'))btn.onclick=()=>{
+  go(+btn.dataset.sample);chooseLake(1);p=5;select(5);fit(d.basins[1].view)
  }
  if(d.tour){
   const inScene=()=>age===d.tour[scene][0]&&manual==null
@@ -462,6 +492,7 @@ function wire(){
 try{
  const [cfg,map,rec]=await Promise.all([json('landscapes/'+key+'.json'),json('landscapes/'+key+'-water.json'),json('record.json'),init(render,notice)])
  d=cfg;water=map;startSeries(rec)
+ map.basins.forEach((layer,i)=>layer.reference=d.basins[i].reference)
  await Promise.all([Promise.all(map.basins.map(unpack)),d.extra?json('landscapes/'+d.extra).then(v=>extra=v):null])
  age=q.has('age')&&Number.isFinite(+q.get('age'))?clamp(Math.round(+q.get('age')),0,d.start):d.initial
  chooseLake(Object.hasOwn(d.basins,q.get('basin'))&&Number.isInteger(+q.get('basin'))?+q.get('basin'):0)

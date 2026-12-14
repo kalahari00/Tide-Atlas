@@ -64,7 +64,7 @@ def page(key,i,d):
 <ol class="bibliography">{sources}</ol><p class="minor">Elevation and relief from GEBCO Compilation Group (2025), via GMT. Modern rivers and shores from Natural Earth 1:10m. <a href="sources.html#terrain">Terrain credits</a> · <a href="sources.html#sea-level">Sea-level curve</a> · <a href="landscapes/{key}.json" download>Study settings</a> · <a href="landscapes/{key}-water.json" download>Map data</a>{extra}</p></section>
 <footer><a href="index.html#author">Tide Atlas™ · Salman Akhtar</a> <a href="sources.html#credit">Original maps and text · CC BY 4.0</a><a href="index.html#landscapes">All landscapes ↑</a></footer></main>
 <div id="toast" hidden role="status"></div><dialog id="modal"><div id="dialogBody"></div></dialog>
-<script type="module" src="landscapes/study.js?v=6"></script></body></html>
+<script type="module" src="landscapes/study.js?v=7"></script></body></html>
 '''
     options=counts=popup=''
     featureControl='<label'+('' if d.get('feature') else ' hidden')+'><input type="checkbox" id="features" checked> '+escape(d.get('feature',''))+'</label>'
@@ -82,6 +82,8 @@ def page(key,i,d):
 <div class="bins" id="bins" aria-label="Matching site records per rectangle"></div>
 <p>Blank means no matches within the survey. These counts cannot tell us how many people lived here or whether the sites were occupied together.</p></div></div>'''
         popup='<div id="cellInfo" hidden role="status"><button id="hideCell" aria-label="Close site count">×</button><b id="cellTitle"></b><div id="cellText"></div></div>'
+    if key=='altiplano':
+        options='<div class="layers"><strong>See Tiwanaku</strong><button data-sample="1500">450 CE</button><button data-sample="1450">500 CE</button><button data-sample="1400">550 CE</button></div>'
     if key=='bonneville':
         options='<div class="layers"><button data-stop="1">Before overflow</button><button data-stop="2">After overflow</button><span>1,552 → 1,444 m · threshold test</span></div>'
     if key=='doggerland':

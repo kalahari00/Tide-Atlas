@@ -1,0 +1,684 @@
+{
+ "title": "The Andean Altiplano",
+ "region": "Bolivia and Peru · High Andes",
+ "heading": "An inland sea above the clouds",
+ "intro": "Drive across the salt of Uyuni today and the horizon hardly moves. About 15,500 years ago a traveller here would have needed a boat. Watch the basins join, then go north to the villages around Titicaca.",
+ "tag": "Cross the ancient lake on today’s salt flats and visit Tiwanaku.",
+ "bounds": [
+  -72,
+  -23,
+  -64,
+  -13
+ ],
+ "start": 22000,
+ "initial": 15500,
+ "view": [
+  -67.38,
+  -19.58,
+  5.2,
+  4.9
+ ],
+ "overview": [
+  -68.2,
+  -18.4,
+  8,
+  9.8
+ ],
+ "extra": "titicaca-data.json",
+ "legend": "Blue shows connected water. The dashed line marks modern lake edges. Ochre within Titicaca shows exposed bed in the depth model.",
+ "chart": "From Lake Tauca to the shores of Titicaca",
+ "method": "The first six cards follow the lake basins through time. Below them, 78 estimates for Titicaca give the mean surface and model bounds in metres. Select a card to zoom north. The lakebed model uses an assumed 3,810 m reference surface. A sediment gap from 4,000 to 2,400 BCE breaks the curve. Heights on the southern graph are illustrative tests of dated deposits.",
+ "credit": "Guédron (2023) · doi:10.17632/9fkdt5j35v.1 · CC BY 4.0. Titicaca bathymetry via Bess et al. (2023) · CC0. Southern lake tests after Placzek et al. and Nunnery et al.",
+ "basins": [
+  {
+   "name": "Tauca and Coipasa",
+   "bounds": [
+    -69.5,
+    -22.3,
+    -65.45,
+    -17.1
+   ],
+   "view": [
+    -67.38,
+    -19.58,
+    5.2,
+    4.9
+   ],
+   "seeds": [
+    [
+     -67.2,
+     -20.15
+    ]
+   ],
+   "range": [
+    3657,
+    3770
+   ],
+   "levels": [
+    3661,
+    3670,
+    3700,
+    3735,
+    3760,
+    3770
+   ],
+   "curve": [
+    [
+     22000,
+     3670
+    ],
+    [
+     20500,
+     3670
+    ],
+    [
+     19500,
+     null
+    ],
+    [
+     17170,
+     3670
+    ],
+    [
+     16880,
+     3700
+    ],
+    [
+     16275,
+     3725
+    ],
+    [
+     15500,
+     3760
+    ],
+    [
+     14440,
+     3735
+    ],
+    [
+     14100,
+     3661
+    ],
+    [
+     13200,
+     null
+    ],
+    [
+     12900,
+     3661
+    ],
+    [
+     12260,
+     3700
+    ],
+    [
+     11600,
+     3661
+    ],
+    [
+     11599,
+     null
+    ],
+    [
+     0,
+     null
+    ]
+   ]
+  },
+  {
+   "name": "Titicaca",
+   "bounds": [
+    -70.3,
+    -16.9,
+    -68.1,
+    -15
+   ],
+   "view": [
+    -69.24,
+    -15.98,
+    2.45,
+    1.83
+   ],
+   "seeds": [
+    [
+     -69.4,
+     -15.78
+    ]
+   ],
+   "range": [
+    3783,
+    3815
+   ],
+   "levels": [
+    3784,
+    3798,
+    3803,
+    3807,
+    3810
+   ],
+   "curve": [
+    [
+     7950,
+     3814.14
+    ],
+    [
+     7700,
+     3807.71
+    ],
+    [
+     7450,
+     3805.58
+    ],
+    [
+     6950,
+     3806.61
+    ],
+    [
+     6450,
+     3807.39
+    ],
+    [
+     5950,
+     3805.76
+    ],
+    [
+     5000,
+     null
+    ],
+    [
+     4350,
+     3783.5
+    ],
+    [
+     4250,
+     3784.21
+    ],
+    [
+     4150,
+     3791.28
+    ],
+    [
+     4050,
+     3786.9
+    ],
+    [
+     3950,
+     3786.9
+    ],
+    [
+     3850,
+     3795.55
+    ],
+    [
+     3750,
+     3796.7
+    ],
+    [
+     3650,
+     3796.73
+    ],
+    [
+     3550,
+     3798.06
+    ],
+    [
+     3450,
+     3797.78
+    ],
+    [
+     3350,
+     3797.17
+    ],
+    [
+     3250,
+     3800.24
+    ],
+    [
+     3150,
+     3796.45
+    ],
+    [
+     3050,
+     3798.61
+    ],
+    [
+     2950,
+     3797.32
+    ],
+    [
+     2850,
+     3797.48
+    ],
+    [
+     2800,
+     3799.32
+    ],
+    [
+     2750,
+     3796.74
+    ],
+    [
+     2700,
+     3797.68
+    ],
+    [
+     2650,
+     3801.37
+    ],
+    [
+     2600,
+     3801.03
+    ],
+    [
+     2550,
+     3800.36
+    ],
+    [
+     2500,
+     3801.4
+    ],
+    [
+     2450,
+     3800.07
+    ],
+    [
+     2400,
+     3799.27
+    ],
+    [
+     2350,
+     3799.38
+    ],
+    [
+     2300,
+     3798.62
+    ],
+    [
+     2250,
+     3798.6
+    ],
+    [
+     2200,
+     3799.55
+    ],
+    [
+     2150,
+     3801.59
+    ],
+    [
+     2100,
+     3802.0
+    ],
+    [
+     2050,
+     3801.77
+    ],
+    [
+     2000,
+     3801.88
+    ],
+    [
+     1950,
+     3802.24
+    ],
+    [
+     1900,
+     3802.59
+    ],
+    [
+     1850,
+     3799.89
+    ],
+    [
+     1800,
+     3799.99
+    ],
+    [
+     1750,
+     3801.4
+    ],
+    [
+     1700,
+     3802.52
+    ],
+    [
+     1650,
+     3802.01
+    ],
+    [
+     1600,
+     3800.3
+    ],
+    [
+     1550,
+     3801.72
+    ],
+    [
+     1500,
+     3801.29
+    ],
+    [
+     1450,
+     3805.22
+    ],
+    [
+     1400,
+     3806.53
+    ],
+    [
+     1350,
+     3804.76
+    ],
+    [
+     1300,
+     3802.45
+    ],
+    [
+     1250,
+     3805.25
+    ],
+    [
+     1200,
+     3804.79
+    ],
+    [
+     1150,
+     3805.01
+    ],
+    [
+     1100,
+     3804.0
+    ],
+    [
+     1050,
+     3803.26
+    ],
+    [
+     1000,
+     3802.58
+    ],
+    [
+     950,
+     3802.11
+    ],
+    [
+     900,
+     3802.56
+    ],
+    [
+     850,
+     3802.59
+    ],
+    [
+     800,
+     3803.87
+    ],
+    [
+     750,
+     3803.58
+    ],
+    [
+     700,
+     3803.68
+    ],
+    [
+     650,
+     3802.33
+    ],
+    [
+     600,
+     3803.24
+    ],
+    [
+     550,
+     3804.21
+    ],
+    [
+     500,
+     3804.56
+    ],
+    [
+     450,
+     3805.42
+    ],
+    [
+     400,
+     3807.43
+    ],
+    [
+     350,
+     3808.96
+    ],
+    [
+     300,
+     3808.31
+    ],
+    [
+     250,
+     3810.09
+    ],
+    [
+     200,
+     3810.22
+    ],
+    [
+     150,
+     3808.55
+    ],
+    [
+     100,
+     3805.36
+    ],
+    [
+     50,
+     3808.55
+    ],
+    [
+     0,
+     3810
+    ]
+   ],
+   "bathymetry": "titicaca-bathy.npz",
+   "reference": 3810
+  }
+ ],
+ "stopBasins": [
+  0,
+  0,
+  0,
+  0,
+  1,
+  1
+ ],
+ "placeBasins": [
+  0,
+  0,
+  0,
+  0,
+  1,
+  1,
+  1,
+  1
+ ],
+ "stops": [
+  [
+   22000,
+   "Sajsi lake",
+   "A smaller lake occupied the Uyuni basin. Follow the low passages north to see which pools would connect if rain and runoff increased.",
+   1
+  ],
+  [
+   15500,
+   "Tauca highstand",
+   "A giant lake covered roughly 52,000 km² at its peak. The 3,760 m test uses one published highstand. Try 3,770 m to see how much water spreads across the margins.",
+   2
+  ],
+  [
+   14100,
+   "Salt returns",
+   "Beach gravel records falling water. The dating range is wide enough to overlap higher deposits. At low water the continuous surface breaks apart.",
+   1
+  ],
+  [
+   12260,
+   "Water returns",
+   "During the Younger Dryas the lake rose again. At 3,700 m, narrow passages could let water move among basins. A few metres can change the shape of the entire system.",
+   0
+  ],
+  [
+   4350,
+   "Titicaca low",
+   "Farther north, much of the shallow southern basin of Titicaca had become dry land. Walk the old shoreline using the ochre areas of exposed lakebed.",
+   4
+  ],
+  [
+   1450,
+   "Tiwanaku",
+   "Around 500 CE water rose over low shores. Did households move inland and help a growing regional centre flourish? Compare the 450, 500 and 550 CE estimates below.",
+   4
+  ]
+ ],
+ "places": [
+  [
+   "Uyuni salt flat",
+   -67.45,
+   -20.23,
+   15500,
+   3.3,
+   "The white plain was once a lakebed. Repeated evaporation concentrated salts. Tilt the water balance toward rain and the same shallow terrain can hold a broad lake again.",
+   2
+  ],
+  [
+   "Coipasa",
+   -68.1,
+   -19.42,
+   12260,
+   1.8,
+   "Charcoal from a shelter near the salt flat places people here around 6,370 and 6,240 BP. People could only use the shelter when the water was below it. This marker identifies the basin.",
+   1
+  ],
+  [
+   "Lake Poopó",
+   -67.05,
+   -18.85,
+   15500,
+   2.3,
+   "The northern basin supplied a link in the chain. A lake high enough to cross a shallow divide could join it to Coipasa and Uyuni.",
+   0
+  ],
+  [
+   "Southern terraces",
+   -67.55,
+   -20.66,
+   14440,
+   2.4,
+   "A retreating lake left benches on the hillsides. Uneven uplift has moved those shorelines, so today’s contours only approximate their former positions.",
+   1
+  ],
+  [
+   "Strait of Tiquina",
+   -68.85,
+   -16.22,
+   4350,
+   1.4,
+   "One narrow channel connects the deep northwest with Lago Menor. During a prolonged low stand the connection broke. Compare the lowest published estimate with the 3,810 m test.",
+   4
+  ],
+  [
+   "Tiwanaku",
+   -68.67,
+   -16.56,
+   1450,
+   1.4,
+   "During the centuries around 500–900 CE the city reached its greatest influence. Imagine fields on the shallow lake margins becoming flooded while a major ceremonial centre grew inland.",
+   6
+  ],
+  [
+   "Isla del Sol",
+   -69.18,
+   -16.02,
+   3750,
+   1.1,
+   "The island preserves evidence of early occupation. Its relationship to the shore changed as the lake rose. Use the lower and upper tests to follow the narrowing approaches.",
+   8
+  ],
+  [
+   "Khoa Reef",
+   -69.22,
+   -15.99,
+   1100,
+   0.7,
+   "People placed offerings in the water off the Island of the Sun. Their presence underwater tells a story of ritual activity. Here, people deliberately took objects into the lake.",
+   7
+  ]
+ ],
+ "reading": [
+  [
+   "Rain on a salt flat",
+   "Lake Tauca grew when shifting rainfall and glacial conditions changed the balance of water high in the Andes. At its deepest it held a column of water about 120 m high. Between the hills the lake spread over land where salt crystals form today.",
+   2
+  ],
+  [
+   "A shelter sets a limit",
+   "Water can leave a beach ridge to mark where it reached. Human occupation can tell the other half of the story. Charcoal in a low rockshelter at Coipasa gives us a time when the lake had to be below the occupants’ feet.",
+   1
+  ],
+  [
+   "When the fields went underwater",
+   "At Titicaca, a small rise across the shallow southern shore could submerge a wide stretch of farmland. Guédron and colleagues propose that the rise around 500 CE encouraged families to move to higher ground and contributed to the rise of Tiwanaku. Compare the dates of that rise with the history of the city.",
+   4
+  ]
+ ],
+ "refs": [
+  [
+   "Nunnery et al. · Lake levels at Salar de Coipasa",
+   "https://doi.org/10.1017/qua.2018.108",
+   "Figure 1 compares 3,700 and 3,760 m levels. The southern map is a new terrain calculation."
+  ],
+  [
+   "Placzek, Quade & Patchett (2006) · Lake cycles in the Bolivian Altiplano",
+   "https://doi.org/10.1130/B25770.1",
+   "Dated deposits, terraces and charcoal constraints. Several ages overlap."
+  ],
+  [
+   "Martin et al. (2018) · Lake Tauca and rainfall",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC6114991/",
+   "Highstand area and regional context. Figures are not reproduced."
+  ],
+  [
+   "Guédron (2023) · Lake Titicaca lake levels, version 1",
+   "https://doi.org/10.17632/9fkdt5j35v.1",
+   "CC BY 4.0. Extracted 78 model estimates and bounds, rounded to 0.01 m and expressed signed calendar years as approximate years before 1950. The numerical convention includes year zero."
+  ],
+  [
+   "Guédron et al. (2023) · Changing shores and social development",
+   "https://doi.org/10.1073/pnas.2215882120",
+   "The proposed link between inundation, movement and Tiwanaku is one interpretation."
+  ],
+  [
+   "Bess et al. (2023) · Titicaca depth grids",
+   "https://doi.org/10.5061/dryad.f7m0cfz0x",
+   "CC0 1.0. Original lake raster credited to Sheri Briggs, University of Nebraska–Lincoln. Two 90 m basin grids resampled to 15 arc seconds. Depths added to an assumed 3,810 m reference. Tiquina is narrower than some grid cells."
+  ],
+  [
+   "UNESCO · Tiwanaku",
+   "https://whc.unesco.org/en/list/567/",
+   "City, location and chronology."
+  ],
+  [
+   "Underwater ritual offerings at Khoa Reef",
+   "https://doi.org/10.1073/pnas.1820749116",
+   "Deliberate deposition at Lake Titicaca."
+  ],
+  [
+   "Fourth millennium BCE occupation on the Island of the Sun",
+   "https://www.cambridge.org/core/journals/latin-american-antiquity/article/fourth-millennium-bc-occupation-on-the-island-of-the-sun-lake-titicaca-bolivia/1FDEB6C45758BE8F553411E8D3CF3B0F",
+   "Dates from the Ch’uxuqullu site."
+  ],
+  [
+   "Blard et al. (2011) · Late Quaternary lake highstands",
+   "https://doi.org/10.1016/j.quascirev.2011.11.001",
+   "Alternative maximum of at least 3,770 m at Lake Tauca."
+  ]
+ ]
+}
