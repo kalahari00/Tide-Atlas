@@ -30,7 +30,7 @@ def page(key,i,d):
 <link rel="canonical" href="{base}{key}.html"><link rel="icon" href="logo.svg">
 <link rel="preload" href="fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/source-serif-4-500.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?atlas=3"><link rel="stylesheet" href="landscapes/study.css?v=2"></head>
+<link rel="stylesheet" href="style.css?atlas=3"><link rel="stylesheet" href="landscapes/study.css?v=3"></head>
 <body class="survey" data-key="{key}">
 <header><a class="brand" href="index.html"><img src="logo.svg" alt="">Tide Atlas™</a>
 <div class="spacer"></div><a href="index.html#landscapes" class="allRegions">All regions</a>
@@ -64,13 +64,20 @@ def page(key,i,d):
 <ol class="bibliography">{sources}</ol><p class="minor">Elevation and relief from GEBCO Compilation Group (2025), via GMT. Modern rivers and shores from Natural Earth 1:10m. <a href="sources.html#terrain">Terrain credits</a> · <a href="sources.html#sea-level">Sea-level curve</a> · <a href="landscapes/{key}.json" download>Study settings</a> · <a href="landscapes/{key}-water.json" download>Map data</a>{extra}</p></section>
 <footer><a href="index.html#author">Tide Atlas™ · Salman Akhtar</a> <a href="sources.html#credit">Original maps and text · CC BY 4.0</a><a href="index.html#landscapes">All landscapes ↑</a></footer></main>
 <div id="toast" hidden role="status"></div><dialog id="modal"><div id="dialogBody"></div></dialog>
-<script type="module" src="landscapes/study.js?v=4"></script></body></html>
+<script type="module" src="landscapes/study.js?v=5"></script></body></html>
 '''
     options=counts=popup=''
     featureControl='<label'+('' if d.get('feature') else ' hidden')+'><input type="checkbox" id="features" checked> '+escape(d.get('feature',''))+'</label>'
     if key=='mongolia':
         featureControl=''
-        counts='''<div class="recordBox"><label><input type="checkbox" id="features" aria-controls="gridHelp"> Show archaeological site counts</label>
+        counts='''<div id="storyBox">
+<div class="turn"><button id="storyBack" aria-label="Previous scene">←</button><span id="part" class="cap"></span><button id="storyNext">Next →</button></div>
+<div id="chapterText"><h2 id="scene"></h2><p id="sceneBody"></p><a id="sceneRef" href="#sources">Research →</a></div>
+</div>
+<div class="recordBox"><div class="arrowKey">
+<button id="jade" aria-pressed="false"><i></i>Jade from Liaoning</button>
+<button id="move" aria-pressed="false"><i></i>Proposed migration</button></div>
+<p id="arrowText">Solid teal shows the source and find region of jade. Dashed magenta shows a possible direction of human movement. Choose either to see it on the map.</p><label><input type="checkbox" id="features" aria-controls="gridHelp"> Show archaeological site counts</label>
 <div id="gridHelp" hidden><p>Each rectangle is about 21 × 28 km near Dali Lake. The number counts site records whose date range includes <b id="gridDate"></b>. Tap a rectangle for details.</p>
 <div class="bins" id="bins" aria-label="Matching site records per rectangle"></div>
 <p>Blank means no matches within the survey. These counts cannot tell us how many people lived here or whether the sites were occupied together.</p></div></div>'''

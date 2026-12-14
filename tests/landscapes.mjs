@@ -49,3 +49,11 @@ for(const [x,y,id,region,t,older,younger,z] of north.slips){
  assert(older>=t&&t>=younger&&z<0&&region&&id)
  assert(x>-3&&x<11&&y>50&&y<58)
 }
+const story=src('mongolia')
+for(const [t,view,point,mode,title,note,ref] of story.tour){
+ assert(story.places[point]&&story.refs[ref]&&view.length===4&&t>0&&title&&note)
+ assert(['','jade','move'].includes(mode))
+}
+assert.equal(story.tour[1][3],'jade')
+assert.equal(story.tour[3][3],'move')
+assert(!read('mongolia.html').includes('id="features" checked'))

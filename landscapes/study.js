@@ -15,7 +15,8 @@ const fNow=()=>frame(view,vp.clientWidth,vp.clientHeight)
 function render(){if(ready&&!job)job=requestAnimationFrame(draw)}
 function preview(){quick=true;clearTimeout(idle);idle=setTimeout(()=>{quick=false;render()},145);render()}
 function stop(){playing=false;cancelAnimationFrame(anim);render()}
-function go(t){stop();age=clamp(Math.round(t),0,d.start);manual=null;sample=null;render()}
+function clearArrows(){if(d.tour)for(const id of ['jade','move'])$(id).setAttribute('aria-pressed',false)}
+function go(t){stop();clearArrows();age=clamp(Math.round(t),0,d.start);manual=null;sample=null;render()}
 function play(){
  if(playing)return stop()
  if(!age)age=d.start
@@ -101,10 +102,11 @@ function gridLayer(c,f,grid,summary){
   c.strokeRect(f.x(west+(cell%cols)*step),f.y(south+(Math.floor(cell/cols)+1)*step),f.sx*step,f.sy*step)
  }
 }
-function sites(c,f,selected){
+function sites(c,f,selected,arrows){
  const hit=[],used=[]
  c.font='600 13px DM, sans-serif';c.textBaseline='middle';c.textAlign='left'
  for(const i of [selected,...d.places.map((_,j)=>j).filter(j=>j!==selected)]){
+  if(arrows.length&&!(arrows.includes('jade')&&[7,8].includes(i)||arrows.includes('move')&&[1,6].includes(i)))continue
   const [label,lon,lat]=d.places[i],x=f.x(lon),y=f.y(lat)
   if(x<0||y<0||x>f.w||y>f.h-32)continue
   const active=i===selected,w=c.measureText(label).width+16
@@ -112,7 +114,7 @@ function sites(c,f,selected){
   hit.push(item)
   for(const a of [x+11,x-11-w]){
    if(a<3||a+w>f.w-3||y<14||used.some(([u,v,length])=>Math.abs(v-y)<26&&u<a+w+5&&u+length+5>a))continue
-   if(!active&&d.places.some(([,lon,lat])=>Math.abs(f.y(lat)-y)<16&&f.x(lon)>a-8&&f.x(lon)<a+w+8))continue
+   if(!active&&!arrows.length&&d.places.some(([,lon,lat])=>Math.abs(f.y(lat)-y)<16&&f.x(lon)>a-8&&f.x(lon)<a+w+8))continue
    used.push([a,y,w]);item.label=[a,w]
    c.fillStyle=active?'#ffda92':'#061a2bdc';c.beginPath();c.roundRect(a,y-11,w,22,5);c.fill()
    c.fillStyle=active?'#102332':'#fff9ec';c.fillText(label,a+8,y+.5);break
@@ -158,12 +160,58 @@ function seabed(c,f,features,hit){
   hit.push({x:f.x(lon),y:f.y(lat),row:i})
  }
 }
+let scene=0
+function arrowKeys(){
+ return d.tour?['jade','move'].filter(id=>$(id).getAttribute('aria-pressed')==='true'):[]
+}
+function storyStep(index){
+ scene=index
+ const [t,camera,place,mode]=d.tour[scene]
+ go(t);select(place);fit(camera)
+ for(const id of ['jade','move'])$(id).setAttribute('aria-pressed',id===mode)
+ cell=null;render()
+}
+function narrative(){
+ const [t,,,mode,title,note,ref]=d.tour[scene],same=age===t&&manual==null
+ $('part').textContent=same?'Story '+(scene+1)+' / '+d.tour.length+' · '+bp(t):'Explore freely'
+ $('storyBack').disabled=same&&scene===0
+ $('storyNext').textContent=!same?'Follow the story →':scene===d.tour.length-1?'Start again':'Next →'
+ $('chapterText').hidden=!same
+ $('scene').textContent=title;$('sceneBody').textContent=note;$('sceneRef').href=d.refs[ref][1]
+ $('arrowText').textContent=arrowKeys().length?
+ 'Solid teal · jade from Liaoning found in Hebei, 5,300–4,800 BP. Dashed magenta · possible movement south during drying around 4,200–3,800 BP. Both arrows connect regions schematically.':
+ 'Select an arrow to see the jade connection or the proposed migration. Each has its own date.'
+}
+function journeyArrows(c,f,ids){
+ for(const id of ids){
+  const jade=id==='jade'
+  const [x,y,u,v,bend]=jade?[f.x(120.6),f.y(41.55),f.x(115.05),f.y(40.62),-.21]:[f.x(115.7),f.y(42.64),f.x(114.3),f.y(35.2),.22]
+  const dx=u-x,dy=v-y,len=Math.hypot(dx,dy)
+  if(len<26)continue
+  const cx=(x+u)/2-dy*bend,cy=(y+v)/2+dx*(jade?.21:bend)
+  const angle=Math.atan2(v-cy,u-cx),a=Math.cos(angle),b=Math.sin(angle)
+  const color=jade?'#006865':'#b00865',ink=jade?'#b2fff1':'#ffe2f3'
+  c.save();c.lineCap='round'
+  for(const [width,tint] of [[7,ink],[3.8,color]]){
+   c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(cx,cy,u-19*a,v-19*b)
+   c.setLineDash(jade?[]:[10,9]);c.strokeStyle=tint;c.lineWidth=width;c.stroke()
+  }
+  c.setLineDash([]);c.translate(u-7*a,v-7*b);c.rotate(angle)
+  c.beginPath();c.moveTo(0,0);c.lineTo(-16,-8);c.lineTo(-16,8);c.closePath()
+  c.strokeStyle=ink;c.lineWidth=2.5;c.stroke();c.fillStyle=color;c.fill();c.restore()
+  for(const [px,py] of [[x,y],[u,v]]){
+   c.beginPath();c.arc(px,py,5,0,Math.PI*2);c.fillStyle=color;c.fill();c.strokeStyle=ink;c.lineWidth=2;c.stroke()
+  }
+ }
+}
+
 function model(){
+ const arrows=arrowKeys()
  const h=d.basins.map((basin,i)=>i===b&&manual!=null?manual:heightAt(basin.curve,age))
  const paths=$('paths').checked,shores=$('shores').checked,pins=$('pins').checked,features=$('features').checked
  const summary=extra?.grid&&features?cells(extra,age):null
  const levels=h.map((z,i)=>d.basins[i].name+' '+(z==null?'unassigned':fmt(z,1)+' m')).join(' · ')
- const symbol=[$('points')?.checked?'Peat samples':'',$('routes')?.checked?'Proposed routes':'',$('cores')?.checked?'Boreholes':'',paths?'Modern rivers':'',shores?'Modern shores':'',features?d.feature:'',pins?'Place guide':''].filter(Boolean).join(' · ')
+ const symbol=[arrows.includes('jade')?'Solid · jade regions 5,300–4,800 BP':'',arrows.includes('move')?'Dashed · migration hypothesis 4,200–3,800 BP':'',$('points')?.checked?'Peat samples':'',$('routes')?.checked?'Proposed routes':'',$('cores')?.checked?'Boreholes':'',paths?'Modern rivers':'',shores?'Modern shores':'',features?d.feature:'',pins?'Place guide':''].filter(Boolean).join(' · ')
  return {age,level:sea(age),terrain:true,motion:false,coast:shores,shelf:true,labels:false,grid:false,
   regional:{title:d.title,levels,manual:manual!=null,symbol,summary,h,credit:d.credit,refs:d.refs,key},
   annotate(c,f,o){
@@ -178,7 +226,8 @@ function model(){
    const evidence=[]
    if(extra?.channels)seabed(c,f,features,evidence)
    if(features&&d.traces)for(const [older,younger,points] of d.traces)if(age<=older&&age>=younger)lines(c,f,[points],'#582f52',2.2,[6,4])
-   const hit=pins?sites(c,f,p):[]
+   if(arrows.length)journeyArrows(c,f,arrows)
+   const hit=pins?sites(c,f,p,arrows):[]
    if(c.canvas===canvas)marks=hit.concat(evidence)
    c.restore()
   }}
@@ -233,6 +282,7 @@ function draw(){
  for(const btn of document.querySelectorAll('[data-stop]'))btn.setAttribute('aria-pressed',d.stops[btn.dataset.stop][0]===age)
  $('plotTitle').textContent=(lake?lake.name+' · illustrative surface (m above sea level)':'Ocean curve · local peat observations in gold (m)')+(d.start>=12900?' · Blue band shows Younger Dryas':'')
  graph(lake?z:o.level)
+ if(d.tour)narrative()
  if(extra?.grid)showCell(summary)
  $('count').textContent=extra?.grid&&$('features').checked?(summary?fmt(summary.count)+' overlapping records across the region.':'Outside the site catalogue’s date range.'):''
  $('tag').textContent=lake?(z==null?'No lake level assigned':lake.name+' · '+fmt(z,1)+' m'+(manual!=null?' · manual':' · model')):'Ocean · '+val(o.level,1)+' m'
@@ -293,7 +343,7 @@ function select(i){
  $('dateHere').hidden=t==null;$('dateHere').textContent='View '+bp(t)
  $('dateHere').onclick=()=>go(t)
  $('locate').onclick=$('view').onclick=()=>{stop();fit([lon,lat,zoom,zoom*.54]);vp.scrollIntoView({block:'nearest'})}
- if(ready){cell=null;stop();$('pins').checked=true;view.lon=lon;view.lat=lat;render()}
+ if(ready){clearArrows();cell=null;stop();$('pins').checked=true;view.lon=lon;view.lat=lat;render()}
 }
 function jump(i){
  go(d.stops[i][0])
@@ -340,6 +390,17 @@ function wire(){
   $('hideCell').onclick=()=>{cell=null;render()}
   $('features').addEventListener('change',()=>{cell=null;stop()})
  }
+ if(d.tour){
+  const inScene=()=>age===d.tour[scene][0]&&manual==null
+  $('storyBack').onclick=()=>storyStep(inScene()?Math.max(0,scene-1):0)
+  $('storyNext').onclick=()=>storyStep(inScene()?(scene+1)%d.tour.length:0)
+  for(const id of ['jade','move'])$(id).onclick=()=>{
+   stop();const enable=!arrowKeys().includes(id)
+   $(id).setAttribute('aria-pressed',enable)
+   if(enable){$('pins').checked=true;fit(arrowKeys().length===2?d.overview:d.tour[id==='jade'?1:3][1])}
+   render()
+  }
+ }
  $('play').onclick=play
  clock.onpointerdown=stop;clock.oninput=()=>{go(d.start-Number(clock.value));preview()}
  $('water').oninput=e=>{stop();manual=+e.target.value;preview()}
@@ -350,7 +411,7 @@ function wire(){
  $('pick').onchange=()=>select(+$('pick').value)
  $('prev').onclick=()=>select((p+d.places.length-1)%d.places.length)
  $('next').onclick=()=>select((p+1)%d.places.length)
- $('fit').onclick=()=>fit(d.overview);$('home').onclick=()=>fit(d.view)
+ $('fit').onclick=()=>fit(d.overview);$('home').onclick=()=>{clearArrows();fit(d.view)}
  $('in').onclick=()=>zoom(.65);$('out').onclick=()=>zoom(1.54)
  canvas.onwheel=e=>{e.preventDefault();zoom(Math.exp(clamp(e.deltaY*.002,-.5,.5)),e.offsetX,e.offsetY)}
  canvas.onkeydown=e=>{

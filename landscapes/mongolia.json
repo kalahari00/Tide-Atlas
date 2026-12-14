@@ -89,9 +89,9 @@
  ],
  "title": "Green Mongolia",
  "region": "Inner Mongolia and northern China",
- "heading": "When the grasslands lost their lakes",
- "intro": "Start at Dali Lake, where old beach ridges run across dry ground. Then widen the map to compare the Hunshandake dune fields with settlements along the Yellow River.",
- "tag": "Follow ancient beaches from the steppe to the Yellow River.",
+ "heading": "Where did people go when the lakes shrank?",
+ "intro": "An old beach, a jade dragon and a valley full of villages tell three parts of the story. Follow the water from Dali Lake to the rivers of northern China.",
+ "tag": "Follow a shrinking lake, a trail of jade and the growth of walled villages.",
  "start": 12000,
  "initial": 5900,
  "view": [
@@ -102,7 +102,7 @@
  ],
  "overview": [
   116.5,
-  40,
+  39.65,
   13,
   12
  ],
@@ -139,9 +139,9 @@
   ],
   [
    3800,
-   "New drainage",
-   "Look south toward the Yellow River. Changes in site distribution could reflect movement, new settlement or differences in the surveys.",
-   3
+   "Valley villages",
+   "Look east from the sandy lands. People raised walls around settlements in the valleys and on the canyon rims. Try the last stop of the story to see the Chifeng region.",
+   7
   ],
   [
    0,
@@ -213,23 +213,50 @@
    7,
    "Turn on archaeological site counts and choose Region. Each rectangle groups records by location and date range. Compare the spread of records across the river plain at several dates.",
    1
+  ],
+  [
+   "Zhengjiagou",
+   115.05,
+   40.62,
+   5100,
+   2.8,
+   "A jade dragon turned up in a burial far southwest of the Hongshan heartland. Much of the jade came from Liaoning. A study of the people buried here also found a strong genetic link with people at Banlashan in Liaoning.",
+   6
+  ],
+  [
+   "Liaoning",
+   120.6,
+   41.55,
+   5100,
+   3.5,
+   "The western Liaoning hills were home to Hongshan communities. The teal arrow starts in this broad source region. It connects the jade to where archaeologists recovered it in Hebei. The workshops and paths in between remain to be found.",
+   6
+  ],
+  [
+   "Chifeng valley",
+   118.9,
+   42.25,
+   3600,
+   2.7,
+   "Along the valleys near Chifeng, families built houses close to one another. Low settlements had earth walls and ditches. In other places stone walls followed the high edges of canyons.",
+   7
   ]
  ],
  "reading": [
   [
-   "Where did the water go?",
-   "On the southern margin of the sandy lands, buried soils and beach deposits put grass and standing water where wind now moves sand. Scuderi and colleagues describe severe drying around 4,200–3,800 BP. A river cutting into the landscape could also have drained groundwater, making recovery harder even if the rains returned.",
-   2
+   "The lake leaves a measuring stick",
+   "Wind once drove waves against the shore and piled sand into ridges. The lake retreated, leaving one beach after another on dry land. At Dali, grains of sand hold a clock. The last time sunlight reached them helps date the old beaches. Two of those ridges frame the story of a lake that lost more than half its area.",
+   0
   ],
   [
-   "Did people move south?",
-   "A proposed link with the Yellow River Valley is testable. Begin with the Hongshan sites around 5,500 BP, then compare 4,200 and 3,800 BP at regional scale. Many well-known Hongshan sites are earlier than the drying interval. Establishing a movement of people needs evidence connecting communities across that gap.",
-   3
+   "A person far from the northern lakes",
+   "At Lushanmao in the middle Yellow River basin, one of eight people studied across three sites had unusually close genetic ties to Hongshan populations. That person brings the distant regions into the same story. The question is how often families made such journeys and whether worsening drought made those connections more important.",
+   9
   ],
   [
-   "What a cell counts",
-   "Each rectangle covers a quarter of a degree in both directions, about 21 by 28 km at Dali Lake. A 10 means ten site records in that rectangle include the chosen date. The darker the cell, the more records. A blank within the survey means no matches. The catalogue contains 26,674 regional records, many spanning centuries. Uneven survey coverage and broad dates prevent us from counting people or assuming all sites were occupied together.",
-   1
+   "A closer look at the dark patches",
+   "Near Chifeng, field teams walked the ground collecting fragments of pottery. The pieces gathered in clusters, marking communities separated by stretches of open country. Turn on site counts, choose Region and compare 5,900 with 3,800 BP. The deep reds in the east are a reason to look closer. One broad Bronze Age date range brings thousands of records onto this map together.",
+   8
   ]
  ],
  "refs": [
@@ -262,6 +289,98 @@
    "Antiquity · Excavations of the city of Shimao and its monuments",
    "https://www.cambridge.org/core/journals/antiquity/article/excavations-of-the-city-of-shimao-and-its-monuments/AD1050E0DB5579F9DE2835ED5489752A",
    "Archaeological context and chronology."
+  ],
+  [
+   "Wang et al. (2025) · The expansion of Hongshan culture",
+   "https://doi.org/10.1093/molbev/msaf139",
+   "The authors report jade from Liaoning at Zhengjiagou. Ancient DNA links the people buried there with those at Banlashan, about 473 km away."
+  ],
+  [
+   "Tang, Shen & Su (2022) · From rammed earth to stone wall",
+   "https://doi.org/10.1371/journal.pone.0273161",
+   "Lower Xiajiadian settlements of southeastern Inner Mongolia and western Liaoning."
+  ],
+  [
+   "Chifeng International Collaborative Archaeological Research Project · Field survey",
+   "https://sites.pitt.edu/~chifeng/text.html",
+   "Ceramics and clusters of communities in the Chifeng survey."
+  ],
+  [
+   "Huang et al. (2025) · Ancient genomes from the middle Yellow River",
+   "https://pubmed.ncbi.nlm.nih.gov/40449690/",
+   "A person buried at Lushanmao had genetic affinities with Hongshan populations. The study samples eight people at three sites."
+  ]
+ ],
+ "tour": [
+  [
+   5900,
+   [
+    116.7,
+    43.32,
+    1.44,
+    0.76
+   ],
+   0,
+   "",
+   "A beach far from the water",
+   "Imagine standing on the highest beach ridge. The lake once covered about 1,320 km². The white line inside the blue water marks its modern shore. Much of the dry ground between you and that line was once lakebed.",
+   0
+  ],
+  [
+   5100,
+   [
+    117.9,
+    41.6,
+    9.7,
+    5.6
+   ],
+   7,
+   "jade",
+   "A trail of jade across the hills",
+   "At Zhengjiagou in Hebei, archaeologists found a carved jade dragon. Much of the jade at this site came from Liaoning. Ancient DNA links the people buried here with a community at Banlashan, 473 km away. People and precious materials were already moving across this landscape.",
+   6
+  ],
+  [
+   4200,
+   [
+    116.7,
+    43.32,
+    1.44,
+    0.76
+   ],
+   0,
+   "",
+   "The shore draws back",
+   "Stand on the same ridge again. The younger beach now traces a lake of about 637 km², less than half the earlier area. South of here, streams cut into the grasslands. Water that once lingered among the dunes could drain away to the east.",
+   2
+  ],
+  [
+   4000,
+   [
+    115.45,
+    39.05,
+    12,
+    11.8
+   ],
+   6,
+   "move",
+   "Which way would a family go?",
+   "For a family leaving the drying grasslands, a river offered water and a path to other villages. Some researchers think people travelled south to the Yellow River. Did they follow routes their grandparents already knew? The dashed arrow shows the proposed direction.",
+   3
+  ],
+  [
+   3600,
+   [
+    118.95,
+    42.15,
+    5.5,
+    3.4
+   ],
+   9,
+   "",
+   "The valleys fill with villages",
+   "Look east toward Chifeng. Families built houses behind earthen walls on low ground and raised stone walls above the canyons. Surveys have found more than 2,000 walled sites across the wider region. The drying grasslands and the busy valleys belonged to the same changing world.",
+   7
   ]
  ]
 }

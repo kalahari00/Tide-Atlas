@@ -105,3 +105,16 @@ aside .cap{margin-bottom:9px}
 #cellInfo b{color:#ffdb88}
 #cellText{margin-top:4px;color:#cee1ec;font-size:13px}
 #cellInfo #hideCell{font-size:18px;float:right;padding:0 8px;min-height:30px;margin:0 0 4px 6px}
+#storyBox{padding:10px 16px 14px;background:#122f40;border-top:1px solid var(--line)}
+.turn{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.turn .cap{letter-spacing:.06em}
+#storyNext{background:#ffcf7b;color:#112331;border-color:#ffcf7b}
+#chapterText h2{font-size:25px;margin-top:5px}
+#chapterText p{max-width:95ch;font-size:15px;color:#d9e6eb}
+#sceneRef{font-size:13px}
+.arrowKey{display:flex;flex-wrap:wrap;gap:6px}
+.arrowKey i{display:inline-block;border-top:3px solid #61edd6;width:23px;position:relative}
+.arrowKey i:after{content:'';position:absolute;top:-6px;right:-3px;border:5px solid transparent;border-left-color:#61edd6;border-right:0}
+#move i{border-top:3px dashed #ff75bb}#move i:after{border-left-color:#ff75bb}
+.survey .arrowKey button{padding:4px 9px;font-size:13px}
+@media(max-width:600px){#storyBox{padding:10px}#chapterText p{font-size:14px}#chapterText h2{font-size:22px}.turn .cap{font-size:11px}.survey .arrowKey button{font-size:12px}.arrowKey i{width:15px}}
