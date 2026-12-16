@@ -1,5 +1,7 @@
 # Tide Atlas
 
+[Explore the first three metres of sea-level rise](https://kalahari00.github.io/Tide-Atlas/atlas.html?rise=1) in 10 cm steps on present terrain. Try [South Florida](https://kalahari00.github.io/Tide-Atlas/atlas.html?region=everglades&rise=1) or the [Mekong delta](https://kalahari00.github.io/Tide-Atlas/atlas.html?region=mekong&rise=1). See [the model, source credits and regional tests](RISE.md). This separate 1.38 MB layer loads only when requested.
+
 Explore world coastlines and exposed continental shelves over the last 330,000 years. The [introduction](https://kalahari00.github.io/Tide-Atlas/index.html) has a movable comparison of the Sunda Shelf then and now. [Open the global atlas](https://kalahari00.github.io/Tide-Atlas/atlas.html).
 
 ## Changing landscapes

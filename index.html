@@ -47,7 +47,7 @@
 </script>
 <script>
 // Earlier editions opened the map directly at the project root.
-if(['region','event','age','info','pulse'].some(k=>new URLSearchParams(location.search).has(k)))location.replace('atlas.html'+location.search+location.hash)
+if(['region','event','age','info','pulse','rise'].some(k=>new URLSearchParams(location.search).has(k)))location.replace('atlas.html'+location.search+location.hash)
 </script>
 <meta name="author" content="Salman Akhtar">
 <meta name="description" content="Explore 330,000 years of changing coastlines, ancient rivers and human settlement. Compare the Younger Dryas across regions and export maps with source credits.">
@@ -296,6 +296,7 @@ footer .together{flex-wrap:wrap;row-gap:14px}footer{gap:22px;flex-wrap:wrap}
 <p>Watch coastlines change, trace vanished rivers and explore settlements beside ancient lakes. Choose a date or sea level, then export a map with source credits.</p>
 <a class="button" href="atlas.html"><svg width="22" height="22" stroke="currentColor" fill="none" stroke-width="1.6" aria-hidden="true"><use href="#globe"/></svg>Open the global atlas</a>
 <div class="heroLinks">
+<a href="atlas.html?rise=1">Sea rise · 0–3 m →</a>
 <a href="#regions"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="m2 5 6-2 8 2 6-2v16l-6 2-8-2-6 2zM8 3v16M16 5v16"/></svg>Ancient landscapes</a>
 <a href="photos.html"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" fill="none" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><circle cx="8" cy="9" r="1.8"/><path d="m3 18 5-5 3 3 5-6 6 7"/></svg>Site photographs</a>
 </div>

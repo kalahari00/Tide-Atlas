@@ -1,4 +1,4 @@
-import {paint,focus,frame} from './terrain.js?atlas=3'
+import {paint,focus,frame} from './terrain.js?atlas=3&rise=1'
 import {records} from './gate-model.js?pulses=1'
 
 // Canvas encoders typically mark a PNG as 96 dpi. Replace that chunk with a
@@ -185,6 +185,12 @@ function describe(o){
  }else{
   lines.push('Modeled coastlines · '+(moving?'Horizontal plate motion':'Fixed terrain')+(o.custom?' · User-selected water level':''))
  }
+ if(o.modern){
+  lines.push('Lowlands · Vernimmen (2022), GLL_DTM v2 · doi:10.5281/zenodo.7228643 · CC BY 4.0')
+  lines.push('Tide Atlas adaptation · 0.01° connected cells · mean sea level · '+site+'sources.html#rise')
+  notes.push('GLL_DTM v2 (Vernimmen and Hooijer, doi:10.1029/2022EF002880), combined with the GEBCO-based present mask. 0.1 m screening increments through +3 m. Coarser terrain fills gaps. Tides, levees and storm surge are omitted. Overview pixels mark locations. Unsuitable for site-level predictions.')
+  label='Modern rise   ·   '+sea+' above mean sea level'+(o.level>3?'   ·   Coarse extension':'')
+ }
  if(!o.custom&&!lake&&!o.field?.locator)seaCredits(o.age,lines,notes)
  lines.push('Tide Atlas cartography © Salman Akhtar · CC BY 4.0 · '+ccBy,
   'GEBCO Compilation Group (2025), GEBCO 2025 Grid · doi:'+gebco,
@@ -238,7 +244,8 @@ function drawCaption(c,g,o,caption,description){
   const items=[]
   if(o.regional?.levels)items.push('Shaded water · inland lake test')
   if(o.level<0&&o.shelf)items.push((o.gray?'Mid-gray':'Gold')+' exposed shelf')
-  if(o.level>0&&!o.gray)items.push('Turquoise flooded land')
+  if(o.modern)items.push(o.gray?'Light: connected · Mid-gray: low at 0 m':'Cyan: new access · Gold: low at 0 m · Blue: coarser terrain')
+  else if(o.level>0&&!o.gray)items.push('Turquoise flooded land')
   if(o.coast)items.push('Modern coast (dashed)')
   if(o.boundaries)items.push('Plate edges (solid)')
   if(o.rivers&&!o.field?.locator&&o.level<0)items.push('Modeled channels')

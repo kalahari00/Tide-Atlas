@@ -249,7 +249,9 @@ export function paint(canvas,f,opt,dpr=1,extra=0){
  const w=Math.round(f.w*dpr),h=Math.round((f.h+extra)*dpr)
  if(canvas.width!==w)canvas.width=w;if(canvas.height!==h)canvas.height=h
  const ctx=canvas.getContext('2d',{alpha:false}),img=ctx.createImageData(w,h),out=new Uint32Array(img.data.buffer)
- const level=opt.level,lim=181+level,age=opt.motion?opt.age/330000:0
+ // A modern rise uses the present shore underneath the sparse access map.
+ // From +4 m, retain the +3 m footprint and add coarser whole-metre thresholds.
+ const level=opt.modern&&opt.level<4?0:opt.level,lim=181+level,age=opt.motion?opt.age/330000:0
  const offset=offsets(f,w,h,dpr),{dx,dy,n}=offset
  const full=f.span<=107,st=60/(dpr*f.sx),ys=60/(dpr*f.sy),x0=(f.lon(0)+180)*60+st/2,y0=(90-f.lat(0))*60+ys/2
  const gray=opt.gray
@@ -293,6 +295,7 @@ export function paint(canvas,f,opt,dpr=1,extra=0){
    }
   }
  }
+ if(opt.modern&&opt.riseData)opt.riseData.render(out,w,h,f,dpr,opt.level,gray)
  ctx.putImageData(img,0,0)
  ctx.setTransform(dpr,0,0,dpr,0,0)
  if(!gray){ctx.fillStyle='rgba(4,19,28,.115)';ctx.fillRect(0,0,f.w,f.h+extra)}

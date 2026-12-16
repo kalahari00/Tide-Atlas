@@ -10,6 +10,7 @@
 <link rel="preload" href="maps/earth.webp" as="image"><link rel="preload" href="maps/earthd.webp" as="image">
 <link rel="stylesheet" href="pulses.css">
 <link rel="stylesheet" href="younger-dryas.css">
+<link rel="stylesheet" href="rise.css">
 </head>
 <body>
 <header>
@@ -36,7 +37,7 @@
 <button class="glass" id="fit" title="Reset world view" aria-label="Reset world view"><i data-icon="fit"></i></button>
 <button class="glass" id="expand" title="Expand map" aria-label="Expand map"><i data-icon="expand"></i></button>
 </div>
-<div id="legend" class="glass"><span id="shelfKey"><b></b><span>Exposed land</span></span><span id="coastKey"><u></u>Modern coastline</span><span id="riverKey" hidden></span><span id="inlandKey" hidden><b></b>Isolated basin</span><span id="siteKey" hidden>● Submerged places · all dates</span><span id="plateKey" hidden><u></u>Plate boundaries</span></div>
+<div id="legend" class="glass"><span id="shelfKey"><b></b><span>Exposed land</span></span><span id="riseZero" hidden><b></b>Low at 0 m</span><span id="riseExtra" hidden><b></b>Coarser terrain</span><span id="coastKey"><u></u>Modern coastline</span><span id="riverKey" hidden></span><span id="inlandKey" hidden><b></b>Isolated basin</span><span id="siteKey" hidden>● Submerged places · all dates</span><span id="plateKey" hidden><u></u>Plate boundaries</span></div>
 <div class="measure"><span id="coords"></span><div id="scale"></div></div>
 <div id="beacon" hidden></div>
 <aside class="glass detail" id="eventCard" hidden></aside>
@@ -53,11 +54,22 @@
 <div class="spacer"></div>
 <div id="seaBox">
 <button id="seaReadout" data-menu="levels" title="Set a sea level or see matching dates"><i data-icon="waves"></i><span class="seaTitle">Sea level</span><strong id="meters">−134 m</strong><span id="feet">−440 ft</span><i data-icon="down"></i></button>
-<input id="level" type="range" min="-170" max="30" step=".1" value="-134" aria-label="Sea level in metres">
+<input id="level" type="range" min="-170" max="30" step=".1" value="-134" title="Full range −170 to +30 m" aria-label="Sea level in metres">
 </div>
 <i class="rule"></i>
 <button class="shade" id="timeRange" data-menu="ranges" title="Change the time span" aria-label="Change time span"><i data-icon="time"></i><span>330k years</span><i data-icon="down"></i></button>
 </div>
+<section id="risePanel" hidden aria-label="Modern coastline comparison">
+<div class="riseTitle"><button class="shade" id="past">← Timeline</button><strong>Modern sea rise</strong>
+<a href="sources.html#rise" target="_blank" rel="noopener">Methods</a></div>
+<div class="riseTrack">
+<button id="riseLess" aria-label="Lower water by ten centimetres">−</button>
+<input id="riseLevel" type="range" min="0" max="30" value="10" step="1" aria-label="Rise above mean sea level in tenths of a metre">
+<button id="riseMore" aria-label="Raise water by ten centimetres">+</button>
+</div>
+<div class="riseStops"><button data-modern="0">0 m</button><button data-modern="1">+1 m</button><button data-modern="2">+2 m</button><button data-modern="3">+3 m</button></div>
+<div class="riseNote"><span role="status" id="riseText"></span><button class="shade" id="riseRetry" hidden>Retry</button></div>
+</section>
 <div id="timeMarkers">
 <div class="riseBar" id="pulseBar" role="group" aria-label="Sea-level pulses"></div>
 <div id="dryasTools" role="group" aria-label="Younger Dryas climate interval">
@@ -75,6 +87,6 @@
 <div id="pop" class="glass" hidden></div>
 <dialog id="modal"><div id="dialogBody"></div></dialog>
 <div id="toast" hidden role="status"></div>
-<script type="module" src="app.js?sites=2&amp;timeline=1"></script>
+<script type="module" src="app.js?sites=2&amp;timeline=1&amp;rise=1"></script>
 </body>
 </html>

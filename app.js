@@ -1,12 +1,13 @@
+import {loadRise,riseBin} from './rise.js'
 import {pins,pickMarker} from './submerged-pins.js'
 import {riverCount} from './rivers.js'
-import {init,paint,frame,focus,shift,clamp,wrap,inspect,json,rad} from './terrain.js?atlas=3'
+import {init,paint,frame,focus,shift,clamp,wrap,inspect,json,rad} from './terrain.js?atlas=3&rise=1'
 import {series,sea,fmt,val,short,matches,plot,startSeries} from './time.js?pulses=1'
 import {pulsesFor,extent,pulseControls} from './pulses.js'
 import {dryas,inDryas,shadeDryas} from './younger-dryas.js'
-import {openExport} from './print.js?pulses=1'
+import {openExport} from './print.js?pulses=1&rise=1'
 import {openRegionalLevel} from './coast_rsl.mjs'
-import {sources} from './sources.js?pulses=1&timeline=1'
+import {sources} from './sources.js?pulses=1&timeline=1&rise=1'
 // Keep the original event URL usable from older bookmarks.
 if(new URLSearchParams(location.search).get('event')==='black'){
  const route=new URL('gateways.html',location.href)
@@ -49,6 +50,8 @@ const regions={
  beringia:['Beringia',-170,64,60,18],dogger:['Doggerland',2.6,55,23,13],black:['Black Sea',34.3,43,23,10],
  med:['Mediterranean',17.8,37,57,19],sahul:['Sahul',135,-16,63,42],india:['Indian Ocean',72,4,84,52],
  japan:['Japan',137,37,25,17],caribbean:['Caribbean',-77,21,41,22],
+ everglades:['South Florida',-80.94,25.55,3.75,2.12],mekong:['Mekong delta',105.7,9.92,5,3.4],
+ netherlands:['Netherlands',5.37,52.4,6.4,3.7],nile:['Nile delta',31,31,5.95,2.7],
  florida:['Florida & Bahamas',-81,26,17,11],amazon:['Amazon delta',-49,0,21,13],africa:['South Africa',24,-33,24,13],
  patagonia:['Patagonian shelf',-62,-47,24,22],guinea:['Gulf of Guinea',4,2,29,14],brazil:['Brazilian shelf',-41,-18,22,21],malacca:['Strait of Malacca',100.8,3.1,9,6],britain:['British Isles',-4,54,18,15],alaska:['Alaska',-152,62,44,16],antarctica:['Antarctica',0,-70,152,37]
 }
@@ -109,11 +112,64 @@ function focusDryas(t=dryas.jump){
 $('dryasJump').onclick=()=>{if(ready){closePop();focusDryas()}}
 function range(r){pulse=null;replayTo=null;stage=r;$('timeRange').querySelector('span').textContent=r[2];clock.max=r[0]-r[1]}
 function setTime(t){
+ opt.modern=false;opt.riseData=null
  opt.custom=false;opt.age=clamp(t,0,330000);opt.level=sea(opt.age)
  if(opt.age>stage[0]||opt.age<stage[1]){endStory(false);range(presets[0])}
  draw()
 }
+let lowlands=null,riseJob=null,riseError=false
+function loadLowlands(){
+ if(lowlands||riseJob)return
+ riseError=false
+ riseJob=loadRise().then(grid=>{
+   lowlands=grid
+   if(opt.modern)opt.riseData=grid
+ }).catch(()=>{riseError=true}).finally(()=>{riseJob=null;draw()})
+}
+function modern(h){
+ stop();endStory(false)
+ if(!lowlands&&!riseError)loadLowlands()
+ opt.modern=true;opt.riseData=lowlands;opt.custom=true
+ opt.level=clamp(h,0,30);flashDraw()
+}
+function updateRise(){
+ const active=!!opt.modern,h=opt.level,bin=riseBin(h)
+ $('deck').classList.toggle('isRise',active)
+ $('risePanel').hidden=!active
+ $('riseZero').hidden=!active||!lowlands
+ $('riseExtra').hidden=!active||!lowlands||bin===0
+ $('export').disabled=active&&!lowlands
+ $('restore').lastChild.textContent=active?' Show levels':' Show timeline'
+ if(!active)return
+ $('riseLevel').value=bin
+ $('riseLevel').setAttribute('aria-valuetext',(bin/10).toFixed(1)+' metres above mean sea level')
+ $('riseMore').disabled=h>=3
+ $('riseLess').disabled=h<=0
+ for(const el of document.querySelectorAll('[data-modern]'))el.setAttribute('aria-pressed',+el.dataset.modern===h)
+ $('riseRetry').hidden=!riseError
+ const note=$('riseText')
+ if(!lowlands){
+   note.textContent=riseError?'Lowland data unavailable. Showing the base map.':'Opening the global lowland grid…'
+   return
+ }
+ if(h>3){
+   note.textContent='Above +3 m, coarse terrain adds whole-metre steps to the +3 m footprint.'
+ }else{
+   const rounded=Math.round((lowlands.area[bin]-lowlands.coarse[bin])/1000)*1000
+   const prefix=h>bin/10+1e-7?'Mapped at '+(bin/10).toFixed(1)+' m. ':''
+   note.textContent=prefix+(bin===0?'Gold marks low land with a sea path at mean sea level.':
+     'Cyan covers about '+fmt(rounded)+' km² worldwide. Regional estimate · ~1 km grid.')
+ }
+}
+$('riseRetry').onclick=()=>{loadLowlands();draw()}
+$('riseLevel').oninput=e=>modern(+e.target.value/10)
+$('riseLess').onclick=()=>modern(opt.level>3?3:Math.max(0,Math.ceil(opt.level*10-1e-7)-1)/10)
+$('riseMore').onclick=()=>modern(Math.min(30,riseBin(opt.level)+1)/10)
+for(const el of document.querySelectorAll('[data-modern]'))el.onclick=()=>modern(+el.dataset.modern)
+$('past').onclick=()=>{stop();setTime(opt.age);$('seaReadout').focus()}
 function setLevel(h){
+ if(h>0)return modern(h)
+ opt.modern=false;opt.riseData=null
  stop()
  // Keep the lever within the displayed span and on the last deglaciation
  // when following it. A few centimetres above present otherwise jumps to MIS 5.
@@ -136,17 +192,19 @@ function refreshReadouts(){
  $('year').textContent=custom?'Custom':t<.5?'Present':fmt(t)
  $('ago').textContent=custom?'level':t<.5?'':'years ago'
  $('era').textContent=era(t)
- $('meters').textContent=val(h,1)+' m';$('feet').textContent=val(h/.3048)+' ft'
+ updateRise()
+ $('meters').textContent=val(h,opt.modern?3:1)+' m';$('feet').textContent=val(h/.3048,opt.modern?2:0)+' ft'
  meter.value=h;meter.style.setProperty('--p',((h+170)/2)+'%');meter.setAttribute('aria-valuetext',val(h,1)+' metres')
  clock.value=stage[0]-t;clock.setAttribute('aria-valuetext',custom?'Hypothetical level':date(t))
- $('shelfKey').hidden=!opt.shelf||h===0
- $('shelfKey').querySelector('span').textContent=h>0?'Flooded land':'Exposed land'
- $('shelfKey').querySelector('b').style.background=h>0?'#45b5c1':'#f3bc62'
+ $('shelfKey').hidden=opt.modern?(!lowlands||riseBin(h)===0):(!opt.shelf||h===0)
+ $('shelfKey').querySelector('span').textContent=opt.modern?'New sea access':h>0?'Flooded land':'Exposed land'
+ $('shelfKey').querySelector('b').style.background=opt.modern?'#1de9ef':h>0?'#45b5c1':'#f3bc62'
  $('coastKey').hidden=!opt.coast;$('plateKey').hidden=!opt.boundaries
- const south=opt.rivers&&view.span<=100&&view.lat>12&&view.lat<42&&view.lon>=62&&view.lon<99
+ const south=!opt.modern&&opt.rivers&&view.span<=100&&view.lat>12&&view.lat<42&&view.lon>=62&&view.lon<99
  $('riverKey').hidden=!south
  if(south)$('riverKey').textContent='Possible river paths · '+riverCount(h,'india')+' of 5 South Asian groups exposed'
- $('legend').hidden=(!opt.shelf||h===0)&&!opt.coast&&!opt.boundaries&&!south
+ $('legend').hidden=!opt.modern&&(!opt.shelf||h===0)&&!opt.coast&&!opt.boundaries&&!south
+ if(opt.modern)return
  pulseBar('world',pulse,custom?null:t)
  plot(chart,stage,t,h,custom,story?.h!==undefined?story:null,'world',pulse)
  shadeDryas(chart)
@@ -166,11 +224,26 @@ function draw(){
    $('inlandKey').hidden=!showInland
    if(!fast||f.span<32)focus(f)
    refreshReadouts();storyUI(f);inspectUI(f)
-   if(region==='gulf'&&!playing&&!fast&&!opt.custom)saveGulfDate()
+   if(!playing&&!fast&&/^https?:$/.test(location.protocol)){
+    if(opt.modern||new URLSearchParams(location.search).has('rise'))saveRise()
+    if(region==='gulf'&&!opt.custom)saveGulfDate()
+   }
    const km=111.195*Math.cos(view.lat*rad)/f.sx,limit=km*(innerWidth<620?64:111)
    const length=[.5,1,2,5,10,20,25,50,100,200,250,500,1000,2000,2500,5000,10000].filter(i=>i<=limit).at(-1)||.5
    $('scale').style.width=length/km+'px';$('scale').textContent=fmt(length,1)+' km'
  })
+}
+function saveRise(){
+ const u=new URL(location.href),q=u.searchParams
+ if(opt.modern){
+  q.set('rise',Number(opt.level.toFixed(4)))
+  q.set('region',region)
+  q.delete('event')
+ }else{
+  q.delete('rise')
+  q.set('age',Number(opt.age.toFixed(3)))
+ }
+ if(location.href!==u.href)history.replaceState(null,'',u)
 }
 function saveGulfDate(){
  const u=new URL(location.href),q=u.searchParams
@@ -224,6 +297,7 @@ clock.onpointermove=e=>{
 clock.onpointerleave=()=>{$('tip').hidden=true}
 meter.oninput=()=>setLevel(Number(meter.value))
 function levelNotice(){
+ if(opt.modern)return
  const n=matches(opt.level).length
  if(opt.custom)notice(n?'Custom level. Tap the sea level to choose a date from another interval.':'Hypothetical level. No date on this curve.')
  else if(n>1)notice('Showing the nearest date. Tap the sea level to see all matches.')
@@ -242,7 +316,7 @@ function endStory(reset=true){
 }
 function chooseRegion(id){
  stop();dismissPoint();endStory()
- if(id==='sunda'||id==='china'||id==='hanish'||id==='black'){journey(id);return}
+ if(!opt.modern&&(id==='sunda'||id==='china'||id==='hanish'||id==='black')){journey(id);return}
  if(['south','gujarat','bengal','indus'].includes(id))opt.rivers=true
  regionView(id)
 }
@@ -321,6 +395,19 @@ async function inspectUI(f){
  try{
  const age=opt.custom?0:opt.age,{z,sill,km,name}=await inspect(x,y,opt.motion?age:0)
  if(id!==inspectionID||!spot)return
+ if(opt.modern){
+  const hit=lowlands?.at(x,y),base=z===52?'Inland water':sill<=0?'Present sea':'Land'
+  const reached=hit&&hit.bin<=riseBin(opt.level)
+  const coarse=opt.level>=4&&sill<=opt.level&&base==='Land'
+  const state=!lowlands?'Waiting for lowland grid':hit?.bin===0?'Low at mean sea level':reached||coarse?'New sea access':base
+  const data=hit?(hit.coarse?'Coarser GEBCO terrain':'GLL_DTM v2 lowland terrain'):''
+  const reading=hit?'<dt>First connected step</dt><dd>'+(hit.bin===0?'At baseline':val(hit.bin/10,1)+' m')+'</dd>':''
+  $('inspect').innerHTML=closeButton+'<div class="status '+(reached||coarse?'wet':'')+'">'+state+'</div><h3>'+coords(x,y)+'</h3>'+
+    (reading?'<dl>'+reading+'</dl><p>'+data+'</p>':base==='Land'&&lowlands?'<p>No mapped path through +3 m. Higher levels use the coarse grid.</p>':'')+
+    '<p><small>Regional estimate at mean sea level. Tides and flood defenses can change local outcomes.</small></p>'
+  $('inspect').querySelector('.close').onclick=dismissPoint
+  return
+ }
  const lake=z===52,wet=opt.level>=sill&&!lake
  const black=x>26&&x<43&&y>40&&y<48&&sill===-35&&z<=opt.level&&!wet
  const state=black?'Black Sea lake reference':lake?'Inland water reference':wet?z>0?'Flooded land':'Ocean connected':z>0?'Land':z<=opt.level?'Isolated basin':'Exposed shelf'
@@ -406,7 +493,7 @@ const menus={
  ages:()=>'<h3>Jump to a date</h3><p>Years before present (BP)</p><form id="dateForm"><input id="ageInput" aria-label="Years before present" type="number" min="0" max="330000" required value="'+Math.round(opt.age)+'"><button class="gold">Go</button></form><hr>'+[[0,'Present'],[8500,'Early Holocene'],[dryas.jump,'Younger Dryas'],[14500,'Meltwater pulse 1A'],[21000,'Last Glacial Maximum'],[125000,'Last interglacial'],[136000,'Glacial low · MIS 6'],[270000,'Glacial low · MIS 8'],[330000,'Start of timeline']].map(([y,l])=>row(y===14500?'pulse':y===dryas.jump?'dryas':'date',y,l,fmt(y)+' BP')).join(''),
  levels:()=>{
    const found=matches(opt.level)
-   return '<h3>Sea level</h3><p>Relative to present. Enter a value between −170 m and +30 m.</p><form id="levelForm"><input aria-label="Sea level value" type="number" id="num" required step="any" value="'+Number(opt.level.toFixed(2))+'"><select aria-label="Unit" id="unit"><option>m</option><option>ft</option></select><button class="gold">Set</button></form>'+row('level',-152.4,'Try −500 ft','Hypothetical')+'<hr>'+(found.length?'<p>'+found.length+' matching '+(found.length===1?'date or interval':'dates or intervals')+' on the curve. Select a date to switch intervals.</p>'+found.map(([a,b])=>row('date',a,a===b?date(a):fmt(a)+'–'+fmt(b)+' BP',val(opt.level,1)+' m',!opt.custom&&opt.age>=a-.01&&opt.age<=b+.01)).join(''):'<p>No matching date. This scenario uses present plate positions.</p>'+row('date',21000,'Return to dated map','21k BP'))
+   return '<h3>Sea level</h3>'+row('rise',opt.modern?Math.min(3,opt.level):1,'Modern sea rise','0 to +3 m')+'<p>Relative to present. Enter a value between −170 m and +30 m.</p><form id="levelForm"><input aria-label="Sea level value" type="number" id="num" required step="any" value="'+Number(opt.level.toFixed(4))+'"><select aria-label="Unit" id="unit"><option>m</option><option>ft</option></select><button class="gold">Set</button></form>'+row('level',-152.4,'Try −500 ft','Hypothetical')+'<hr>'+(found.length?'<p>'+found.length+' matching '+(found.length===1?'date or interval':'dates or intervals')+' on the curve. Select a date to switch intervals.</p>'+found.map(([a,b])=>row('date',a,a===b?date(a):fmt(a)+'–'+fmt(b)+' BP',val(opt.level,1)+' m',!opt.custom&&opt.age>=a-.01&&opt.age<=b+.01)).join(''):'<p>No matching date. This scenario uses present plate positions.</p>'+row('date',21000,'Return to dated map','21k BP'))
  }
 }
 function row(act,v,label,meta='',sel=false){return '<button class="row '+(sel?'selected':'')+'" data-act="'+act+'" data-key="'+v+'"><span>'+label+'</span><em>'+meta+'</em></button>'}
@@ -454,6 +541,7 @@ function select(act,v){
  if(act==='pulse')focusPulse(pulsesFor('world').find(p=>p.id==='1a'))
  if(act==='dryas')focusDryas()
  if(act==='date'){stop();setTime(+v)}
+ if(act==='rise')modern(+v)
  if(act==='level'){setLevel(+v);if(opt.custom)levelNotice()}
  if(act==='direction'){replayTo=null;backward=v==='back';if(!playing)stop();else if(backward?opt.age>=stage[0]:opt.age<=stage[1])setTime(stage[backward?1:0]);notice(backward?'Playing toward older dates':'Playing toward the present')}
  if(act==='speed'){speed=+v;$('speed').querySelector('span').textContent=v+'×'}
@@ -473,7 +561,7 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Escape'){
   if(anchor)closePop();else if(spot)dismissPoint();else if(story)endStory();else if(document.body.classList.contains('expanded'))expand()
  }
- if(e.key===' '&&!e.target.closest('button,a,input,select')&&ready){e.preventDefault();play()}
+ if(!opt.modern&&e.key===' '&&!e.target.closest('button,a,input,select')&&ready){e.preventDefault();play()}
 })
 function about(){
  stop();closePop();$('dialogBody').innerHTML=closeButton+sources;dlg.setAttribute('aria-label','How Tide Atlas works')
@@ -487,7 +575,9 @@ new ResizeObserver(()=>{closePop();if(!mapTouched)regionView(region);else draw()
 try{
  const [,rec]=await Promise.all([init(draw,notice),json('record.json')]);startSeries(rec);ready=true
  const params=new URLSearchParams(location.search),id=params.get('event'),place=params.get('region')
- if(Object.hasOwn(events,id)||['sunda','china','hanish'].includes(id))journey(id)
+ const hasRise=params.has('rise')&&params.get('rise').trim()&&+params.get('rise')>=0&&+params.get('rise')<=30
+ if(hasRise)regionView(Object.hasOwn(regions,place)?place:'world')
+ else if(Object.hasOwn(events,id)||['sunda','china','hanish'].includes(id))journey(id)
  else chooseRegion(Object.hasOwn(regions,place)?place:'world')
  const initialPulse=pulsesFor('world').find(p=>p.id===params.get('pulse'))
  if(initialPulse||params.get('pulse')==='all')focusPulse(initialPulse||null)
@@ -496,6 +586,7 @@ try{
   if(inDryas(requested)&&!story&&!params.has('pulse'))focusDryas(requested)
   else setTime(requested)
  }
+ if(hasRise)modern(+params.get('rise'))
  if(params.get('sites')==='1'){opt.sites=true;loadSites()}
  if(params.has('info'))about()
  $('loading').hidden=true;draw();document.fonts.ready.then(draw)

@@ -1,0 +1,62 @@
+/* The modern lever uses the timeline's space only while it is active. */
+#deck.isRise #timeMarkers,#deck.isRise .plot,#deck.isRise .playbox,
+#deck.isRise .deckTop .rule,#deck.isRise #age,#deck.isRise #era,
+#deck.isRise #timeRange,#deck.isRise .deckTop .spacer{display:none}
+#deck.isRise{justify-content:center;padding:12px clamp(12px,2vw,34px)}
+#deck.isRise .deckTop{display:flex;min-height:0;position:absolute;top:15px;right:clamp(12px,2vw,34px)}
+#deck.isRise #feet{display:inline;color:#c6e2ed}
+#deck.isRise .seaTitle{display:none}
+#deck.isRise #level{width:120px}
+#risePanel{display:grid;gap:3px}
+.riseTitle,.riseTrack,.riseStops,.riseNote{display:flex;align-items:center}
+.riseTitle{gap:16px;height:43px;margin-right:340px}
+.riseTitle strong{font:500 23px/1.25 Source,Georgia,serif}
+.riseTitle a{font-size:14px;color:var(--aqua);text-underline-offset:4px}
+.riseTrack{gap:10px}
+.riseTrack button{border-radius:50%;width:37px;height:37px;padding:0;border:1px solid var(--edge);font-size:21px}
+#riseLevel{min-width:0;flex:1;cursor:ew-resize;accent-color:var(--aqua);touch-action:none;height:36px;margin:0}
+.riseStops{justify-content:space-between;margin:0 27px}
+.riseStops button{font-variant-numeric:tabular-nums;color:#c8dbe8;padding:6px 8px;min-width:55px}
+.riseStops button[aria-pressed=true]{color:var(--aqua);background:#59f3de19;box-shadow:inset 0 0 0 1px #6ddbd760}
+.riseNote{justify-content:center;text-align:center;gap:8px;min-height:34px;color:#c0d4df;font-size:14px}
+#riseRetry{padding:5px 9px}
+#legend #riseZero b{background:#ffbd54}
+#legend #riseExtra b{background:#3981fb}
+#legend:has(#riseZero:not([hidden])){flex-wrap:wrap;max-width:70vw;gap:6px 15px}
+@media(max-width:990px){.riseTitle{margin-right:240px;gap:9px}.riseTitle strong{font-size:20px}#deck.isRise #level{display:none}}
+@media(max-width:735px){
+ #deck.isRise .deckTop{position:static;justify-content:center;min-height:37px}
+ #deck.isRise #seaBox{display:flex}
+ #deck.isRise #seaReadout{gap:10px}
+ #deck.isRise #meters{font-size:25px}
+ #deck.isRise #level{display:none}
+ .riseTitle{margin:0;height:35px;justify-content:space-between}
+ .riseTitle strong{font:500 16px DM,Arial,sans-serif}
+ .riseTitle a,.riseNote{font-size:13px}
+ #past{padding:7px 10px;font-size:13px}
+ .riseNote{min-height:44px}
+ .riseStops{margin:0 20px}
+ #legend:has(#riseZero:not([hidden])){font-size:12px;gap:4px 12px;padding:7px 10px;max-width:calc(100vw - 96px)}
+ #legend:has(#riseZero:not([hidden]))>span{gap:5px}
+}
+@media(max-width:420px){.riseTitle strong{font-size:14px}#past{padding-inline:6px}.riseTitle{gap:4px}}
+@media(max-width:360px){.riseTitle strong{display:none}}
+@media(max-height:520px){
+ #deck.isRise{gap:0;padding:4px 10px}
+ #deck.isRise .deckTop{position:absolute;top:6px;right:10px}
+ #deck.isRise #level,#deck.isRise .riseTitle strong{display:none}
+ .riseTitle{margin-right:184px;height:31px;justify-content:flex-start}
+ .riseTitle button,.riseStops button{padding:4px 7px;font-size:13px}
+ .riseNote{font-size:12px;min-height:27px}
+ #risePanel{gap:0}
+}
+
+
+@media(max-width:735px) and (min-height:521px){
+ #deck.isRise #level{display:block;width:80px;flex:0 1 105px}
+ #deck.isRise #seaBox{width:100%;justify-content:space-between}
+ #deck.isRise #seaReadout{gap:6px}
+}
+@media(max-width:440px){header .brand{font-size:0;gap:0}header .location{min-width:0}header .location #place{max-width:30vw}}
+@media(max-width:350px){#deck.isRise #meters{font-size:18px}#deck.isRise #level{width:58px;flex-basis:70px}header .location #place{max-width:25vw}}
+@media(max-width:560px) and (max-height:520px){#deck.isRise .riseTitle a{display:none}#deck.isRise #meters{font-size:17px}}
