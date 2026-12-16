@@ -78,11 +78,12 @@ export function plot(c, stage, age, level, custom, event, mode='world', pulse=nu
     if (p[0] < past && p[0] > recent) points.push(p)
   }
   points.push([recent, sea(recent)])
-  let hi = custom ? 34 : 10, lo = custom ? -178 : -145
+  const follow = mode === 'world'
+  let hi = custom && !follow ? 34 : 10, lo = custom && !follow ? -178 : -145
   let ticks = h <= 75 ? [0, -120] : [0, -60, -120]
   // Keep the horizontal axis linear. Use a tighter, fixed vertical scale
   // during replays so a few metres at the sill are visible.
-  if ((pulse || event) && !custom && range <= 10000) {
+  if ((pulse || event) && (!custom || follow) && range <= 10000) {
     const levels = points.map(p => p[1])
     if(event)levels.push(event.h)
     const min = Math.min(...levels), max = Math.max(...levels)
@@ -91,6 +92,12 @@ export function plot(c, stage, age, level, custom, event, mode='world', pulse=nu
     hi = Math.max(max+2, mid+1.24*step)
     lo = Math.min(min-2, mid-1.24*step)
     ticks = h <= 75 ? [mid+step, mid-step] : [mid+step, mid, mid-step]
+  }
+  // Retain the dated curve's scale across zero. Expand smoothly only if
+  // the manually selected level would run off the edge of the chart.
+  if (follow && custom) {
+    hi = Math.max(hi, level + 2)
+    lo = Math.min(lo, level - 2)
   }
   const y = v => top + (hi-v)/(hi-lo) * (bottom-top)
   c.coords={left,right,past,recent,y,lo,hi}

@@ -2,7 +2,7 @@ import {loadRise,riseBin} from './rise.js'
 import {pins,pickMarker} from './submerged-pins.js'
 import {riverCount} from './rivers.js'
 import {init,paint,frame,focus,shift,clamp,wrap,inspect,json,rad} from './terrain.js?atlas=3&rise=1'
-import {series,sea,fmt,val,short,matches,plot,startSeries} from './time.js?pulses=1'
+import {series,sea,fmt,val,short,matches,plot,startSeries} from './time.js?pulses=1&slider=1'
 import {pulsesFor,extent,pulseControls} from './pulses.js'
 import {dryas,inDryas,shadeDryas} from './younger-dryas.js'
 import {openExport} from './print.js?pulses=1&rise=1'
@@ -112,11 +112,15 @@ function focusDryas(t=dryas.jump){
 $('dryasJump').onclick=()=>{if(ready){closePop();focusDryas()}}
 function range(r){pulse=null;replayTo=null;stage=r;$('timeRange').querySelector('span').textContent=r[2];clock.max=r[0]-r[1]}
 function setTime(t){
+ riseFocus=false
  opt.modern=false;opt.riseData=null
  opt.custom=false;opt.age=clamp(t,0,330000);opt.level=sea(opt.age)
  if(opt.age>stage[0]||opt.age<stage[1]){endStory(false);range(presets[0])}
  draw()
 }
+// Loading the modern terrain layer must never change the controls under a drag.
+// Only an explicit Modern sea rise selection or a dedicated link replaces the timeline.
+let riseFocus=false
 let lowlands=null,riseJob=null,riseError=false
 function loadLowlands(){
  if(lowlands||riseJob)return
@@ -124,30 +128,42 @@ function loadLowlands(){
  riseJob=loadRise().then(grid=>{
    lowlands=grid
    if(opt.modern)opt.riseData=grid
- }).catch(()=>{riseError=true}).finally(()=>{riseJob=null;draw()})
+ }).catch(()=>{
+   riseError=true
+   if(opt.modern&&!riseFocus)notice('Lowland grid unavailable. Open Modern sea rise to retry.')
+ }).finally(()=>{riseJob=null;draw()})
+}
+function openRise(h){
+ riseFocus=true
+ endStory(false)
+ setLevel(h)
 }
 function modern(h){
- stop();endStory(false)
+ stop()
  if(!lowlands&&!riseError)loadLowlands()
  opt.modern=true;opt.riseData=lowlands;opt.custom=true
  opt.level=clamp(h,0,30);flashDraw()
 }
 function updateRise(){
  const active=!!opt.modern,h=opt.level,bin=riseBin(h)
- $('deck').classList.toggle('isRise',active)
- $('risePanel').hidden=!active
+ $('deck').classList.toggle('isRise',riseFocus)
+ $('risePanel').hidden=!riseFocus
  $('riseZero').hidden=!active||!lowlands
  $('riseExtra').hidden=!active||!lowlands||bin===0
  $('export').disabled=active&&!lowlands
- $('restore').lastChild.textContent=active?' Show levels':' Show timeline'
- if(!active)return
+ $('restore').lastChild.textContent=riseFocus?' Show levels':' Show timeline'
+ if(!riseFocus)return
  $('riseLevel').value=bin
  $('riseLevel').setAttribute('aria-valuetext',(bin/10).toFixed(1)+' metres above mean sea level')
  $('riseMore').disabled=h>=3
  $('riseLess').disabled=h<=0
  for(const el of document.querySelectorAll('[data-modern]'))el.setAttribute('aria-pressed',+el.dataset.modern===h)
- $('riseRetry').hidden=!riseError
+ $('riseRetry').hidden=!active||!riseError
  const note=$('riseText')
+ if(!active){
+   note.textContent='Below present sea level. Choose 0 m to return to the modern comparison.'
+   return
+ }
  if(!lowlands){
    note.textContent=riseError?'Lowland data unavailable. Showing the base map.':'Opening the global lowland grid…'
    return
@@ -168,7 +184,7 @@ $('riseMore').onclick=()=>modern(Math.min(30,riseBin(opt.level)+1)/10)
 for(const el of document.querySelectorAll('[data-modern]'))el.onclick=()=>modern(+el.dataset.modern)
 $('past').onclick=()=>{stop();setTime(opt.age);$('seaReadout').focus()}
 function setLevel(h){
- if(h>0)return modern(h)
+ if(h>0||(riseFocus&&h===0))return modern(h)
  opt.modern=false;opt.riseData=null
  stop()
  // Keep the lever within the displayed span and on the last deglaciation
@@ -178,7 +194,7 @@ function setLevel(h){
   .filter(([a,b])=>a<=oldest&&b>=stage[1])
   .map(([a,b])=>clamp(opt.age,a,b))
   .sort((a,b)=>Math.abs(a-opt.age)-Math.abs(b-opt.age))[0]
- if(nearest!==undefined)setTime(nearest)
+ if(nearest!==undefined){opt.age=nearest;opt.custom=false}
  else opt.custom=true
  opt.level=h;flashDraw()
 }
@@ -204,7 +220,7 @@ function refreshReadouts(){
  $('riverKey').hidden=!south
  if(south)$('riverKey').textContent='Possible river paths · '+riverCount(h,'india')+' of 5 South Asian groups exposed'
  $('legend').hidden=!opt.modern&&(!opt.shelf||h===0)&&!opt.coast&&!opt.boundaries&&!south
- if(opt.modern)return
+ if(riseFocus)return
  pulseBar('world',pulse,custom?null:t)
  plot(chart,stage,t,h,custom,story?.h!==undefined?story:null,'world',pulse)
  shadeDryas(chart)
@@ -225,7 +241,7 @@ function draw(){
    if(!fast||f.span<32)focus(f)
    refreshReadouts();storyUI(f);inspectUI(f)
    if(!playing&&!fast&&/^https?:$/.test(location.protocol)){
-    if(opt.modern||new URLSearchParams(location.search).has('rise'))saveRise()
+    if(riseFocus||opt.modern||new URLSearchParams(location.search).has('rise'))saveRise()
     if(region==='gulf'&&!opt.custom)saveGulfDate()
    }
    const km=111.195*Math.cos(view.lat*rad)/f.sx,limit=km*(innerWidth<620?64:111)
@@ -235,14 +251,15 @@ function draw(){
 }
 function saveRise(){
  const u=new URL(location.href),q=u.searchParams
- if(opt.modern){
+ q.set('age',Number(opt.age.toFixed(3)))
+ if(riseFocus||opt.modern){
   q.set('rise',Number(opt.level.toFixed(4)))
   q.set('region',region)
-  q.delete('event')
- }else{
-  q.delete('rise')
-  q.set('age',Number(opt.age.toFixed(3)))
- }
+  if(story)q.set('event',story.id)
+  else q.delete('event')
+ }else q.delete('rise')
+ if(opt.modern&&!riseFocus)q.set('panel','timeline')
+ else q.delete('panel')
  if(location.href!==u.href)history.replaceState(null,'',u)
 }
 function saveGulfDate(){
@@ -541,7 +558,7 @@ function select(act,v){
  if(act==='pulse')focusPulse(pulsesFor('world').find(p=>p.id==='1a'))
  if(act==='dryas')focusDryas()
  if(act==='date'){stop();setTime(+v)}
- if(act==='rise')modern(+v)
+ if(act==='rise')openRise(+v)
  if(act==='level'){setLevel(+v);if(opt.custom)levelNotice()}
  if(act==='direction'){replayTo=null;backward=v==='back';if(!playing)stop();else if(backward?opt.age>=stage[0]:opt.age<=stage[1])setTime(stage[backward?1:0]);notice(backward?'Playing toward older dates':'Playing toward the present')}
  if(act==='speed'){speed=+v;$('speed').querySelector('span').textContent=v+'×'}
@@ -561,7 +578,7 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Escape'){
   if(anchor)closePop();else if(spot)dismissPoint();else if(story)endStory();else if(document.body.classList.contains('expanded'))expand()
  }
- if(!opt.modern&&e.key===' '&&!e.target.closest('button,a,input,select')&&ready){e.preventDefault();play()}
+ if(!riseFocus&&e.key===' '&&!e.target.closest('button,a,input,select')&&ready){e.preventDefault();play()}
 })
 function about(){
  stop();closePop();$('dialogBody').innerHTML=closeButton+sources;dlg.setAttribute('aria-label','How Tide Atlas works')
@@ -575,8 +592,9 @@ new ResizeObserver(()=>{closePop();if(!mapTouched)regionView(region);else draw()
 try{
  const [,rec]=await Promise.all([init(draw,notice),json('record.json')]);startSeries(rec);ready=true
  const params=new URLSearchParams(location.search),id=params.get('event'),place=params.get('region')
- const hasRise=params.has('rise')&&params.get('rise').trim()&&+params.get('rise')>=0&&+params.get('rise')<=30
- if(hasRise)regionView(Object.hasOwn(regions,place)?place:'world')
+ const hasRise=params.has('rise')&&params.get('rise').trim()&&+params.get('rise')>=-170&&+params.get('rise')<=30
+ const focused=hasRise&&params.get('panel')!=='timeline'
+ if(focused)regionView(Object.hasOwn(regions,place)?place:'world')
  else if(Object.hasOwn(events,id)||['sunda','china','hanish'].includes(id))journey(id)
  else chooseRegion(Object.hasOwn(regions,place)?place:'world')
  const initialPulse=pulsesFor('world').find(p=>p.id===params.get('pulse'))
@@ -586,7 +604,8 @@ try{
   if(inDryas(requested)&&!story&&!params.has('pulse'))focusDryas(requested)
   else setTime(requested)
  }
- if(hasRise)modern(+params.get('rise'))
+ if(focused)openRise(+params.get('rise'))
+ else if(hasRise)setLevel(+params.get('rise'))
  if(params.get('sites')==='1'){opt.sites=true;loadSites()}
  if(params.has('info'))about()
  $('loading').hidden=true;draw();document.fonts.ready.then(draw)

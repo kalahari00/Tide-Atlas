@@ -1,4 +1,4 @@
-/* The modern lever uses the timeline's space only while it is active. */
+/* Only the dedicated modern comparison replaces the timeline. */
 #deck.isRise #timeMarkers,#deck.isRise .plot,#deck.isRise .playbox,
 #deck.isRise .deckTop .rule,#deck.isRise #age,#deck.isRise #era,
 #deck.isRise #timeRange,#deck.isRise .deckTop .spacer{display:none}
@@ -60,3 +60,18 @@
 @media(max-width:440px){header .brand{font-size:0;gap:0}header .location{min-width:0}header .location #place{max-width:30vw}}
 @media(max-width:350px){#deck.isRise #meters{font-size:18px}#deck.isRise #level{width:58px;flex-basis:70px}header .location #place{max-width:25vw}}
 @media(max-width:560px) and (max-height:520px){#deck.isRise .riseTitle a{display:none}#deck.isRise #meters{font-size:17px}}
+
+/* Keep the full-range track fixed as the date and measurement labels change. */
+#deck:not(.isRise) #level{flex-shrink:0;min-width:0}
+#deck:not(.isRise) #era{min-width:0;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:735px) and (min-height:521px){
+ #deck:not(.isRise) .deckTop{grid-template-columns:auto minmax(0,1fr) auto}
+ #deck:not(.isRise) #seaReadout{width:268px;flex:none;justify-content:flex-start}
+ #deck:not(.isRise) #seaBox{min-width:0}
+ #deck.isRise #level{flex-shrink:0;min-width:0}
+}
+@media(max-width:530px) and (min-height:521px){
+ #deck:not(.isRise) #seaReadout{width:185px}
+}
+/* Reserve space for up to three lines without moving either slider. */
+@media(max-width:440px) and (min-height:521px){.riseNote{min-height:56px}}
